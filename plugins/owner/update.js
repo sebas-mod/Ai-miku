@@ -7,9 +7,9 @@ const pluginConfig = {
   name: 'update',
   alias: ['actualizar', 'gitpush', 'pushupdate', 'actualizarbot', 'gitcommit', 'commit', 'pushrepo'],
   category: 'owner',
-  description: 'Hace commit de cambios y push opcional al repo.',
-  usage: '.update [push] [mensaje] | .update token <pat|del>',
-  example: '.update push fix comandos',
+  description: 'Hace commit de cambios y push al repo.',
+  usage: '.update [mensaje] | .update token <pat|del>',
+  example: '.update',
   isOwner: true,
   isPremium: false,
   isGroup: false,
@@ -75,16 +75,17 @@ async function handler(m, { db } = {}) {
       db?.setting?.(TOKEN_KEY, '')
       return m.reply('✅ Token de GitHub eliminado de la base de datos.')
     }
-    const token = args.slice(1).join('').trim() // sin espacios
+    const token = args.slice(1).join('').trim()
     if (token.length < 10) return m.reply('❌ Token inválido. Envía el PAT completo.')
     db?.setting?.(TOKEN_KEY, token)
-    await m.reply('✅ Token guardado en la base de datos. Borra tu mensaje del chat por seguridad. Ahora puedes usar *.update push*.').catch(() => {})
+    await m.reply('✅ Token guardado en la base de datos. Borra tu mensaje del chat por seguridad. Ahora puedes usar *.update*.').catch(() => {})
     return
   }
 
   try {
-    const doPush = sub === 'push'
-    const messageParts = doPush ? args.slice(1) : args
+    // Por defecto hace commit + push. "push" opcional por compatibilidad.
+    const doPush = true
+    const messageParts = sub === 'push' ? args.slice(1) : args
     const commitMessage = messageParts.join(' ').trim() || 'update: cambios del bot'
 
     await m.react('⏳').catch(() => {})
@@ -98,9 +99,7 @@ async function handler(m, { db } = {}) {
 
     if (changes.length === 0) {
       let pushInfo = ''
-      if (doPush) {
-        pushInfo = await doPushRepo(currentBranch, db)
-      }
+      if (doPush) pushInfo = await doPushRepo(currentBranch, db)
       await m.react('✅').catch(() => {})
       return m.reply(`📦 *UPDATE*\n\nNo hay cambios que confirmar.\n${pushInfo ? `\n${pushInfo}` : ''}`)
     }
@@ -112,8 +111,7 @@ async function handler(m, { db } = {}) {
     const commitMsg = `${commitMessage}\n\nActualizado: ${new Date().toISOString()}`
     await runGit([...authorArgs, 'commit', '-m', commitMsg])
 
-    let pushInfo = ''
-    if (doPush) pushInfo = await doPushRepo(currentBranch, db)
+    const pushInfo = await doPushRepo(currentBranch, db)
 
     const elapsed = ((Date.now() - before) / 1000).toFixed(1)
     const fileList = changes.slice(0, 15).map(c => {
@@ -123,11 +121,11 @@ async function handler(m, { db } = {}) {
 
     await m.react('✅').catch(() => {})
     await m.reply(
-      `📦 *COMMIT EXITOSO*\n\n` +
+      `📦 *UPDATE EXITOSO*\n\n` +
       `┃ 🧑 Autor: *${userName}*\n` +
       `┃ 📝 Mensaje: *${commitMessage}*\n` +
       `┃ 📄 Archivos: *${changes.length}*\n` +
-      (pushInfo ? `┃ ${pushInfo}\n` : '') +
+      `┃ ${pushInfo}\n` +
       `┃ ⏱️ Tiempo: *${elapsed}s*\n\n` +
       `*Archivos:*\n\`\`\`\n${fileList}\n\`\`\``
     )
