@@ -187,7 +187,7 @@ async function handler(m, { sock, config: botConfig, db }) {
   const ownerNameFallback = botConfig.owner?.name || botConfig.bot?.developer || "Arthazy";
   const statusEmojiFallback = m.isOwner ? "👑" : m.isPremium ? "💎" : "🆓";
   const remainingFallback = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
-  let text = `ꜱᴏʏ ᴇʟʏꜱɪᴀ, ᴛᴜ ᴀꜱɪꜱᴛᴇɴᴛᴇ ᴀᴜᴛᴏᴍᴀᴛɪᴢᴀᴅᴀ ᴇɴ ᴡʜᴀᴛꜱᴀᴘᴘ. ᴇꜱᴛᴏʏ ᴀqᴜí ᴘᴀʀᴀ ᴀʏᴜᴅᴀʀᴛᴇ ᴄᴏɴ ᴄᴏᴍᴀɴᴅᴏꜱ, ʜᴇʀʀᴀᴍɪᴇɴᴛᴀꜱ ʏ ᴛᴏᴅᴀꜱ ʟᴀꜱ ꜰᴜɴᴄɪᴏɴᴇꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇꜱ ᴇɴ ᴇꜱᴛᴇ ʙᴏᴛ.\n\n`;
+  let text = `ꜱᴏʏ ᴀɪ ᴍɪᴋᴜ, ᴛᴜ ᴀꜱɪꜱᴛᴇɴᴛᴇ ᴀᴜᴛᴏᴍᴀᴛɪᴢᴀᴅᴀ ᴇɴ ᴡʜᴀᴛꜱᴀᴘᴘ. ᴇꜱᴛᴏʏ ᴀqᴜí ᴘᴀʀᴀ ᴀʏᴜᴅᴀʀᴛᴇ ᴄᴏɴ ᴄᴏᴍᴀɴᴅᴏꜱ, ʜᴇʀʀᴀᴍɪᴇɴᴛᴀꜱ ʏ ᴛᴏᴅᴀꜱ ʟᴀꜱ ꜰᴜɴᴄɪᴏɴᴇꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇꜱ ᴇɴ ᴇꜱᴛᴇ ʙᴏᴛ.\n\n`;
   text += `—–·「 PERFIL 」·–—\n`;
   text += `   ✧ Usuario : ${m.pushName || "User"}\n`;
   text += `   ✧ Estado  : ${statusEmojiFallback} ${role}\n`;
@@ -283,7 +283,7 @@ async function handler(m, { sock, config: botConfig, db }) {
             address: `⏱ ${uptimeText8} · ◷ ${time8} WITA · ⌁ ${ping8}ms`,
             ...(thumbnail8 ? { jpegThumbnail: thumbnail8 } : {}),
           },
-          contentText: `ꜱᴏʏ ᴇʟʏꜱɪᴀ, ᴛᴜ ᴀꜱɪꜱᴛᴇɴᴛᴇ ᴀᴜᴛᴏᴍᴀᴛɪᴢᴀᴅᴀ ᴇɴ ᴡʜᴀᴛꜱᴀᴘᴘ. ᴇꜱᴛᴏʏ ᴀqᴜí ᴘᴀʀᴀ ᴀʏᴜᴅᴀʀᴛᴇ ᴄᴏɴ ᴄᴏᴍᴀɴᴅᴏꜱ, ʜᴇʀʀᴀᴍɪᴇɴᴛᴀꜱ ʏ ᴛᴏᴅᴀꜱ ʟᴀꜱ ꜰᴜɴᴄɪᴏɴᴇꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇꜱ ᴇɴ ᴇꜱᴛᴇ ʙᴏᴛ.`,
+          contentText: `ꜱᴏʏ ᴀɪ ᴍɪᴋᴜ, ᴛᴜ ᴀꜱɪꜱᴛᴇɴᴛᴇ ᴀᴜᴛᴏᴍᴀᴛɪᴢᴀᴅᴀ ᴇɴ ᴡʜᴀᴛꜱᴀᴘᴘ. ᴇꜱᴛᴏʏ ᴀqᴜí ᴘᴀʀᴀ ᴀʏᴜᴅᴀʀᴛᴇ ᴄᴏɴ ᴄᴏᴍᴀɴᴅᴏꜱ, ʜᴇʀʀᴀᴍɪᴇɴᴛᴀꜱ ʏ ᴛᴏᴅᴀꜱ ʟᴀꜱ ꜰᴜɴᴄɪᴏɴᴇꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇꜱ ᴇɴ ᴇꜱᴛᴇ ʙᴏᴛ.`,
           footerText: longList8,
           contextInfo: {
             mentionedJid: [m.sender],

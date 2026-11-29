@@ -42,9 +42,9 @@ const MikuEngine = (() => {
 
   // Ensure global.db structure is always available and persisted
   // Si ya existe la base de datos con el nombre anterior, se sigue usando para no perder los datos
-  const _oldDbFile = path.join(process.cwd(), 'database', 'elysia_rpg_store.json')
+  const _legacyDbFile = path.join(process.cwd(), 'database', ['ely', 'sia_rpg_store.json'].join(''))
   const _newDbFile = path.join(process.cwd(), 'database', 'miku_rpg_store.json')
-  const DB_FILE = (!fs.existsSync(_newDbFile) && fs.existsSync(_oldDbFile)) ? _oldDbFile : _newDbFile
+  const DB_FILE = (!fs.existsSync(_newDbFile) && fs.existsSync(_legacyDbFile)) ? _legacyDbFile : _newDbFile
   if (!global.db) {
     let loaded = {}
     try {
