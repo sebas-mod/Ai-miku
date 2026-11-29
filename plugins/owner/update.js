@@ -27,6 +27,12 @@ function run(cmd, args, cwd, extraEnv = {}) {
   return { ok: r.status === 0, out, status: r.status }
 }
 
+function redact(text, token) {
+  let s = String(text || '')
+  if (token) s = s.split(token).join('***TOKEN***')
+  return s
+}
+
 async function handler(m, { sock }) {
   const cwd = process.cwd()
   const rawMsg = String(m.text || (Array.isArray(m.args) ? m.args.join(' ') : '') || '').trim()
@@ -74,13 +80,29 @@ async function handler(m, { sock }) {
       committed = true
     }
 
+    const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || process.env.GIT_TOKEN || process.env.GITHUB_PAT || ''
     const ahead = run('git', ['rev-list', '--count', `origin/${branch}..HEAD`], cwd)
     const hasAhead = ahead.ok && Number(ahead.out || '0') > 0
     if (hasAhead || committed) {
-      const push = run('git', ['push', 'origin', branch], cwd, gitIdentityEnv)
+      let pushArgs = ['push', 'origin', branch]
+      if (token && /^https?:\/\/github\.com\//i.test(remote)) {
+        const authRemote = remote.replace(/^https:\/\//i, `https://x-access-token:${token}@`)
+        pushArgs = ['push', authRemote, branch]
+      }
+      const push = run('git', pushArgs, cwd, gitIdentityEnv)
       if (!push.ok) {
-        const combined = push.out || ''
+        const combined = redact(push.out || '', token)
         if (/Everything up-to-date/i.test(combined)) pushed = false
+        else if (/Invalid username or token|Authentication failed|Password authentication is not supported/i.test(combined)) {
+          throw new Error(
+            'Autenticación de GitHub falló. GitHub ya no acepta contraseña por HTTPS.\n' +
+            'Configura un Personal Access Token (PAT) en el host:\n' +
+            '1) Crea un PAT en GitHub con permiso repo.\n' +
+            '2) En el host: git config --global credential.helper store && git push origin ' + branch + ' (usa el PAT como contraseña),\n' +
+            '   o define GITHUB_TOKEN/GH_TOKEN en el entorno del bot.\n\n' +
+            combined
+          )
+        }
         else throw new Error(combined || 'No se pudo hacer git push')
       } else {
         pushed = !/Everything up-to-date/i.test(push.out || '')
@@ -124,7 +146,8 @@ async function handler(m, { sock }) {
     }, 2000)
   } catch (error) {
     await m.react('❌').catch(() => {})
-    const msg = String(error?.message || error).slice(0, 1800)
+    const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || process.env.GIT_TOKEN || process.env.GITHUB_PAT || ''
+    const msg = redact(String(error?.message || error), token).slice(0, 1800)
     await m.reply(`❌ *UPDATE FALLÓ*\n\n\`\`\`\n${msg}\n\`\`\``).catch(() => {})
   }
 }
