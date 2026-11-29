@@ -30,14 +30,14 @@ async function handler(m, { sock }) {
 
     if (!args) {
         return m.reply(
-            `⚠️ *PENGATURAN AUDIO ALL MENU*\n\n` +
+            `⚠️ *CONFIGURACIÓN DE AUDIO DEL ALL MENU*\n\n` +
             `Sistema de gestión de audio para la apariencia del menú All Menu.\n\n` +
             `*USO:*\n` +
             `• *${m.prefix}setaudioallmenu 1* — Nota de voz PTT respondiendo al mensaje original\n` +
             `• *${m.prefix}setaudioallmenu 2* — Nota de voz PTT con cita falsa de encuesta\n` +
             `• *${m.prefix}setaudioallmenu 3* — Audio normal con cita falsa de texto\n` +
             `• *${m.prefix}setaudioallmenu 4* — Audio normal con cita falsa de pedido\n\n` +
-            `*PENJELASAN VARIAN:*\n` +
+            `*EXPLICACIÓN DE VARIANTES:*\n` +
             `- *Las variantes 1 y 2* convierten el MP3 a Opus (nota de voz) con ffmpeg, para que parezca una grabación real.\n` +
             `- *Las variantes 3 y 4* envían el MP3 sin conversión, con una *cita falsa* que se ve elegante en el chat.\n\n` +
             `Actualmente el menú All Menu usa la variante: *${db.setting("allmenuAudioStyle") || 1}*`
