@@ -1,4 +1,4 @@
-import { spawn, execSync } from 'child_process'
+import { spawn, spawnSync } from 'child_process'
 
 const pluginConfig = {
   name: 'update',
@@ -16,16 +16,15 @@ const pluginConfig = {
   isEnabled: true
 }
 
-function sh(cmd, cwd) {
-  return execSync(cmd, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
-}
-
-function safeSh(cmd, cwd) {
-  try {
-    return { ok: true, out: sh(cmd, cwd) }
-  } catch (e) {
-    return { ok: false, out: (e.stderr || e.stdout || e.message || String(e)).toString().trim() }
-  }
+function run(cmd, args, cwd, extraEnv = {}) {
+  const r = spawnSync(cmd, args, {
+    cwd,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, ...extraEnv }
+  })
+  const out = [r.stdout, r.stderr].filter(Boolean).join('\n').trim()
+  return { ok: r.status === 0, out, status: r.status }
 }
 
 async function handler(m, { sock }) {
@@ -36,43 +35,59 @@ async function handler(m, { sock }) {
   await m.react('⏳').catch(() => {})
 
   try {
-    const status = safeSh('git status --porcelain', cwd)
+    const inside = run('git', ['rev-parse', '--is-inside-work-tree'], cwd)
+    if (!inside.ok) {
+      await m.react('❌').catch(() => {})
+      return m.reply(`❌ *UPDATE FALLÓ*\n\n> Este directorio no es un repo git.\n\`\`\`\n${inside.out.slice(0, 1200)}\n\`\`\``)
+    }
+
+    // Configurar identidad solicitada (local repo) antes de cualquier commit
+    run('git', ['config', 'user.name', 'sebas-mod'], cwd)
+    run('git', ['config', 'user.email', 'luisrojas30921@gmail.com'], cwd)
+    const gitIdentityEnv = {
+      GIT_AUTHOR_NAME: 'sebas-mod',
+      GIT_AUTHOR_EMAIL: 'luisrojas30921@gmail.com',
+      GIT_COMMITTER_NAME: 'sebas-mod',
+      GIT_COMMITTER_EMAIL: 'luisrojas30921@gmail.com'
+    }
+
+    const status = run('git', ['status', '--porcelain'], cwd)
     if (!status.ok) {
       await m.react('❌').catch(() => {})
       return m.reply(`❌ *UPDATE FALLÓ*\n\n> No se pudo leer el estado de git.\n\`\`\`\n${status.out.slice(0, 1500)}\n\`\`\``)
     }
 
-    const branch = safeSh('git branch --show-current', cwd).out || 'main'
-    const remote = safeSh('git remote get-url origin', cwd).out || 'origin'
-
-    const name = safeSh('git config user.name', cwd).out
-    const email = safeSh('git config user.email', cwd).out
-    if (!name) safeSh('git config user.name "sebas-mod"', cwd)
-    if (!email) safeSh('git config user.email "luisrojas30921@gmail.com"', cwd)
+    const branchRes = run('git', ['branch', '--show-current'], cwd)
+    const branch = branchRes.out || 'main'
+    const remoteRes = run('git', ['remote', 'get-url', 'origin'], cwd)
+    const remote = remoteRes.out || 'origin'
 
     let committed = false
     let pushed = false
 
     if (status.out) {
-      const add = safeSh('git add -A', cwd)
+      const add = run('git', ['add', '-A'], cwd)
       if (!add.ok) throw new Error(add.out || 'No se pudo hacer git add')
-      const commit = safeSh(`git commit -m ${JSON.stringify(commitMsg)}`, cwd)
+
+      const commit = run('git', ['commit', '-m', commitMsg], cwd, gitIdentityEnv)
       if (!commit.ok) throw new Error(commit.out || 'No se pudo hacer git commit')
       committed = true
     }
 
-    const push = safeSh(`git push origin ${branch}`, cwd)
-    if (!push.ok) {
-      if (/Everything up-to-date/i.test(push.out)) {
-        pushed = false
+    const ahead = run('git', ['rev-list', '--count', `origin/${branch}..HEAD`], cwd)
+    const hasAhead = ahead.ok && Number(ahead.out || '0') > 0
+    if (hasAhead || committed) {
+      const push = run('git', ['push', 'origin', branch], cwd, gitIdentityEnv)
+      if (!push.ok) {
+        const combined = push.out || ''
+        if (/Everything up-to-date/i.test(combined)) pushed = false
+        else throw new Error(combined || 'No se pudo hacer git push')
       } else {
-        throw new Error(push.out || 'No se pudo hacer git push')
+        pushed = !/Everything up-to-date/i.test(push.out || '')
       }
-    } else {
-      pushed = true
     }
 
-    const shortHead = safeSh('git rev-parse --short HEAD', cwd).out || '-'
+    const shortHead = run('git', ['rev-parse', '--short', 'HEAD'], cwd).out || '-'
     const report =
       `╭━━━〔 *UPDATE / PUSH* 〕━━━╮\n` +
       `┃ ✅ *Estado:* Completado\n` +
