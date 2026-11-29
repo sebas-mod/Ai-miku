@@ -8,8 +8,8 @@ const pluginConfig = {
   alias: ['actualizar', 'gitpush', 'pushupdate', 'actualizarbot', 'gitcommit', 'commit', 'pushrepo'],
   category: 'owner',
   description: 'Hace commit de cambios y push opcional al repo.',
-  usage: '.update [mensaje] | .update push [mensaje]',
-  example: '.update fix comandos',
+  usage: '.update [push] [mensaje] | .update token <pat|del>',
+  example: '.update push fix comandos',
   isOwner: true,
   isPremium: false,
   isGroup: false,
@@ -21,9 +21,20 @@ const pluginConfig = {
 
 const GITHUB_USER = 'sebas-mod'
 const REPO_URL = 'https://github.com/sebas-mod/Ai-miku.git'
+const TOKEN_KEY = 'githubPushToken'
 
-async function runGit(args, cwd = process.cwd()) {
-  const { stdout, stderr } = await execFileAsync('git', args, { cwd, maxBuffer: 1024 * 1024 * 10 })
+function redact(text, token) {
+  let s = String(text || '')
+  if (token) s = s.split(token).join('***TOKEN***')
+  return s.replace(/x-access-token:[^@\s]+@/gi, 'x-access-token:***TOKEN***@')
+}
+
+async function runGit(args, cwd = process.cwd(), env = {}) {
+  const { stdout, stderr } = await execFileAsync('git', args, {
+    cwd,
+    maxBuffer: 1024 * 1024 * 10,
+    env: { ...process.env, ...env }
+  })
   return { stdout: (stdout || '').trim(), stderr: (stderr || '').trim() }
 }
 
@@ -34,10 +45,45 @@ async function getIdentity() {
   return { userName, userEmail }
 }
 
-async function handler(m) {
+function getToken(db) {
+  const envToken = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || process.env.GIT_TOKEN || process.env.GITHUB_PAT || ''
+  if (envToken) return { token: envToken, source: 'env' }
+  const dbToken = db?.setting?.(TOKEN_KEY)
+  if (typeof dbToken === 'string' && dbToken.trim()) return { token: dbToken.trim(), source: 'db' }
+  return { token: '', source: '' }
+}
+
+async function handler(m, { db } = {}) {
+  const args = Array.isArray(m.args) ? [...m.args] : String(m.text || '').trim().split(/\s+/).filter(Boolean)
+  const sub = (args[0] || '').toLowerCase()
+
+  // Gestión de token (para hosts sin terminal)
+  if (sub === 'token' || sub === 'settoken') {
+    const action = String(args[1] || '').trim()
+    if (!action) {
+      const { source } = getToken(db)
+      return m.reply(
+        `🔑 *TOKEN GITHUB*\n\n` +
+        `Estado: *${source ? `configurado (${source})` : 'no configurado'}*\n\n` +
+        `*Uso (solo owner, mejor en privado):*\n` +
+        `• *${m.prefix}update token <PAT>* — guardar token\n` +
+        `• *${m.prefix}update token del* — borrar token\n\n` +
+        `> El token se usa solo para \`git push\`. GitHub requiere PAT, no contraseña.`
+      )
+    }
+    if (/^(del|delete|clear|remove|borrar)$/i.test(action)) {
+      db?.setting?.(TOKEN_KEY, '')
+      return m.reply('✅ Token de GitHub eliminado de la base de datos.')
+    }
+    const token = args.slice(1).join('').trim() // sin espacios
+    if (token.length < 10) return m.reply('❌ Token inválido. Envía el PAT completo.')
+    db?.setting?.(TOKEN_KEY, token)
+    await m.reply('✅ Token guardado en la base de datos. Borra tu mensaje del chat por seguridad. Ahora puedes usar *.update push*.').catch(() => {})
+    return
+  }
+
   try {
-    const args = Array.isArray(m.args) ? m.args : String(m.text || '').trim().split(/\s+/).filter(Boolean)
-    const doPush = args[0]?.toLowerCase() === 'push'
+    const doPush = sub === 'push'
     const messageParts = doPush ? args.slice(1) : args
     const commitMessage = messageParts.join(' ').trim() || 'update: cambios del bot'
 
@@ -47,48 +93,27 @@ async function handler(m) {
     const { stdout: statusOut } = await runGit(['status', '--porcelain'])
     const changes = statusOut.split('\n').filter(l => l.trim())
 
+    const { stdout: branch } = await runGit(['rev-parse', '--abbrev-ref', 'HEAD']).catch(() => ({ stdout: 'main' }))
+    const currentBranch = (branch || 'main').trim()
+
     if (changes.length === 0) {
-      // Si no hay cambios, permite push si hay commits adelante
-      const { stdout: branch } = await runGit(['rev-parse', '--abbrev-ref', 'HEAD']).catch(() => ({ stdout: 'main' }))
-      const currentBranch = branch || 'main'
-      let pushed = false
       let pushInfo = ''
       if (doPush) {
-        try {
-          await runGit(['push', 'origin', currentBranch])
-          pushed = true
-          pushInfo = `Push: ✅ ${currentBranch}`
-        } catch (pushError) {
-          pushInfo = `Push: ❌ ${currentBranch}\n${String(pushError.stderr || pushError.message).split('\n').find(l => l.trim()) || 'Error desconocido'}`
-        }
+        pushInfo = await doPushRepo(currentBranch, db)
       }
       await m.react('✅').catch(() => {})
-      return m.reply(
-        `📦 *UPDATE*\n\n` +
-        `No hay cambios que confirmar en el repositorio.\n` +
-        `${pushInfo ? `\n${pushInfo}` : ''}`
-      )
+      return m.reply(`📦 *UPDATE*\n\nNo hay cambios que confirmar.\n${pushInfo ? `\n${pushInfo}` : ''}`)
     }
 
     await runGit(['add', '-A'])
 
     const { userName, userEmail } = await getIdentity()
     const authorArgs = ['-c', `user.name=${userName}`, '-c', `user.email=${userEmail}`]
-
     const commitMsg = `${commitMessage}\n\nActualizado: ${new Date().toISOString()}`
     await runGit([...authorArgs, 'commit', '-m', commitMsg])
 
     let pushInfo = ''
-    if (doPush) {
-      const { stdout: branch } = await runGit(['rev-parse', '--abbrev-ref', 'HEAD'])
-      const currentBranch = branch || 'main'
-      try {
-        await runGit(['push', 'origin', currentBranch])
-        pushInfo = `┃ 📤 Push: *✅ ${currentBranch}*\n`
-      } catch (pushError) {
-        pushInfo = `┃ 📤 Push: *❌ ${currentBranch}*\n┃ ↳ ${String(pushError.stderr || pushError.message).split('\n').find(l => l.trim()) || 'Error desconocido'}\n`
-      }
-    }
+    if (doPush) pushInfo = await doPushRepo(currentBranch, db)
 
     const elapsed = ((Date.now() - before) / 1000).toFixed(1)
     const fileList = changes.slice(0, 15).map(c => {
@@ -102,16 +127,37 @@ async function handler(m) {
       `┃ 🧑 Autor: *${userName}*\n` +
       `┃ 📝 Mensaje: *${commitMessage}*\n` +
       `┃ 📄 Archivos: *${changes.length}*\n` +
-      (pushInfo || '') +
+      (pushInfo ? `┃ ${pushInfo}\n` : '') +
       `┃ ⏱️ Tiempo: *${elapsed}s*\n\n` +
       `*Archivos:*\n\`\`\`\n${fileList}\n\`\`\``
     )
   } catch (error) {
+    const { token } = getToken(db)
     await m.react('❌').catch(() => {})
     await m.reply(
       `❌ *UPDATE FALLÓ*\n\n` +
-      `\`\`\`\n${String(error.stderr || error.message || 'Error desconocido').slice(0, 1800)}\n\`\`\``
+      `\`\`\`\n${redact(String(error.stderr || error.message || 'Error desconocido'), token).slice(0, 1800)}\n\`\`\``
     )
+  }
+}
+
+async function doPushRepo(currentBranch, db) {
+  const { token } = getToken(db)
+  try {
+    if (token) {
+      const authUrl = REPO_URL.replace(/^https:\/\//i, `https://x-access-token:${token}@`)
+      await runGit(['push', authUrl, `HEAD:${currentBranch}`])
+    } else {
+      await runGit(['push', 'origin', currentBranch])
+    }
+    return `📤 Push: *✅ ${currentBranch}*`
+  } catch (pushError) {
+    const msg = redact(String(pushError.stderr || pushError.message), token)
+    const firstLine = msg.split('\n').find(l => l.trim()) || 'Error desconocido'
+    if (/Invalid username or token|Authentication failed|Password authentication is not supported/i.test(msg)) {
+      return `📤 Push: *❌ ${currentBranch}*\n↳ Falta auth. Guarda un PAT con: *${'.'}update token <PAT>* (mejor en privado) o configura GITHUB_TOKEN en el host.`
+    }
+    return `📤 Push: *❌ ${currentBranch}*\n↳ ${firstLine}`
   }
 }
 
