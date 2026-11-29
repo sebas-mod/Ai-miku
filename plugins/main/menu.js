@@ -180,7 +180,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   const remaining = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
 
   const bodyText =
-    `ɪ ᴀᴍ ᴇʟʏꜱɪᴀ ʏᴏᴜʀ ᴘᴇʀꜱᴏɴᴀʟ ᴀᴜᴛᴏᴍᴀᴛᴇᴅ ᴀꜱꜱɪꜱᴛᴀɴᴛ ᴏɴ ᴡʜᴀᴛꜱᴀᴘᴘ, ʜᴇʀᴇ ᴛᴏ ʜᴇʟᴘ ʏᴏᴜ ᴡɪᴛʜ ᴄᴏᴍᴍᴀɴᴅꜱ, ᴛᴏᴏʟꜱ, ᴀɴᴅ ᴀʟʟ ᴛʜᴇ ꜰᴇᴀᴛᴜʀᴇꜱ ᴀᴠᴀɪʟᴀʙʟᴇ ɪɴ ᴛʜɪꜱ ʙᴏᴛ.`;
+    `ꜱᴏʏ ᴇʟʏꜱɪᴀ, ᴛᴜ ᴀꜱɪꜱᴛᴇɴᴛᴇ ᴀᴜᴛᴏᴍᴀᴛɪᴢᴀᴅᴀ ᴇɴ ᴡʜᴀᴛꜱᴀᴘᴘ. ᴇꜱᴛᴏʏ ᴀqᴜí ᴘᴀʀᴀ ᴀʏᴜᴅᴀʀᴛᴇ ᴄᴏɴ ᴄᴏᴍᴀɴᴅᴏꜱ, ʜᴇʀʀᴀᴍɪᴇɴᴛᴀꜱ ʏ ᴛᴏᴅᴀꜱ ʟᴀꜱ ꜰᴜɴᴄɪᴏɴᴇꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇꜱ ᴇɴ ᴇꜱᴛᴇ ʙᴏᴛ.`;
 
   const footerText = [
     "—–·「 PERFIL 」·–—",
@@ -230,7 +230,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     {
       name: "single_select",
       buttonParamsJson: JSON.stringify({
-        title: "Support",
+        title: "Soporte",
         sections: [
           {
             title: `SUPPORT ${botName}`,
@@ -246,7 +246,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     {
       name: "cta_url",
       buttonParamsJson: JSON.stringify({
-        display_text: "Buy Panel",
+        display_text: "Comprar Panel",
         url: "https://zanspiwptero.shoppanel.my.id",
         merchant_url: "https://zanspiwptero.shoppanel.my.id",
       }),

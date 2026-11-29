@@ -31,7 +31,7 @@ function safeSh(cmd, cwd) {
 async function handler(m, { sock }) {
   const cwd = process.cwd()
   const rawMsg = String(m.text || (Array.isArray(m.args) ? m.args.join(' ') : '') || '').trim()
-  const commitMsg = rawMsg ? `sebas-MD: ${rawMsg}` : 'sebas-MD: actualización'
+  const commitMsg = rawMsg ? `sebas-mod: ${rawMsg}` : 'sebas-mod: actualización'
 
   await m.react('⏳').catch(() => {})
 
@@ -47,8 +47,8 @@ async function handler(m, { sock }) {
 
     const name = safeSh('git config user.name', cwd).out
     const email = safeSh('git config user.email', cwd).out
-    if (!name) safeSh('git config user.name "sebas-MD"', cwd)
-    if (!email) safeSh('git config user.email "sebas-mod@users.noreply.github.com"', cwd)
+    if (!name) safeSh('git config user.name "sebas-mod"', cwd)
+    if (!email) safeSh('git config user.email "luisrojas30921@gmail.com"', cwd)
 
     let committed = false
     let pushed = false
@@ -80,9 +80,9 @@ async function handler(m, { sock }) {
       `┃ 🌿 *Rama:* ${branch}\n` +
       `┃ 📝 *Commit:* ${committed ? commitMsg : 'Sin cambios nuevos'}\n` +
       `┃ 🔖 *HEAD:* ${shortHead}\n` +
-      `┃ 🚀 *Push:* ${pushed ? 'sebas-MD enviado' : 'Sin cambios para push'}\n` +
+      `┃ 🚀 *Push:* ${pushed ? 'sebas-mod enviado' : 'Sin cambios para push'}\n` +
       `╰━━━━━━━━━━━━━━━━━━━━╯\n\n` +
-      `> El push sebas-MD se realizó para actualizar. Reiniciando host/bot...`
+      `> El push sebas-mod se realizó para actualizar. Reiniciando host/bot...`
 
     await sock.sendMessage(m.chat, { text: report }, { quoted: m }).catch(() => {})
     await m.react('✅').catch(() => {})

@@ -327,26 +327,26 @@ html,body{background:transparent;color:var(--ink);font-family:var(--sys);width:1
   <div class="card">
     <div class="hero">${heroBg}</div>
     <div class="hero-bar">
-      <div class="hero-title" id="heroTitle">✦ Kategori Fitur Bot</div>
-      <span class="pill" id="cnt">${catList.length} Kategori • ${allCmds.length} Fitur</span>
+      <div class="hero-title" id="heroTitle">✦ Categorías de funciones del bot</div>
+      <span class="pill" id="cnt">${catList.length} Categorías • ${allCmds.length} Funciones</span>
     </div>
     <div class="body">
       <div class="top-bar">
-        <button class="back-btn" id="backBtn" style="display:none;">◀ Kategori</button>
+        <button class="back-btn" id="backBtn" style="display:none;">◀ Categorías</button>
         <div class="search-box">
           <span class="search-ico">🔍</span>
-          <input id="q" type="text" placeholder="Busque categorías o características... (pegatinas, inteligencia artificial, herramientas)"/>
+          <input id="q" type="text" placeholder="Busca categorías o funciones... (stickers, ia, herramientas)"/>
         </div>
       </div>
       <div class="grid" id="content"></div>
       <div class="pager" id="pager">
-        <button class="pbtn" id="prev">◀ Sebelumnya</button>
-        <span class="pinfo" id="pinfo">Hal 1 / 1</span>
-        <button class="pbtn" id="next">Berikutnya ▶</button>
+        <button class="pbtn" id="prev">◀ Anterior</button>
+        <span class="pinfo" id="pinfo">Pág 1 / 1</span>
+        <button class="pbtn" id="next">Siguiente ▶</button>
       </div>
       <div class="confirm-bar" id="confirmBar" style="display:none;">
         <input class="sel-input" id="selInput" type="text" readonly value=""/>
-        <button class="confirm-btn" id="confirmBtn">📋 Copy Command</button>
+        <button class="confirm-btn" id="confirmBtn">📋 Copiar comando</button>
       </div>
       <div class="foot">
         <span>✦ ${escapeHtml(botName)}</span>
@@ -355,7 +355,7 @@ html,body{background:transparent;color:var(--ink);font-family:var(--sys);width:1
     </div>
   </div>
 </div>
-<div class="toast" id="toast">Command disalin!</div>
+<div class="toast" id="toast">¡Comando copiado!</div>
 <script>
 const PREFIX = ${safeJson(prefix)};
 const CATEGORIES = ${safeJson(catList)};
@@ -409,18 +409,18 @@ function copyTextSafe(text) {
 function render() {
   const kw = qEl.value.trim().toLowerCase();
 
-  // Mode 1: Halaman Awal = Kategori Fitur Bot (main, tools, ai, dll.)
+  // Modo 1: Inicio = Categorías de funciones del bot (main, tools, ai, etc.)
   if (!activeCat && !kw) {
     backBtn.style.display = "none";
-    heroTitleEl.textContent = "✦ Kategori Fitur Bot";
-    cntEl.textContent = CATEGORIES.length + " Kategori • " + COMMANDS.length + " Fitur";
+    heroTitleEl.textContent = "✦ Categorías de funciones del bot";
+    cntEl.textContent = CATEGORIES.length + " Categorías • " + COMMANDS.length + " Funciones";
 
     const totalPages = Math.max(1, Math.ceil(CATEGORIES.length / PER_PAGE));
     if (page > totalPages) page = totalPages;
     if (page < 1) page = 1;
 
     pagerEl.style.display = totalPages > 1 ? "flex" : "none";
-    pinfoEl.textContent = "Hal " + page + " / " + totalPages;
+    pinfoEl.textContent = "Pág " + page + " / " + totalPages;
     prevBtn.disabled = page <= 1;
     nextBtn.disabled = page >= totalPages;
 
@@ -432,19 +432,19 @@ function render() {
         '<div class="cat-ico">' + c.icon + '</div>' +
         '<div style="min-width:0;flex:1;">' +
           '<div class="cat-name">' + c.name + '</div>' +
-          '<div class="cat-cnt">' + c.count + ' fitur ▸</div>' +
+          '<div class="cat-cnt">' + c.count + ' funciones ▸</div>' +
         '</div>' +
       '</div>'
     ).join("");
     return;
   }
 
-  // Mode 2: Lista de funciones dalam Kategori atau Hasil Pencarian
+  // Modo 2: Lista de funciones dentro de categoría o resultados de búsqueda
   backBtn.style.display = activeCat ? "inline-block" : "none";
   const catObj = CATEGORIES.find((c) => c.id === activeCat);
   heroTitleEl.textContent = kw
     ? "🔍 Resultados de la búsqueda"
-    : (catObj ? catObj.icon + " Kategori " + catObj.name : "Lista de funciones");
+    : (catObj ? catObj.icon + " Categoría " + catObj.name : "Lista de funciones");
 
   const filtered = COMMANDS.filter((c) => {
     if (activeCat && c.cat !== activeCat) return false;
@@ -456,18 +456,18 @@ function render() {
     );
   });
 
-  cntEl.textContent = filtered.length + " Fitur";
+  cntEl.textContent = filtered.length + " Funciones";
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   if (page > totalPages) page = totalPages;
   if (page < 1) page = 1;
 
   pagerEl.style.display = totalPages > 1 ? "flex" : "none";
-  pinfoEl.textContent = "Hal " + page + " / " + totalPages;
+  pinfoEl.textContent = "Pág " + page + " / " + totalPages;
   prevBtn.disabled = page <= 1;
   nextBtn.disabled = page >= totalPages;
 
   if (!filtered.length) {
-    contentEl.innerHTML = '<div class="empty">Característica no encontrada ✨</div>';
+    contentEl.innerHTML = '<div class="empty">Función no encontrada ✨</div>';
     return;
   }
 
@@ -502,7 +502,7 @@ contentEl.addEventListener("click", (ev) => {
     const fullCmd = PREFIX + selectedCmd;
     confirmBar.style.display = "flex";
     selInput.value = fullCmd;
-    confirmBtn.textContent = "📋 Copy Command";
+    confirmBtn.textContent = "📋 Copiar comando";
     render();
   }
 });
@@ -518,7 +518,7 @@ confirmBtn.addEventListener("click", () => {
   if (!selectedCmd) return;
   const fullCmd = PREFIX + selectedCmd;
   copyTextSafe(fullCmd);
-  showToast("✅ " + fullCmd + " disalin! Tempel & kirim di chat");
+  showToast("✅ " + fullCmd + " copiado. Pégalo y envíalo en el chat");
 });
 
 prevBtn.addEventListener("click", () => { if (page > 1) { page--; render(); } });
