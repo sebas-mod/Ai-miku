@@ -1,7 +1,28 @@
 import { execFile } from 'child_process'
 import { promisify } from 'util'
+import fs from 'fs'
+import path from 'path'
 
 const execFileAsync = promisify(execFile)
+
+function loadDotEnv(cwd = process.cwd()) {
+  try {
+    const envPath = path.join(cwd, '.env')
+    if (!fs.existsSync(envPath)) return
+    const content = fs.readFileSync(envPath, 'utf8')
+    for (const rawLine of content.split(/\r?\n/)) {
+      const line = rawLine.trim()
+      if (!line || line.startsWith('#')) continue
+      const m = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/)
+      if (!m) continue
+      const key = m[1]
+      if (process.env[key]) continue
+      let val = m[2].trim()
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) val = val.slice(1, -1)
+      process.env[key] = val
+    }
+  } catch {}
+}
 
 const pluginConfig = {
   name: 'update',
@@ -73,9 +94,10 @@ async function getIdentity() {
   return { userName: GITHUB_USER, userEmail: GITHUB_EMAIL }
 }
 
-function getToken(db) {
+function getToken(db, cwd = process.cwd()) {
+  loadDotEnv(cwd)
   const envToken = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || process.env.GIT_TOKEN || process.env.GITHUB_PAT || '').trim()
-  if (envToken) return { token: envToken, source: 'env' }
+  if (envToken) return { token: envToken, source: 'env/.env' }
   const dbToken = getDbToken(db)
   if (dbToken) return { token: dbToken, source: 'db' }
   return { token: '', source: '' }
@@ -89,7 +111,7 @@ async function handler(m, { db } = {}) {
   if (sub === 'token' || sub === 'settoken') {
     const action = String(args[1] || '').trim()
     if (!action) {
-      const { source } = getToken(db)
+      const { source } = getToken(db, process.cwd())
       return m.reply(
         `🔑 *TOKEN GITHUB*\n\n` +
         `Estado: *${source ? `configurado (${source})` : 'no configurado'}*\n\n` +
@@ -155,7 +177,7 @@ async function handler(m, { db } = {}) {
       `*Archivos:*\n\`\`\`\n${fileList}\n\`\`\``
     )
   } catch (error) {
-    const { token } = getToken(db)
+    const { token } = getToken(db, process.cwd())
     await m.react('❌').catch(() => {})
     const msg = redact(String(error.stderr || error.stdout || error.message || 'Error desconocido'), token)
     await m.reply(`❌ *UPDATE FALLÓ*\n\n\`\`\`\n${msg.slice(0, 1800)}\n\`\`\``)
@@ -163,7 +185,7 @@ async function handler(m, { db } = {}) {
 }
 
 async function doPushRepo(currentBranch, db) {
-  const { token } = getToken(db)
+  const { token } = getToken(db, process.cwd())
   const { userName } = await getIdentity()
   try {
     await runGit(['remote', 'set-url', 'origin', REPO_URL], process.cwd(), {}, 15000).catch(() => {})
