@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'haruskah',
-    alias: ['harus', 'should'],
+    alias: ['harus', 'deberia', 'should'],
     category: 'fun',
     description: 'Pregúntale al bot si deberías hacer algo',
     usage: '.haruskah <pregunta>',

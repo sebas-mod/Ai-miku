@@ -195,7 +195,7 @@ async function handler(m, { sock }) {
     `╰──────────────────────────❖\n` +
     `_✦ Tipo *${m.prefix || "."}nivel* o *${m.prefix || "."}Claimlevel* para reclamar premios para subir de nivel!_`;
 
-  // Foto profil pengguna; kalau tidak ada / privasi -> pp kosong.
+  // Foto de perfil del usuario; si no hay / privacidad -> pp vacía.
   const hasPp = Boolean(ppUrl) && ppUrl !== DEFAULT_PP;
   const profileImage = hasPp ? { url: ppUrl } : await getBlankAvatar();
 

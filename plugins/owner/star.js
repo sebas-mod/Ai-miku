@@ -11,7 +11,7 @@ const pluginConfig = {
     alias: [],
     category: 'owner',
     description: 'Da o quita la estrella de un mensaje',
-    usage: '.star (responde al mensaje) o .star hapus (responde al mensaje)',
+    usage: '.star (responde al mensaje) o .star eliminar (responde al mensaje)',
     example: '.star',
     isOwner: true,
     cooldown: 3,
@@ -24,11 +24,11 @@ async function handler(m, { sock }) {
         return m.reply(
             '⭐ *MENSAJE DESTACADO*\n\n' +
             '> `.star` (responde a un mensaje) — Da una estrella\n' +
-            '> `.star hapus` (responde a un mensaje) — Quita la estrella'
+            '> `.star eliminar` (responde a un mensaje) — Quita la estrella'
         )
     }
 
-    const unstar = m.args[0]?.toLowerCase() === 'hapus' || m.args[0]?.toLowerCase() === 'unstar'
+    const unstar = m.args[0]?.toLowerCase() === 'hapus' || m.args[0]?.toLowerCase() === 'eliminar' || m.args[0]?.toLowerCase() === 'unstar'
     const key = m.quoted.key
 
     try {

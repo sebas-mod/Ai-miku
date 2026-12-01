@@ -6,7 +6,7 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-// Bersihkan sesi chat tanpa logout. Hentikan bot dulu, lalu jalankan: npm run clean-session
+// Limpiar sesiones de chat sin cerrar sesión. Detén el bot primero y ejecuta: npm run clean-session
 import { cleanSessionFiles } from "./session-backup.js";
 
 const { found, files, failed, mode } = cleanSessionFiles();

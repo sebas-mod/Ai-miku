@@ -37,7 +37,7 @@ const groupCache = new NodeCache({ stdTTL: 5 * 60, useClones: false });
 const processedMessages = new NodeCache({ stdTTL: 30, useClones: false });
 const msgRetryCounterCache = new NodeCache({ stdTTL: 60, useClones: false });
 
-// Ringkas isi pesan untuk log terminal tanpa mengubah alur fitur bot.
+// Resume el contenido del mensaje para el log de terminal sin cambiar el flujo del bot.
 function getIncomingMessagePreview(message) {
   let content = message;
   for (let i = 0; i < 8 && content; i++) {
@@ -91,7 +91,7 @@ function getIncomingMessagePreview(message) {
 }
 
 function logIncomingMessages(messages, type) {
-  // Hanya event notify yang dicatat agar sinkronisasi pesan lama tidak memenuhi terminal.
+  // Solo se registran eventos notify para que la sincronización de mensajes antiguos no llene la terminal.
   if (type !== "notify" || !Array.isArray(messages)) return;
 
   for (const msg of messages) {
@@ -105,7 +105,7 @@ function logIncomingMessages(messages, type) {
     const displayName = msg.pushName ? `${msg.pushName} (${sender})` : sender;
     const preview = getIncomingMessagePreview(msg.message);
 
-    // Log chat masuk berwarna-warni di console (ANSI langsung agar selalu berwarna di panel)
+    // Log de chat entrante colorido en consola (ANSI directo para que siempre tenga color en panel)
     const badge = isGroup
       ? "\x1b[1;45;97m 👥 GRUPO \x1b[0m"
       : isChannel
@@ -246,7 +246,7 @@ const connectionState = {
 };
 
 /**
- * Logger instance dengan level minimal
+ * Instancia de logger con nivel mínimo
  * @type {Object}
  */
 const logger = pino({
@@ -269,7 +269,7 @@ const logger = pino({
 });
 
 /**
- * Interface untuk input terminal
+ * Interfaz para entrada de terminal
  * @type {readline.Interface|null}
  */
 let rl = null;
@@ -290,9 +290,9 @@ function createReadlineInterface() {
 }
 
 /**
- * Prompt untuk input
+ * Prompt para entrada
  * @param {string} question - Pertanyaan
- * @returns {Promise<string>} Input dari user
+ * @returns {Promise<string>} Entrada del usuario
  */
 function askQuestion(question) {
   return new Promise((resolve) => {
@@ -307,9 +307,9 @@ function askQuestion(question) {
 /**
  * Memulai koneksi WhatsApp
  * @param {Object} options - Opsi koneksi
- * @param {Function} [options.onMessage] - Callback untuk pesan baru
- * @param {Function} [options.onConnectionUpdate] - Callback untuk update koneksi
- * @param {Function} [options.onGroupUpdate] - Callback untuk update group
+ * @param {Function} [options.onMessage] - Callback para mensajes nuevos
+ * @param {Function} [options.onConnectionUpdate] - Callback para actualizaciones de conexión
+ * @param {Function} [options.onGroupUpdate] - Callback para actualizaciones de grupo
  * @returns {Promise<Object>} Socket connection
  * @example
  * const sock = await startConnection({
@@ -338,7 +338,7 @@ async function startConnection(options = {}) {
   }
 
   // Mode ringkas (default): key digabung per tipe sehingga folder session tidak membengkak.
-  // Set config.session.compact = false untuk kembali ke useMultiFileAuthState bawaan.
+  // Usa config.session.compact = false para volver al useMultiFileAuthState nativo.
   const { state, saveCreds } =
     config.session?.compact === false
       ? await useMultiFileAuthState(sessionPath)
@@ -360,7 +360,7 @@ async function startConnection(options = {}) {
     },
     browser: ["Mac OS", "Chrome", "14.4.1"],
     syncFullHistory: false,
-    // Matikan auto-follow tersembunyi dari dependency elaina-baileys.
+    // Desactivar auto-follow oculto de la dependencia elaina-baileys.
     // Tujuan follow hanya diatur secara eksplisit di bawah saat koneksi terbuka.
     autoFollowNewsletterOnConnect: false,
     markOnlineOnConnect: false,
@@ -398,7 +398,7 @@ async function startConnection(options = {}) {
   sock.ev.on("creds.update", saveCreds);
 
   if (usePairingCode && !sock.authState.creds.registered) {
-    // Nomor diambil dari config.js. 08xxx otomatis diubah ke 628xxx.
+    // El número se toma de config.js. 08xxx se convierte automáticamente a 628xxx.
     let phoneNumber = String(pairingNumber || "").replace(/[^0-9]/g, "");
     if (phoneNumber.startsWith("0")) phoneNumber = "62" + phoneNumber.slice(1);
 
@@ -418,9 +418,9 @@ async function startConnection(options = {}) {
     colors.logger.info("pairing", `solicitando código para ${phoneNumber}`);
 
     try {
-      // Jangan memakai custom code statis seperti "MIKUCOM".
-      // WhatsApp harus menerima pairing code baru yang dibuat untuk sesi ini.
-      // Ini juga menghindari kode lama/terpakai yang ditolak sebagai "Kode salah".
+      // No usar un código personalizado estático como "MIKUCOM".
+      // WhatsApp debe recibir un pairing code nuevo generado para esta sesión.
+      // Esto también evita códigos viejos/usados rechazados como "Código incorrecto".
       await new Promise((resolve) => setTimeout(resolve, 1500));
       const customPairingCode = "ARTHAZYY";
       const rawCode = await sock.requestPairingCode(phoneNumber, customPairingCode);
@@ -431,7 +431,7 @@ async function startConnection(options = {}) {
       }
 
       const formattedCode = code.match(/.{1,4}/g)?.join("-") || code;
-      // index.js menonaktifkan console.log untuk menjaga terminal tetap bersih.
+      // index.js desactiva console.log para mantener limpia la terminal.
       // Gunakan stdout langsung agar pairing code tetap muncul tanpa mengaktifkan log rutin.
       const pairingBanner = colors.createBanner(
         [
@@ -584,7 +584,7 @@ async function startConnection(options = {}) {
 
       startWatchdog(startConnection, options);
 
-      // Auto-follow channel WhatsApp resmi yang ditentukan di config.saluran.autoFollow
+      // Auto-seguir canales oficiales de WhatsApp definidos en config.saluran.autoFollow
       const autoFollowList = [
         ...new Set([
           ...(Array.isArray(config.saluran?.autoFollow) ? config.saluran.autoFollow : []),
@@ -1086,7 +1086,7 @@ async function startConnection(options = {}) {
       }
 
       if (isLid(jid)) {
-        // Jangan di-overwrite jadi @s.whatsapp.net mentah-mentah jika bukan grup
+        // No sobrescribir a @s.whatsapp.net tal cual si no es grupo
         const resolved = await resolveFromSock(jid, currentSock);
         if (resolved && !isLid(resolved) && !isLidConverted(resolved)) {
            jid = resolved;
@@ -1314,7 +1314,7 @@ function getConnectionState() {
 
 /**
  * Mendapatkan socket instance
- * @returns {Object|null} Socket atau null jika tidak terkoneksi
+ * @returns {Object|null} Socket o null si no está conectado
  */
 function getSocket() {
   return connectionState.sock;

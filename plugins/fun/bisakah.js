@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'bisakah',
-    alias: ['bisa'],
+    alias: ['bisa', 'puede'],
     category: 'fun',
     description: 'Pregúntale al bot si puedes lograr algo',
     usage: '.bisakah <pregunta>',

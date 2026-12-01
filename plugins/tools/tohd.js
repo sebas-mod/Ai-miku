@@ -63,7 +63,7 @@ const pluginConfig = {
           if (mime.includes('image')) {
               await sock.sendMessage(m.chat, {
                   image: buffer,
-                  caption: `乂  *SW HD*\n\nSiap di-forward ke status WhatsApp!`
+                  caption: `乂  *SW HD*\n\n¡Listo para reenviar al estado de WhatsApp!`
               }, { quoted: m })
           } else {
               fs.writeFileSync(tempIn, buffer)

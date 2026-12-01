@@ -38,9 +38,9 @@ const pluginConfig = {
           if (!targets.length) return reply('❌ Escribe JID grupo (que termina en @g.us), o usa este comando dentro de un grupo.')
           const baru = targets.filter(j => !list.includes(j))
           jpmSetBlacklist(false, [...list, ...baru])
-          return reply(`*▢ BLACKLIST JPM*\n• Agregado: ${baru.length} grupo\n• Ya existían: ${targets.length - baru.length} grupo\n• Totales: ${list.length + baru.length} grupo`)
+          return reply(`*▢ BLACKLIST JPM*\n• Agregados: ${baru.length} grupo(s)\n• Ya existían: ${targets.length - baru.length} grupo(s)\n• Total: ${list.length + baru.length} grupo(s)`)
       }
-      if (['del', 'remove', 'hapus'].includes(action)) {
+      if (['del', 'remove', 'hapus', 'eliminar'].includes(action)) {
           if (!targets.length) return reply('❌ Escribe JID grupo (que termina en @g.us), o usa este comando dentro de un grupo.')
           const sisa = list.filter(j => !targets.includes(j))
           jpmSetBlacklist(false, sisa)

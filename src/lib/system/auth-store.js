@@ -6,14 +6,14 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-// Penyimpanan auth ringkas untuk Baileys.
+// Almacenamiento auth compacto para Baileys.
 //
-// useMultiFileAuthState membuat 1 file untuk setiap key (ratusan sampai ribuan
+// useMultiFileAuthState crea 1 archivo por cada clave (cientos a miles
 // file). Di sini key digabung per tipe, sehingga folder session hanya berisi
-// creds.json + beberapa file keys-<tipe>.json. Penulisan di-debounce dan atomik
-// (tulis ke file sementara lalu rename), serta di-flush saat proses berhenti.
+// creds.json + algunos archivos keys-<tipo>.json. La escritura tiene debounce y es atómica
+// (escribe a archivo temporal y luego rename), y se hace flush al detener el proceso.
 //
-// File session lama (format useMultiFileAuthState) otomatis dimigrasi.
+// Los archivos de sesión antiguos (formato useMultiFileAuthState) se migran automáticamente.
 import fs from "fs";
 import path from "path";
 import {
@@ -22,7 +22,7 @@ import {
   proto,
 } from "@rexxhayanasi/elaina-baileys";
 
-// Urutan penting: nama yang lebih panjang harus dicek lebih dulu saat migrasi.
+// Orden importante: los nombres más largos deben comprobarse primero al migrar.
 const KNOWN_TYPES = [
   "app-state-sync-version",
   "app-state-sync-key",
@@ -36,7 +36,7 @@ const KNOWN_TYPES = [
   "identity-key",
 ];
 
-// Tipe yang hanya cache dan aman dibuang kapan saja (akan dibuat ulang otomatis).
+// Tipos que son solo caché y seguros de borrar en cualquier momento (se recrean automáticamente).
 const SAFE_TO_PRUNE = ["sender-key-memory", "device-list"];
 
 const FLUSH_DELAY_MS = 700;
@@ -79,7 +79,7 @@ function hookExit() {
   for (const sig of ["SIGINT", "SIGTERM"]) {
     process.on(sig, () => {
       flushAll();
-      // Jangan menahan proses tetap hidup jika tidak ada handler lain.
+      // No mantener el proceso vivo si no hay otro handler.
       if (process.listenerCount(sig) <= 1) process.exit(0);
     });
   }
@@ -220,7 +220,7 @@ function createStore(dir) {
     schedule();
   };
 
-  /** Buang cache yang aman dibuang. Tidak menyentuh sesi percakapan. */
+  /** Descartar caché segura de borrar. No toca sesiones de conversación. */
   function prune() {
     let removed = 0;
     for (const type of SAFE_TO_PRUNE) {
@@ -235,7 +235,7 @@ function createStore(dir) {
     return removed;
   }
 
-  /** Hapus semua entri dari tipe tertentu (dipakai .clearsession). Mengembalikan jumlah entri yang dihapus. */
+  /** Borrar todas las entradas de un tipo (usado por .clearsession). Devuelve la cantidad eliminada. */
   function purge(types = []) {
     let removed = 0;
     for (const type of types) {
@@ -266,7 +266,7 @@ function createStore(dir) {
     credsDirty = false;
   }
 
-  // Simpan creds awal bila belum ada di disk
+  // Guardar creds iniciales si no existen en disco
   if (!fs.existsSync(path.join(dir, "creds.json"))) {
     credsDirty = true;
     schedule();
@@ -286,7 +286,7 @@ function createStore(dir) {
   };
 }
 
-/** Ambil (atau buat) penyimpanan auth untuk folder tertentu. */
+/** Obtener (o crear) almacenamiento auth para una carpeta. */
 export function useCompactAuthState(dir) {
   const key = path.resolve(dir);
   const existing = registry.get(key);
@@ -302,7 +302,7 @@ export function useCompactAuthState(dir) {
   return inst;
 }
 
-/** Penyimpanan aktif (jika ada), dipakai pembersih session. */
+/** Almacenamiento activo (si existe), usado por el limpiador de sesión. */
 export function getActiveAuthStore() {
   return [...registry.values()][0] || null;
 }

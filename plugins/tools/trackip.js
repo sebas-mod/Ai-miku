@@ -101,7 +101,7 @@ const pluginConfig = {
   📍 Coordenadas
   • Latitud: ${safe(result.latitude)}
   • Longitud: ${safe(result.longitude)}
-  📬 Parte de la Unión Europea: ${d1.is_eu ? 'Ya' : 'Tidak'}
+  📬 Parte de la Unión Europea: ${d1.is_eu ? 'Sí' : 'No'}
   📎 Código Postal: ${safe(result.postal)}
   ☎️ Código de llamada: +${safe(result.calling_code)}
   🏷️Capital Nacional: ${safe(result.capital)}

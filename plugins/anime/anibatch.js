@@ -388,7 +388,7 @@ const pluginConfig = {
         r = await reqFollow('GET', url, cookies, referer, 5, { accept: '*/*', range: 'bytes=0-0' });
         if (r.status === 416) r = await reqFollow('GET', url, cookies, referer, 5, { accept: '*/*' });
         const rawD = pick(r.data, '');
-        if (r.status === 502 ? (/belum tersedia/i.test(rawD) === false ? true : false) : true) break;
+        if (r.status === 502 ? (/aún no está disponible/i.test(rawD) === false ? true : false) : true) break;
         if (i < 2) await new Promise(re => setTimeout(re, 2500));
       }
       const rawCt = pick(r.headers['content-type'], '');
@@ -429,7 +429,7 @@ const pluginConfig = {
           }
         }
         if (variants.length > 0) info.variants = variants;
-      } else if (r.status === 502 ? /belum tersedia/i.test(body) : false) {
+      } else if (r.status === 502 ? /aún no está disponible/i.test(body) : false) {
         info.type = 'not_ready';
         info.note = 'El archivo aún no está disponible en el servidor.';
       } else {
@@ -489,7 +489,7 @@ const pluginConfig = {
       for (let i = 0; i < 4; i++) {
         last = await reqFollow('GET', pathStr, cookies, epUrl, 5, null);
         const body = pick(last.data, '');
-        if (/File belum tersedia/i.test(body) === false) break;
+        if (/El archivo aún no está disponible/i.test(body) === false) break;
         if (i < 3) await new Promise(re => setTimeout(re, 2500));
       }
       const bodyF = pick(last.data, '');
@@ -516,7 +516,7 @@ const pluginConfig = {
         out.chain = last.chain;
       }
 
-      if (/File belum tersedia/i.test(bodyF)) out.note = 'El archivo aún no está disponible después de 4 reintentos.';
+      if (/El archivo aún no está disponible/i.test(bodyF)) out.note = 'El archivo aún no está disponible después de 4 reintentos.';
 
       const lMat = bodyF.match(/https?:\/\/[^"'\s<>\\]+/gi);
       if (lMat !== null) {

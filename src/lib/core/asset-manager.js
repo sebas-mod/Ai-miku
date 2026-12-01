@@ -9,7 +9,7 @@
 import { createCanvas } from "@napi-rs/canvas";
 import { getAssetBuffer as getThumbBuffer } from "./media.js";
 
-// Pemetaan nama aset lama -> key thumbUrl di config.js
+// Mapeo de nombres de assets antiguos -> clave thumbUrl en config.js
 const KEY_MAP = {
   "vemzo-allmenu": "allmenu",
   "vemzo-menu": "menu",
@@ -18,7 +18,7 @@ const KEY_MAP = {
 
 let defaultAvatar = null;
 
-/** Foto profil kosong (siluet abu-abu), digambar lokal supaya tidak bergantung pada URL. */
+/** Foto de perfil vacía (silueta gris), dibujada localmente para no depender de URL. */
 function makeDefaultAvatar() {
   const size = 512;
   const canvas = createCanvas(size, size);
@@ -41,7 +41,7 @@ function makeDefaultAvatar() {
 /**
  * Ambil aset berdasarkan nama. Selalu mengembalikan Buffer.
  *  - "pp-kosong"  : foto profil kosong buatan lokal
- *  - lainnya      : thumbnail dari config.thumbUrl (lihat media.js)
+ *  - otros        : thumbnail de config.thumbUrl (ver media.js)
  */
 export function getAssetBuffer(name = "default") {
   if (name === "pp-kosong") {

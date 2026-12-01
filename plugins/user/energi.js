@@ -35,7 +35,7 @@ async function handler(m, { sock }) {
     const db = getDatabase()
 
     let targetJid = m.sender
-    let targetName = m.pushName || 'Kamu'
+    let targetName = m.pushName || 'Tú'
 
     if (m.quoted) {
         targetJid = m.quoted.sender

@@ -65,7 +65,7 @@ const pluginConfig = {
   • Latitud: ${safe(ipData.latitude)}
   • Longitud: ${safe(ipData.longitude)}
 
-  📬 *Unión Europea: ${ipData.is_eu ? 'Ya' : 'Tidak'}*
+  📬 *Unión Europea: ${ipData.is_eu ? 'Sí' : 'No'}*
   📎 *Código Postal: ${safe(ipData.postal)}*
   ☎️ *Código de llamada: +${safe(ipData.calling_code)}*
   🏷️ *Ciudad Capital: ${safe(ipData.capital)}*

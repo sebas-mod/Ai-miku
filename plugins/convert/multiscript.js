@@ -31,30 +31,30 @@ const TIMEOUT_MS = 5000
 const KEYWORD_MAP = {
   jawa: {
     let: 'ono', const: 'paten', if: 'yen', else: 'ora', while: 'nganti',
-    for: 'kanggo', of: 'saka', in: 'ing', function: 'fungsi', return: 'balekno',
+    for: 'kanggo', of: 'saka', in: 'ing', function: 'funcion', return: 'balekno',
     break: 'mandheg', continue: 'lanjutna', throw: 'buang', try: 'nyoba',
-    catch: 'nompo', finally: 'akhire', switch: 'milih', case: 'kasus',
-    default: 'asale', class: 'kelas', extends: 'warisan', this: 'iki',
+    catch: 'nompo', finally: 'akhire', switch: 'milih', case: 'caso',
+    default: 'asale', class: 'clase', extends: 'warisan', this: 'iki',
     new: 'anyar', async: 'sambil', await: 'enteni', true: 'bener',
-    false: 'salah', null: 'suwung', undefined: 'rajelas', print: 'tampilno'
+    false: 'falso', null: 'suwung', undefined: 'rajelas', print: 'tampilno'
   },
   sunda: {
     let: 'aya', const: 'tetep', if: 'lamun', else: 'salian', while: 'salila',
-    for: 'keur', of: 'tina', in: 'dina', function: 'fungsi', return: 'balikkeun',
-    break: 'eureun', continue: 'lanjutkeun', throw: 'balingkeun', try: 'coba',
-    catch: 'tangkep', finally: 'ahirna', switch: 'milih', case: 'kasus',
-    default: 'baku', class: 'kelas', extends: 'turunan', this: 'ieu',
+    for: 'keur', of: 'tina', in: 'dina', function: 'funcion', return: 'balikkeun',
+    break: 'eureun', continue: 'lanjutkeun', throw: 'balingkeun', try: 'intentar',
+    catch: 'tangkep', finally: 'ahirna', switch: 'milih', case: 'caso',
+    default: 'baku', class: 'clase', extends: 'turunan', this: 'ieu',
     new: 'anyar', async: 'sabari', await: 'anti', true: 'bener',
-    false: 'salah', null: 'kosong', undefined: 'teuJelas', print: 'tampilkeun'
+    false: 'falso', null: 'kosong', undefined: 'teuJelas', print: 'tampilkeun'
   },
   indo: {
-    let: 'biarkan', const: 'konstanta', if: 'jika', else: 'selain', while: 'selama',
-    for: 'untuk', of: 'dari', in: 'dalam', function: 'fungsi', return: 'kembalikan',
-    break: 'hentikan', continue: 'lanjutkan', throw: 'lempar', try: 'coba',
-    catch: 'tangkap', finally: 'akhirnya', switch: 'pilih', case: 'kasus',
-    default: 'asali', class: 'kelas', extends: 'warisi', this: 'ini',
-    new: 'baru', async: 'sembari', await: 'tunggu', true: 'benar',
-    false: 'salah', null: 'kosong', undefined: 'tidakJelas', print: 'cetak'
+    let: 'dejar', const: 'constante', if: 'si', else: 'sino', while: 'mientras',
+    for: 'para', of: 'de', in: 'en', function: 'funcion', return: 'retornar',
+    break: 'hentikan', continue: 'lanjutkan', throw: 'lanzar', try: 'intentar',
+    catch: 'capturar', finally: 'finalmente', switch: 'elegir', case: 'caso',
+    default: 'defecto', class: 'clase', extends: 'extiende', this: 'esto',
+    new: 'nuevo', async: 'asincrono', await: 'esperar', true: 'verdadero',
+    false: 'falso', null: 'kosong', undefined: 'tidakJelas', print: 'cetak'
   },
   js: {
     let: 'let', const: 'const', if: 'if', else: 'else', while: 'while',
@@ -109,7 +109,7 @@ const detectLanguage = (code) => {
 
   const jawaWords = ['ono', 'paten', 'tampilno', 'yen', 'ora', 'nganti', 'kanggo', 'balekno', 'iki', 'bener']
   const sundaWords = ['aya', 'tetep', 'tampilkeun', 'lamun', 'salian', 'salila', 'keur', 'balikkeun', 'ieu']
-  const indoWords = ['biarkan', 'konstanta', 'cetak', 'jika', 'selain', 'selama', 'untuk', 'kembalikan', 'ini']
+  const indoWords = ['dejar', 'constante', 'cetak', 'si', 'sino', 'mientras', 'para', 'retornar', 'esto']
   const jsWords = ['let', 'const', 'console', 'log', 'if', 'else', 'function', 'return']
 
   for (const w of words) {

@@ -32,10 +32,10 @@ async function handler(m, { text, prefix }) {
   const nama = String(text || "").trim();
   if (!nama) {
     return m.reply(
-      `Seudónimo actual: *${user.menfessNama || "Alguien"}*\n\nCambiar: *${prefix}samaranmenfess Estrella Nocturna*\nBorrar: *${prefix}samaranmenfess hapus*`,
+      `Seudónimo actual: *${user.menfessNama || "Alguien"}*\n\nCambiar: *${prefix}samaranmenfess Estrella Nocturna*\nBorrar: *${prefix}samaranmenfess eliminar*`,
     );
   }
-  if (/^(hapus|reset|off)$/i.test(nama)) {
+  if (/^(hapus|eliminar|reset|off)$/i.test(nama)) {
     delete user.menfessNama;
     getDatabase().markDirty("users");
     return m.reply("Se eliminó el anonimato; tu menfess aparece como *Alguien*.");

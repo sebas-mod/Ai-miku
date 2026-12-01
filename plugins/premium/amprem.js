@@ -118,7 +118,7 @@ async function handler(m) {
     );
   }
 
-  // Tangkap jika user mengirim link firebase saat sesi aktif
+  // Capturar si el usuario envía un enlace de Firebase durante la sesión activa
   const linkFound = rawText.match(FIREBASE_LINK_PATTERN)?.[0] || null;
   const emailFound = parts.find((v) => EMAIL_PATTERN.test(v)) || null;
 

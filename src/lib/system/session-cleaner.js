@@ -6,12 +6,12 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-// Pembersih session otomatis (aman).
-// Interval diatur di config.js -> session.autoClear.intervalMinutes (satuan menit).
+// Limpiador automático de sesión (seguro).
+// El intervalo se configura en config.js -> session.autoClear.intervalMinutes (en minutos).
 //
-// Yang TIDAK pernah dihapus: creds.json, session-*, pre-key-*, app-state-sync-key-*,
-// lid-mapping-*, tctoken-*. Menghapus itu membuat pesan gagal didekripsi (Bad MAC).
-// Yang dibersihkan hanya cache yang dibuat ulang otomatis oleh WhatsApp/Baileys.
+// Lo que NUNCA se borra: creds.json, session-*, pre-key-*, app-state-sync-key-*,
+// lid-mapping-*, tctoken-*. Borrarlos hace que los mensajes fallen al descifrar (Bad MAC).
+// Solo se limpia caché que WhatsApp/Baileys recrea automáticamente.
 import fs from "fs";
 import path from "path";
 import config from "../../../config.js";
@@ -20,7 +20,7 @@ import { getActiveAuthStore } from "./auth-store.js";
 
 let timer = null;
 
-// Mode file-per-key (session.compact = false): hanya file ini yang boleh dihapus.
+// Modo archivo-por-clave (session.compact = false): solo estos archivos se pueden borrar.
 const SAFE_PREFIX = ["sender-key-memory-", "device-list-"];
 const STALE_PREFIX = ["sender-key-", "app-state-sync-version-"];
 const STALE_AFTER_MS = 3 * 24 * 60 * 60 * 1000; // 3 hari tidak berubah
@@ -33,7 +33,7 @@ export function getSessionPath() {
   );
 }
 
-/** Bersihkan cache session yang aman dibuang. */
+/** Limpiar caché de sesión segura de borrar. */
 export function clearSessionFiles(dir = getSessionPath()) {
   const result = { deleted: 0, skipped: 0, missing: false, mode: "compact" };
 

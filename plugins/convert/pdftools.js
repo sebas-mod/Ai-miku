@@ -353,7 +353,7 @@ const du = {
     })
   },
   parseRange(spec, maxPages) {
-    if (!spec || /^semua|all$/i.test(spec)) {
+    if (!spec || /^todo|todos|semua|all$/i.test(spec)) {
       return Array.from({ length: maxPages }, (_, i) => i + 1)
     }
     const pages = []
@@ -459,7 +459,7 @@ const specs = {
       const total = info.pageCount
       const hd = c.args.some((a) => /^hd$/i.test(a))
       const spec = c.args.find((a) => !/^hd$/i.test(a))
-      let pages = du.parseRange(spec || (total > 10 ? '1-10' : 'semua'), total)
+      let pages = du.parseRange(spec || (total > 10 ? '1-10' : 'todo'), total)
       let note = ''
       if (pages.length > 10) { pages = pages.slice(0, 10); note = ' (limitado a 10 páginas)' }
       if (!du.which('pdftoppm')) {

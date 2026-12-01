@@ -114,7 +114,7 @@ async function handler(m, { sock, text, prefix, reply }) {
             `\n\n📖 *CÓMO USARLO*\n${p}setch <enlace de canal>\n${p}setch off  (eliminar)\nDespués: ${p}swch, ${p}playch, ${p}chname, etc.\n\n💡 El número bot debe ser el administrador/propietario del canal para poder publicar.`
         )
     }
-    if (['off', 'hapus', 'reset'].includes(arg.toLowerCase())) {
+    if (['off', 'hapus', 'eliminar', 'reset'].includes(arg.toLowerCase())) {
         setCurrent(null)
         return reply('Canal predeterminado eliminado.')
     }

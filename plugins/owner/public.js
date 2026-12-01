@@ -9,7 +9,7 @@
 import config from '../../config.js'
 /**
  * @file plugins/owner/public.js
- * @description Plugin untuk mengaktifkan mode public (semua bisa akses)
+ * @description Plugin para activar el modo público (todos pueden acceder)
  */
 import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
@@ -30,7 +30,7 @@ const pluginConfig = {
 };
 
 /**
- * Handler untuk command public
+ * Handler para el comando public
  */
 async function handler(m, { sock }) {
     try {
@@ -58,7 +58,7 @@ async function handler(m, { sock }) {
 }
 
 /**
- * Validasi owner dengan multiple checks
+ * Validación de owner con múltiples comprobaciones
  */
 function validateOwner(m) {
     if (!m.isOwner) return false;

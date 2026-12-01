@@ -92,8 +92,8 @@ function extractTargetAndRemainingArgs(m, sock) {
 }
 
 /**
- * Parse durasi fleksibel: bisa day saja (30day / 30d), m saja (15m / 15menit),
- * jam saja (2jam / 2h), atau gabungan (2day 30m).
+ * Parsear duración flexible: puede ser solo días (30day / 30d), solo minutos (15m / 15menit),
+ * solo horas (2jam / 2h), o combinación (2day 30m).
  */
 function parseDurationArgs(durationArgs) {
   const joined = (durationArgs || []).join(" ").trim();
@@ -129,7 +129,7 @@ function parseDurationArgs(durationArgs) {
     }
   }
 
-  // Fallback jika user hanya mengetik angka polos (misal: .addprem 628xxx 30 -> 30 hari)
+  // Fallback si el usuario solo escribe un número (ej: .addprem 628xxx 30 -> 30 días)
   if (!matched && /^\d{1,4}$/.test(joined)) {
     const val = parseInt(joined, 10);
     if (val > 0) {

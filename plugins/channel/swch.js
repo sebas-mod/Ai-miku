@@ -68,7 +68,7 @@ const pluginConfig = {
 
           assertCanPost(t)
           await sock.sendMessage(t.id, content)
-          return reply(`✅ Actualización (${kind}) terkirim ke saluran *${t.name}*.`)
+          return reply(`✅ Actualización (${kind}) enviado al canal *${t.name}*.`)
       } catch (err) {
           console.log('[CH] swch:', err.message)
           return reply(`❌ ${explain(err)}`)

@@ -11,8 +11,8 @@ import path from 'path'
 import axios from 'axios'
 import crypto from 'crypto'
 /**
- * Generate random string dengan panjang tertentu
- * @param {number} length - Panjang string yang diinginkan
+ * Generar string aleatorio con longitud determinada
+ * @param {number} length - Longitud deseada del string
  * @param {string} [charset='alphanumeric'] - Tipe karakter ('alphanumeric', 'numeric', 'alpha', 'hex')
  * @returns {string} Random string
  * @example
@@ -38,7 +38,7 @@ function randomString(length, charset = 'alphanumeric') {
 }
 
 /**
- * Generate random integer antara min dan max (inclusive)
+ * Generar entero aleatorio entre min y max (inclusive)
  * @param {number} min - Nilai minimum
  * @param {number} max - Nilai maximum
  * @returns {number} Random integer
@@ -50,9 +50,9 @@ function randomInt(min, max) {
 }
 
 /**
- * Pilih item random dari array
- * @param {Array} array - Array untuk dipilih
- * @returns {*} Item random dari array
+ * Elegir un elemento aleatorio del array
+ * @param {Array} array - Array de donde elegir
+ * @returns {*} Elemento aleatorio del array
  * @example
  * randomPick(['a', 'b', 'c']); // 'b'
  */
@@ -62,9 +62,9 @@ function randomPick(array) {
 }
 
 /**
- * Delay eksekusi untuk durasi tertentu
+ * Retrasar ejecución por una duración
  * @param {number} ms - Durasi delay dalam milliseconds
- * @returns {Promise<void>} Promise yang resolve setelah delay
+ * @returns {Promise<void>} Promise que se resuelve tras el delay
  * @example
  * await delay(1000); // tunggu 1 detik
  */
@@ -73,9 +73,9 @@ function delay(ms) {
 }
 
 /**
- * Cek apakah string adalah URL valid
- * @param {string} str - String untuk dicek
- * @returns {boolean} True jika URL valid
+ * Comprobar si el string es una URL válida
+ * @param {string} str - String a comprobar
+ * @returns {boolean} True si es URL válida
  * @example
  * isUrl('https://google.com'); // true
  * isUrl('not a url'); // false
@@ -90,9 +90,9 @@ function isUrl(str) {
 }
 
 /**
- * Cek apakah string adalah nomor telepon valid
- * @param {string} str - String untuk dicek
- * @returns {boolean} True jika nomor telepon valid
+ * Comprobar si el string es un número de teléfono válido
+ * @param {string} str - String a comprobar
+ * @returns {boolean} True si es número de teléfono válido
  * @example
  * isPhoneNumber('6281234567890'); // true
  */
@@ -101,18 +101,18 @@ function isPhoneNumber(str) {
 }
 
 /**
- * Cek apakah string adalah email valid
- * @param {string} str - String untuk dicek
- * @returns {boolean} True jika email valid
+ * Comprobar si el string es un email válido
+ * @param {string} str - String a comprobar
+ * @returns {boolean} True si es email válido
  */
 function isEmail(str) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str);
 }
 
 /**
- * Parse mention dari text
- * @param {string} text - Text yang berisi mention
- * @returns {string[]} Array nomor yang di-mention
+ * Extraer menciones del texto
+ * @param {string} text - Texto que contiene menciones
+ * @returns {string[]} Array de números mencionados
  * @example
  * parseMention('@6281234567890 hello'); // ['6281234567890']
  */
@@ -125,7 +125,7 @@ function parseMention(text) {
 
 /**
  * Escape karakter khusus regex
- * @param {string} str - String untuk di-escape
+ * @param {string} str - String a escapar
  * @returns {string} Escaped string
  */
 function escapeRegex(str) {
@@ -134,7 +134,7 @@ function escapeRegex(str) {
 
 /**
  * Deep clone object
- * @param {Object} obj - Object untuk di-clone
+ * @param {Object} obj - Objeto a clonar
  * @returns {Object} Cloned object
  */
 function deepClone(obj) {
@@ -162,10 +162,10 @@ function deepMerge(target, source) {
 }
 
 /**
- * Fetch buffer dari URL
- * @param {string} url - URL untuk fetch
+ * Obtener buffer desde URL
+ * @param {string} url - URL a obtener
  * @param {Object} [options={}] - Axios options
- * @returns {Promise<Buffer>} Buffer dari response
+ * @returns {Promise<Buffer>} Buffer de la respuesta
  * @example
  * const buffer = await fetchBuffer('https://example.com/image.png');
  */
@@ -183,7 +183,7 @@ async function fetchBuffer(url, options = {}) {
 
 /**
  * Fetch JSON dari URL
- * @param {string} url - URL untuk fetch
+ * @param {string} url - URL a obtener
  * @param {Object} [options={}] - Axios options
  * @returns {Promise<Object>} JSON response
  * @example
@@ -203,7 +203,7 @@ async function fetchJson(url, options = {}) {
 
 /**
  * Fetch text dari URL
- * @param {string} url - URL untuk fetch
+ * @param {string} url - URL a obtener
  * @param {Object} [options={}] - Axios options
  * @returns {Promise<string>} Text response
  */

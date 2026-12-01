@@ -392,7 +392,7 @@ async function replyHandler(m, { sock }) {
   }
 
   if (session.step === "confirm") {
-    if (/^(batal|cancel|tidak|nggak|ga|gak|no)$/i.test(text)) {
+    if (/^(batal|cancelar|cancel|tidak|no)$/i.test(text)) {
       clearSession(sessionKey);
       await m.reply(
         "✅ Vale, sesión de AntiCustom cancelada. Si quieres empezar otra vez, escribe `.anticustom add`.",
@@ -400,9 +400,9 @@ async function replyHandler(m, { sock }) {
       return true;
     }
 
-    if (!/^(ya|iya|y|yes|oke|ok|setuju|gas|lanjut|sip|siap)$/i.test(text)) {
+    if (!/^(ya|iya|si|sí|y|yes|oke|ok|vale|listo)$/i.test(text)) {
       await m.reply(
-        "❌ Responde con `ya` para guardar o `batal` para cancelar.",
+        "❌ Responde con `si` para guardar o `cancelar` para cancelar.",
       );
       return true;
     }

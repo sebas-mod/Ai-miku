@@ -9,7 +9,7 @@
 import config from '../../config.js'
 /**
  * @file plugins/owner/self.js
- * @description Plugin untuk mengaktifkan mode self (hanya owner & bot)
+ * @description Plugin para activar el modo self (solo owner y bot)
  */
 import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
@@ -30,7 +30,7 @@ const pluginConfig = {
 };
 
 /**
- * Handler untuk command self
+ * Handler para el comando self
  */
 async function handler(m, { sock }) {
     try {
@@ -60,7 +60,7 @@ async function handler(m, { sock }) {
 }
 
 /**
- * Validasi owner dengan multiple checks
+ * Validación de owner con múltiples comprobaciones
  */
 function validateOwner(m) {
     if (!m.isOwner) return false;

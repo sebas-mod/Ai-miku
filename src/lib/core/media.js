@@ -7,8 +7,8 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 // Pengelola gambar thumbnail berbasis URL.
-// Semua sumber diatur di config.js -> thumbUrl,
-// dan bisa ditimpa saat bot berjalan lewat command .setthumb (disimpan di database).
+// Todas las fuentes se configuran en config.js -> thumbUrl,
+// y se pueden sobrescribir en ejecución con el comando .setthumb (guardado en base de datos).
 import axios from "axios";
 import fs from "fs";
 import path from "path";
@@ -39,7 +39,7 @@ async function download(url) {
   if (cache.has(url)) return cache.get(url);
   if (pending.has(url)) return pending.get(url);
 
-  // Path lokal (mis. "src/assets/thumbs/levelup.jpg") dibaca langsung dari disk.
+  // Ruta local (ej. "src/assets/thumbs/levelup.jpg") se lee directamente del disco.
   if (!/^https?:\/\//i.test(url)) {
     const job = fs.promises
       .readFile(path.resolve(process.cwd(), url))
@@ -78,7 +78,7 @@ export async function fetchThumb(key = "menu", withFallback = true) {
   return buf || (withFallback ? BLANK : null);
 }
 
-/** Versi sinkron: pakai cache, download di background bila belum ada. */
+/** Versión síncrona: usa caché, descarga en segundo plano si no existe. */
 export function getThumb(key = "menu") {
   const url = getThumbUrl(key);
   if (!url) return BLANK;
@@ -88,7 +88,7 @@ export function getThumb(key = "menu") {
   return BLANK;
 }
 
-/** Download semua thumbnail saat startup agar getThumb() langsung siap. */
+/** Descargar todos los thumbnails al iniciar para que getThumb() esté listo. */
 export async function preloadThumbs() {
   const map = config.thumbUrl || settingsThumbUrl || {};
   const urls = new Set(Object.keys(map).map((k) => getThumbUrl(k)).filter(Boolean));
@@ -96,8 +96,8 @@ export async function preloadThumbs() {
 }
 
 /**
- * Kompatibilitas untuk pemanggil lama: ambil gambar berdasarkan key.
- * Mengembalikan Buffer dari cache URL, atau gambar kosong 1x1 jika URL belum diisi / belum terunduh.
+ * Compatibilidad para llamadas antiguas: obtener imagen por clave.
+ * Devuelve Buffer desde caché URL, o imagen vacía 1x1 si la URL no está configurada / no descargada.
  */
 export function getAssetBuffer(key = "menu") {
   const url = getThumbUrl(key);
@@ -109,7 +109,7 @@ export function getAssetBuffer(key = "menu") {
 }
 
 // ───────── Thumbnail JPEG siap pakai (jpegThumbnail quoted/location) ─────────
-// WhatsApp hanya menampilkan jpegThumbnail kalau berupa JPEG kecil. Gambar dari URL bisa PNG/WebP/besar,
+// WhatsApp solo muestra jpegThumbnail si es un JPEG pequeño. La imagen de URL puede ser PNG/WebP/grande,
 // jadi di sini selalu diunduh (ditunggu sampai selesai), diperkecil, dan dijadikan JPEG. Hasil di-cache.
 const jpegCache = new Map();
 let blankJpeg = null;
@@ -124,7 +124,7 @@ async function blankThumb() {
 }
 
 /**
- * Thumbnail JPEG dari config.thumbUrl[key] (default: "small").
+ * Thumbnail JPEG de config.thumbUrl[key] (por defecto: "small").
  * Nunca lanza error: si la URL está vacía o falla la descarga, devuelve un JPEG pequeño.
  */
 export async function getJpegThumb(key = "small", { width = 300, height = 300, fit = "cover", quality = 80 } = {}) {

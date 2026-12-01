@@ -29,11 +29,18 @@ function redact(text, token) {
   return s.replace(/x-access-token:[^@\s]+@/gi, 'x-access-token:***TOKEN***@')
 }
 
-async function runGit(args, cwd = process.cwd(), env = {}) {
+async function runGit(args, cwd = process.cwd(), env = {}, timeoutMs = 60000) {
   const { stdout, stderr } = await execFileAsync('git', args, {
     cwd,
+    timeout: timeoutMs,
     maxBuffer: 1024 * 1024 * 10,
-    env: { ...process.env, ...env }
+    env: {
+      ...process.env,
+      GIT_TERMINAL_PROMPT: '0',
+      GIT_ASKPASS: '',
+      SSH_ASKPASS: '',
+      ...env
+    }
   })
   return { stdout: (stdout || '').trim(), stderr: (stderr || '').trim() }
 }
@@ -144,18 +151,21 @@ async function doPushRepo(currentBranch, db) {
   try {
     if (token) {
       const authUrl = REPO_URL.replace(/^https:\/\//i, `https://x-access-token:${token}@`)
-      await runGit(['push', authUrl, `HEAD:${currentBranch}`])
+      await runGit(['push', authUrl, `HEAD:${currentBranch}`], process.cwd(), {}, 90000)
     } else {
-      await runGit(['push', 'origin', currentBranch])
+      await runGit(['push', 'origin', currentBranch], process.cwd(), {}, 90000)
     }
     return `📤 Push: *✅ ${currentBranch}*`
   } catch (pushError) {
-    const msg = redact(String(pushError.stderr || pushError.message), token)
+    const msg = redact(String(pushError.stderr || pushError.message || pushError.code || ''), token)
     const firstLine = msg.split('\n').find(l => l.trim()) || 'Error desconocido'
-    if (/Invalid username or token|Authentication failed|Password authentication is not supported/i.test(msg)) {
+    if (pushError.killed || /timed out|ETIMEDOUT|timeout/i.test(msg + String(pushError.message || ''))) {
+      return `📤 Push: *❌ ${currentBranch}*\n↳ Timeout: el push tardó demasiado. Verifica red/token/remoto.`
+    }
+    if (/Invalid username or token|Authentication failed|Password authentication is not supported|terminal prompts disabled/i.test(msg)) {
       return `📤 Push: *❌ ${currentBranch}*\n↳ Falta auth. Guarda un PAT con: *${'.'}update token <PAT>* (mejor en privado) o configura GITHUB_TOKEN en el host.`
     }
-    return `📤 Push: *❌ ${currentBranch}*\n↳ ${firstLine}`
+    return `📤 Push: *❌ ${currentBranch}*\n↳ ${firstLine.slice(0, 300)}`
   }
 }
 

@@ -6,8 +6,8 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-// Sistem koin untuk biaya command sudah dinonaktifkan.
-// File ini tetap mempertahankan ekspor lama agar modul lain tidak error.
+// El sistema de monedas para costo de comandos está desactivado.
+// Este archivo mantiene las exportaciones antiguas para que otros módulos no fallen.
 export function getFeatureCost() { return 0; }
 export function isUnlimitedKoin() { return false; }
 export function formatKoin(value) {

@@ -10,7 +10,7 @@ import { generateWAMessageFromContent, prepareWAMessageMedia } from "@rexxhayana
 import config from "../../../config.js";
 
 // ─────────────────────────────────────────────────────────────
-//  TOMBOL INTERAKTIF (native flow) — satu pintu untuk semua fitur
+//  TOMBOL INTERAKTIF (native flow) — satu pintu untuk todas las funciones
 //
 //  Jenis tombol yang didukung (tampil dengan ikon bawaan WhatsApp):
 //    quick_reply   ↩  balas cepat (kirim `id` sebagai pesan)

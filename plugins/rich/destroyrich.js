@@ -169,7 +169,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
     var cv=$('cv'),c=cv.getContext('2d'),W=340,H=300,S=6,CW=Math.floor(W/S),GY=H-26;
     var cells,total,alive,deb,bul,gren,fx,pl,wp=0,cool=0,best=0,shake=0,done=false,flash=0,aim={x:W/2,y:80},tick=0;
     try{best=+localStorage.getItem('pix_destroy')||0;}catch(e){}
-    // ── bangun "website" dari persegi panjang berwarna lalu pecah jadi blok ──
+    // ── construir un "sitio web" con rectángulos de colores y romperlos en bloques ──
     function build(){
      var R=[],g=[];
      function rc(x,y,w,h,col){R.push([x,y,w,h,col]);}
@@ -266,7 +266,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
      else if(e.key==='ArrowLeft'||e.key==='a'){pl.v=-4;pl.f=-1;}else if(e.key==='ArrowRight'||e.key==='d'){pl.v=4;pl.f=1;}});
     $('rs').onclick=reset;
     reset();loop();
-    // pembuka: karakter menembak otomatis sekali supaya kartu terasa hidup
+    // apertura: el personaje dispara automáticamente una vez para que la tarjeta se sienta viva
     setTimeout(function(){fire(W*0.62,70);},500);
     })();
     </script>

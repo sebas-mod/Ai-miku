@@ -6,11 +6,11 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-// Backup & pembersihan session ala Kaguya (disesuaikan untuk penyimpanan compact Miku).
-//  - backupSessionNow : salin storage/session ke database/backup-session (MANUAL lewat
-//    .backupsession, tidak ada backup otomatis). Simpan 3 backup terakhir.
-//  - cleanSessionFiles : hapus sesi chat (session-*) dan kunci grup (sender-key-*) TANPA menyentuh
-//    creds.json, jadi bot tidak logout. Sesi chat dibuat ulang otomatis saat ada pesan masuk.
+// Backup y limpieza de sesión estilo Kaguya (adaptado al almacenamiento compacto de Miku).
+//  - backupSessionNow : copia storage/session a database/backup-session (MANUAL mediante
+//    .backupsession, no hay backup automático). Guarda los 3 últimos backups.
+//  - cleanSessionFiles : borra sesiones de chat (session-*) y claves de grupo (sender-key-*) SIN tocar
+//    creds.json, así el bot no cierra sesión. Las sesiones de chat se recrean automáticamente al llegar mensajes.
 import fs from "fs";
 import path from "path";
 import config from "../../../config.js";
@@ -22,7 +22,7 @@ const DEST = path.join(process.cwd(), "database", "backup-session");
 const opt = () => config.session?.backup || {};
 const keepCount = () => Math.max(1, Number(opt().keep) || 3);
 
-/** Daftar backup yang tersimpan (terlama -> terbaru). */
+/** Lista de backups guardados (más antiguo -> más reciente). */
 export function listBackups() {
   try {
     return fs.readdirSync(DEST).sort();
@@ -61,7 +61,7 @@ const COMPACT_TYPES = ["session", "sender-key", "sender-key-memory"];
 const COMPACT_FILE = /^keys-(session|sender-key|sender-key-memory)\.json$/;
 
 /**
- * Hapus sesi chat & kunci grup. Yang TIDAK disentuh: creds.json, pre-key, app-state-sync-key, dll.
+ * Borrar sesiones de chat y claves de grupo. Lo que NO se toca: creds.json, pre-key, app-state-sync-key, etc.
  * @returns {{found:boolean, files:number, bytes:number, failed:number, mode:string}}
  */
 export function cleanSessionFiles(dir = getSessionPath()) {
@@ -76,7 +76,7 @@ export function cleanSessionFiles(dir = getSessionPath()) {
     }
   };
 
-  // Bot sedang jalan dengan penyimpanan compact: bersihkan lewat store supaya tidak ditulis ulang.
+  // El bot está en ejecución con almacenamiento compacto: limpiar vía store para que no se reescriba.
   const store = getActiveAuthStore();
   if (store) {
     store.flushSync();
@@ -86,7 +86,7 @@ export function cleanSessionFiles(dir = getSessionPath()) {
     return { found: true, files, bytes, failed: 0, mode: "compact" };
   }
 
-  // Bot tidak jalan (mis. npm run clean-session): hapus file langsung.
+  // El bot no está en ejecución (ej. npm run clean-session): borrar archivos directamente.
   let files = 0;
   let bytes = 0;
   let failed = 0;

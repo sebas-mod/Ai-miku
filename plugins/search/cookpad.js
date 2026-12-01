@@ -133,8 +133,8 @@ const pluginConfig = {
           `\n\nVer la receta completa: ${p}cookpad detail <id>`
 
       try {
-          const pilih = top.map(r => `▢ ${p}cookpad detail ${r.id} — ${clip(r.title, 24)} (${clip(`${r.author || '-'} • ${r.duration || '-'}`, 72)})`).join('\n')
-          const teks = `${out}\n\nEscriba el siguiente comando para ver la receta:\n${pilih}\n\n_${global.namebot || 'Ai Miku MD'}_`
+          const pilihan = top.map(r => `▢ ${p}cookpad detail ${r.id} — ${clip(r.title, 24)} (${clip(`${r.author || '-'} • ${r.duration || '-'}`, 72)})`).join('\n')
+          const teks = `${out}\n\nEscriba el siguiente comando para ver la receta:\n${pilihan}\n\n_${global.namebot || 'Ai Miku MD'}_`
           await sock.sendMessage(m.chat, top[0].image ? { image: { url: top[0].image }, caption: teks } : { text: teks }, { quoted: m })
       } catch {
           return reply(out)

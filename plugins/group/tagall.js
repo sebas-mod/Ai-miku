@@ -54,7 +54,7 @@ async function handler(m, { sock }) {
       return;
     }
 
-    // Resolve tiap member; kalau masih LID coba cari nomor asli lewat socket.
+    // Resolver cada miembro; si aún es LID intentar obtener el número real vía socket.
     const mentions = [];
     for (const participant of targetParticipants) {
       let jid = getMentionJid(participant);
@@ -65,7 +65,7 @@ async function handler(m, { sock }) {
       if (jid && !mentions.includes(jid)) mentions.push(jid);
     }
 
-    // Teks @nomor HARUS sama persis dengan user-part di mentions
+    // El texto @número DEBE ser exactamente igual al user-part en mentions
     const memberList = mentions
       .map((jid) => `@${jid.split("@")[0]}`)
       .join("\n")

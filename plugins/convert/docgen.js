@@ -342,7 +342,7 @@ const { create, Pen, hex } = pdfdoc
   const fileName = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'dokumen'
   const nomor = (pre) => { const d = wib(); return `${pre}/${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}/${String(Math.floor(Math.random() * 900) + 100)}` }
 
-  async function kwitansi({ dari, jumlah, untuk, penerima, kota }) {
+  async function kwitansi({ dari, jumlah, paraPago, penerima, kota }) {
     const ctx = await create()
     const p = new Pen(ctx, { top: 70, left: 50, right: 50 })
     const W = p.width
@@ -357,7 +357,7 @@ const { create, Pen, hex } = pdfdoc
     }
     field('Ya recibido de', dari)
     field('Un poco de dinero', `${cap(terbilang(jumlah))} rupia`, { font: 'bi' })
-    field('Para pago', untuk, { font: 'r' })
+    field('Para pago', paraPago, { font: 'r' })
     p.gap(6)
     const y0 = p.y
     p.rect(p.left, y0 - 44, 230, 44, '#eef2ff', { border: '#1d2b55', bw: 1 })
@@ -514,10 +514,10 @@ const { create, Pen, hex } = pdfdoc
 
   const specs = {
     kwitansi: { desc: 'Crea un recibo PDF completo con el monto escrito en letras automáticamente', usage: '<de quién> | <cantidad> | <por el pago> | [nombre del destinatario] | [ciudad]', example: 'Budi Santoso | 2,5jt | Pembayaran jasa desain logo | Andi | Bandung', args: true, heavy: true, run: async (c) => {
-      const [dari, jml, untuk, penerima, kota] = parts(c, 3, '<de quién> | <cantidad> | <para pago> | [destinatario] | [ciudad]')
+      const [dari, jml, paraPago, penerima, kota] = parts(c, 3, '<de quién> | <cantidad> | <para pago> | [destinatario] | [ciudad]')
       const jumlah = parseMoney(jml)
       if (!jumlah || jumlah <= 0 || jumlah >= 1e12) throw bad('Cantidad no válida. Ejemplo: 2,5 millones, 750 mil, 1.500,000')
-      return out(await kwitansi({ dari: dari.slice(0, 80), jumlah, untuk: untuk.slice(0, 220), penerima: (penerima || '').slice(0, 40), kota: (kota || '').slice(0, 30) }), `recibo-${fileName(dari)}`, `🧾Recibo ${rp(jumlah)}\n_${cap(terbilang(jumlah))} rupia_`)
+      return out(await kwitansi({ dari: dari.slice(0, 80), jumlah, untuk: paraPago.slice(0, 220), penerima: (penerima || '').slice(0, 40), kota: (kota || '').slice(0, 30) }), `recibo-${fileName(dari)}`, `🧾Recibo ${rp(jumlah)}\n_${cap(terbilang(jumlah))} rupia_`)
     } },
     invoice: { desc: 'Crea una factura PDF con tabla de artículos, descuento, IVA y el monto en letras', usage: '<cliente> | <artículo x cantidad @precio; artículo2 @precio> | [% descuento] | [% IVA] | [nombre de tu negocio]', example: 'Budi | Desain logo x1 @500rb; Revisi x2 @100rb | 0 | 11 | Studio Kreatif', args: true, heavy: true, run: async (c) => {
       const [klien, its, dsk, ppn, dari] = parts(c, 2, '<cliente> | <artículo x cantidad @precio; …> | [% descuento] | [IVA%] | [tu negocio]')

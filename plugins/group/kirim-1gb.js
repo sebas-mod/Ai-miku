@@ -50,9 +50,9 @@ async function handler(m, { sock }) {
     const stat = fs.statSync(file);
     if (stat.size !== TARGET_SIZE) throw new Error(`El tamaño del PDF no coincide: ${stat.size} bytes`);
 
-    // elaina-baileys pada versi yang dipakai bot menerima file lokal melalui
+    // la versión de elaina-baileys usada por el bot acepta archivos locales mediante
     // bentuk media { url: path }. Ini membuat library membuka ReadStream
-    // sendiri tanpa memasukkan seluruh 1 GiB ke RAM.
+    // por sí misma sin cargar 1 GiB completo en RAM.
     await sock.sendMessage(m.chat, {
       document: { url: file },
       fileName: "Assalamualaikum.PDF",
@@ -60,7 +60,7 @@ async function handler(m, { sock }) {
       caption: "",
     });
   } catch (err) {
-    console.error("[kirim] gagal:", err);
+    console.error("[kirim] falló:", err);
     await m.reply("❌ No se pudo enviar el PDF de 1 GB.\n\nError: " + (err?.message || err));
   } finally {
     busy = false;

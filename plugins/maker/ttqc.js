@@ -81,7 +81,7 @@ const te = MikuRuntime.te;
           const buffer = await fetchBuffer(font.url);
           GlobalFonts.register(buffer, font.name);
         } catch (err) {
-          console.error(`[TTQC] Gagal load font ${font.name}:`, err.message);
+          console.error(`[TTQC] No se pudo cargar la fuente ${font.name}:`, err.message);
         }
       }));
       global.ttqcCache.fontsLoaded = true;

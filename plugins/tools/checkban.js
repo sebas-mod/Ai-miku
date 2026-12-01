@@ -78,7 +78,7 @@ const pluginConfig = {
 │ • Número: ${d.phone || number}
 │ • Enmascarado: ${d.masked || '-'}
 │ • Estado: ${statusText}
-│ • Neumáticos: ${banned === true ? 'Ya' : banned === false ? 'Tidak' : 'Unknown'}
+│ • Neumáticos: ${banned === true ? 'Sí' : banned === false ? 'No' : 'Desconocido'}
 │ • Registrado WA: ${existsText}
 │ • Registro: ${registeredText}
 └──────────────

@@ -272,7 +272,7 @@ async function sendBackupToOwner(backupInfo) {
       `┃ 📦 Size: ${sizeInMB} MB\n` +
       `┃ 📁 Files: ${backupInfo.fileCount}\n` +
       `┃ ⏱️ Interval: ${formatInterval(state.intervalMs)}\n` +
-      `┃ #️⃣ Backup ke-${state.backupCount + 1}\n` +
+      `┃ #️⃣ Backup n.º ${state.backupCount + 1}\n` +
       `╰┈┈┈┈┈┈┈┈⬡\n\n` +
       `> ${config.bot?.name || "Ai Miku"} Auto Backup System`;
 

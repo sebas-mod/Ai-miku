@@ -11,7 +11,7 @@ import { resolveAnyLidToJid } from "../core/lid.js";
 export const DAILY_FEATURE_LIMIT = 10;
 const DAILY_LIMIT_STORE_KEY = "dailyFeatureLimits";
 
-// Command informasi penting tetap bisa dipakai untuk melihat pemakaian/akses bot.
+// Los comandos de información importantes siguen disponibles para ver uso/acceso del bot.
 const DAILY_LIMIT_EXEMPT_COMMANDS = new Set([
   "menu", "allmenu", "fullmenu", "am", "allcommand", "semua", "help",
   "bot", "statusbot", "energi", "cekenergi", "myenergi", "energy",
@@ -38,7 +38,7 @@ function getIdentity(jid, participants = []) {
   const raw = String(resolved || jid || "").split("@")[0];
   const digits = raw.replace(/\D/g, "");
   if (!digits) return `jid:${String(jid || "unknown").toLowerCase()}`;
-  // Nomor telepon normal maksimal 15 digit; angka yang lebih panjang biasanya LID.
+  // Un número de teléfono normal tiene máximo 15 dígitos; números más largos suelen ser LID.
   return digits.length > 15 ? `lid:${digits}` : digits;
 }
 

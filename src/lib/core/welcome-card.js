@@ -171,7 +171,7 @@ async function createWideDiscordCard(
   ctx.font = "900 60px Arial";
   const nameMetric = ctx.measureText(username);
 
-  // Bikin gradient khusus untuk teks
+  // Crear gradiente especial para el texto
   const gradient = ctx.createLinearGradient(
     textX,
     0,
@@ -185,7 +185,7 @@ async function createWideDiscordCard(
   ctx.fillText(username, textX, 220);
   ctx.fillStyle = "#a0a0a0";
   ctx.font = "24px Arial";
-  ctx.fillText(`Bergabung ke: ${groupName}`, textX, 260);
+  ctx.fillText(`Se unió a: ${groupName}`, textX, 260);
 
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 20px Arial";

@@ -133,36 +133,36 @@ const PP_CACHE_TTL = 5 * 60 * 1000;
 
 /**
  * @typedef {Object} ContextInfo
- * @property {string} stanzaId - ID pesan yang di-quote
- * @property {string} participant - JID participant yang di-quote
- * @property {Object} quotedMessage - Pesan yang di-quote
- * @property {string[]} mentionedJid - Array JID yang di-mention
- * @property {boolean} isForwarded - Apakah pesan forwarded
+ * @property {string} stanzaId - ID del mensaje citado
+ * @property {string} participant - JID del participante citado
+ * @property {Object} quotedMessage - Mensaje citado
+ * @property {string[]} mentionedJid - Array de JID mencionados
+ * @property {boolean} isForwarded - Si el mensaje es reenviado
  * @property {number} forwardingScore - Skor forwarding
  * @property {Object} externalAdReply - External ad reply (thumbnail)
  */
 
 /**
  * @typedef {Object} SerializedMessage
- * @property {string} id - ID unik pesan
+ * @property {string} id - ID único del mensaje
  * @property {string} chat - JID chat/group
  * @property {string} sender - JID pengirim
- * @property {string} senderNumber - Nomor pengirim tanpa @s.whatsapp.net
- * @property {string} pushName - Nama display pengirim
- * @property {boolean} fromMe - Apakah pesan dari bot sendiri
- * @property {boolean} isGroup - Apakah pesan dari group
- * @property {boolean} isOwner - Apakah pengirim adalah owner
- * @property {boolean} isPremium - Apakah pengirim adalah premium user
+ * @property {string} senderNumber - Número del remitente sin @s.whatsapp.net
+ * @property {string} pushName - Nombre visible del remitente
+ * @property {boolean} fromMe - Si el mensaje es del propio bot
+ * @property {boolean} isGroup - Si el mensaje es de grupo
+ * @property {boolean} isOwner - Si el remitente es owner
+ * @property {boolean} isPremium - Si el remitente es usuario premium
  * @property {boolean} isBanned - Apakah pengirim dibanned
- * @property {boolean} isBot - Apakah pengirim adalah bot
- * @property {string} type - Tipe pesan
- * @property {string} body - Isi pesan text
- * @property {string} command - Command tanpa prefix
- * @property {string} prefix - Prefix yang digunakan
+ * @property {boolean} isBot - Si el remitente es bot
+ * @property {string} type - Tipo de mensaje
+ * @property {string} body - Contenido del mensaje de texto
+ * @property {string} command - Comando sin prefijo
+ * @property {string} prefix - Prefijo usado
  * @property {string[]} args - Array argumen
- * @property {string} text - Text setelah command
- * @property {boolean} isCommand - Apakah pesan adalah command
- * @property {boolean} isMedia - Apakah ada media
+ * @property {string} text - Texto después del comando
+ * @property {boolean} isCommand - Si el mensaje es un comando
+ * @property {boolean} isMedia - Si hay media
  * @property {boolean} isImage - Apakah gambar
  * @property {boolean} isVideo - Apakah video
  * @property {boolean} isAudio - Apakah audio
@@ -170,12 +170,12 @@ const PP_CACHE_TTL = 5 * 60 * 1000;
  * @property {boolean} isDocument - Apakah dokumen
  * @property {boolean} isContact - Apakah kontak
  * @property {boolean} isLocation - Apakah lokasi
- * @property {boolean} isQuoted - Apakah ada pesan yang di-quote
- * @property {Object} quoted - Objek pesan yang di-quote
- * @property {string[]} mentionedJid - Array JID yang di-mention
- * @property {Object} groupMetadata - Metadata group (jika di group)
+ * @property {boolean} isQuoted - Si hay un mensaje citado
+ * @property {Object} quoted - Objeto del mensaje citado
+ * @property {string[]} mentionedJid - Array de JID mencionados
+ * @property {Object} groupMetadata - Metadata del grupo (si es grupo)
  * @property {boolean} isAdmin - Apakah pengirim admin group
- * @property {boolean} isBotAdmin - Apakah bot adalah admin
+ * @property {boolean} isBotAdmin - Si el bot es admin
  * @property {Function} reply - Fungsi reply text
  * @property {Function} replyWithMentions - Fungsi reply dengan mentions
  * @property {Function} replyImage - Fungsi reply gambar
@@ -224,7 +224,7 @@ function getMessageType(message) {
 /**
  * Mendapatkan text/body dari berbagai tipe pesan
  * @param {Object} message - Objek pesan WhatsApp
- * @param {string} type - Tipe pesan
+ * @param {string} type - Tipo de mensaje
  * @returns {string} Text/body pesan
  */
 function getMessageBody(message, type) {
@@ -338,7 +338,7 @@ function parseCommand(body, prefix) {
 /**
  * Serialize quoted message dengan full context
  * @param {Object} message - Objek pesan utama
- * @param {string} type - Tipe pesan
+ * @param {string} type - Tipo de mensaje
  * @param {Object} sock - Socket connection
  * @param {Object[]} participants - Group participants for LID resolution
  * @param {Object} originalMsgKey - Original message key containing participantAlt
@@ -494,7 +494,7 @@ function createContextInfo(jid, text, title = "", body = "", thumbnail = null) {
 /**
  * Serialize pesan WhatsApp menjadi objek lengkap dengan full fitur
  * @param {Object} sock - Socket connection Baileys
- * @param {Object} msg - Raw message dari Baileys event
+ * @param {Object} msg - Mensaje raw de Baileys event
  * @param {Object} [store] - Store untuk simpan data
  * @returns {Promise<SerializedMessage>} Objek pesan yang sudah di-serialize
  */
@@ -1475,7 +1475,7 @@ function getNumber(jid) {
 
 /**
  * Create JID from number
- * @param {string} number - Nomor telepon
+ * @param {string} number - Número de teléfono
  * @returns {string} JID
  */
 function createJid(number) {

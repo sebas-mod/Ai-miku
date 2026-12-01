@@ -270,7 +270,7 @@ const pluginConfig = {
           if ('stringValue' in v) return v.stringValue
           if ('integerValue' in v) return v.integerValue
           if ('doubleValue' in v) return v.doubleValue
-          if ('booleanValue' in v) return v.booleanValue ? 'Ya' : 'Tidak'
+          if ('booleanValue' in v) return v.booleanValue ? 'Sí' : 'No'
           if ('timestampValue' in v) return v.timestampValue
           if ('nullValue' in v) return '-'
           if (v.arrayValue) return (v.arrayValue.values || []).map(unwrap).join(', ')

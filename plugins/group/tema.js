@@ -385,7 +385,7 @@ async function handler(m, extra = {}) {
       presetHex || (/^#?[0-9a-f]{6}$/i.test(q) ? q.replace("#", "") : null);
     let modeLabel = "";
 
-    if (/^(reset|hapus|clear|limpar)$/i.test(q)) {
+    if (/^(reset|hapus|eliminar|clear|limpar)$/i.test(q)) {
       themePayload.clearTheme = true;
       modeLabel = "Vuelto al tema original";
     } else if (hexInput) {

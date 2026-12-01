@@ -36,8 +36,8 @@ const pluginConfig = {
   async function handler(m, { text, prefix, reply, sender }) {
       const [sub, which] = String(text || '').trim().toLowerCase().split(/\s+/)
 
-      if (/^(reset|hapus|delete|del)$/.test(sub || '')) {
-          if (!which || which === 'all' || which === 'semua') {
+      if (/^(reset|hapus|eliminar|delete|del)$/.test(sub || '')) {
+          if (!which || which === 'all' || which === 'semua' || which === 'todo') {
               return reply(delOwn(sender) ? '🗑️ Se eliminaron todos tus tokens. Puedes volver a configurarlos cuando quieras.' : 'No tienes ningún token guardado.')
           }
           const svc = ALIAS[which]

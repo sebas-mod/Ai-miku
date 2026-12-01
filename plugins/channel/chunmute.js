@@ -33,7 +33,7 @@ const pluginConfig = {
           return reply(`✅ Silencio del canal desactivado: *${t.name}*`)
       } catch (err) {
           console.log('[CH] chunmute:', err.message)
-          return reply(`❌ ${explain(err)}${/Belum ada saluran/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chunmute <link saluran>`}`)
+          return reply(`❌ ${explain(err)}${/Todavía no hay canal/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chunmute <link saluran>`}`)
       }
   }
 

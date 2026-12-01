@@ -95,7 +95,7 @@ async function handler(m, { sock }) {
 
     let targetParticipant = matchTarget(participants);
 
-    // Jika tidak ketemu di metadata cache, ambil ulang metadata grup terbaru dari WhatsApp
+    // Si no se encuentra en caché de metadata, obtener la metadata más reciente del grupo desde WhatsApp
     if (!targetParticipant) {
       try {
         const freshMeta = await sock.groupMetadata(m.chat);

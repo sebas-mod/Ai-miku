@@ -55,7 +55,7 @@ process.on("beforeExit", savePersistentCache);
 
 /**
  * Cache LID to JID mapping
- * Panggil ini saat memproses group metadata untuk menyimpan mapping
+ * Llama esto al procesar metadata de grupo para guardar el mapeo
  *
  * HANDLES TWO DIFFERENT STRUCTURES:
  * 1. groupMetadata.participants: { id: PN, lid: LID, admin }
@@ -100,16 +100,16 @@ function cacheParticipantLids(participants = []) {
 /**
  * Get cached JID for a LID
  * @param {string} lid - LID atau LID-converted JID
- * @returns {string|null} Cached JID atau null jika tidak ada
+ * @returns {string|null} JID en caché o null si no existe
  */
 function getCachedJid(lid) {
   return lidCache.get(lid) || null;
 }
 
 /**
- * Cek apakah JID adalah format LID
- * @param {string} jid - JID untuk dicek
- * @returns {boolean} True jika LID
+ * Comprobar si el JID es formato LID
+ * @param {string} jid - JID a comprobar
+ * @returns {boolean} True si es LID
  */
 function isLid(jid) {
   if (!jid) return false;
@@ -117,11 +117,11 @@ function isLid(jid) {
 }
 
 /**
- * Cek apakah JID adalah hasil konversi LID yang salah
- * (JID dengan suffix @s.whatsapp.net tapi nomornya adalah LID number, bukan phone number)
- * LID number biasanya: sangat panjang, tidak dimulai dengan kode negara normal
- * @param {string} jid - JID untuk dicek
- * @returns {boolean} True jika kemungkinan LID yang sudah dikonversi
+ * Comprobar si el JID es una conversión LID incorrecta
+ * (JID con sufijo @s.whatsapp.net pero cuyo número es LID, no número de teléfono)
+ * Los números LID suelen ser: muy largos, no empiezan con código de país normal
+ * @param {string} jid - JID a comprobar
+ * @returns {boolean} True si probablemente es un LID ya convertido
  */
 function isLidConverted(jid) {
   if (!jid) return false;
@@ -264,10 +264,10 @@ function isLidConverted(jid) {
 
 /**
  * Convert LID ke format JID standard
- * CATATAN: LID memiliki ID unik yang berbeda dari nomor telepon.
- * Fungsi ini hanya mengganti suffix, untuk mendapatkan nomor asli
- * gunakan resolveLidFromParticipants dengan group metadata.
- * @param {string} jid - JID yang mungkin LID
+ * NOTA: el LID tiene un ID único diferente del número de teléfono.
+ * Esta función solo cambia el sufijo; para obtener el número real
+ * usa resolveLidFromParticipants con metadata del grupo.
+ * @param {string} jid - JID que puede ser LID
  * @returns {string} JID dalam format @s.whatsapp.net
  */
 function lidToJid(jid) {
@@ -296,9 +296,9 @@ function lidToJidSafe(jid) {
 }
 
 /**
- * Extract nomor dari JID apapun (termasuk LID)
+ * Extraer número de cualquier JID (incluido LID)
  * @param {string} jid - JID
- * @returns {string} Nomor telepon
+ * @returns {string} Número de teléfono
  */
 async function extractNumber(jid) {
   if (!jid) return "";
@@ -307,13 +307,13 @@ async function extractNumber(jid) {
 
 /**
  * Resolve LID atau LID-converted JID ke JID asli menggunakan group metadata
- * Participant structure dari miku (groups.js):
+ * Estructura de participante de miku (groups.js):
  * - id: phone_number atau jid (tergantung addressingMode)
  * - lid: LID format
  * - admin: type admin
- * @param {string} jid - JID yang mungkin LID atau LID-converted
- * @param {Object[]} participants - Array participant dari group metadata
- * @returns {string} JID yang sudah resolve ke nomor asli
+ * @param {string} jid - JID que puede ser LID atau LID-converted
+ * @param {Object[]} participants - Array de participantes de la metadata del grupo
+ * @returns {string} JID resuelto al número real
  */
 function resolveLidFromParticipants(jid, participants = []) {
   if (!jid) return jid;
@@ -353,11 +353,11 @@ function resolveLidFromParticipants(jid, participants = []) {
 }
 
 /**
- * Resolve JID yang mungkin LID-converted ke JID asli
- * Fungsi ini menangani case dimana JID sudah punya @s.whatsapp.net tapi nomornya adalah LID number
- * @param {string} jid - JID untuk diresolve
- * @param {Object[]} participants - Array participant dari group metadata
- * @returns {string} JID dengan nomor telepon asli
+ * Resolve JID que puede ser LID-converted ke JID asli
+ * Esta función maneja el caso donde el JID ya tiene @s.whatsapp.net pero su número es LID
+ * @param {string} jid - JID a resolver
+ * @param {Object[]} participants - Array de participantes de la metadata del grupo
+ * @returns {string} JID con número de teléfono real
  */
 function resolveAnyLidToJid(jid, participants = []) {
   if (!jid) return jid;

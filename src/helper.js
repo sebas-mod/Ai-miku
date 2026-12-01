@@ -12,7 +12,7 @@
 import { getDatabase } from "./lib/data/database.js";
 import * as ownerPremiumDb from "./lib/data/premium-db.js";
 
-// Diisi oleh config.js lewat attachHelpers(config)
+// Rellenado por config.js mediante attachHelpers(config)
 let config = {};
 
 function isOwner(number) {

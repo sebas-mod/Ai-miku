@@ -6,11 +6,11 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-// Pembersih folder database/cache otomatis (sama seperti session-cleaner.js).
-// Interval diatur di config.js -> database.autoClearCache.intervalMinutes (satuan menit).
+// Limpiador automático de la carpeta database/cache (igual que session-cleaner.js).
+// El intervalo se configura en config.js -> database.autoClearCache.intervalMinutes (en minutos).
 //
-// Yang TIDAK pernah dihapus: database/main/*, database/lid-cache.json, database/miku_rpg_store.json.
-// Yang dibersihkan hanya seluruh file sementara di dalam database/cache.
+// Lo que NUNCA se borra: database/main/*, database/lid-cache.json, database/miku_rpg_store.json.
+// Solo se limpian los archivos temporales dentro de database/cache.
 import fs from "fs";
 import path from "path";
 import config from "../../../config.js";
@@ -57,7 +57,7 @@ export function getDatabaseCacheStats(cacheDir = getDatabaseCachePath()) {
   };
 }
 
-/** Hapus otomatis semua file cache di dalam database/cache. */
+/** Borrar automáticamente todos los archivos de caché dentro de database/cache. */
 export function clearDatabaseCache(cacheDir = getDatabaseCachePath()) {
   const result = {
     deleted: 0,
@@ -82,7 +82,7 @@ export function clearDatabaseCache(cacheDir = getDatabaseCachePath()) {
     }
   }
 
-  // Pastikan folder database/cache/audio tetap ada agar plugin download tidak error
+  // Asegurar que la carpeta database/cache/audio siga existiendo para que los plugins de descarga no fallen
   try {
     fs.mkdirSync(path.join(cacheDir, "audio"), { recursive: true });
   } catch {}
@@ -104,7 +104,7 @@ export function startDatabaseCacheCleaner() {
 
   const minutes = Math.max(1, Number(opt.intervalMinutes) || 60);
 
-  // Langsung bersihkan sekali saat bot mulai
+  // Limpiar una vez al iniciar el bot
   const initial = clearDatabaseCache();
   if (!initial.missing && initial.deleted > 0) {
     logger.info(

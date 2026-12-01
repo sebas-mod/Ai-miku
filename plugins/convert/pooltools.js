@@ -475,14 +475,14 @@ const nameArg = (c, def) => du.safeName(kit.rest(c.body).trim().replace(/\.[a-z0
 const specs = {
   kumpul: {
     desc: 'Cesta de medios: recopile imágenes/videos/audio/archivos para procesarlos juntos',
-    usage: '[list|reset|hapus <nº>]',
+    usage: '[list|reset|eliminar <nº>]',
     run: async (c) => {
       const a = (c.args[0] || '').toLowerCase()
       if (a === 'reset' || a === 'kosong') {
         pool.clear(c.sender)
         return '🗑️ La cesta de medios se vació con éxito.'
       }
-      if (a === 'hapus') {
+      if (a === 'hapus' || a === 'eliminar') {
         const n = Number(c.args[1])
         return pool.remove(c.sender, n) ? `🗑️ N.º de artículo${n} retirado de la cesta.` : 'Número de artículo no encontrado. Consulta la lista con `.kumpul list`'
       }
@@ -600,7 +600,7 @@ const specs = {
         })
         archive.finalize()
       })
-      return { documents: [{ buffer: out, name: `${nameArg(c, 'arsip')}.zip`, mime: 'application/zip', caption: `🗜️ ${items.length} file dikemas ke ZIP (${kit.fmtSize(out.length)})` }] }
+      return { documents: [{ buffer: out, name: `${nameArg(c, 'arsip')}.zip`, mime: 'application/zip', caption: `🗜️ ${items.length} archivos empaquetados en ZIP (${kit.fmtSize(out.length)})` }] }
     }
   },
   gabungvideo: {

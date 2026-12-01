@@ -11,7 +11,7 @@ const pluginConfig = {
   alias: [],
   category: "owner",
   description: "Archiva o abre el archivo de chats",
-  usage: ".arsip <número/reply> atau .arsip buka <número>",
+  usage: ".arsip <número/reply> o .arsip buka <número>",
   example: ".arsip 628xxx",
   isOwner: true,
   cooldown: 3,

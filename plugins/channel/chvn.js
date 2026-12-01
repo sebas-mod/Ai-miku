@@ -93,7 +93,7 @@ const pluginConfig = {
           return reply(
               `📢 *AUDIO AL CANAL (VN)*\n\n` +
               `Concursantes de audio:\n` +
-              `${p}${cmd} → ke saluran bawaan (.setch)\n` +
+              `${p}${cmd} → al canal predeterminado (.setch)\n` +
               `${p}${cmd} <id@newsletter / link saluran>\n\n` +
               `Ejemplo:\n${p}${cmd} 120363xxxxxxxxxxxxxxx@newsletter`
           )
@@ -147,7 +147,7 @@ const pluginConfig = {
           })
 
           await reactTo(sock, m, '✅')
-          return reply(`✅ VN (${seconds}s) terkirim ke saluran *${channelLabel}*.`)
+          return reply(`✅ VN (${seconds}s) enviado al canal *${channelLabel}*.`)
       } catch (err) {
           console.error('[CHVN ERROR]', err)
           await reactTo(sock, m, '❌')

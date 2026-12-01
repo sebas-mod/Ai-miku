@@ -9,7 +9,7 @@
 import te from "../../src/lib/core/error.js";
 /**
  * @file plugins/owner/schedule.js
- * @description Command untuk mengelola scheduled messages
+ * @description Comando para gestionar mensajes programados
  * @author Lucky Archz, Keisya, hyuuSATAN
  * @version 1.1.0
  */
@@ -45,7 +45,7 @@ const pluginConfig = {
 const repeatKeywords = new Set(["repeat", "daily", "harian", "ulang"]);
 const repeatOffKeywords = new Set([
   "once",
-  "sekali",
+  "sekali", "una vez",
   "off",
   "false",
   "no",
@@ -654,7 +654,7 @@ ${getTaskText(task)}`;
 }
 
 /**
- * Handler untuk command schedule
+ * Handler para el comando schedule
  */
 async function handler(m, { sock, args }) {
   const subCommand = args[0]?.toLowerCase();

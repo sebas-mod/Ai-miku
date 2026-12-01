@@ -47,7 +47,7 @@ function formatTime(hours, minutes) {
 async function handler(m, { sock }) {
     const db = getDatabase();
     const args = m.args || [];
-    // Gunakan fullArgs agar pesan custom tetap mempertahankan newline/baris baru seperti .setwelcome.
+    // Usar fullArgs para que el mensaje personalizado conserve saltos de línea como .setwelcome.
     const rawArgs = (typeof m.fullArgs === 'string' ? m.fullArgs : args.join(' ')).trim();
     const action = args[0]?.toLowerCase() || rawArgs.split(/\s+/)[0]?.toLowerCase();
     const group = db.getGroup(m.chat) || {};
@@ -90,16 +90,16 @@ async function handler(m, { sock }) {
             `\`${m.prefix}jadwalgroup close 22:00 Mensaje personalizado\`\n` +
             `\`${m.prefix}jadwalgroup setopen Mensaje personalizado\`\n` +
             `\`${m.prefix}jadwalgroup setclose Mensaje personalizado\`\n` +
-            `\`${m.prefix}jadwalgroup hapus open\` / \`${m.prefix}jadwalgroup hapus close\`\n\n` +
+            `\`${m.prefix}jadwalgroup eliminar open\` / \`${m.prefix}jadwalgroup eliminar close\`\n\n` +
             `Marcadores: \`{group}\` \`{time}\` \`{date}\` \`{day}\` \`{count}\` \`{prefix}\``
         );
         return;
     }
 
-    // Set pesan custom tanpa mengubah jam.
+    // Configurar mensaje personalizado sin cambiar la hora.
     if (action === 'setopen' || action === 'setclose' || action === 'setpesan' || action === 'setmessage') {
         const type = action === 'setopen' ? 'open' : action === 'setclose' ? 'close' : args[1]?.toLowerCase();
-        // Pakai fullArgs agar ENTER/newline dalam pesan tidak hilang.
+        // Usar fullArgs para que ENTER/salto de línea no se pierda.
         const message = action === 'setopen' || action === 'setclose'
             ? rawArgs.replace(/^\s*set(?:open|close)\b\s*/i, '').trim()
             : rawArgs.replace(/^\s*set(?:pesan|message)\b\s*(?:open|close)\b\s*/i, '').trim();
@@ -119,10 +119,10 @@ async function handler(m, { sock }) {
         return m.reply(`✅ Mensaje de horario *${type.toUpperCase()}* guardado.\n\n> ${message}`);
     }
 
-    if (action === 'hapus' || action === 'delete' || action === 'remove') {
+    if (action === 'hapus' || action === 'eliminar' || action === 'delete' || action === 'remove') {
         const type = args[1]?.toLowerCase();
         if (type !== 'open' && type !== 'close') {
-            return m.reply(`⚠️ Usa: \`${m.prefix}jadwalgroup hapus open\` o \`${m.prefix}jadwalgroup hapus close\``);
+            return m.reply(`⚠️ Usa: \`${m.prefix}jadwalgroup eliminar open\` o \`${m.prefix}jadwalgroup eliminar close\``);
         }
 
         if (args[2]?.toLowerCase() === 'pesan' || args[2]?.toLowerCase() === 'message' || args[2]?.toLowerCase() === 'text') {
@@ -133,7 +133,7 @@ async function handler(m, { sock }) {
             return m.reply(`✅ El mensaje personalizado de *${type.toUpperCase()}* volvió al valor por defecto.`);
         }
 
-        // Backward compatible: hapus open/close = hapus jadwal waktunya.
+        // Backward compatible: eliminar open/close = hapus jadwal waktunya.
         if (type === 'open') delete group.scheduleOpen;
         else delete group.scheduleClose;
         db.setGroup(m.chat, group);
@@ -152,7 +152,7 @@ async function handler(m, { sock }) {
         return;
     }
 
-    // Ambil jam dari rawArgs supaya teks setelah jam boleh multiline.
+    // Tomar la hora de rawArgs para que el texto después pueda ser multilinea.
     let time = null;
     const commandTimeMatch = rawArgs.match(/^(?:open|close)\s+(\d{1,2}:\d{2})(?:[\s\n\r]+|$)/i);
     if (commandTimeMatch) time = commandTimeMatch[1];
@@ -168,7 +168,7 @@ async function handler(m, { sock }) {
     }
 
     const formattedTime = formatTime(parsed.hours, parsed.minutes);
-    // Pesan custom diambil dari rawArgs agar newline/baris baru tidak hilang.
+    // El mensaje personalizado se toma de rawArgs para que no se pierdan saltos de línea.
     const customMatch = rawArgs.match(/^(?:open|close)\s+\d{1,2}:\d{2}\s+([\s\S]*)$/i);
     const customText = customMatch ? customMatch[1].trim() : '';
 

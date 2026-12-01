@@ -20,7 +20,7 @@ const config = {
 async function handler(m, { sock }) {
     if (!m.isGroup) return m.reply('❌ Esta función solo se puede usar en grupos.')
 
-    // Hanya nomor bot yang sedang aktif yang boleh memakai perintah ini.
+    // Solo el número del bot activo puede usar este comando.
     const botNumber = (sock.user?.id || '').split(':')[0].replace(/[^0-9]/g, '')
     const senderNumber = (m.sender || '').replace(/[^0-9]/g, '')
     if (!botNumber || senderNumber !== botNumber) {
@@ -38,7 +38,7 @@ async function handler(m, { sock }) {
             .filter(p => {
                 const jid = p.id.replace(/[^0-9]/g, '')
                 const role = p.admin
-                // Admin dan superadmin tetap aman.
+                // Admins y superadmins siguen a salvo.
                 return !role && jid !== botNumber
             })
             .map(p => p.id)

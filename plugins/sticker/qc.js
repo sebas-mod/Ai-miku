@@ -100,7 +100,7 @@ const chatIsIos = MikuRuntime.chatIsIos;
   const isIosMessage = (m) => isIosId(m.key?.id) || (!m.isGroup && chatIsIos(m.chat))
   const isColor = (name) => Object.prototype.hasOwnProperty.call(COLORS, String(name || '').toLowerCase())
 
-  // Teks cadangan (dipakai di iPhone dan kalau tombol gagal dikirim)
+  // Texto de respaldo (usado en iPhone y si falla el envío de botones)
   function qcMenuText(m, text) {
       const list = COLOR_SECTIONS.map(sec => `*${sec.title}*\n${sec.names.join(', ')}`).join('\n\n')
       return (
@@ -109,8 +109,8 @@ const chatIsIos = MikuRuntime.chatIsIos;
       )
   }
 
-  // Kirim tombol pilih warna; id tombol = ".qc <warna> <teks>"
-  // Android/Desktop: tombol list. iPhone: 3 tombol reply + daftar teks lengkap di badan pesan.
+  // Enviar botones de selección de color; id del botón = ".qc <color> <texto>"
+  // Android/Desktop: botón de lista. iPhone: 3 botones de respuesta + lista completa en el cuerpo del mensaje.
   async function sendColorMenu(m, sock, text) {
       const p = m.prefix
       const logo = getAssetBuffer('qc')

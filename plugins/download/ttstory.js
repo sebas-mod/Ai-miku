@@ -141,7 +141,7 @@ import { load } from 'cheerio'
             await sock.sendMessage(m.chat, { video: buffer, mimetype: 'video/mp4', caption }, { quoted: m })
           }
         } catch (e) {
-          console.error(`[TTStory] Story ${s.index} gagal:`, e.message)
+          console.error(`[TTStory] Story ${s.index} falló:`, e.message)
           await m.reply(`⚠️ No se pudo descargar la historia ${s.index}.`)
         }
       }

@@ -40,7 +40,7 @@ function parseRegInput(rawText, fallbackName) {
   const text = String(rawText || "").trim();
   if (!text) return null;
 
-  // Format: Nama.Umur atau Nama|Umur atau Nama,Umur
+  // Formato: Nombre.Edad o Nombre|Edad o Nombre,Edad
   let m = text.match(
     /^([^.|,]+)[.|,]\s*(\d{1,3})(?:[.|,]\s*(L|P|pria|wanita|cowok|cewek))?$/i
   );
@@ -93,7 +93,7 @@ async function handler(m, { sock }) {
   }
   const p = m.prefix || ".";
 
-  // Sumber kebenaran tunggal: user.isRegistered pada database utama
+  // Fuente única de verdad: user.isRegistered en la base de datos principal
   if (user.isRegistered) {
     const sn = user.serialNumber || makeSerial(targetJid);
     if (!user.serialNumber) {
@@ -192,7 +192,7 @@ async function handler(m, { sock }) {
   });
   await db.save();
 
-  // Sinkronkan ke global.db.data.users untuk plugin RPG
+  // Sincronizar con global.db.data.users para plugins RPG
   if (global.db?.data?.users) {
     const cleanNum = targetJid.replace(/@.+/g, "").split(":")[0];
     const rpgKey = `${cleanNum}@s.whatsapp.net`;

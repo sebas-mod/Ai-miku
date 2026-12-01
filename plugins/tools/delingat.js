@@ -34,7 +34,7 @@ const pluginConfig = {
       const input = String(text || '').trim()
       const rows = listReminders().filter(r => mine(r, sender)).sort((a, b) => a.due - b.due)
       if (!rows.length) return reply('No tienes ningún recordatorio activo.')
-      if (/^(all|semua)$/i.test(input)) {
+      if (/^(all|semua|todo)$/i.test(input)) {
           const n = delReminders(r => mine(r, sender))
           return reply(`✅ ${n} recordatorios eliminados.`)
       }

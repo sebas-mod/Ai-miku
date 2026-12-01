@@ -17,7 +17,7 @@ const addExifToWebp = MikuRuntime.addExifToWebp;
       alias: [],
       category: "sticker",
       description: 'Cambia el nombre del pack y el autor de un sticker',
-      usage: '.swm <packname> atau .swm <packname>|<author>',
+      usage: '.swm <packname> o .swm <packname>|<author>',
       example: '.swm BotName',
       isOwner: false,
       isPremium: false,

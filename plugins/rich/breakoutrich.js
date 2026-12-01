@@ -144,7 +144,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
      c.fillStyle='#fde047';c.beginPath();c.arc(ball.x,ball.y,ball.r,0,7);c.fill();
      c.textAlign='center';c.fillStyle='#fff';c.font='bold 16px sans-serif';
      if(state===0)c.fillText('TOCA PARA LANZAR',W/2,H/2+40);
-     if(state===2){c.fillStyle='#000b';c.fillRect(30,160,260,110);c.fillStyle='#fff';c.font='bold 26px sans-serif';c.fillText('FIN DEL JUEGO',W/2,205);c.font='15px sans-serif';c.fillText('Puntos '+score+' • tap untuk ulang',W/2,238);}
+     if(state===2){c.fillStyle='#000b';c.fillRect(30,160,260,110);c.fillStyle='#fff';c.font='bold 26px sans-serif';c.fillText('FIN DEL JUEGO',W/2,205);c.font='15px sans-serif';c.fillText('Puntos '+score+' • toca para reintentar',W/2,238);}
      if(state===3){c.fillStyle='#000b';c.fillRect(30,160,260,110);c.fillStyle='#4ade80';c.font='bold 24px sans-serif';c.fillText('NIVEL '+lvl+' COMPLETADO',W/2,205);c.fillStyle='#fff';c.font='15px sans-serif';c.fillText('Toca para continuar',W/2,238);}
     }
     cv.addEventListener('pointermove',function(e){move(e.clientX);});

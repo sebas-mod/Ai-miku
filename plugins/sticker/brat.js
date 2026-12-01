@@ -90,7 +90,7 @@ const chatIsIos = MikuRuntime.chatIsIos;
 
   const isIosMessage = (m) => isIosId(m.key?.id) || (!m.isGroup && chatIsIos(m.chat));
 
-  // Android/Desktop: tombol list. iPhone: 3 tombol reply + daftar teks lengkap di badan pesan.
+  // Android/Desktop: botón de lista. iPhone: 3 botones de respuesta + lista completa en el cuerpo del mensaje.
   async function sendBratMenu(m, sock, text) {
     const p = m.prefix;
     const arg = text ? ` ${text}` : "";

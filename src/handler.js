@@ -92,7 +92,7 @@ const safe = (fn) => {
   }
 };
 
-// Runtime tracker untuk fitur antispam-close.
+// Rastreador en runtime para la función antispam-close.
 // Format: groupJid -> { sender, messages: [{ key, at }] }
 const spamCloseTrackers = new Map();
 const SPAM_CLOSE_THRESHOLD = 5;
@@ -144,9 +144,9 @@ function consumeDailyFeatureIfNeeded(m, db) {
 function isCountableSpamCloseMessage(m) {
   if (!m?.message || !m?.sender || !m?.isGroup) return false;
 
-  // Owner grup, admin, dan nomor bot tidak pernah dihitung sebagai spam.
-  // Pesan mereka tetap memutus urutan spam agar "5× berturut-turut"
-  // benar-benar berarti 5 pesan tanpa diselingi pesan lain.
+  // El owner del grupo, admins y el número del bot nunca cuentan como spam.
+  // Sus mensajes siguen cortando la secuencia de spam para que "5× seguidas"
+  // realmente signifique 5 mensajes sin que otro los interrumpa.
   if (m.fromMe || m.isBot || m.isAdmin || m.isOwner) return false;
 
   const ignoredTypes = new Set([
@@ -167,8 +167,8 @@ function resetSpamCloseTracker(chatId) {
 }
 
 /**
- * Mendeteksi 5 pesan beruntun dari anggota yang sama ketika spamclose aktif.
- * Mengembalikan snapshot pesan spam saat ambang tercapai.
+ * Detecta 5 mensajes seguidos del mismo miembro cuando spamclose está activo.
+ * Devuelve una captura de los mensajes spam al alcanzar el umbral.
  */
 function trackSpamCloseMessage(m, db) {
   const groupData = db.getGroup(m.chat) || {};
@@ -177,7 +177,7 @@ function trackSpamCloseMessage(m, db) {
     return null;
   }
 
-  // Semua pesan yang bukan pesan spam yang sedang dihitung memutus
+  // Todo mensaje que no sea spam contado interrumpe
   // urutan, termasuk pesan owner/admin/nomor bot.
   if (!isCountableSpamCloseMessage(m)) {
     resetSpamCloseTracker(m.chat);
@@ -194,7 +194,7 @@ function trackSpamCloseMessage(m, db) {
   current.messages.push({ key: m.key, at: Date.now() });
   if (current.messages.length < SPAM_CLOSE_THRESHOLD) return null;
 
-  // Ambil tepat 5 pesan terakhir yang beruntun.
+  // Tomar exactamente los últimos 5 mensajes consecutivos.
   const messages = current.messages.slice(-SPAM_CLOSE_THRESHOLD);
   resetSpamCloseTracker(m.chat);
   return { sender: m.sender, messages };
@@ -205,7 +205,7 @@ async function handleSpamClose(m, sock, db) {
   if (!trigger || !m.isBotAdmin) return false;
 
   try {
-    // Tutup grup lebih dulu, lalu hapus 5 pesan pemicu.
+    // Cerrar el grupo primero, luego borrar los 5 mensajes desencadenantes.
     await sock.groupSettingUpdate(m.chat, "announcement");
 
     await Promise.allSettled(
@@ -657,7 +657,7 @@ async function handleSmartTriggers(m, sock, db) {
 /**
  * Cek apakah user sedang spam
  * @param {string} jid - JID user
- * @returns {boolean} True jika sedang spam
+ * @returns {boolean} True si está haciendo spam
  */
 async function isSpamming(jid) {
   if (!config.features?.antiSpam) return false;
@@ -671,8 +671,8 @@ async function isSpamming(jid) {
 }
 
 /**
- * Handler utama untuk memproses pesan
- * @param {Object} msg - Raw message dari Baileys
+ * Handler principal para procesar mensajes
+ * @param {Object} msg - Mensaje raw de Baileys
  * @param {Object} sock - Socket connection
  * @returns {Promise<void>}
  * @example
@@ -941,7 +941,7 @@ async function messageHandler(msg, sock, options = {}) {
     if (m.isGroup && m.isCommand && !m.isOwner) {
       const groupData = db.getGroup(m.chat) || {};
       if (groupData.isBanned) {
-        // kalau mau nambih text juga boleh bang, pake m.reply atau sendMessage
+        // si quieres agregar texto también puedes, usa m.reply o sendMessage
         return;
       }
     }
@@ -1277,7 +1277,7 @@ async function messageHandler(msg, sock, options = {}) {
         return;
       }
 
-      // 2. => <code> : Async JS eval dengan auto-return
+      // 2. => <code> : Eval JS async con auto-return
       if (rawBody.startsWith("=>")) {
         let code = rawBody.slice(2).trim();
         if (!code && m.quoted) code = (m.quoted.text || m.quoted.body || "").trim();
@@ -1469,13 +1469,13 @@ async function messageHandler(msg, sock, options = {}) {
         if (gameHandled) return;
       }
 
-      // Menfess: reply pesan menfess dari bot di chat pribadi → balasan anonim tanpa perintah
+      // Menfess: responder al mensaje menfess del bot en chat privado → respuesta anónima sin comando
       if (!m.isGroup && !m.fromMe && (m.quoted?.id || m.quoted?.key?.id)) {
         const menfessHandled = await menfessReplyHandler(m, { sock });
         if (menfessHandled) return;
       }
 
-      // Gemini: reply jawaban Gemini dari bot -> lanjut ngobrol tanpa perintah
+      // Gemini: responder a la respuesta de Gemini del bot -> seguir conversando sin comando
       if (geminiPlugin?.replyHandler && !m.fromMe && m.quoted?.id) {
         const geminiHandled = await geminiPlugin.replyHandler(m, { sock });
         if (geminiHandled) return;
@@ -1499,7 +1499,7 @@ async function messageHandler(msg, sock, options = {}) {
         }
       }
 
-      // AMPrem: tangkap link firebase verifikasi Alight Motion secara otomatis
+      // AMPrem: capturar enlace Firebase de verificación de Alight Motion automáticamente
       if (!m.fromMe && global.ampremState?.[m.sender] && /alight-creative\.firebaseapp\.com/i.test(m.body || m.text || "")) {
         const ampremMod = await import("../plugins/premium/amprem.js").catch(() => null);
         if (ampremMod?.replyHandler) {
@@ -1851,7 +1851,7 @@ async function messageHandler(msg, sock, options = {}) {
 
     const user = db.getUser(m.sender);
 
-    // Wajib Daftar (Registration Gate) untuk kategori Clan, Game, Fun, Cek, dan User
+    // Registro obligatorio (Registration Gate) para categorías Clan, Game, Fun, Cek y User
     const regExemptCmds = new Set([
       "daftar", "reg", "register", "verifikasi", "verify",
       "unreg", "unregister", "hapusdaftar", "ceksn", "sn",
@@ -1869,7 +1869,7 @@ async function messageHandler(msg, sock, options = {}) {
       !isUserRegistered
     ) {
       const p = m.prefix || config.command?.prefix || ".";
-      const thumbReg = "https://cdn.zass.in/P3Q2YXg8u3.jpeg"; // Thumbnail langsung untuk peringatan belum daftar
+      const thumbReg = "https://cdn.zass.in/P3Q2YXg8u3.jpeg"; // Thumbnail directo para advertencia de no registrado
       const regMsg =
         `╭─── ❖ 『 🔒 *ACCESO SOLO PARA AVENTUREROS* 』 ❖\n` +
         `│ ✦ ¡Hola *@${m.sender.split("@")[0]}*!\n` +
@@ -2062,7 +2062,7 @@ async function messageHandler(msg, sock, options = {}) {
 }
 
 /**
- * Handler untuk update group participants
+ * Handler para actualizaciones de participantes del grupo
  * @param {Object} update - Update data
  * @param {Object} sock - Socket connection
  * @returns {Promise<void>}
@@ -2252,13 +2252,13 @@ async function messageUpdateHandler(updates, sock) {
 }
 
 /**
- * Cache untuk menyimpan state terakhir grup
+ * Caché para guardar el último estado del grupo
  * Format: { groupId: { announce: boolean, restrict: boolean, lastUpdate: timestamp } }
  */
 const groupSettingsCache = new Map();
 
 /**
- * Debounce cooldown untuk mencegah spam (dalam ms)
+ * Cooldown de debounce para prevenir spam (en ms)
  */
 const GROUP_SETTINGS_COOLDOWN = 1000;
 

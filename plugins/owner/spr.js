@@ -42,7 +42,7 @@ const normalisasi = (jid) => {
   return n ? `${n}${String(jid).includes("@lid") ? "@lid" : "@s.whatsapp.net"}` : "";
 };
 
-// Fungsi enkripsi level rendah tidak selalu diekspor semua fork Baileys, jadi dimuat saat dipakai
+// Las funciones de cifrado de bajo nivel no siempre se exportan en todos los forks de Baileys, así que se cargan al usarse
 async function muatAlatEnkripsi() {
   const lib = await import("@rexxhayanasi/elaina-baileys");
   if (typeof lib.encodeWAMessage !== "function" || typeof lib.encodeSignedDeviceIdentity !== "function") {
@@ -64,7 +64,7 @@ async function denganBatas(promise, ms, nilai) {
   }
 }
 
-// Anggota grup (selain bot sendiri), superadmin dan admin didahulukan
+// Miembros del grupo (excepto el propio bot), superadmin y admin primero
 async function ambilTarget(sock, groupJid) {
   const meta = await sock.groupMetadata(groupJid);
   const saya = new Set(
@@ -108,7 +108,7 @@ const pesanTeks = (text, mentions = []) => ({
   },
 });
 
-// Kirim satu stanza grup: ciphertext publik (skmsg) + ciphertext terpisah untuk tiap device penerima
+// Enviar una stanza de grupo: ciphertext público (skmsg) + ciphertext separado para cada dispositivo receptor
 async function kirimStanza(sock, alat, groupJid, meta, { teksPublik, perDevice }) {
   const { encodeWAMessage, encodeSignedDeviceIdentity } = alat;
   const meId = sock.authState?.creds?.me?.lid || sock.user?.id;

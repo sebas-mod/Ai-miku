@@ -6,7 +6,7 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-// Kumpulkan data ranking (level, EXP, uang, energi) dari database utama + database RPG global.
+// Recopilar datos de ranking (nivel, EXP, dinero, energía) de la base de datos principal + base RPG global.
 import { getDatabase } from "./database.js";
 import { calculateLevel } from "./level.js";
 

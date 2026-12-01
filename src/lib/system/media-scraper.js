@@ -106,7 +106,7 @@ async function ytdl(url, format = "mp3") {
   const cleanUrl = `https://www.youtube.com/watch?v=${videoId}`;
   const errors = [];
 
-  // Provider 1: btch-downloader (sudah terpasang di package.json)
+  // Proveedor 1: btch-downloader (ya instalado en package.json)
   try {
     const btch = await import("btch-downloader");
     const ytFn = btch.youtube || btch.default?.youtube;

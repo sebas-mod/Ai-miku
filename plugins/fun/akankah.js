@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'akankah',
-    alias: ['akan', 'will'],
+    alias: ['akan', 'sera', 'will'],
     category: 'fun',
     description: 'Pregúntale al bot si algo pasará',
     usage: '.akankah <pregunta>',

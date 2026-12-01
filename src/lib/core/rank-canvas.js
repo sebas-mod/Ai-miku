@@ -6,8 +6,8 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-// Canvas untuk: levelup, boostexp, leaderboard, toplevel, ranklist.
-// Latar = file jpg lokal (thumbFile di src/settings/thumbnail.js), di-crop "cover" ke thumbSize[key].
+// Canvas para: levelup, boostexp, leaderboard, toplevel, ranklist.
+// Fondo = archivo jpg local (thumbFile en src/settings/thumbnail.js), recortado "cover" a thumbSize[key].
 import fs from "fs";
 import path from "path";
 import thumbnailSettings from "../../settings/thumbnail.js";
@@ -302,7 +302,7 @@ function toBuffer(canvas) {
   return canvas.toBuffer("image/jpeg", 90);
 }
 
-// ───────── Avatar pengguna (pp -> fallback pp kosong) ─────────
+// ───────── Avatar del usuario (pp -> fallback pp vacío) ─────────
 /** Foto de perfil vacía: thumb "ppKosong", si falla usa una silueta local. */
 export async function getBlankAvatar() {
   try {
@@ -362,7 +362,7 @@ export async function renderLevelUp({
   text(ctx, "LEVEL UP!", X, 112, { size: 32, weight: "800", color: GOLD });
   text(ctx, cleanText(name), X, 176, { size: 56, weight: "800", maxW: 700, shadow: true });
 
-  // angka level lama -> baru (diskalakan supaya selalu muat)
+  // número de nivel anterior -> nuevo (escalado para que siempre quepa)
   const oldS = String(oldLevel);
   const newS = String(newLevel);
   let kOld = 110;
@@ -405,7 +405,7 @@ export async function renderLevelUp({
   let nx = chip(X, `+Rp ${fmtInt(koinBonus)}`);
   chip(nx, `+${fmtInt(energiBonus)} Energi`);
 
-  // progress ke level berikutnya
+  // progreso al siguiente nivel
   const pct = Math.min(100, Math.floor((expInLevel / Math.max(1, expNeeded)) * 100));
   progressBar(ctx, X, 505, 700, 24, pct, "#b8860b", GOLD);
   text(ctx, `EXP ${fmtInt(expInLevel)} / ${fmtInt(expNeeded)}  •  ${pct}%`, X, 566, {
@@ -572,7 +572,7 @@ export async function renderTop10({
 }
 
 // ───────── 4. RANK LIST ─────────
-/** ranks: urut dari pangkat terendah ke tertinggi: [{ title, min, bonusKoin, bonusEnergi }] */
+/** ranks: ordenado de rango más bajo a más alto: [{ title, min, bonusKoin, bonusEnergi }] */
 export async function renderRankList({
   name,
   avatar,
