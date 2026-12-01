@@ -127,7 +127,7 @@ async function scheduleMessage(options, sock) {
       } catch (error) {
         logger.error(
           "Scheduler",
-          `Failed to send scheduled message ${id}: ${error.message}`,
+          `No se pudo enviar el mensaje programado ${id}: ${error.message}`,
         );
       }
     },
@@ -177,7 +177,7 @@ function saveScheduledMessages() {
   } catch (error) {
     logger.error(
       "Scheduler",
-      `Failed to save scheduled messages: ${error.message}`,
+      `No se pudieron guardar los mensajes programados: ${error.message}`,
     );
   }
 }
@@ -195,7 +195,7 @@ function loadScheduledMessages(sock) {
   } catch (error) {
     logger.error(
       "Scheduler",
-      `Failed to load scheduled messages: ${error.message}`,
+      `No se pudieron cargar los mensajes programados: ${error.message}`,
     );
   }
 }
@@ -512,7 +512,7 @@ async function startGroupScheduleChecker(sock) {
               } else {
                 logger.error(
                   "GroupSchedule",
-                  `Failed to open ${groupId}: ${e.message}`,
+                  `No se pudo abrir ${groupId}: ${e.message}`,
                 );
               }
               notifiedGroups.add(notifyKey);
@@ -567,7 +567,7 @@ async function startGroupScheduleChecker(sock) {
               } else {
                 logger.error(
                   "GroupSchedule",
-                  `Failed to close ${groupId}: ${e.message}`,
+                  `No se pudo cerrar ${groupId}: ${e.message}`,
                 );
               }
               notifiedGroups.add(notifyKey);
@@ -641,7 +641,7 @@ async function startSewaChecker(sock) {
           } catch (e) {
             logger.error(
               "Scheduler",
-              `Failed to leave expired group: ${e.message}`,
+              `No se pudo salir del grupo expirado: ${e.message}`,
             );
           } finally {
             data.status = "expired";

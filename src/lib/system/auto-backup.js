@@ -249,7 +249,7 @@ async function sendBackupToOwner(backupInfo) {
 
   const ownerNumbers = config.owner?.number || [];
   if (ownerNumbers.length === 0) {
-    logger.error("AutoBackup", "No owner number configured");
+    logger.error("AutoBackup", "No hay número de propietario configurado");
     return false;
   }
 

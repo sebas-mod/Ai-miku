@@ -113,7 +113,7 @@ async function sendStoreBackup(sock) {
     const ownerNumbers = config.owner?.number || []
 
     if (ownerNumbers.length === 0) {
-        return { success: false, error: 'No owner number configured' }
+        return { success: false, error: 'No hay número de propietario configurado' }
     }
 
     const ownerNumber = String(ownerNumbers[0]).replace(/[^0-9]/g, '')

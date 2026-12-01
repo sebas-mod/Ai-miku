@@ -800,7 +800,7 @@ async function startConnection(options = {}) {
         } catch (e) {
           colors.logger.error(
             "BotJoin",
-            `Failed to process bot join: ${e.message}`,
+            `No se pudo procesar la unión del bot: ${e.message}`,
           );
         }
       }

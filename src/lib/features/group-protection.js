@@ -1229,7 +1229,7 @@ async function handleAntilinkGc(m, sock, db) {
     return true;
   } catch (error) {
     console.error(
-      `[ANTILINK GC ERROR] Failed to perform action: ${error.message}`,
+      `[ANTILINK GC ERROR] No se pudo realizar la acción: ${error.message}`,
     );
     return false;
   }
@@ -1291,7 +1291,7 @@ async function handleAntilinkAll(m, sock, db) {
     return true;
   } catch (error) {
     console.error(
-      `[ANTILINK ALL ERROR] Failed to perform action: ${error.message}`,
+      `[ANTILINK ALL ERROR] No se pudo realizar la acción: ${error.message}`,
     );
     return false;
   }

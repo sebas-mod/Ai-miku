@@ -1160,7 +1160,7 @@ function ffmpeg(buffer, args = [], ext = '', ext2 = '') {
           await promises.unlink(tmp);
           if (code !== 0) return reject(code);
           if (!await promises.access(out).then(() => true).catch(() => false)) {
-            return reject(new Error('Output file not found'));
+            return reject(new Error('Archivo de salida no encontrado'));
           }
           resolve({
             data: await promises.readFile(out),

@@ -685,7 +685,7 @@ async function hotReloadPlugin(filePath) {
       return { success: true, name: primaryName };
     }
 
-    return { success: false, error: "Failed to register plugin" };
+    return { success: false, error: "No se pudo registrar el plugin" };
   } catch (error) {
     logger.error("plugin", `hot reload error: ${error.message}`);
     return { success: false, error: error.message };
