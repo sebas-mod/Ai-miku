@@ -16,6 +16,7 @@ import {
   getCommandsByCategory,
   getCategories,
 } from "../../src/lib/core/plugins.js";
+import { isMenu18Enabled } from "../../src/settings/menu18.js";
 
 const pluginConfig = {
   name: "menu",
@@ -75,7 +76,7 @@ const CATEGORY_EMOJIS = {
   vps: "🌊",
 };
 
-function getSortedCategories(m, botMode) {
+function getSortedCategories(m, botMode, menu18On = false) {
   const categories = getCategories();
   const commandsByCategory = getCommandsByCategory();
   const categoryOrder = [
@@ -126,6 +127,7 @@ function getSortedCategories(m, botMode) {
   let totalCmds = 0;
   for (const cat of sortedCats) {
     if (cat === "owner" && !m.isOwner) continue;
+    if (cat === "nsfw" && !menu18On) continue;
     if (allowedCats && !allowedCats.includes(cat.toLowerCase())) continue;
     if (excludeCats && excludeCats.includes(cat.toLowerCase())) continue;
     const cmds = commandsByCategory[cat] || [];
@@ -160,7 +162,11 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   const saluranId = botConfig.saluran?.id || "120363393471527483@newsletter";
   const saluranName =
     botConfig.saluran?.name || botConfig.bot?.name || "Ai Miku";
-  const { sorted: menuSorted, totalCmds } = getSortedCategories(m, botMode);
+  const { sorted: menuSorted, totalCmds } = getSortedCategories(
+    m,
+    botMode,
+    isMenu18Enabled(db),
+  );
   const uptimeFormatted = formatUptime(uptime);
   const user = (await db.getUser(m.sender)) || {};
 

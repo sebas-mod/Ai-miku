@@ -19,6 +19,7 @@ import {
   getPlugin,
 } from "../../src/lib/core/plugins.js";
 import { getCasesByCategory, getCaseCount } from "../../src/case/miku.js";
+import { isMenu18Enabled } from "../../src/settings/menu18.js";
 
 const pluginConfig = {
   name: "allmenu",
@@ -86,7 +87,7 @@ const CATEGORY_ORDER = [
   "anime", "berita", "owner",
 ];
 
-function getModeFilter(m, botMode) {
+function getModeFilter(m, botMode, menu18On = false) {
   const modeConfig = {
     md: { allowed: null, excluded: ["store", "otp"] },
     store: { allowed: ["main", "group", "sticker", "owner", "store"], excluded: [] },
@@ -98,6 +99,7 @@ function getModeFilter(m, botMode) {
   return (category) => {
     const cat = category.toLowerCase();
     if (cat === "owner" && !m.isOwner) return false;
+    if (cat === "nsfw" && !menu18On) return false;
     if (current.allowed && !current.allowed.includes(cat)) return false;
     if (current.excluded?.includes(cat)) return false;
     return true;
@@ -141,7 +143,7 @@ async function handler(m, { sock, config: botConfig, db }) {
   const botMode = groupData.botMode || "md";
   const commandsByCategory = getCommandsByCategory();
   const casesByCategory = getCasesByCategory();
-  const visible = getModeFilter(m, botMode);
+  const visible = getModeFilter(m, botMode, isMenu18Enabled(db));
   const categories = sortCategories(getCategories()).filter(visible);
 
   const requestedCategory = findRequestedCategory(m.args?.[0], categories);
