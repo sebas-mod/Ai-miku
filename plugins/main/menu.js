@@ -205,9 +205,13 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   ].join("\n");
 
   const categoryRows = [
-    ...(menu18On
-      ? [{ title: "🔞 MENÚ +18 😈", description: "Videos, imágenes y descargas +18", id: `${prefix}menu+18` }]
-      : []),
+    {
+      title: "🔞 MENÚ +18 😈",
+      description: menu18On
+        ? "Videos, imágenes y descargas +18"
+        : "Avisa que el dueño tiene que activarlo",
+      id: `${prefix}menu+18`,
+    },
     ...menuSorted.map(({ cat, emoji, cmds }) => ({
       title: `${emoji || "▪"} ${String(cat).toUpperCase()}`,
       description: `${cmds.length} funciones disponibles`,
@@ -252,18 +256,15 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
         icon: "REVIEW",
       }),
     },
-    // Botón propio del menú +18 (solo mientras el dueño lo tenga activado).
-    ...(menu18On
-      ? [
-          {
-            name: "quick_reply",
-            buttonParamsJson: JSON.stringify({
-              display_text: "MENÚ +18 😈",
-              id: `${prefix}menu+18`,
-            }),
-          },
-        ]
-      : []),
+    // Botón propio del menú +18: se muestra siempre; si está apagado, al
+    // abrirlo el bot avisa que el dueño tiene que activarlo.
+    {
+      name: "quick_reply",
+      buttonParamsJson: JSON.stringify({
+        display_text: "MENÚ +18 😈",
+        id: `${prefix}menu+18`,
+      }),
+    },
   ];
 
   try {
