@@ -23,7 +23,7 @@ const pluginConfig = {
     "pornovidrandom",
     "nsfwvidrandom",
   ],
-  category: "nsfw",
+  category: "+18",
   description: "Envía un video +18 al azar de la categoría pedida",
   usage: ".pornovid",
   example: ".pornovidgay",

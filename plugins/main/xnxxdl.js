@@ -12,7 +12,7 @@ import { isMenu18Enabled } from "../../src/settings/menu18.js";
 const pluginConfig = {
   name: "xnxxdl",
   alias: ["xnxx", "xnxxdownload"],
-  category: "nsfw",
+  category: "+18",
   description: "Descarga un video de xnxx desde su enlace",
   usage: ".xnxxdl <enlace>",
   example: ".xnxxdl https://www.xnxx.com/video-xxxx/titulo",

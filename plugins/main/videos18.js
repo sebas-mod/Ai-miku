@@ -28,7 +28,7 @@ const pluginConfig = {
     "menu+18i",
     "menu+18d",
   ],
-  category: "nsfw",
+  category: "+18",
   description: "Muestra el menú +18 de videos, imágenes y descargas",
   usage: ".menu+18",
   example: ".menu+18",

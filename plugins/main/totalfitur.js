@@ -30,7 +30,7 @@ const ICONS = {
     main: '🏠', tools: '🔧', downloader: '📥', download: '📥', sticker: '🎨',
     ai: '🤖', media: '📷', game: '🎮', maker: '🖼️', fun: '🎭',
     group: '👥', owner: '👑', premium: '💎', info: '📊', search: '🔍',
-    canvas: '🎨', anime: '🌸', nsfw: '🔞', utility: '🛠️', economy: '💰',
+    canvas: '🎨', anime: '🌸', nsfw: '🔞', '+18': '🔞', utility: '🛠️', economy: '💰',
     stalker: '🔎', random: '🎲',
     store: '🛒', convert: '🔄', tts: '🗣️',
     otp: '🔑', vps: '☁️', pushkontak: '📱', jpm: '🎰', ephoto: '📸',

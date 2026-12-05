@@ -76,10 +76,11 @@ const CATEGORY_EMOJIS = {
   tts: "🗣️",
   anime: "🍥",
   berita: "📰",
+  "+18": "🔞",
 };
 
 const CATEGORY_ORDER = [
-  "main", "utility", "tools", "ai", "download", "search", "media",
+  "main", "+18", "utility", "tools", "ai", "download", "search", "media",
   "sticker", "game",
     "rich", "fun", "group", "economy", "canvas",
   "random", "convert", "info", "menfess", "user", "premium", "store",
@@ -99,7 +100,7 @@ function getModeFilter(m, botMode, menu18On = false) {
   return (category) => {
     const cat = category.toLowerCase();
     if (cat === "owner" && !m.isOwner) return false;
-    if (cat === "nsfw" && !menu18On) return false;
+    if ((cat === "+18" || cat === "nsfw") && !menu18On) return false;
     if (current.allowed && !current.allowed.includes(cat)) return false;
     if (current.excluded?.includes(cat)) return false;
     return true;
@@ -133,8 +134,10 @@ function categoryBlock(category, commands, prefix) {
 
 function findRequestedCategory(input, categories) {
   if (!input) return null;
-  const wanted = input.toLowerCase().replace(/[^a-z0-9_-]/g, "");
-  return categories.find((cat) => cat.toLowerCase() === wanted) || null;
+  const clean = (v) => String(v).toLowerCase().replace(/[^a-z0-9]/g, "");
+  const wanted = clean(input);
+  if (!wanted) return null;
+  return categories.find((cat) => clean(cat) === wanted) || null;
 }
 
 async function handler(m, { sock, config: botConfig, db }) {

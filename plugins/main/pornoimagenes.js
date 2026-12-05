@@ -89,7 +89,7 @@ const pluginConfig = {
     "pornopackchico",
     "nsfwpackmen",
   ],
-  category: "nsfw",
+  category: "+18",
   description: "Envía una imagen +18 al azar de la categoría pedida",
   usage: ".pornotetas",
   example: ".pornotetas",

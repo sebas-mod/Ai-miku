@@ -69,6 +69,7 @@ const CATEGORY_EMOJIS = {
   convert: "🔄",
   berita: "📰",
   nsfw: "🔞",
+  "+18": "🔞",
   linode: "☁️",
   cecan: "💃",
   stalker: "🕵️",
@@ -82,6 +83,7 @@ function getSortedCategories(m, botMode, menu18On = false) {
   const categoryOrder = [
     "owner",
     "main",
+    "+18",
     "utility",
     "tools",
     "fun",
@@ -127,7 +129,7 @@ function getSortedCategories(m, botMode, menu18On = false) {
   let totalCmds = 0;
   for (const cat of sortedCats) {
     if (cat === "owner" && !m.isOwner) continue;
-    if (cat === "nsfw" && !menu18On) continue;
+    if ((cat === "+18" || cat === "nsfw") && !menu18On) continue;
     if (allowedCats && !allowedCats.includes(cat.toLowerCase())) continue;
     if (excludeCats && excludeCats.includes(cat.toLowerCase())) continue;
     const cmds = commandsByCategory[cat] || [];
@@ -202,19 +204,17 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     " Disfruta de las funciones del bot",
   ].join("\n");
 
-  const categoryRows = [
-    ...(menu18On
-      ? [{ title: "🔞 MENÚ +18 😈", description: "Videos, imágenes y descargas +18", id: `${prefix}menu+18` }]
-      : []),
-    ...menuSorted.map(({ cat, emoji, cmds }) => ({
-      title: `${emoji || "▪"} ${String(cat).toUpperCase()}`,
-      description: `${cmds.length} funciones disponibles`,
-      id: `${prefix}allmenu ${cat}`,
-    })),
-  ];
+  const categoryRows = menuSorted.map(({ cat, emoji, cmds }) => ({
+    title: `${emoji || "▪"} ${String(cat).toUpperCase()}`,
+    description: `${cmds.length} funciones disponibles`,
+    id: `${prefix}allmenu ${cat}`,
+  }));
 
   const menuRows = [
     { title: "Todo el menú", description: `Ver las ${totalCmds} funciones del bot`, id: `${prefix}allmenu` },
+    ...(menu18On
+      ? [{ title: "MENÚ +18 😈", description: "Videos, imágenes y descargas +18", id: `${prefix}menu+18` }]
+      : []),
     { title: "Perfil", description: "Ver la información de tu cuenta", id: `${prefix}profile` },
     { title: "Reglas", description: "Leer la guía y las reglas del bot", id: `${prefix}rules` },
     { title: "Dueño del bot", description: "Contactar al desarrollador del bot", id: `${prefix}owner` },
