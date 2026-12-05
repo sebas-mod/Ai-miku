@@ -1,4 +1,4 @@
-import { execFile } from 'child_process'
+import { execFile, spawn } from 'child_process'
 import { promisify } from 'util'
 import fs from 'fs'
 import path from 'path'
@@ -10,7 +10,7 @@ const pluginConfig = {
   name: 'update',
   alias: ['actualizar', 'gitpush', 'pushupdate', 'actualizarbot', 'gitcommit', 'commit', 'pushrepo'],
   category: 'owner',
-  description: 'Hace commit de cambios y push al repo',
+  description: 'Descarga la última versión del repo, y además hace commit y push de los cambios',
   usage: '.update [mensaje]',
   example: '.update fix: traducir comandos',
   isOwner: true,
@@ -103,6 +103,85 @@ async function ensureOrigin(cwd = process.cwd()) {
   catch { try { await runGit(['remote', 'add', 'origin', REPO_URL], cwd, {}, 15000) } catch {} }
 }
 
+function authUrlFor(token) {
+  return token ? REPO_URL.replace(/^https:\/\//i, `https://x-access-token:${token}@`) : REPO_URL
+}
+
+async function doPull(currentBranch, db) {
+  const { token } = getToken(db, process.cwd())
+  try {
+    await ensureOrigin(process.cwd())
+    await runGit(
+      ['-c', 'credential.helper=', 'fetch', '--prune', authUrlFor(token), currentBranch],
+      process.cwd(),
+      { GIT_TERMINAL_PROMPT: '0' },
+      120000
+    )
+
+    const { stdout: localHead } = await runGit(['rev-parse', 'HEAD'], process.cwd(), {}, 15000)
+    const { stdout: remoteHead } = await runGit(['rev-parse', 'FETCH_HEAD'], process.cwd(), {}, 15000)
+
+    const { stdout: shortBefore } = await runGit(['rev-parse', '--short', 'HEAD'], process.cwd(), {}, 15000).catch(() => ({ stdout: '' }))
+    if (localHead.trim() === remoteHead.trim()) {
+      return { updated: false, head: shortBefore.trim() }
+    }
+
+    const { stdout: commits } = await runGit(['rev-list', '--count', 'HEAD..FETCH_HEAD'], process.cwd(), {}, 20000).catch(() => ({ stdout: '?' }))
+    const { stdout: log } = await runGit(['log', '--oneline', '--no-decorate', 'HEAD..FETCH_HEAD'], process.cwd(), {}, 20000).catch(() => ({ stdout: '' }))
+
+    // Solo se sobrescribe si la versión local es anterior a la de GitHub (sin commits propios sueltos)
+    let puedeAvanzar = true
+    try {
+      await runGit(['merge-base', '--is-ancestor', 'HEAD', 'FETCH_HEAD'], process.cwd(), {}, 20000)
+    } catch {
+      puedeAvanzar = false
+    }
+    if (!puedeAvanzar) {
+      return {
+        blocked: true,
+        message: 'Esta copia tiene commits propios que todavía no están en GitHub, así que no se sobrescribió nada. Se conservó todo.'
+      }
+    }
+
+    await runGit(['reset', '--hard', 'FETCH_HEAD'], process.cwd(), {}, 60000)
+
+    const { stdout: shortAfter } = await runGit(['rev-parse', '--short', 'HEAD'], process.cwd(), {}, 15000).catch(() => ({ stdout: '' }))
+    return {
+      updated: true,
+      from: shortBefore.trim(),
+      head: shortAfter.trim(),
+      commits: commits.trim(),
+      list: log.trim().split('\n').filter(Boolean).slice(0, 8)
+    }
+  } catch (e) {
+    const msg = redact(String(e.stderr || e.stdout || e.message || ''), token)
+    return { error: msg.split('\n').find((l) => l.trim()) || 'No se pudo consultar GitHub.' }
+  }
+}
+
+function scheduleRestart(delayMs = 3000) {
+  if (String(process.env.UPDATE_SKIP_RESTART || '') === '1') return
+  setTimeout(() => {
+    const cwd = process.cwd()
+    const isWindows = process.platform === 'win32'
+    const command = isWindows ? 'cmd.exe' : 'node'
+    const args = isWindows ? ['/c', 'start', '/b', 'node', 'index.js'] : ['index.js']
+    try {
+      const child = spawn(command, args, {
+        cwd,
+        detached: true,
+        stdio: 'ignore',
+        shell: isWindows,
+        env: { ...process.env, RESTARTED: 'true', RESTART_TIME: Date.now().toString() }
+      })
+      child.unref()
+      setTimeout(() => process.exit(0), 800)
+    } catch {
+      // si no se puede reiniciar solo, el dueño puede usar .restart
+    }
+  }, delayMs)
+}
+
 async function handler(m, { db } = {}) {
   try {
     const args = Array.isArray(m.args) ? [...m.args] : String(m.text || '').trim().split(/\s+/).filter(Boolean)
@@ -138,10 +217,44 @@ async function handler(m, { db } = {}) {
     const currentBranch = (branch || 'main').trim() || 'main'
 
     if (changes.length === 0) {
-      let pushInfo = ''
-      if (doPush) pushInfo = await doPushRepo(currentBranch, db)
+      const pull = await doPull(currentBranch, db)
+
+      if (pull.blocked) {
+        await m.react('⚠️').catch(() => {})
+        return m.reply(`📦 *UPDATE*\n\n${pull.message}\n\n> No hay cambios locales para subir, así que no se puede avanzar sin perder esos commits.`)
+      }
+
+      if (pull.error) {
+        await m.react('⚠️').catch(() => {})
+        return m.reply(
+          `📦 *UPDATE*\n\n` +
+          `No hay cambios locales para subir.\n` +
+          `Tampoco pude revisar GitHub:\n\`\`\`\n${pull.error.slice(0, 500)}\n\`\`\`\n\n` +
+          `> Revisa la conexión del host o usa *.update token <PAT>* si el repo es privado.`
+        )
+      }
+
+      if (!pull.updated) {
+        await m.react('✅').catch(() => {})
+        return m.reply(
+          `📦 *UPDATE*\n\n` +
+          `No hay cambios locales y ya tenés la última versión.\n` +
+          `┃ Versión actual: *${pull.head || currentBranch}*\n\n` +
+          `> Si el bot sigue mostrando comandos viejos, es porque el host no reinició: usá *.restart*.`
+        )
+      }
+
       await m.react('✅').catch(() => {})
-      return m.reply(`📦 *UPDATE*\n\nNo hay cambios que confirmar.\n${pushInfo ? `\n${pushInfo}` : ''}`)
+      await m.reply(
+        `📦 *UPDATE DESCARGADO*\n\n` +
+        `┃ Versión anterior: *${pull.from || '?'}*\n` +
+        `┃ Versión nueva: *${pull.head || '?'}*\n` +
+        `┃ Commits nuevos: *${pull.commits || '?'}*\n\n` +
+        (pull.list.length ? `*Novedades:*\n\`\`\`\n${pull.list.join('\n')}\n\`\`\`\n\n` : '') +
+        `🔄 Reiniciando el bot para aplicar los cambios...`
+      )
+      scheduleRestart()
+      return
     }
 
     await runGit(['add', '-A'], process.cwd(), {}, 30000)
@@ -160,6 +273,15 @@ async function handler(m, { db } = {}) {
     let pushInfo = ''
     if (doPush) pushInfo = await doPushRepo(currentBranch, db)
 
+    const pull = await doPull(currentBranch, db)
+    const pullInfo = pull.blocked
+      ? `⬇️ GitHub: *⚠️ ${pull.message.slice(0, 160)}*`
+      : pull.error
+      ? `⬇️ GitHub: *❌ ${pull.error.slice(0, 160)}*`
+      : pull.updated
+        ? `⬇️ GitHub: *✅ ${pull.commits} commit(s) nuevo(s) → ${pull.head}*`
+        : `⬇️ GitHub: *✅ sin novedades*`
+
     const elapsed = ((Date.now() - before) / 1000).toFixed(1)
     const fileList = changes.slice(0, 15).map(c => {
       const p = c.replace(/^\S+\s+/, '').trim()
@@ -174,9 +296,12 @@ async function handler(m, { db } = {}) {
       `┃ 📝 Mensaje: *${commitMessage}*\n` +
       `┃ 📄 Archivos: *${changes.length}*\n` +
       `┃ ${pushInfo}\n` +
+      `┃ ${pullInfo}\n` +
       `┃ ⏱️ Tiempo: *${elapsed}s*\n\n` +
       `*Archivos:*\n\`\`\`\n${fileList}\n\`\`\``
     )
+
+    if (pull.updated) scheduleRestart()
   } catch (error) {
     const { token } = getToken(db)
     await m.react('❌').catch(() => {})
