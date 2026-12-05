@@ -233,7 +233,7 @@ export const videos18 = {
 };
 
 export const menu18 = {
-  title: "MENÚ +18 · VIDEOS",
+  title: "MENÚ +18",
   note: "Solo para mayores de 18 años. Usalo con responsabilidad.",
   sections: [
     {

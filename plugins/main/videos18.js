@@ -7,6 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { menu18, videos18, isMenu18Enabled } from "../../src/settings/menu18.js";
+import { imagenes18 } from "../../src/settings/nsfwImages.js";
 
 const pluginConfig = {
   name: "+18",
@@ -41,11 +42,23 @@ function buildText(prefix) {
     lines.push("");
   }
 
+  lines.push("—–·「 🖼️ IMÁGENES 」·–—");
+  const fotos = Object.entries(imagenes18).map(
+    ([cmd, info]) => "   ✧ `" + prefix + cmd + "` — " + info.desc,
+  );
+  lines.push(...fotos);
+  lines.push("");
+
+  lines.push("—–·「 📥 DESCARGAS 」·–—");
+  lines.push("   ✧ `" + prefix + "xnxxdl <enlace>` — baja un video de xnxx");
+  lines.push("");
+
   lines.push("—–·「 AVISO 」·–—");
-  lines.push("   ✧ Cada comando envía un video al azar");
+  lines.push("   ✧ Cada comando envía un video o una imagen al azar");
   lines.push("   ✧ Contenido solo para adultos (+18)");
   lines.push("");
   lines.push("> Abrí este menú con `" + prefix + "+18`");
+  lines.push("> Todo se apaga con `" + prefix + "nsfw off`");
   return lines.join("\n");
 }
 
