@@ -162,10 +162,11 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   const saluranId = botConfig.saluran?.id || "120363393471527483@newsletter";
   const saluranName =
     botConfig.saluran?.name || botConfig.bot?.name || "Ai Miku";
+  const menu18On = isMenu18Enabled(db);
   const { sorted: menuSorted, totalCmds } = getSortedCategories(
     m,
     botMode,
-    isMenu18Enabled(db),
+    menu18On,
   );
   const uptimeFormatted = formatUptime(uptime);
   const user = (await db.getUser(m.sender)) || {};
@@ -209,6 +210,9 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
 
   const menuRows = [
     { title: "Todo el menú", description: `Ver las ${totalCmds} funciones del bot`, id: `${prefix}allmenu` },
+    ...(menu18On
+      ? [{ title: "MENÚ +18 😈", description: "Videos, imágenes y descargas +18", id: `${prefix}menu+18` }]
+      : []),
     { title: "Perfil", description: "Ver la información de tu cuenta", id: `${prefix}profile` },
     { title: "Reglas", description: "Leer la guía y las reglas del bot", id: `${prefix}rules` },
     { title: "Dueño del bot", description: "Contactar al desarrollador del bot", id: `${prefix}owner` },
