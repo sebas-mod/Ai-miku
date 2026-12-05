@@ -174,7 +174,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   const user = (await db.getUser(m.sender)) || {};
 
   const now = new Date(
-    new Date().toLocaleString("en-US", { timeZone: "Asia/Makassar" })
+    new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" })
   );
   const pad = (n) => String(n).padStart(2, "0");
   const timeStr = `${pad(now.getHours())}.${pad(now.getMinutes())}`;
@@ -198,7 +198,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     `   ✧ Dueño          : ${ownerName}`,
     `   ✧ Versión        : v${botConfig.bot?.version || "1.0"}`,
     `   ✧ Total-Funciones : ${totalCmds}`,
-    `   ✧ Hora           : ${timeStr} WITA`,
+    `   ✧ Hora           : ${timeStr} ART`,
     `   ✧ Activo desde   : ${uptimeFormatted}`,
     "",
     " Disfruta de las funciones del bot",

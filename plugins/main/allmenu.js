@@ -233,7 +233,7 @@ async function handler(m, { sock, config: botConfig, db }) {
     }
     const paramsJson8 = JSON.stringify({ title: "☰ Menú", sections: categorySections8 });
 
-    const now8 = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Makassar" }));
+    const now8 = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" }));
     const time8 = `${String(now8.getHours()).padStart(2, "0")}.${String(now8.getMinutes()).padStart(2, "0")}`;
     const messageTime8 = m.messageTimestamp ? m.messageTimestamp * 1000 : Date.now();
     const ping8 = Math.max(1, Date.now() - messageTime8);
@@ -262,7 +262,7 @@ async function handler(m, { sock, config: botConfig, db }) {
       `   ✧ Dueño          : ${ownerName8}`,
       `   ✧ Versión        : v${version}`,
       `   ✧ Total-Funciones : ${totalCommands}`,
-      `   ✧ Hora           : ${time8} WITA`,
+      `   ✧ Hora           : ${time8} ART`,
       `   ✧ Activo desde   : ${uptimeText8}`,
       "",
     ].join("\n");
@@ -285,7 +285,7 @@ async function handler(m, { sock, config: botConfig, db }) {
           }],
           locationMessage: {
             name: `──「 ${botName} 」──`,
-            address: `⏱ ${uptimeText8} · ◷ ${time8} WITA · ⌁ ${ping8}ms`,
+            address: `⏱ ${uptimeText8} · ◷ ${time8} ART · ⌁ ${ping8}ms`,
             ...(thumbnail8 ? { jpegThumbnail: thumbnail8 } : {}),
           },
           contentText: `ꜱᴏʏ ᴀɪ ᴍɪᴋᴜ, ᴛᴜ ᴀꜱɪꜱᴛᴇɴᴛᴇ ᴀᴜᴛᴏᴍᴀᴛɪᴢᴀᴅᴀ ᴇɴ ᴡʜᴀᴛꜱᴀᴘᴘ. ᴇꜱᴛᴏʏ ᴀqᴜí ᴘᴀʀᴀ ᴀʏᴜᴅᴀʀᴛᴇ ᴄᴏɴ ᴄᴏᴍᴀɴᴅᴏꜱ, ʜᴇʀʀᴀᴍɪᴇɴᴛᴀꜱ ʏ ᴛᴏᴅᴀꜱ ʟᴀꜱ ꜰᴜɴᴄɪᴏɴᴇꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇꜱ ᴇɴ ᴇꜱᴛᴇ ʙᴏᴛ.`,

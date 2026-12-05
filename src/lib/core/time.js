@@ -7,9 +7,10 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import moment from 'moment-timezone'
-const TIMEZONE = 'Asia/Jakarta'
+// Hora de Argentina (Buenos Aires), que es la del dueño y la del bot.
+const TIMEZONE = 'America/Argentina/Buenos_Aires'
 
-moment.locale('id')
+moment.locale('es')
 
 function now() {
     return moment.tz(TIMEZONE)
