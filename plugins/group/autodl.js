@@ -11,12 +11,12 @@ const pluginConfig = {
     name: ['autodl', 'autodownload'],
     alias: [],
     category: 'group',
-    description: 'Toggle auto download link sosmed',
+    description: 'Activa o desactiva la descarga automática de enlaces (TikTok, IG, FB, YT, etc).',
     usage: '.autodl on/off',
     example: '.autodl on',
     isOwner: false,
     isPremium: false,
-    isGroup: true,
+    isGroup: false,
     isPrivate: false,
     isAdmin: true,
     isBotAdmin: false,
@@ -30,19 +30,20 @@ function handler(m, { sock }) {
     const args = m.args[0]?.toLowerCase()
 
     const groupData = db.getGroup(m.chat)
-    const current = groupData?.autodl || false
+    const current = groupData?.autodl !== false
 
     if (!args || args === 'status') {
         return m.reply(
             `🔗 *AUTO DESCARGA*\n\n` +
             `> Estado: ${current ? '✅ Activo' : '❌ Inactivo'}\n\n` +
-            `*Platform Support:*\n` +
+            `*Plataformas compatibles:*\n` +
             `> TikTok, Instagram, Facebook\n` +
-            `> YouTube, Twitter/X\n` +
-            `> Telegram, Discord\n\n` +
+            `> YouTube, Twitter/X, Threads\n` +
+            `> Pinterest, CapCut, Reddit\n\n` +
             `*Uso:*\n` +
             `> \`${m.prefix}autodl on\` - Activar\n` +
-            `> \`${m.prefix}autodl off\` - Desactivar`
+            `> \`${m.prefix}autodl off\` - Desactivar\n\n` +
+            `> Funciona en grupos y en chat privado (viene activado).`
         )
     }
 
@@ -52,7 +53,7 @@ function handler(m, { sock }) {
         return m.reply(
             `✅ *AUTO-DESCARGA ACTIVADA*\n\n` +
             `> ¡Envía un enlace de redes sociales y el bot lo descargará automáticamente!\n` +
-            `> Support: TikTok, IG, FB, YouTube, Twitter/X`
+            `> Compatible: TikTok, Instagram, Facebook, YouTube, Twitter/X, Threads, Pinterest, CapCut y Reddit.`
         )
     }
 

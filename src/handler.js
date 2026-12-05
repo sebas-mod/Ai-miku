@@ -1542,6 +1542,20 @@ async function messageHandler(msg, sock, options = {}) {
         autoMediaHandler(m, sock).catch(() => { });
       }
 
+      // AutoDL: descarga automática cuando se envía un enlace de TikTok, IG, FB, YouTube, etc.
+      if (handleAutoDownload && !m.fromMe && !m.isBot) {
+        try {
+          const dlHandled = await handleAutoDownload(
+            m,
+            sock,
+            m.body || m.text || "",
+          );
+          if (dlHandled) return;
+        } catch (e) {
+          console.error("[Handler] AutoDL error:", e.message);
+        }
+      }
+
       if (checkAntisticker && m.isGroup) {
         const stickerHandled = await checkAntisticker(m, sock, db);
         if (stickerHandled) return;

@@ -119,16 +119,15 @@ async function sendMediaItems(result, sock, m) {
 }
 
 async function handleAutoDownload(m, sock, text) {
-  if (!m.isGroup) return;
-
   const db = getDatabase();
   const groupData = db.getGroup(m.chat);
-  if (!groupData?.autodl) return;
+  // Viene activado por defecto; solo se frena si alguien lo apagó con .autodl off
+  if (groupData?.autodl === false) return false;
 
-  if (!containsSupportedLink(text)) return;
+  if (!containsSupportedLink(text)) return false;
 
   const extractedUrl = extractUrl(text);
-  if (!extractedUrl) return;
+  if (!extractedUrl) return false;
 
   m.react("🕕");
 
@@ -136,10 +135,12 @@ async function handleAutoDownload(m, sock, text) {
     const result = await aiodl(extractedUrl);
     await sendMediaItems(result, sock, m);
     m.react("✅");
+    return true;
   } catch (err) {
     m.react("😳");
     const platform = detectPlatform(extractedUrl) || "unknown";
     logger.error("AutoDL", `[${platform}] ${err.message}`);
+    return false;
   }
 }
 
