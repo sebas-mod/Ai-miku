@@ -227,8 +227,8 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     ...categoryRows,
   ];
 
+  // WhatsApp acepta como máximo 3 botones: Menú, Soporte y Menú +18.
   const buttons = [
-    { name: "" },
     {
       name: "single_select",
       buttonParamsJson: JSON.stringify({
