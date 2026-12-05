@@ -11,8 +11,8 @@ import axios from 'axios'
 const pluginConfig = {
     name: "lirik",
     alias: ["lyrics"],
-    category: "convert",
-    description: "lirik <título de la canción>",
+    category: "download",
+    description: "Busca la letra de una canción.",
     usage: ".lirik <título canción>",
     example: ".lirik <título canción>",
     isOwner: false,
@@ -51,7 +51,7 @@ async function handler(m, { text, args, usedPrefix = '.', command = 'lirik' }) {
     }
 
     let out = `🎶 *${best.trackName || 'Título desconocido'}*\n`
-    out += `👤 *Artis* : ${best.artistName || '-'}\n`
+    out += `👤 *Artista* : ${best.artistName || '-'}\n`
     if (best.albumName) out += `💿 *Album* : ${best.albumName}\n`
     out += `\n${lyrics}\n\n_Ai Miku_`
 
