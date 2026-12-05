@@ -12,7 +12,7 @@ import { downloadMediaMessage } from '@rexxhayanasi/elaina-baileys'
 
 const pluginConfig = {
     name: "multiscript",
-    alias: ["js2jawa", "js2sunda", "js2indo", "jawa2js", "jawa2sunda", "jawa2indo", "sunda2js", "sunda2jawa", "sunda2indo", "indo2js", "indo2jawa", "indo2sunda", "msconvert", "multiconvert", "convertscript", "jawa", "sunda", "indo", "runjawa", "runsunda", "runindo", "multi"],
+    alias: ["js2jawa", "js2sunda", "js2indo", "jawa2js", "jawa2sunda", "jawa2indo", "sunda2js", "sunda2jawa", "sunda2indo", "indo2js", "indo2jawa", "indo2sunda", "msconvert", "multiconvert", "convertscript", "jawa", "sunda", "runjawa", "runsunda", "runindo", "multi"],
     category: "convert",
     description: "Transpilador y ejecutor de código en varios idiomas regionales (javanés, sondanés, indonesio, JS)",
     usage: ".js2jawa <kode>",

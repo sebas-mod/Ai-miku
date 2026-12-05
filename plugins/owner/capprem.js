@@ -11,7 +11,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const config = {
   name: "capprem",
-  alias: ["cappremium", "setprem"],
+  alias: ["cappremium", "marcarpremium"],
   category: "owner",
   description: "Marca muchas funciones a la vez como premium",
   usage: ".capprem <nombre_fitur1> <nombre_fitur2> ...",

@@ -10,7 +10,7 @@ import { getActiveGame, setActiveGame } from "../../src/lib/features/miku-game.j
 
 const pluginConfig = {
   name: "mathquiz",
-  alias: ["hitungcepat", "math"],
+  alias: ["matematica", "math"],
   category: "game",
   description: "Duelo de cálculo mental rápido (fácil / medio / difícil)",
   usage: ".mathquiz [easy|medium|hard]",

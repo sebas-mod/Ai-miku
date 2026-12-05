@@ -14,7 +14,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "cekidgc",
-  alias: ["idgc", "idgrup", "groupid", "infogc", "groupinfo"],
+  alias: ["idgc", "idgrup", "groupid", "idgrupo"],
   category: "group",
   description: "Consulta el ID y la información completa del grupo",
   usage: ".cekidgc [enlace de grupo]",

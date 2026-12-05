@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const pluginConfig = {
   name: 'yta',
-  alias: ['ytmp3', 'ytaudio', 'audioyt', 'descargaraudio'],
+  alias: ['ytaudio', 'audioyt', 'descargaraudio'],
   category: 'download',
   description: 'Descarga audio de YouTube.',
   usage: '.yta <url>',

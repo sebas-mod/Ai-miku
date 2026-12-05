@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'antiremove',
-    alias: ['antidelete', 'antihapus', 'ar'],
+    alias: ['antidelete', 'antihapus', 'antiborrar'],
     category: 'group',
     description: 'Activa o desactiva el antinborrado de mensajes en el grupo',
     usage: '.antiremove <on/off>',

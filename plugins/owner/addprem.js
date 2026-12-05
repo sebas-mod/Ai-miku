@@ -23,6 +23,9 @@ const pluginConfig = {
     "delpremium",
     "listprem",
     "premlist",
+    "agregarpremium",
+    "quitarpremium",
+    "listarpremium",
   ],
   category: "owner",
   description: "Gestiona usuarios premium con duración flexible (días / meses / horas)",
@@ -260,7 +263,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
     if (!parsed) {
       return m.reply(
         `❌ ¡Formato de tiempo no válido!\n\n` +
-          `Usa la unidad *day* (día), *m* (minuto) o *h* (hora):\n` +
+          `Usa unidades: *día*, *minuto (m)* o *hora (h)*. Ejemplos:\n` +
           `• \`${p}${cmd} ${targetNumber} 7day\`\n` +
           `• \`${p}${cmd} ${targetNumber} 30m\`\n` +
           `• \`${p}${cmd} ${targetNumber} 1day 30m\``,

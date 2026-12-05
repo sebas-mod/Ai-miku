@@ -13,7 +13,7 @@ import { generateWAMessage, generateWAMessageFromContent, jidNormalizedUser } fr
 
 const pluginConfig = {
     name: "pinterest2",
-    alias: ["pin"],
+    alias: ["pin2"],
     category: "search",
     description: "pinterest2",
     usage: ".pinterest2",

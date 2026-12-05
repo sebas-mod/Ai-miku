@@ -10,7 +10,7 @@ import config from '../../config.js'
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'automedia',
-    alias: ['automedi', 'am'],
+    alias: ['automedi', 'automed'],
     category: 'group',
     description: 'Activa o desactiva auto media: convierte stickers en imagen/video automáticamente',
     usage: '.automedia on/off',

@@ -10,7 +10,7 @@ import { sendHtmlCard, buildGameBaseCss } from "../../src/lib/features/rich-engi
 
 const pluginConfig = {
   name: "mathrich",
-  alias: ["hitungcepat"],
+  alias: ["hitungcepat", "calculorapido"],
   category: "rich",
   description: "Concurso de cálculo rápido de 60 segundos con combos y récord",
   usage: ".mathrich",

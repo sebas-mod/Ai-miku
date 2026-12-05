@@ -13,7 +13,7 @@ import config from '../../config.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'savedb',
-    alias: ['backupdb', 'downloaddb', 'getdb'],
+    alias: ['downloaddb', 'getdb', 'guardardb'],
     category: 'owner',
     description: 'Download file database',
     usage: '.savedb',

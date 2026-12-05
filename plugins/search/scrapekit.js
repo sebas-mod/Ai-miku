@@ -170,7 +170,7 @@ const libs = {
 
 const pluginConfig = {
     name: "scrapekit",
-    alias: ["antam", "artikel", "bacaweb", "beritasumber", "cookpad", "emas", "gtrends", "hargaemas", "kabar", "kbbi", "linkpreview", "og", "preview", "readweb", "resep", "rss", "trend", "trending"],
+    alias: ["antam", "artikel", "bacaweb", "beritasumber", "emas", "gtrends", "hargaemas", "kabar", "kbbi", "linkpreview", "og", "preview", "readweb", "resep", "rss", "trend", "trending"],
     category: "search",
     description: "scrapekit kabar",
     usage: ".scrapekit kabar",

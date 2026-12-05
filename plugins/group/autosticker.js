@@ -10,7 +10,7 @@ import config from '../../config.js'
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'autosticker',
-    alias: ['autostiker', 'as'],
+    alias: ['autostiker', 'autostick'],
     category: 'group',
     description: 'Activa o desactiva auto sticker: convierte imagen/video en sticker automáticamente',
     usage: '.autosticker on/off',

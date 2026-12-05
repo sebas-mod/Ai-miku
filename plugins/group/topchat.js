@@ -9,7 +9,7 @@
 import { getDatabase } from "../../src/lib/data/database.js";
 const pluginConfig = {
   name: "topchat",
-  alias: ["chatstat", "chatstats", "totalchat", "leaderboard"],
+  alias: ["chatstat", "chatstats", "totalchat", "topmensajes"],
   category: "group",
   description: "Muestra las estadísticas de chat de los miembros del grupo",
   usage: ".topchat",
