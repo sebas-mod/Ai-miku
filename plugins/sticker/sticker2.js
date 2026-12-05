@@ -13,6 +13,7 @@ import { promisify } from "node:util";
 import fs from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
+import { createRequire } from "node:module";
 import config from "../../config.js";
 
 const {
@@ -27,8 +28,8 @@ const pluginConfig = {
   alias: ["s2", "stiker2"],
   category: "sticker",
   description:
-    "Crea un sticker de video cuadrado 1:1 con sonido (solo videos de máximo 25 segundos)",
-  usage: ".s2 [pack|author]",
+    "Crea stickers con sonido (imágenes, videos y audios de hasta 25 segundos)",
+  usage: ".s2 [pack|autor]",
   example: ".s2\n.sticker2\n.s2 Miku|Arthazy",
   isOwner: false,
   isPremium: false,
@@ -40,7 +41,23 @@ const pluginConfig = {
 };
 
 const execFileAsync = promisify(execFile);
+
+// Usa el ffmpeg que viene con el bot y, si no está, el del sistema.
+let FFMPEG = "ffmpeg";
+try {
+  FFMPEG =
+    createRequire(import.meta.url)("@ffmpeg-installer/ffmpeg").path || "ffmpeg";
+} catch {}
+
 const MAX_DURATION = 25;
+const SESSION_SECONDS = 60;
+
+// La sesión se guarda en el mismo mapa global que usa el bot para capturar el
+// audio que llega mientras la sesión está abierta.
+if (!globalThis.__audioStickerSessions) {
+  globalThis.__audioStickerSessions = new Map();
+}
+const sessions = globalThis.__audioStickerSessions;
 
 function patchProtoInstance(p) {
   const M = p?.Message;
@@ -131,6 +148,16 @@ function ensurePatched() {
   if (baileys?.default?.proto) patchProtoInstance(baileys.default.proto);
 }
 
+function sessionKey(m) {
+  return `${m.chat}:${m.sender}`;
+}
+
+function clearSession(key) {
+  const existing = sessions.get(key);
+  if (existing?.timer) clearTimeout(existing.timer);
+  sessions.delete(key);
+}
+
 function unwrapMessageContainer(raw) {
   let cur = raw;
   for (let i = 0; i < 6 && cur; i++) {
@@ -147,17 +174,20 @@ function unwrapMessageContainer(raw) {
   return cur || {};
 }
 
-function detectVideoNode(node) {
-  if (!node) return null;
+function detectMedia(node) {
+  if (!node) {
+    return { kind: null, mime: "", seconds: 0, mediaObj: null, dlType: null };
+  }
 
   const container = unwrapMessageContainer(
     node.message || node.fakeObj?.message || node.raw?.message || {}
   );
+
   const mtype =
     node.mtype ||
     node.type ||
     Object.keys(container).find((k) =>
-      /videoMessage|documentMessage|imageMessage|stickerMessage|audioMessage/i.test(
+      /imageMessage|videoMessage|stickerMessage|audioMessage|documentMessage/i.test(
         k
       )
     ) ||
@@ -166,10 +196,7 @@ function detectVideoNode(node) {
   const directMsg =
     node.msg &&
     typeof node.msg === "object" &&
-    (node.msg.mediaKey ||
-      node.msg.url ||
-      node.msg.directPath ||
-      node.msg.mimetype)
+    (node.msg.mediaKey || node.msg.url || node.msg.directPath || node.msg.mimetype)
       ? node.msg
       : null;
 
@@ -177,31 +204,74 @@ function detectVideoNode(node) {
     directMsg ||
     container[mtype] ||
     container.videoMessage ||
+    container.imageMessage ||
+    container.stickerMessage ||
+    container.audioMessage ||
     container.documentMessage ||
     (node.mediaKey || node.url || node.directPath ? node : null);
 
   const mime = String(node.mimetype || mediaObj?.mimetype || "").toLowerCase();
-  const isVideo =
-    Boolean(node.isVideo) ||
-    /videoMessage/i.test(mtype) ||
-    /video\//i.test(mime);
-
-  if (!isVideo) return null;
-
-  const dlType = /documentMessage/i.test(mtype) ? "document" : "video";
   const seconds = Number(
     mediaObj?.seconds || node.seconds || node.msg?.seconds || 0
   );
 
-  return { node, mediaObj, dlType, mime: mime || "video/mp4", seconds };
+  if (/video/i.test(mime) || /videoMessage/i.test(mtype)) {
+    return {
+      kind: "video",
+      mime: mime || "video/mp4",
+      seconds,
+      mediaObj,
+      dlType: /documentMessage/i.test(mtype) ? "document" : "video",
+    };
+  }
+
+  if (/webp/i.test(mime) || /stickerMessage/i.test(mtype)) {
+    return {
+      kind: "webp",
+      mime: "image/webp",
+      seconds,
+      isAnimated: Boolean(mediaObj?.isAnimated),
+      mediaObj,
+      dlType: "sticker",
+    };
+  }
+
+  if (/image/i.test(mime) || /imageMessage/i.test(mtype)) {
+    return {
+      kind: "image",
+      mime: mime || "image/jpeg",
+      seconds: 0,
+      mediaObj,
+      dlType: /documentMessage/i.test(mtype) ? "document" : "image",
+    };
+  }
+
+  if (
+    /audio|ogg|opus|mpeg|mp3|wav|m4a|aac/i.test(mime) ||
+    /audioMessage/i.test(mtype)
+  ) {
+    return {
+      kind: "audio",
+      mime: mime || "audio/mpeg",
+      seconds,
+      mediaObj,
+      dlType: /documentMessage/i.test(mtype) ? "document" : "audio",
+    };
+  }
+
+  return { kind: null, mime: "", seconds: 0, mediaObj: null, dlType: null };
 }
 
-async function downloadVideoBuffer(videoInfo, client) {
-  const { node, mediaObj, dlType } = videoInfo;
+async function downloadBuffer(node, info, client) {
+  if (!node) return null;
 
-  if (mediaObj && dlType && (mediaObj.mediaKey || mediaObj.directPath || mediaObj.url)) {
+  if (
+    info?.mediaObj &&
+    info?.dlType &&
+    (info.mediaObj.mediaKey || info.mediaObj.directPath || info.mediaObj.url)
+  ) {
     try {
-      const stream = await downloadContentFromMessage(mediaObj, dlType);
+      const stream = await downloadContentFromMessage(info.mediaObj, info.dlType);
       const chunks = [];
       for await (const chunk of stream) chunks.push(chunk);
       const buf = Buffer.concat(chunks);
@@ -218,6 +288,25 @@ async function downloadVideoBuffer(videoInfo, client) {
           : node;
       const buf = await downloadMediaMessage(
         msgObj,
+        "buffer",
+        {},
+        {
+          logger: { info: () => {}, error: () => {}, warn: () => {} },
+          reuploadRequest: client?.updateMediaMessage,
+        }
+      );
+      if (buf?.length) return buf;
+    } catch {}
+  }
+
+  if (info?.mediaObj && info?.dlType) {
+    try {
+      const synthetic = {
+        key: node.key || { remoteJid: node.chat || "status@broadcast", id: "0" },
+        message: { [`${info.dlType}Message`]: info.mediaObj },
+      };
+      const buf = await downloadMediaMessage(
+        synthetic,
         "buffer",
         {},
         {
@@ -247,9 +336,8 @@ function buildExifPayload(packname, author) {
     emojis: ["🔊"],
   };
   const exifAttr = Buffer.from([
-    0x49, 0x49, 0x2a, 0x00, 0x08, 0x00, 0x00, 0x00,
-    0x01, 0x00, 0x41, 0x57, 0x07, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x16, 0x00, 0x00, 0x00,
+    0x49, 0x49, 0x2a, 0x00, 0x08, 0x00, 0x00, 0x00, 0x01, 0x00, 0x41, 0x57,
+    0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00,
   ]);
   const jsonBuff = Buffer.from(JSON.stringify(json), "utf-8");
   const exif = Buffer.concat([exifAttr, jsonBuff]);
@@ -336,57 +424,29 @@ async function addStickerExif(webpBuffer, packname, author) {
   return injectExifRiffFallback(webpBuffer, exifData);
 }
 
-async function probeVideoMeta(inPath, fallbackSeconds = 0) {
-  let duration = fallbackSeconds || 0;
-  let hasAudio = true;
-
-  try {
-    const { stdout } = await execFileAsync("ffprobe", [
-      "-v", "error",
-      "-show_entries", "formato=duración:transmisión=tipo_códec",
-      "-of", "json",
-      inPath,
-    ]);
-    const parsed = JSON.parse(stdout || "{}");
-    const durVal = parseFloat(parsed?.format?.duration);
-    if (Number.isFinite(durVal) && durVal > 0) {
-      duration = durVal;
-    }
-    if (Array.isArray(parsed?.streams)) {
-      hasAudio = parsed.streams.some((s) => s.codec_type === "audio");
-    }
-  } catch {}
-
-  return { duration, hasAudio };
-}
-
-function parseFfmpegDuration(stderrText) {
-  const matches = [
-    ...String(stderrText || "").matchAll(/time=(\d+):(\d+):(\d+(?:\.\d+)?)/g),
-  ];
-  if (!matches.length) return 0;
-  const last = matches[matches.length - 1];
-  const sec = Number(last[1]) * 3600 + Number(last[2]) * 60 + Number(last[3]);
-  return Number.isFinite(sec) ? sec : 0;
-}
-
-function generateWaveform(seedBuf, length = 64) {
-  const wf = Buffer.alloc(length);
-  for (let i = 0; i < length; i++) {
-    const b =
-      seedBuf && seedBuf.length ? seedBuf[(i * 19 + 7) % seedBuf.length] : i * 11;
-    wf[i] = 18 + (b % 76);
+function isAnimatedWebp(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 22) return false;
+  if (
+    buffer.toString("ascii", 12, 16) === "VP8X" &&
+    (buffer[20] & 0x02) !== 0
+  ) {
+    return true;
   }
-  return wf;
+  return buffer.includes(Buffer.from("ANIM"));
 }
 
-async function convertVideoToSquareWebp(inPath, outPath) {
+async function convertVideoToWebp(buffer) {
+  const id = randomBytes(6).toString("hex");
+  const inPath = path.join(os.tmpdir(), `s2_vid_${id}.mp4`);
+  const outPath = path.join(os.tmpdir(), `s2_out_${id}.webp`);
+
   const encodeAttempt = async (fps, qv) => {
-    await execFileAsync("ffmpeg", [
+    await execFileAsync(FFMPEG, [
       "-y",
       "-i", inPath,
       "-t", String(MAX_DURATION),
-      "-vf", `fps=${fps},scale=512:512:force_original_aspect_ratio=increase,crop=512:512,setsar=1`,
+      "-vf",
+      `fps=${fps},scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1`,
       "-c:v", "libwebp",
       "-lossless", "0",
       "-compression_level", "6",
@@ -400,49 +460,184 @@ async function convertVideoToSquareWebp(inPath, outPath) {
     return await fs.readFile(outPath);
   };
 
-  const profiles = [
-    [12, 55],
-    [10, 44],
-    [8, 34],
-    [6, 24],
-    [5, 16],
-  ];
+  try {
+    await fs.writeFile(inPath, buffer);
 
-  let webp = null;
-  for (const [fps, qv] of profiles) {
-    webp = await encodeAttempt(fps, qv);
-    if (webp.length <= 880 * 1024) break;
+    const profiles = [
+      [10, 50],
+      [8, 36],
+      [6, 24],
+      [5, 16],
+    ];
+
+    let webp = null;
+    for (const [fps, qv] of profiles) {
+      webp = await encodeAttempt(fps, qv);
+      if (webp.length <= 880 * 1024) break;
+    }
+    return webp;
+  } finally {
+    await fs.unlink(inPath).catch(() => {});
+    await fs.unlink(outPath).catch(() => {});
   }
-  return webp;
 }
 
-async function extractOggOpusFromVideo(inPath, outPath) {
-  const { stderr } = await execFileAsync("ffmpeg", [
-    "-y",
-    "-i", inPath,
-    "-vn",
-    "-map", "0:a:0",
-    "-t", String(MAX_DURATION),
-    "-af", "aresample=48000:async=1:first_pts=0",
-    "-c:a", "libopus",
-    "-b:a", "48k",
-    "-vbr", "on",
-    "-compression_level", "10",
-    "-ac", "1",
-    "-ar", "48000",
-    "-application", "audio",
-    "-avoid_negative_ts", "make_zero",
-    "-f", "ogg",
-    outPath,
-  ]);
+async function convertImageToWebp(buffer) {
+  try {
+    const sharp = (await import("sharp")).default;
+    return await sharp(buffer, { animated: true })
+      .rotate()
+      .resize(512, 512, {
+        fit: "contain",
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      })
+      .webp({ quality: 82 })
+      .toBuffer();
+  } catch {
+    const id = randomBytes(6).toString("hex");
+    const inPath = path.join(os.tmpdir(), `s2_img_${id}.jpg`);
+    const outPath = path.join(os.tmpdir(), `s2_img_out_${id}.webp`);
 
-  const oggBuffer = await fs.readFile(outPath);
-  if (!oggBuffer || oggBuffer.length < 200) {
-    throw new Error("El vídeo no tiene sonido válido.");
+    try {
+      await fs.writeFile(inPath, buffer);
+      await execFileAsync(FFMPEG, [
+        "-y",
+        "-i", inPath,
+        "-vf",
+        "scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1",
+        "-c:v", "libwebp",
+        "-lossless", "0",
+        "-q:v", "80",
+        "-an",
+        outPath,
+      ]);
+      return await fs.readFile(outPath);
+    } finally {
+      await fs.unlink(inPath).catch(() => {});
+      await fs.unlink(outPath).catch(() => {});
+    }
+  }
+}
+
+async function buildSticker(buffer, kind, packname, author) {
+  let webp = buffer;
+
+  if (kind === "video") {
+    webp = await convertVideoToWebp(buffer);
+  } else if (kind === "image") {
+    webp = await convertImageToWebp(buffer);
   }
 
-  const realSeconds = parseFfmpegDuration(stderr);
-  return { oggBuffer, realSeconds };
+  return await addStickerExif(webp, packname, author);
+}
+
+function parseFfmpegDuration(text) {
+  const matches = [
+    ...String(text || "").matchAll(/time=(\d+):(\d+):(\d+(?:\.\d+)?)/g),
+  ];
+  if (!matches.length) return 0;
+  const last = matches[matches.length - 1];
+  const sec = Number(last[1]) * 3600 + Number(last[2]) * 60 + Number(last[3]);
+  return Number.isFinite(sec) ? sec : 0;
+}
+
+function generateWaveform(seed, length = 64) {
+  const wf = Buffer.alloc(length);
+  for (let i = 0; i < length; i++) {
+    const b = seed && seed.length ? seed[(i * 19 + 7) % seed.length] : i * 11;
+    wf[i] = 18 + (b % 76);
+  }
+  return wf;
+}
+
+async function convertToOggOpus(buffer, extension = "mp3") {
+  const id = randomBytes(6).toString("hex");
+  const inPath = path.join(os.tmpdir(), `s2_aud_in_${id}.${extension}`);
+  const outPath = path.join(os.tmpdir(), `s2_aud_out_${id}.ogg`);
+
+  try {
+    await fs.writeFile(inPath, buffer);
+
+    const { stderr } = await execFileAsync(FFMPEG, [
+      "-y",
+      "-i", inPath,
+      "-vn",
+      "-map", "0:a:0",
+      "-t", String(MAX_DURATION),
+      "-af", "aresample=48000:async=1:first_pts=0",
+      "-c:a", "libopus",
+      "-b:a", "48k",
+      "-vbr", "on",
+      "-compression_level", "10",
+      "-ac", "1",
+      "-ar", "48000",
+      "-application", "audio",
+      "-avoid_negative_ts", "make_zero",
+      "-f", "ogg",
+      outPath,
+    ]);
+
+    const oggBuffer = await fs.readFile(outPath);
+    if (!oggBuffer || oggBuffer.length < 200) {
+      throw new Error("El audio está vacío o es demasiado corto.");
+    }
+
+    return { oggBuffer, realSeconds: parseFfmpegDuration(stderr) };
+  } finally {
+    await fs.unlink(inPath).catch(() => {});
+    await fs.unlink(outPath).catch(() => {});
+  }
+}
+
+async function buildAudioMessage(client, buffer, extension, fallbackSeconds = 0) {
+  const { oggBuffer, realSeconds } = await convertToOggOpus(buffer, extension);
+
+  const { audioMessage } = await prepareWAMessageMedia(
+    { audio: oggBuffer, mimetype: "audio/ogg; codecs=opus", ptt: true },
+    { upload: client.waUploadToServer }
+  );
+
+  const chosen =
+    realSeconds > 0 ? realSeconds : fallbackSeconds > 0 ? fallbackSeconds : 5;
+
+  audioMessage.seconds = Math.max(
+    1,
+    Math.min(MAX_DURATION, Math.round(chosen))
+  );
+  audioMessage.ptt = true;
+  audioMessage.mimetype = "audio/ogg; codecs=opus";
+
+  if (!audioMessage.waveform || !audioMessage.waveform.length) {
+    audioMessage.waveform = generateWaveform(oggBuffer);
+  }
+
+  return audioMessage;
+}
+
+async function sendStickerWithAudio(
+  client,
+  chat,
+  stickerBuffer,
+  animated,
+  audioMessage
+) {
+  ensurePatched();
+
+  const prepared = await prepareWAMessageMedia(
+    { sticker: stickerBuffer, isAnimated: animated },
+    { upload: client.waUploadToServer }
+  );
+
+  prepared.stickerMessage.isAnimated = Boolean(animated);
+  prepared.stickerMessage.audioMessage = audioMessage;
+
+  const payload = {
+    __proto__: prepared,
+    audioStickerMessage: { message: prepared },
+    messageContextInfo: { messageSecret: randomBytes(32) },
+  };
+
+  await client.relayMessage(chat, payload, {});
 }
 
 function parsePackAuthor(text, botConfig) {
@@ -471,139 +666,319 @@ function parsePackAuthor(text, botConfig) {
   return { packname: raw, author: defaultAuthor };
 }
 
-async function handler(m, { sock, config: botConfig }) {
-  const videoInfo = detectVideoNode(m.quoted) || detectVideoNode(m);
+function startSession({ m, client, send, stickerBuffer, isAnimated, packname, author, prefix, command }) {
+  const key = sessionKey(m);
+  clearSession(key);
 
-  if (!videoInfo) {
-    return m.reply(
-      `🎬 *STICKER VÍDEO AUDIO*\n\n` +
-        `Características \`${m.prefix}${m.command}\` especialmente para *videos* ¡eh! Graba automáticamente el cuadro 1:1 e incluye inmediatamente el audio del vídeo.\n\n` +
-        `*ᴄᴀʀᴀ ᴘᴀᴋᴀɪ:*\n` +
-        `> Enviar o responder *video* (máx. ${MAX_DURATION} segundos) con \`${m.prefix}s2\` o \`${m.prefix}sticker2\`\n` +
-        `> Custom watermark: \`${m.prefix}s2 PackName|Author\`\n\n` +
-        `_Si quieres pegatinas con imágenes o sonidos, utiliza \`${m.prefix}s\`._`
-    );
-  }
+  const timer = setTimeout(() => {
+    if (sessions.has(key)) {
+      sessions.delete(key);
+      if (client?.sendMessage) {
+        client
+          .sendMessage(
+            m.chat,
+            {
+              text:
+                `⏰ *SESIÓN DE AUDIO STICKER TERMINADA*\n` +
+                `> _Pasaron los ${SESSION_SECONDS} segundos de espera. Si querés, mandá la foto de nuevo._`,
+            },
+            { quoted: m }
+          )
+          .catch(() => {});
+      }
+    }
+  }, SESSION_SECONDS * 1000);
+  timer.unref?.();
 
-  if (videoInfo.seconds && videoInfo.seconds > MAX_DURATION + 0.5) {
-    return m.reply(
-      `❌ *EL VÍDEO ES DEMASIADO LARGO*\n\n` +
-        `> Duración del vídeo: *${Math.round(videoInfo.seconds)} segundo*\n` +
-        `> Máximo: *${MAX_DURATION} segundos* (vídeo y audio)`
-    );
-  }
+  sessions.set(key, {
+    stickerBuffer,
+    isAnimated,
+    packname,
+    author,
+    expiresAt: Date.now() + SESSION_SECONDS * 1000,
+    processing: false,
+    timer,
+  });
 
-  await m.react("🕕");
+  return send(
+    `✦ *SESIÓN DE AUDIO STICKER ACTIVADA* ✦\n` +
+      `> _El sticker quedó guardado en una sesión temporal._\n\n` +
+      `╭─「 *DATOS DE LA SESIÓN* 」\n` +
+      `│ ◦ *Paquete* : *${packname}*\n` +
+      `│ ◦ *Autor* : *${author}*\n` +
+      `│ ◦ *Tipo* : \`${isAnimated ? "GIF animado" : "Imagen fija"}\`\n` +
+      `│ ◦ *Duración máxima del audio* : \`${MAX_DURATION} segundos\`\n` +
+      `│ ◦ *Tiempo de espera* : \`${SESSION_SECONDS} segundos\`\n` +
+      `╰───────────────\n\n` +
+      `╭─「 *QUÉ HACER AHORA* 」\n` +
+      `│ 1. Mandá un *audio MP3 / nota de voz* a este chat.\n` +
+      `│ 2. También podés responder a un audio con \`${prefix}${command}\`.\n` +
+      `│ 3. Escribí \`${prefix}${command} cancelar\` para cancelar.\n` +
+      `╰───────────────`
+  );
+}
 
-  const tmpId = randomBytes(6).toString("hex");
-  const inPath = path.join(os.tmpdir(), `s2_in_${tmpId}.mp4`);
-  const webpPath = path.join(os.tmpdir(), `s2_out_${tmpId}.webp`);
-  const oggPath = path.join(os.tmpdir(), `s2_aud_${tmpId}.ogg`);
+async function consumeSessionWithAudio(
+  m,
+  client,
+  send,
+  react,
+  session,
+  audioNode,
+  audioInfo
+) {
+  const key = sessionKey(m);
+  session.processing = true;
+  await react("⏳");
 
   try {
-    const buffer = await downloadVideoBuffer(videoInfo, sock);
-    if (!buffer || !buffer.length) {
-      await m.react("❌");
-      return m.reply("❌ No se pudo descargar el video. Intenta enviar o responder el vídeo nuevamente.");
+    const audioBuffer = await downloadBuffer(audioNode, audioInfo, client);
+    if (!audioBuffer || !audioBuffer.length) {
+      throw new Error("No se pudo descargar el audio o el video.");
     }
 
-    await fs.writeFile(inPath, buffer);
+    const extension =
+      audioInfo.kind === "video"
+        ? "mp4"
+        : /ogg|opus/i.test(audioInfo.mime)
+          ? "ogg"
+          : /mp4|m4a|aac/i.test(audioInfo.mime)
+            ? "m4a"
+            : "mp3";
 
-    const { duration, hasAudio } = await probeVideoMeta(inPath, videoInfo.seconds);
+    const audioMessage = await buildAudioMessage(
+      client,
+      audioBuffer,
+      extension,
+      audioInfo.seconds
+    );
 
-    if (duration > MAX_DURATION + 0.5) {
-      await m.react("❌");
-      return m.reply(
-        `❌ *EL VÍDEO ES DEMASIADO LARGO*\n\n` +
-          `> Duración del vídeo: *${duration.toFixed(1)} segundo*\n` +
-          `> Máximo: *${MAX_DURATION} segundos* (vídeo y audio)`
+    await sendStickerWithAudio(
+      client,
+      m.chat,
+      session.stickerBuffer,
+      session.isAnimated,
+      audioMessage
+    );
+
+    clearSession(key);
+    await react("✅");
+  } catch (error) {
+    session.processing = false;
+    console.error("[sticker2] No se pudo combinar el audio:", error);
+    await react("❌");
+    await send(
+      `❌ No se pudo combinar el audio con el sticker: ${error?.message || String(error)}`
+    );
+  }
+}
+
+async function handler(m, { sock, config: botConfig }) {
+  const client = sock;
+  const send = (text) => m.reply(text);
+  const react = async (emoji) => {
+    try {
+      await m.react(emoji);
+    } catch {}
+  };
+
+  const prefix = m.prefix || ".";
+  const command = m.command || "sticker2";
+  const key = sessionKey(m);
+  const activeSession = sessions.get(key);
+  const typedText = String(m.args?.join(" ") || "").trim();
+
+  if (/^(cancelar|cancel|stop)$/i.test(typedText)) {
+    if (!activeSession) {
+      return send("⚠️ No hay ninguna sesión de audio sticker activa.");
+    }
+    clearSession(key);
+    await react("✅");
+    return send("✅ La sesión de audio sticker se canceló.");
+  }
+
+  const ownInfo = detectMedia(m);
+  const quoted = m.quoted;
+  const quotedInfo = detectMedia(quoted);
+
+  const ownVisual =
+    ownInfo.kind === "video" ||
+    ownInfo.kind === "image" ||
+    ownInfo.kind === "webp";
+  const quotedVisual =
+    quotedInfo.kind === "video" ||
+    quotedInfo.kind === "image" ||
+    quotedInfo.kind === "webp";
+
+  const ownAudio = ownInfo.kind === "audio";
+  const quotedAudio = quotedInfo.kind === "audio";
+
+  // La sesión está abierta y llega el audio: se combina con el sticker guardado.
+  if (activeSession && !activeSession.processing && (ownAudio || quotedAudio) && !ownVisual) {
+    const node = ownAudio ? m : quoted;
+    const info = ownAudio ? ownInfo : quotedInfo;
+    return await consumeSessionWithAudio(m, client, send, react, activeSession, node, info);
+  }
+
+  if (!ownVisual && !quotedVisual && !ownAudio && !quotedAudio) {
+    if (activeSession) {
+      const left = Math.max(
+        1,
+        Math.ceil((activeSession.expiresAt - Date.now()) / 1000)
+      );
+      return send(
+        `⏳ *SESIÓN ACTIVA (${left} SEGUNDOS)*\n\n` +
+          `Mandá un *audio MP3 / nota de voz* o respondé a un audio con \`${prefix}${command}\`.\n` +
+          `Escribí \`${prefix}${command} cancelar\` para cancelar.`
       );
     }
 
-    if (!hasAudio) {
-      await m.react("❌");
-      return m.reply(
-        `❌ ¡Este vídeo no tiene sonido/audio!\n> Si quieres hacer un stickers de video sin sonido, usa \`${m.prefix}s\`.`
-      );
-    }
+    return send(
+      `✦ *GENERADOR DE STICKERS CON SONIDO* ✦\n` +
+        `> _Crea stickers de fotos o GIF animados que suenan al tocarlos._\n\n` +
+        `╭─「 *CON FOTOS* 」\n` +
+        `│ 1. Mandá o respondé a una *foto* con \`${prefix}${command}\`.\n` +
+        `│ 2. El bot abre una sesión de *${SESSION_SECONDS} segundos*.\n` +
+        `│ 3. Mandá un *audio MP3 / nota de voz* (máximo ${MAX_DURATION} segundos).\n` +
+        `│ 4. O respondé al audio con \`${prefix}${command}\` para pegarlo.\n` +
+        `╰───────────────\n\n` +
+        `╭─「 *CON VIDEOS* 」\n` +
+        `│ ◦ Mandá o respondé a un *video* (máximo ${MAX_DURATION} segundos) con \`${prefix}${command}\`.\n` +
+        `│ ◦ Sale como GIF animado con el sonido del propio video.\n` +
+        `│ ◦ Nombre del paquete: \`${prefix}${command} NombrePack|Autor\`.\n` +
+        `╰───────────────`
+    );
+  }
 
-    const { packname, author } = parsePackAuthor(m.text, botConfig);
+  if (!ownVisual && !quotedVisual && (ownAudio || quotedAudio)) {
+    return send(
+      `⚠️ *FALTA LA FOTO O EL STICKER*\n\n` +
+        `Primero mandá o respondé a una *foto / sticker* con \`${prefix}${command}\`. Después tenés *${SESSION_SECONDS} segundos* para mandar el audio.`
+    );
+  }
 
-    const [rawWebp, audioResult] = await Promise.all([
-      convertVideoToSquareWebp(inPath, webpPath),
-      extractOggOpusFromVideo(inPath, oggPath),
-    ]);
+  await react("⏳");
 
-    const stickerBuffer = await addStickerExif(rawWebp, packname, author);
-
+  try {
     ensurePatched();
 
-    const [{ audioMessage }, prepared] = await Promise.all([
-      prepareWAMessageMedia(
-        {
-          audio: audioResult.oggBuffer,
-          mimetype: "audio/ogg; códecs=opus",
-          ptt: true,
-        },
-        { upload: sock.waUploadToServer }
-      ),
-      prepareWAMessageMedia(
-        { sticker: stickerBuffer, isAnimated: true },
-        { upload: sock.waUploadToServer }
-      ),
-    ]);
+    const { packname, author } = parsePackAuthor(typedText, botConfig);
 
-    const chosenSec =
-      audioResult.realSeconds > 0
-        ? audioResult.realSeconds
-        : duration > 0
-          ? duration
-          : 5;
-    audioMessage.seconds = Math.max(
-      1,
-      Math.min(MAX_DURATION, Math.round(chosenSec))
-    );
-    audioMessage.ptt = true;
-    audioMessage.mimetype = "audio/ogg; códecs=opus";
-    if (!audioMessage.waveform || !audioMessage.waveform.length) {
-      audioMessage.waveform = generateWaveform(audioResult.oggBuffer);
-    }
+    const visualNode = ownVisual ? m : quoted;
+    const visualInfo = ownVisual ? ownInfo : quotedInfo;
 
-    prepared.stickerMessage.isAnimated = true;
-    prepared.stickerMessage.audioMessage = audioMessage;
+    const isVideo = visualInfo.kind === "video";
+    const videoSeconds = visualInfo.seconds || 0;
 
-    if (m.key?.id && m.message) {
-      prepared.stickerMessage.contextInfo = {
-        stanzaId: m.key.id,
-        participant: m.key.participant || m.sender,
-        quotedMessage: m.message,
-      };
-    }
-
-    const payload = {
-      __proto__: prepared,
-      audioStickerMessage: { message: prepared },
-      messageContextInfo: { messageSecret: randomBytes(32) },
-    };
-
-    await sock.relayMessage(m.chat, payload, {});
-    await m.react("✅");
-  } catch (err) {
-    console.error("[sticker2]", err);
-    await m.react("❌");
-    const msg = String(err?.message || "");
-    if (/stream specifier|does not contain any stream|tidak memiliki suara/i.test(msg)) {
-      return m.reply(
-        `❌ Este vídeo no tiene pista de audio.\n> Utilice \`${m.prefix}s\` para pegatinas de vídeo sin sonido.`
+    if (isVideo && videoSeconds > MAX_DURATION) {
+      await react("❌");
+      return send(
+        `⚠️ La duración máxima del video para un sticker con sonido es de *${MAX_DURATION} segundos*.`
       );
     }
-    return m.reply(
-      `❌ No se pudo crear pegatinas de video con sonido.\n> _${msg || "Ocurrió un error al procesar el vídeo."}_`
+
+    const visualBuffer = await downloadBuffer(visualNode, visualInfo, client);
+    if (!visualBuffer || !visualBuffer.length) {
+      throw new Error("No se pudo descargar la imagen o el video.");
+    }
+
+    const stickerBuffer = await buildSticker(
+      visualBuffer,
+      visualInfo.kind,
+      packname,
+      author
     );
-  } finally {
-    await fs.unlink(inPath).catch(() => {});
-    await fs.unlink(webpPath).catch(() => {});
-    await fs.unlink(oggPath).catch(() => {});
+
+    const animated = isVideo || isAnimatedWebp(stickerBuffer);
+
+    // Foto propia + audio citado: se arma en una sola pasada.
+    if (ownVisual && quotedAudio) {
+      const audioBuffer = await downloadBuffer(quoted, quotedInfo, client);
+      if (!audioBuffer || !audioBuffer.length) {
+        throw new Error("No se pudo descargar el audio citado.");
+      }
+
+      const extension =
+        /ogg|opus/i.test(quotedInfo.mime)
+          ? "ogg"
+          : /mp4|m4a|aac/i.test(quotedInfo.mime)
+            ? "m4a"
+            : "mp3";
+
+      const audioMessage = await buildAudioMessage(
+        client,
+        audioBuffer,
+        extension,
+        quotedInfo.seconds
+      );
+
+      await sendStickerWithAudio(
+        client,
+        m.chat,
+        stickerBuffer,
+        animated,
+        audioMessage
+      );
+
+      clearSession(key);
+      await react("✅");
+      return;
+    }
+
+    // Video: se usa su propio sonido.
+    if (isVideo) {
+      try {
+        const audioMessage = await buildAudioMessage(
+          client,
+          visualBuffer,
+          "mp4",
+          videoSeconds
+        );
+
+        await sendStickerWithAudio(
+          client,
+          m.chat,
+          stickerBuffer,
+          true,
+          audioMessage
+        );
+
+        clearSession(key);
+        await react("✅");
+        return;
+      } catch {
+        await react("⏳");
+        return await startSession({
+          m,
+          client,
+          send,
+          stickerBuffer,
+          isAnimated: true,
+          packname,
+          author,
+          prefix,
+          command,
+        });
+      }
+    }
+
+    return await startSession({
+      m,
+      client,
+      send,
+      stickerBuffer,
+      isAnimated: animated,
+      packname,
+      author,
+      prefix,
+      command,
+    });
+  } catch (error) {
+    console.error("[sticker2]", error);
+    await react("❌");
+    await send(
+      `❌ No se pudo procesar el archivo: ${error?.message || String(error)}`
+    );
   }
 }
 
