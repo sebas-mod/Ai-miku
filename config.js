@@ -28,7 +28,7 @@ const config = {
   },
 
   session: {
-    pairingNumber: "5491138403093", // Déjalo vacío para que la terminal pida el número de WhatsApp al arrancar
+    pairingNumber: "5491140951814", // Déjalo vacío para que la terminal pida el número de WhatsApp al arrancar
     usePairingCode: true, // true = código de emparejamiento, false = código QR
     folderName: "session", // Carpeta de sesión dentro de ./storage
     compact: true, // true = las claves de sesión se agrupan por tipo (la carpeta de sesión tiene pocos archivos)
