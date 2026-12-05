@@ -14,7 +14,7 @@ const pluginConfig = {
     name: 'setthumb',
     alias: ['setmedia', 'cekmedia'],
     category: 'owner',
-    description: 'Mengatur URL thumbnail bot',
+    description: 'Cambia la imagen (URL) que usa el bot en menús y mensajes',
     usage: '.setthumb <key> <url>',
     example: '.setthumb menu https://example.com/menu.jpg',
     isOwner: true,
@@ -36,8 +36,8 @@ async function handler(m, { args }) {
     if (!key) {
         const rows = thumbKeys.map((k) => `• ${k}: ${getThumbUrl(k) || '-'}`)
         return m.reply(
-            `🖼️ *MEDIA BOT*\n\n${rows.join('\n')}\n\n` +
-            `Cambiar: \`${m.prefix}setthumb <key> <url>\`\nEliminar override: \`${m.prefix}setthumb <key> reset\``
+            `🖼️ *IMÁGENES DEL BOT*\n\n${rows.join('\n')}\n\n` +
+            `Cambiar: \`${m.prefix}setthumb <key> <url>\`\nVolver a la original: \`${m.prefix}setthumb <key> reset\``
         )
     }
 
@@ -52,7 +52,7 @@ async function handler(m, { args }) {
     if (value === 'reset') {
         delete current[name]
         db.setting('mediaUrl', current)
-        return m.reply(`♻️ Se eliminó la personalización de *${name}*; se vuelve a usar config.js`)
+        return m.reply(`♻️ Se quitó la imagen personalizada de *${name}*; vuelve a la original`)
     }
 
     if (!isUrl(value)) {
@@ -61,7 +61,7 @@ async function handler(m, { args }) {
 
     current[name] = value
     db.setting('mediaUrl', current)
-    return m.reply(`✅ *${name}* diatur ke:\n${value}`)
+    return m.reply(`✅ Imagen de *${name}* cambiada a:\n${value}`)
 }
 
 export { pluginConfig as config, handler }

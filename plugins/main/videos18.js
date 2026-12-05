@@ -6,7 +6,7 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-import { getThumb } from "../../src/lib/core/media.js";
+import { getThumb, fetchThumb } from "../../src/lib/core/media.js";
 import {
   prepareWAMessageMedia,
   generateWAMessageFromContent,
@@ -192,13 +192,21 @@ async function handler(m, { sock, command, config: botConfig, db, uptime }) {
 
   try {
     let headerMedia = null;
-    const sourceImage = (() => {
+    // Imagen propia del menú +18 (clave "menu18" en las miniaturas).
+    // Si no está puesta o falla la descarga, usa la del menú normal.
+    let sourceImage = null;
+    try {
+      sourceImage = await fetchThumb("menu18", false);
+    } catch {
+      sourceImage = null;
+    }
+    if (!sourceImage || !sourceImage.length) {
       try {
-        return getThumb("menu");
+        sourceImage = getThumb("menu");
       } catch {
-        return null;
+        sourceImage = null;
       }
-    })();
+    }
 
     if (sourceImage && sourceImage.length) {
       const cacheKey =

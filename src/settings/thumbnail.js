@@ -21,6 +21,7 @@ export default {
     // Imagen del menú (cada una por separado, allmenu no usa small)
     menu: "https://cdn.zass.in/YOJih07O89.jpeg",
     allmenu: "https://cdn.zass.in/EY9YdiBzn1.jpeg",
+    menu18: "https://cdn.zass.in/YOJih07O89.jpeg",
 
     // Imagen de bienvenida al grupo
     welcome: "https://cdn.zass.in/P0bAQ7HRMv.jpg",
