@@ -234,7 +234,6 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
         icon: "DEFAULT",
       }),
     },
-    { name: "" },
     {
       name: "single_select",
       buttonParamsJson: JSON.stringify({
@@ -251,6 +250,18 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
         icon: "REVIEW",
       }),
     },
+    // Botón propio del menú +18 (solo mientras el dueño lo tenga activado).
+    ...(menu18On
+      ? [
+          {
+            name: "quick_reply",
+            buttonParamsJson: JSON.stringify({
+              display_text: "MENÚ +18 😈",
+              id: `${prefix}menu+18`,
+            }),
+          },
+        ]
+      : []),
   ];
 
   try {
