@@ -88,7 +88,7 @@ const CATEGORY_ORDER = [
 
 function getModeFilter(m, botMode) {
   const modeConfig = {
-    md: { allowed: null, excluded: ["store", "panel", "otp"] },
+    md: { allowed: null, excluded: ["store", "otp"] },
     store: { allowed: ["main", "group", "sticker", "owner", "store"], excluded: [] },
     pushkontak: { allowed: ["main", "group", "sticker", "owner", "pushkontak"], excluded: [] },
     all: { allowed: null, excluded: [] },

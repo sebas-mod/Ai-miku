@@ -1715,7 +1715,6 @@ async function messageHandler(msg, sock, options = {}) {
         const jadibotBlockedCategories = [
           "owner",
           "sewa",
-          "panel",
           "store",
           "pushkontak",
         ];
@@ -1761,7 +1760,7 @@ async function messageHandler(msg, sock, options = {}) {
         all: { allowed: null, excluded: null, name: "All Features" },
         md: {
           allowed: null,
-          excluded: ["pushkontak", "store", "panel", "otp"],
+          excluded: ["pushkontak", "store", "otp"],
           name: "Multi Device",
         },
         pushkontak: {

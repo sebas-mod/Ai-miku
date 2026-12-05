@@ -10,7 +10,6 @@ import apikey from "./apikey.js";
 import messageGroup from "./message-group.js";
 import message from "./message.js";
 import payment from "./payment.js";
-import pterodactyl from "./pterodactyl.js";
 import thumbnail from "./thumbnail.js";
 
 // Digabung ke config.js lewat spread
@@ -19,6 +18,5 @@ export default {
   ...messageGroup,
   ...message,
   ...payment,
-  ...pterodactyl,
   ...thumbnail,
 };

@@ -150,7 +150,7 @@ const config = {
     debugLog: false, // Mostrar trazas de error
   },
 
-  // Partes separadas en src/settings (apikey, messages, payment, pterodactyl, etc.)
+  // Partes separadas en src/settings (apikey, messages, payment, etc.)
   ...settings,
 };
 

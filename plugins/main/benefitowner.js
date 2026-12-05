@@ -46,7 +46,6 @@ async function handler(m, { sock }) {
         `┃ ✦ \`\`\`Se salta todos los cooldowns\`\`\`\n` +
         `┃ ✦ \`\`\`Control total del sistema del bot\`\`\`\n` +
         `┃ ✦ \`\`\`Gestión de usuarios y grupos\`\`\`\n` +
-        `┃ ✦ \`\`\`Acceso al panel y al servidor\`\`\`\n` +
         `╰┈┈┈┈┈┈┈┈⬡\n\n` +
         `╭┈┈⬡「 ⚙️ *ᴄᴏ́ᴍᴏ ꜰᴜɴᴄɪᴏɴᴀ* 」\n` +
         `┃ \`El dueño se añade con:\`\n` +

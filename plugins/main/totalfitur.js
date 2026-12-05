@@ -32,7 +32,7 @@ const ICONS = {
     group: '👥', owner: '👑', premium: '💎', info: '📊', search: '🔍',
     canvas: '🎨', anime: '🌸', nsfw: '🔞', utility: '🛠️', economy: '💰',
     stalker: '🔎', random: '🎲',
-    store: '🛒', panel: '🖥️', convert: '🔄', tts: '🗣️',
+    store: '🛒', convert: '🔄', tts: '🗣️',
     otp: '🔑', vps: '☁️', pushkontak: '📱', jpm: '🎰', ephoto: '📸',
     other: '📦'
 }

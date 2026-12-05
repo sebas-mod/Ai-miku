@@ -602,8 +602,7 @@ const MikuEngine = (() => {
   const SERVICES = {
     github: { main: 'token', fields: ['token'], label: 'GitHub' },
     vercel: { main: 'token', fields: ['token', 'teamId'], label: 'Vercel' },
-    digitalocean: { main: 'token', fields: ['token'], label: 'DigitalOcean' },
-    panel: { main: 'plta', fields: ['domain', 'plta', 'pltc', 'node'], label: 'Panel Pterodactyl' }
+    digitalocean: { main: 'token', fields: ['token'], label: 'DigitalOcean' }
   }
   const allOwn = () => ({})
   const delOwn = () => true

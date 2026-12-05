@@ -28,7 +28,7 @@ const pluginConfig = {
 const VALID_MODES = ['md', 'store', 'pushkontak', 'otp', 'all']
 
 const MODE_DESCRIPTIONS = {
-    md: 'Modo por defecto, todas las funciones salvo panel/store/pushkontak',
+    md: 'Modo por defecto, todas las funciones salvo store/pushkontak',
     store: 'Mode store manual, main + group + sticker + owner + store',
     pushkontak: 'Mode pushkontak, main + group + sticker + owner + pushkontak',
     otp: 'Mode OTP service, main + group + sticker + owner + otp',

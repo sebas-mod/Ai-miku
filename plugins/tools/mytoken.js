@@ -29,8 +29,8 @@ const pluginConfig = {
     isEnabled: true
 }
 
-  const ALIAS = { github: 'github', gh: 'github', vercel: 'vercel', do: 'digitalocean', digitalocean: 'digitalocean', vps: 'digitalocean', panel: 'panel' }
-  const CMD = { github: 'settoken', vercel: 'setvercel', digitalocean: 'setdo', panel: 'setpanel' }
+  const ALIAS = { github: 'github', gh: 'github', vercel: 'vercel', do: 'digitalocean', digitalocean: 'digitalocean', vps: 'digitalocean' }
+  const CMD = { github: 'settoken', vercel: 'setvercel', digitalocean: 'setdo' }
   const when = (t) => (t ? new Date(t).toLocaleString('es-ES', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' }) : '-')
 
   async function handler(m, { text, prefix, reply, sender }) {
@@ -41,7 +41,7 @@ const pluginConfig = {
               return reply(delOwn(sender) ? '🗑️ Se eliminaron todos tus tokens. Puedes volver a configurarlos cuando quieras.' : 'No tienes ningún token guardado.')
           }
           const svc = ALIAS[which]
-          if (!svc) return reply(`Servicio no reconocido. Elige: github, vercel, do, panel`)
+          if (!svc) return reply(`Servicio no reconocido. Elige: github, vercel, do`)
           return reply(delOwn(sender, svc) ? `🗑️ Se eliminó tu token de ${SERVICES[svc].label}.` : `No tienes guardado ningún token de ${SERVICES[svc].label}.`)
       }
 
@@ -49,7 +49,7 @@ const pluginConfig = {
       const rows = Object.keys(SERVICES).map(svc => {
           const v = mine[svc]
           if (!v) return `• ${SERVICES[svc].label}: sin configurar  (${prefix}${CMD[svc]})`
-          const main = svc === 'panel' ? `${v.domain} • ${mask(v.plta)}` : mask(v.token)
+          const main = mask(v.token)
           return `• ${SERVICES[svc].label}: \`${main}\`\n   actualizado ${when(v.updatedAt)}`
       })
       return reply(

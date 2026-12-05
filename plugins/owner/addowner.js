@@ -13,15 +13,12 @@ import {
   removeJadibotOwner,
   getJadibotOwners,
 } from "../../src/lib/data/jadibot-database.js";
-import fs from "fs";
-import path from "path";
 import {
   isLid,
   lidToJid,
   resolveAnyLidToJid,
   isLidConverted,
 } from "../../src/lib/core/lid.js";
-import { getGroupMode } from "../../src/lib/data/group-mode.js";
 const pluginConfig = {
   name: "addowner",
   alias: ["addown", "setowner", "delowner", "dedown", "ownerlist", "listowner"],
@@ -77,52 +74,6 @@ function extractNumber(m) {
   return targetNumber;
 }
 
-function savePanelConfig() {
-  try {
-    const configPath = path.join(process.cwd(), "config.js");
-    let content = fs.readFileSync(configPath, "utf8");
-
-    const ownerPanelsStr = JSON.stringify(config.pterodactyl.ownerPanels || []);
-    content = content.replace(
-      /ownerPanels:\s*\[.*?\]/s,
-      `ownerPanels: ${ownerPanelsStr}`,
-    );
-
-    const sellersStr = JSON.stringify(config.pterodactyl.sellers || []);
-    content = content.replace(/sellers:\s*\[.*?\]/s, `sellers: ${sellersStr}`);
-
-    fs.writeFileSync(configPath, content, "utf8");
-    return true;
-  } catch (e) {
-    console.error("[AddOwner] Failed to save panel config:", e.message);
-    return false;
-  }
-}
-
-function removeFromSellers(targetNumber) {
-  if (!config.pterodactyl.sellers) return false;
-  const idx = config.pterodactyl.sellers.findIndex(
-    (s) => String(s).trim() === String(targetNumber).trim(),
-  );
-  if (idx !== -1) {
-    config.pterodactyl.sellers.splice(idx, 1);
-    return true;
-  }
-  return false;
-}
-
-function removeFromOwnerPanels(targetNumber) {
-  if (!config.pterodactyl.ownerPanels) return false;
-  const idx = config.pterodactyl.ownerPanels.findIndex(
-    (s) => String(s).trim() === String(targetNumber).trim(),
-  );
-  if (idx !== -1) {
-    config.pterodactyl.ownerPanels.splice(idx, 1);
-    return true;
-  }
-  return false;
-}
-
 function toMentionJid(value) {
   const number = String(value || "").replace(/[^0-9]/g, "");
   return number ? `${number}@s.whatsapp.net` : null;
@@ -131,16 +82,11 @@ function toMentionJid(value) {
 async function handler(m, { sock, jadibotId, isJadibot }) {
   const db = getDatabase();
   const cmd = m.command.toLowerCase();
-  const groupMode = m.isGroup ? getGroupMode(m.chat, db) : "private";
-  const isCpanelMode = m.isGroup && groupMode === "cpanel";
 
   const isAdd = ["addowner", "addown", "setowner"].includes(cmd);
   const isDel = ["delowner", "dedown"].includes(cmd);
   const isList = ["ownerlist", "listowner"].includes(cmd);
 
-  if (!config.pterodactyl) config.pterodactyl = {};
-  if (!config.pterodactyl.ownerPanels) config.pterodactyl.ownerPanels = [];
-  if (!config.pterodactyl.sellers) config.pterodactyl.sellers = [];
   if (!db.data.owner) db.data.owner = [];
 
   if (isList) {
@@ -159,31 +105,6 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
         txt += `${i + 1}. 👑 @${number}${name !== "Owner" ? ` — *${name}*` : ""}\n`;
       });
       txt += `\nTotal: *${jbOwners.length}* owner`;
-      return m.reply(txt, { mentions });
-    } else if (isCpanelMode) {
-      const panelOwners = config.pterodactyl.ownerPanels || [];
-      const fullOwners = db.data.owner || [];
-      const allOwners = [...new Set([...panelOwners, ...fullOwners])];
-
-      if (allOwners.length === 0) {
-        return m.reply(
-          `📋 *LISTA DE OWNERS PANEL*\n\n> Aún no hay owners de panel registrados.`,
-        );
-      }
-      let txt = `📋 *LISTA DE OWNERS PANEL*\n\n`;
-      const mentions = allOwners.map(toMentionJid).filter(Boolean);
-      allOwners.forEach((s, i) => {
-        const label =
-          panelOwners.includes(s) && fullOwners.includes(s)
-            ? "👑🖥️"
-            : fullOwners.includes(s)
-              ? "👑"
-              : "🖥️";
-        const number = String(s || "").replace(/[^0-9]/g, "");
-        const name = getOwnerName(number);
-        txt += `${i + 1}. ${label} @${number}${name !== "Owner" ? ` — *${name}*` : ""}\n`;
-      });
-      txt += `\nTotal: *${allOwners.length}* owner | 👑 Full, 🖥️ Panel`;
       return m.reply(txt, { mentions });
     } else {
       const configOwners = (config.owner?.number || []).map(String);
@@ -256,65 +177,9 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
     return;
   }
 
-  if (isCpanelMode) {
-    if (isAdd) {
-      if (config.pterodactyl.ownerPanels.includes(targetNumber)) {
-        return m.reply(`❌ \`${targetNumber}\` ya es owner de panel.`);
-      }
-
-      let roleChanged = "";
-      if (removeFromSellers(targetNumber)) {
-        roleChanged = `\n> ⚡ Auto-mejora de Vendedor a Owner de Panel`;
-      }
-
-      config.pterodactyl.ownerPanels.push(targetNumber);
-      if (savePanelConfig()) {
-        await m.react("👑");
-        return m.reply(
-          `✅ Se añadió *${targetNumber}* como owner de panel${roleChanged}`,
-        );
-      } else {
-        config.pterodactyl.ownerPanels = config.pterodactyl.ownerPanels.filter(
-          (s) => s !== targetNumber,
-        );
-        return m.reply(`❌ No se pudo guardar en config.js`);
-      }
-    } else if (isDel) {
-      const ownerList = config.pterodactyl.ownerPanels || [];
-      const found = ownerList.find(
-        (o) => String(o).trim() === String(targetNumber).trim(),
-      );
-      if (!found) {
-        return m.reply(
-          `❌ \`${targetNumber}\` no es owner del panel.\n\n> Current list: ${ownerList.join(", ") || "empty"}`,
-        );
-      }
-      config.pterodactyl.ownerPanels = ownerList.filter(
-        (s) => String(s).trim() !== String(targetNumber).trim(),
-      );
-      if (savePanelConfig()) {
-        await m.react("✅");
-        return m.reply(
-          `✅ Se eliminó *${targetNumber}* de la lista de owners de panel`,
-        );
-      } else {
-        return m.reply(`❌ No se pudo guardar en config.js`);
-      }
-    }
-  } else {
-    if (isAdd) {
+  if (isAdd) {
       if (db.data.owner.includes(targetNumber)) {
         return m.reply(`❌ \`${targetNumber}\` ya es owner total.`);
-      }
-
-      let roleChanged = "";
-      if (removeFromSellers(targetNumber)) {
-        roleChanged = `\n> ⚡ Auto-mejora de Vendedor`;
-        savePanelConfig();
-      }
-      if (removeFromOwnerPanels(targetNumber)) {
-        roleChanged = `\n> ⚡ Auto-mejora de Owner de Panel`;
-        savePanelConfig();
       }
 
       db.data.owner.push(targetNumber);
@@ -328,7 +193,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
       const displayName = customName || getOwnerName(targetNumber);
       await m.react("👑");
       return m.reply(
-        `✅ Se añadió *${targetNumber}* como owner total${customName ? ` (${customName})` : ""}${roleChanged}`,
+        `✅ Se añadió *${targetNumber}* como owner total${customName ? ` (${customName})` : ""}`,
       );
     } else if (isDel) {
       const index = db.data.owner.indexOf(targetNumber);
@@ -345,12 +210,9 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
       await m.react("✅");
       return m.reply(`✅ Se eliminó *${targetNumber}* de la lista de owners totales`);
     }
-  }
 }
 
 export {
   pluginConfig as config,
   handler,
-  removeFromSellers,
-  removeFromOwnerPanels,
 };
