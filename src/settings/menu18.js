@@ -254,13 +254,18 @@ export const menu18 = {
 /** Clave donde se guarda el estado del menú en la base de datos. */
 export const MENU18_SETTING = "menu18";
 
-/** true si el dueño ya activó el menú +18. */
+/**
+ * true si el menú +18 está visible.
+ * Si el dueño todavía no lo configuró nunca, se muestra por defecto;
+ * se cierra con `.nsfw off`.
+ */
 export function isMenu18Enabled(db) {
   try {
     const data = db?.setting?.(MENU18_SETTING);
-    return !!data?.enabled;
+    if (!data || typeof data !== "object") return true;
+    return !!data.enabled;
   } catch {
-    return false;
+    return true;
   }
 }
 

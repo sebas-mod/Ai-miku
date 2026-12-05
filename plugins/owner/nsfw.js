@@ -28,7 +28,7 @@ const pluginConfig = {
 async function handler(m) {
   const db = getDatabase();
   const action = String(m.args?.[0] || "").toLowerCase();
-  const current = db.setting(MENU18_SETTING) || { enabled: false };
+  const current = db.setting(MENU18_SETTING) || { enabled: true };
   const p = m.prefix || ".";
 
   if (!["on", "off", "activar", "desactivar"].includes(action)) {
