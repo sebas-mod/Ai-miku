@@ -202,17 +202,19 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     " Disfruta de las funciones del bot",
   ].join("\n");
 
-  const categoryRows = menuSorted.map(({ cat, emoji, cmds }) => ({
-    title: `${emoji || "▪"} ${String(cat).toUpperCase()}`,
-    description: `${cmds.length} funciones disponibles`,
-    id: `${prefix}allmenu ${cat}`,
-  }));
+  const categoryRows = [
+    ...(menu18On
+      ? [{ title: "🔞 MENÚ +18 😈", description: "Videos, imágenes y descargas +18", id: `${prefix}menu+18` }]
+      : []),
+    ...menuSorted.map(({ cat, emoji, cmds }) => ({
+      title: `${emoji || "▪"} ${String(cat).toUpperCase()}`,
+      description: `${cmds.length} funciones disponibles`,
+      id: `${prefix}allmenu ${cat}`,
+    })),
+  ];
 
   const menuRows = [
     { title: "Todo el menú", description: `Ver las ${totalCmds} funciones del bot`, id: `${prefix}allmenu` },
-    ...(menu18On
-      ? [{ title: "MENÚ +18 😈", description: "Videos, imágenes y descargas +18", id: `${prefix}menu+18` }]
-      : []),
     { title: "Perfil", description: "Ver la información de tu cuenta", id: `${prefix}profile` },
     { title: "Reglas", description: "Leer la guía y las reglas del bot", id: `${prefix}rules` },
     { title: "Dueño del bot", description: "Contactar al desarrollador del bot", id: `${prefix}owner` },
