@@ -170,8 +170,8 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   const pad = (n) => String(n).padStart(2, "0");
   const timeStr = `${pad(now.getHours())}.${pad(now.getMinutes())}`;
   const botName = botConfig.bot?.name || "Ai Miku";
-  const ownerName = botConfig.owner?.name || botConfig.bot?.developer || "Owner";
-  const role = m.isOwner ? "Owner" : m.isPremium ? "Premium" : "Member";
+  const ownerName = botConfig.owner?.name || botConfig.bot?.developer || "Dueño";
+  const role = m.isOwner ? "Dueño" : m.isPremium ? "Premium" : "Miembro";
   const statusEmoji = m.isOwner ? "👑" : m.isPremium ? "💎" : "🆓";
   const remaining = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
 
@@ -180,7 +180,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
 
   const footerText = [
     "—–·「 PERFIL 」·–—",
-    `   ✧ Usuario : ${m.pushName || "User"}`,
+    `   ✧ Usuario : ${m.pushName || "Usuario"}`,
     `   ✧ Estado  : ${statusEmoji} ${role}`,
     `   ✧ Límite  : ${remaining}`,
     "",
@@ -202,7 +202,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   }));
 
   const menuRows = [
-    { title: "All Menu", description: `Ver las ${totalCmds} funciones del bot`, id: `${prefix}allmenu` },
+    { title: "Todo el menú", description: `Ver las ${totalCmds} funciones del bot`, id: `${prefix}allmenu` },
     { title: "Perfil", description: "Ver la información de tu cuenta", id: `${prefix}profile` },
     { title: "Reglas", description: "Leer la guía y las reglas del bot", id: `${prefix}rules` },
     { title: "Dueño del bot", description: "Contactar al desarrollador del bot", id: `${prefix}owner` },
@@ -229,7 +229,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
         title: "Soporte",
         sections: [
           {
-            title: `SUPPORT ${botName}`,
+            title: `SOPORTE ${botName}`,
             rows: [
               { title: "Contactar al dueño", description: "Hablar directamente con el desarrollador", id: `${prefix}owner` },
               { title: "Donar", description: "Apoyar el desarrollo del bot", id: `${prefix}donasi` },
