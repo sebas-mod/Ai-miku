@@ -6,7 +6,7 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-import { menu18, isMenu18Enabled } from "../../src/settings/menu18.js";
+import { menu18, videos18, isMenu18Enabled } from "../../src/settings/menu18.js";
 
 const pluginConfig = {
   name: "+18",
@@ -24,7 +24,7 @@ const pluginConfig = {
   isEnabled: true,
 };
 
-function buildText(db, prefix) {
+function buildText(prefix) {
   const lines = [];
   lines.push("🔞 *" + menu18.title + "* 🔞");
   lines.push("");
@@ -34,15 +34,16 @@ function buildText(db, prefix) {
   for (const section of menu18.sections) {
     lines.push("—–·「 " + section.emoji + " " + section.title + " 」·–—");
     for (const item of section.items) {
-      lines.push("   ✧ *" + item.name + "* — " + item.desc);
-      lines.push("     " + item.url);
+      const total = videos18[item.command]?.length || 0;
+      lines.push("   ✧ *" + item.name + "* — " + item.desc + " *(" + total + ")*");
+      lines.push("     `" + prefix + item.command + "`");
     }
     lines.push("");
   }
 
   lines.push("—–·「 AVISO 」·–—");
+  lines.push("   ✧ Cada comando envía un video al azar");
   lines.push("   ✧ Contenido solo para adultos (+18)");
-  lines.push("   ✧ Si algo no abre, avisale al dueño");
   lines.push("");
   lines.push("> Abrí este menú con `" + prefix + "+18`");
   return lines.join("\n");
@@ -66,7 +67,7 @@ async function handler(m, { db }) {
   }
 
   await m.react("🔞");
-  return m.reply(buildText(db, prefix));
+  return m.reply(buildText(prefix));
 }
 
 export { pluginConfig as config, handler };
