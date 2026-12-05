@@ -445,8 +445,12 @@ async function convertVideoToWebp(buffer) {
       "-y",
       "-i", inPath,
       "-t", String(MAX_DURATION),
-      "-vf",
-      `fps=${fps},scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1`,
+      "-filter_complex",
+      `[0:v]fps=${fps},split=2[bgv][fgv];` +
+        `[bgv]scale=512:512:force_original_aspect_ratio=increase,crop=512:512,gblur=sigma=18,eq=brightness=-0.08[bg];` +
+        `[fgv]scale=512:512:force_original_aspect_ratio=decrease[fg];` +
+        `[bg][fg]overlay=(W-w)/2:(H-h)/2:format=auto,format=rgba,setsar=1[outv]`,
+      "-map", "[outv]",
       "-c:v", "libwebp",
       "-lossless", "0",
       "-compression_level", "6",
