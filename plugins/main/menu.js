@@ -160,10 +160,6 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   const saluranId = botConfig.saluran?.id || "120363393471527483@newsletter";
   const saluranName =
     botConfig.saluran?.name || botConfig.bot?.name || "Ai Miku";
-  const saluranLink =
-    botConfig.saluran?.link ||
-    "https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O";
-
   const { sorted: menuSorted, totalCmds } = getSortedCategories(m, botMode);
   const uptimeFormatted = formatUptime(uptime);
   const user = (await db.getUser(m.sender)) || {};
@@ -243,14 +239,6 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
         icon: "REVIEW",
       }),
     },
-    {
-      name: "cta_url",
-      buttonParamsJson: JSON.stringify({
-        display_text: "Comprar Panel",
-        url: "https://zanspiwptero.shoppanel.my.id",
-        merchant_url: "https://zanspiwptero.shoppanel.my.id",
-      }),
-    },
   ];
 
   try {
@@ -276,12 +264,6 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
       }
     }
 
-    const ownerNumber = String(
-      Array.isArray(botConfig.owner?.number)
-        ? botConfig.owner.number[0] || ""
-        : botConfig.owner?.number || ""
-    ).replace(/\D/g, "");
-
     const msg = generateWAMessageFromContent(
       m.chat,
       {
@@ -294,13 +276,6 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
           footer: { text: footerText },
           nativeFlowMessage: {
             buttons,
-            messageParamsJson: JSON.stringify({
-              limited_time_offer: {
-                text: botConfig.bot?.priceTag || "$9.99 USD",
-                url: ownerNumber ? `https://wa.me/${ownerNumber}` : saluranLink,
-                copy_code: botName,
-              },
-            }),
           },
           contextInfo: {
             mentionedJid: [m.sender],
