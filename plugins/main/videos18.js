@@ -11,7 +11,6 @@ import {
   prepareWAMessageMedia,
   generateWAMessageFromContent,
 } from "@rexxhayanasi/elaina-baileys";
-import { formatUptime } from "../../src/lib/core/formatter.js";
 import { menu18, videos18, isMenu18Enabled } from "../../src/settings/menu18.js";
 import { imagenes18 } from "../../src/settings/nsfwImages.js";
 
@@ -107,7 +106,7 @@ function textoMenu(prefix, botName, ownerName) {
 let _headerCache = { key: null, media: null, ts: 0 };
 const HEADER_CACHE_TTL = 15 * 60 * 1000;
 
-async function handler(m, { sock, command, config: botConfig, db, uptime }) {
+async function handler(m, { sock, command, config: botConfig, db }) {
   const prefix = m.prefix || botConfig?.command?.prefix || ".";
   const cmd = String(command || "").toLowerCase();
 
@@ -135,28 +134,8 @@ async function handler(m, { sock, command, config: botConfig, db, uptime }) {
   const saluranName = botConfig?.saluran?.name || botName;
 
   const bodyText = textoMenu(prefix, botName, ownerName);
-  const role = m.isOwner ? "Dueño" : m.isPremium ? "Premium" : "Miembro";
-  const statusEmoji = m.isOwner ? "👑" : m.isPremium ? "💎" : "🆓";
-  let remaining = m.isOwner || m.isPremium ? "∞" : 0;
-  try {
-    const user = (await db.getUser(m.sender)) || {};
-    remaining = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
-  } catch {
-    // si falla la base, se muestra el límite por defecto
-  }
-
-  const footerText = [
-    "—–·「 PERFIL 」·–—",
-    "   ✧ Usuario : " + (m.pushName || "Usuario"),
-    "   ✧ Estado  : " + statusEmoji + " " + role,
-    "   ✧ Límite  : " + remaining,
-    "",
-    "—–·「 SISTEMA 」·–—",
-    "   ✧ Nombre-Bot     : " + botName,
-    "   ✧ Dueño          : " + ownerName,
-    "   ✧ Comandos +18   : " + (menu18.sections[0].items.length + totalImagenes + 1),
-    "   ✧ Activo desde   : " + formatUptime(uptime || 0),
-  ].join("\n");
+  // Este menú va sin el bloque de perfil y sistema que tiene el menú principal.
+  const footerText = "";
 
   const buttons = [
     {
@@ -241,7 +220,7 @@ async function handler(m, { sock, command, config: botConfig, db, uptime }) {
             ...(headerMedia ? { imageMessage: headerMedia.imageMessage } : {}),
           },
           body: { text: bodyText },
-          footer: { text: footerText },
+          ...(footerText ? { footer: { text: footerText } } : {}),
           nativeFlowMessage: { buttons },
           contextInfo: {
             mentionedJid: [m.sender],
