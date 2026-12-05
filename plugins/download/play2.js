@@ -6,7 +6,7 @@ const pluginConfig = {
     category: "download",
     description: "Descarga música o vídeo de YouTube (Invidious): .play2 <consulta|url> [audio|video]",
     usage: ".play2 <consulta|url> [audio|video]",
-    example: ".play2 never gonna give you up",
+    example: ".play2 canción de ejemplo",
     isOwner: false,
     isPremium: false,
     isGroup: false,
@@ -78,8 +78,8 @@ async function handler(m, { conn, usedPrefix, command }) {
     return m.reply(
       `*YOUTUBE PLAY2*\n\n` +
       `Uso: *${usedPrefix + command} <consulta|url> [audio|video]*\n` +
-      `Ejemplo: *${usedPrefix + command} never gonna give you up*\n` +
-      `Ejemplo: *${usedPrefix + command} https://youtu.be/dQw4w9WgXcQ video*`
+      `Ejemplo: *${usedPrefix + command} canción de ejemplo*\n` +
+      `Ejemplo: *${usedPrefix + command} https://www.youtube.com/watch?v=VIDEO_ID video*`
     )
   }
 
