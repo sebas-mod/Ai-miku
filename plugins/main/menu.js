@@ -206,6 +206,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     { title: "Perfil", description: "Ver la información de tu cuenta", id: `${prefix}profile` },
     { title: "Reglas", description: "Leer la guía y las reglas del bot", id: `${prefix}rules` },
     { title: "Dueño del bot", description: "Contactar al desarrollador del bot", id: `${prefix}owner` },
+    { title: "Menu ÷18 😈", description: "Menú +18 (NSFW)", id: `${prefix}menu18` },
     ...categoryRows,
   ];
 
