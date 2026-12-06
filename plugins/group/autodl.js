@@ -46,7 +46,7 @@ function handler(m, { sock }) {
         )
     }
 
-    if (args === 'on') {
+    if ((args === 'activar' || args === 'on')) {
         db.setGroup(m.chat, { ...groupData, autodl: true })
         m.react('✅')
         return m.reply(
@@ -56,7 +56,7 @@ function handler(m, { sock }) {
         )
     }
 
-    if (args === 'off') {
+    if ((args === 'desactivar' || args === 'off')) {
         db.setGroup(m.chat, { ...groupData, autodl: false })
         m.react('❌')
         return m.reply(`❌ *AUTO-DESCARGA DESACTIVADA*`)

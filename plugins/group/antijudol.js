@@ -46,12 +46,12 @@ function handler(m) {
         )
     }
 
-    if (option === 'on') {
+    if ((option === 'activar' || option === 'on')) {
         db.setGroup(m.chat, { antijudol: 'on' })
         return m.reply('✅ *AntiJudol activado*')
     }
 
-    if (option === 'off') {
+    if ((option === 'desactivar' || option === 'off')) {
         db.setGroup(m.chat, { antijudol: 'off' })
         return m.reply('❌ *AntiJudol desactivado*')
     }

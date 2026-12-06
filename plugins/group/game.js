@@ -13,7 +13,7 @@ const pluginConfig = {
   alias: ["togglegame", "juego"],
   category: "group",
   description: "Activa o desactiva los juegos en el grupo",
-  usage: ".game <on/off>",
+  usage: ".game <activar/desactivar>",
   example: ".game on",
   isOwner: false,
   isPremium: false,

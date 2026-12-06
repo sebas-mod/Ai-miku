@@ -35,13 +35,13 @@ function handler(m, { sock, db }) {
         return m.reply(`🔓 *NOTIF. APERTURA DE GRUPO*\n\n> Estado: ${status}\n\n*Uso:*\n\`${m.prefix}notifopengroup on\` - Activar\n\`${m.prefix}notifopengroup off\` - Desactivar`)
     }
 
-    if (args === 'on') {
+    if ((args === 'activar' || args === 'on')) {
         group.notifOpenGroup = true
         db.setGroup(m.chat, group)
         return m.reply(`✅ *NOTIF APERTURA DE GRUPO ACTIVADO*`)
     }
 
-    if (args === 'off') {
+    if ((args === 'desactivar' || args === 'off')) {
         group.notifOpenGroup = false
         db.setGroup(m.chat, group)
         return m.reply(`❌ *NOTIF APERTURA DE GRUPO DESACTIVADO*`)

@@ -14,7 +14,7 @@ const pluginConfig = {
   category: "group",
   description: "Anti todo tipo de enlaces (detecta extensiones de dominio)",
   usage: ".antilinkall <on/off/metode> [kick/remove]",
-  example: ".antilinkall on",
+  example: ".antilinkall activar",
   isOwner: false,
   isPremium: false,
   isGroup: true,

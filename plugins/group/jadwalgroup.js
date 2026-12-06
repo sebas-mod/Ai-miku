@@ -119,7 +119,7 @@ async function handler(m, { sock }) {
         return m.reply(`✅ Mensaje de horario *${type.toUpperCase()}* guardado.\n\n> ${message}`);
     }
 
-    if (action === 'hapus' || action === 'eliminar' || action === 'delete' || action === 'remove') {
+    if (action === 'hapus' || action === 'eliminar' || action === 'borrar' || action === 'delete' || action === 'remove') {
         const rawType = args[1]?.toLowerCase();
         const type = rawType === 'abrir' ? 'open' : rawType === 'cerrar' ? 'close' : rawType;
         if (type !== 'open' && type !== 'close') {

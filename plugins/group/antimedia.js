@@ -13,7 +13,7 @@ const pluginConfig = {
   alias: ["antimed", "nomedia"],
   category: "group",
   description: "Configura el antimedia en el grupo (bloquea imágenes/vídeos/audio/documentos)",
-  usage: ".antimedia <on/off>",
+  usage: ".antimedia <activar/desactivar>",
   example: ".antimedia on",
   isOwner: false,
   isPremium: false,

@@ -46,12 +46,12 @@ function handler(m) {
         )
     }
 
-    if (option === 'on') {
+    if ((option === 'activar' || option === 'on')) {
         db.setGroup(m.chat, { antiphising: 'on' })
         return m.reply('✅ *AntiPhising activado*')
     }
 
-    if (option === 'off') {
+    if ((option === 'desactivar' || option === 'off')) {
         db.setGroup(m.chat, { antiphising: 'off' })
         return m.reply('❌ *AntiPhising desactivado*')
     }

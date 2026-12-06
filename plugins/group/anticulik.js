@@ -14,7 +14,7 @@ const pluginConfig = {
   alias: ["antikidnap", "antiileng", "anticulikgc"],
   category: "group",
   description: "El bot sale solo del grupo si lo añaden sin permiso",
-  usage: ".anticulik on/off",
+  usage: ".anticulik activar/desactivar",
   example: ".anticulik on",
   isOwner: true,
   isPremium: false,

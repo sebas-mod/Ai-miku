@@ -17,7 +17,7 @@ const pluginConfig = {
   alias: [],
   category: "group",
   description: "Detecta y expulsa bots de WhatsApp (baileys) del grupo",
-  usage: ".antibot <on/off>",
+  usage: ".antibot <activar/desactivar>",
   example: ".antibot on",
   isOwner: false,
   isPremium: false,
@@ -198,7 +198,7 @@ function handler(m, { sock }) {
       `🤖 *AntiBot*\n\n` +
       `> Estado: ${current ? "✅ Activo" : "❌ Inactivo"}\n\n` +
       `> Detección: *Heurística inteligente*\n\n` +
-      `> \`.antibot on/off\``,
+      `> \`.antibot activar/desactivar\``,
     );
   }
 

@@ -11,7 +11,7 @@ const pluginConfig = {
     alias: ['antitag', 'antistatustag'],
     category: 'group',
     description: 'Activa o desactiva el antitag de estados en el grupo',
-    usage: '.antitagsw <on/off>',
+    usage: '.antitagsw <activar/desactivar>',
     example: '.antitagsw on',
     isOwner: false,
     isPremium: false,
@@ -45,7 +45,7 @@ async function handler(m, { sock, db }) {
         return
     }
 
-    if (action === 'on') {
+    if ((action === 'activar' || action === 'on')) {
         db.setGroup(groupId, { ...group, antitagsw: 'on' })
         await m.reply(
             `✅ *ANTITAGSW ACTIVADO*\n\n` +
@@ -55,7 +55,7 @@ async function handler(m, { sock, db }) {
         return
     }
 
-    if (action === 'off') {
+    if ((action === 'desactivar' || action === 'off')) {
         db.setGroup(groupId, { ...group, antitagsw: 'off' })
         await m.reply(
             `❌ *ANTITAGSW DESACTIVADO*\n\n` +

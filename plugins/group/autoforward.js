@@ -12,7 +12,7 @@ const pluginConfig = {
     alias: ['autofw', 'autofwd'],
     category: 'group',
     description: 'Reenvía automáticamente a este grupo los mensajes que llegan al grupo',
-    usage: '.autoforward <on/off>',
+    usage: '.autoforward <activar/desactivar>',
     example: '.autoforward on',
     isOwner: false,
     isPremium: false,
@@ -42,7 +42,7 @@ function handler(m, { sock }) {
         )
     }
 
-    if (option === 'on') {
+    if ((option === 'activar' || option === 'on')) {
         db.setGroup(groupId, { ...group, autoforward: true })
         m.react('✅')
         return m.reply(
@@ -54,7 +54,7 @@ function handler(m, { sock }) {
         )
     }
 
-    if (option === 'off') {
+    if ((option === 'desactivar' || option === 'off')) {
         db.setGroup(groupId, { ...group, autoforward: false })
         m.react('❌')
         return m.reply(

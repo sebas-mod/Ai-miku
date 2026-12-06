@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['as', 'nosticker'],
     category: 'group',
     description: 'Configura el antistickers en el grupo',
-    usage: '.antisticker <on/off>',
+    usage: '.antisticker <activar/desactivar>',
     example: '.antisticker on',
     isOwner: false,
     isPremium: false,
@@ -66,18 +66,18 @@ async function handler(m, { sock }) {
 
     if (!action) {
         const status = groupData.antisticker ? '✅ ON' : '❌ OFF'
-        await m.reply(`🎭 *AntiSticker*\n\n> Estado: *${status}*\n\n> \`.antisticker on/off\``)
+        await m.reply(`🎭 *AntiSticker*\n\n> Estado: *${status}*\n\n> \`.antisticker activar/desactivar\``)
         return
     }
 
-    if (action === 'on') {
+    if ((action === 'activar' || action === 'on')) {
         db.setGroup(m.chat, { antisticker: true })
         m.react('✅')
         await m.reply(`✅ *AntiSticker activado*`)
         return
     }
 
-    if (action === 'off') {
+    if ((action === 'desactivar' || action === 'off')) {
         db.setGroup(m.chat, { antisticker: false })
         m.react('❌')
         await m.reply(`❌ *AntiSticker desactivado*`)

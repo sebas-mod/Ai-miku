@@ -15,8 +15,8 @@ const pluginConfig = {
     alias: ['smarttrigger', 'smarttriggers', 'respuestaauto'],
     category: 'group',
     description: 'Configura las respuestas automáticas y los disparadores por grupo',
-    usage: '.autoreply on/off/add/del/list/private',
-    example: '.autoreply on',
+    usage: '.autoreply activar/off/add/del/list/private',
+    example: '.autoreply activar',
     isOwner: false,
     isPremium: false,
     isGroup: false,
@@ -220,13 +220,13 @@ async function handler(m, { sock }) {
         return m.reply(text)
     }
 
-    if (action === 'on') {
+    if ((action === 'activar' || action === 'on')) {
         db.setGroup(m.chat, { ...groupData, autoreply: true })
         m.react('✅')
         return m.reply(`✅ *AUTORESPUESTA ACTIVADO*\n\n> El bot responderá solo en este grupo`)
     }
 
-    if (action === 'off') {
+    if ((action === 'desactivar' || action === 'off')) {
         db.setGroup(m.chat, { ...groupData, autoreply: false })
         m.react('❌')
         return m.reply(`❌ *AUTORESPUESTA DESACTIVADO*\n\n> El bot no responderá solo en este grupo`)

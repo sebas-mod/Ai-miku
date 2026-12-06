@@ -35,13 +35,13 @@ function handler(m, { sock, db }) {
         return m.reply(`👤 *NOTIF. DEGRADACIÓN*\n\n> Estado: ${status}\n\n*Uso:*\n\`${m.prefix}notifdemote on\` - Activar\n\`${m.prefix}notifdemote off\` - Desactivar`)
     }
 
-    if (args === 'on') {
+    if ((args === 'activar' || args === 'on')) {
         group.notifDemote = true
         db.setGroup(m.chat, group)
         return m.reply(`✅ *NOTIF DEGRADACIÓN ACTIVADO*`)
     }
 
-    if (args === 'off') {
+    if ((args === 'desactivar' || args === 'off')) {
         group.notifDemote = false
         db.setGroup(m.chat, group)
         return m.reply(`❌ *NOTIF DEGRADACIÓN DESACTIVADO*`)

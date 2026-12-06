@@ -53,12 +53,12 @@ function handler(m, { sock }) {
         )
     }
 
-    if (option === 'on') {
+    if ((option === 'activar' || option === 'on')) {
         db.setGroup(m.chat, { antilinkgc: 'on' })
         return m.reply(`✅ ¡*ANTILINK WA* activado!\n\n> Los enlaces de WA se eliminarán automáticamente.`)
     }
 
-    if (option === 'off') {
+    if ((option === 'desactivar' || option === 'off')) {
         db.setGroup(m.chat, { antilinkgc: 'off' })
         return m.reply(`❌ ¡*ANTILINK WA* desactivado!`)
     }

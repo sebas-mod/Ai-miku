@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['antiswgroup', 'antiswmentiongc', 'antiswtaggc', 'antiswgrupo'],
     category: 'group',
     description: 'Detecta menciones de estado o de grupo tipo SW que llegan al grupo',
-    usage: '.antiswgc <on/off>',
+    usage: '.antiswgc <activar/desactivar>',
     example: '.antiswgc on',
     isOwner: false,
     isPremium: false,
@@ -46,13 +46,13 @@ async function handler(m, { db }) {
         return
     }
 
-    if (action === 'on') {
+    if ((action === 'activar' || action === 'on')) {
         db.setGroup(m.chat, { ...group, antiswgc: 'on' })
         await m.reply('✅ *AntiSWGC activo*\n\n> Las menciones masivas de estado se eliminarán automáticamente.')
         return
     }
 
-    if (action === 'off') {
+    if ((action === 'desactivar' || action === 'off')) {
         db.setGroup(m.chat, { ...group, antiswgc: 'off' })
         await m.reply('❌ *AntiSWGC desactivado*')
         return

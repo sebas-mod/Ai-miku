@@ -20,7 +20,7 @@ const pluginConfig = {
   alias: ["notiflabel", "notiftag", "labeltag", "notifgantietiquetar"],
   category: "group",
   description: "Configura las notificaciones de cambios de etiqueta de miembros",
-  usage: ".notifgantitag <on/off>",
+  usage: ".notifgantitag <activar/desactivar>",
   example: ".notifgantitag on",
   isGroup: true,
   isAdmin: true,

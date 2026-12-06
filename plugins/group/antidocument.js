@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['antidoc', 'nodocument', 'nodoc'],
     category: 'group',
     description: 'Configura el antidocumentos en el grupo',
-    usage: '.antidocument <on/off>',
+    usage: '.antidocument <activar/desactivar>',
     example: '.antidocument on',
     isOwner: false,
     isPremium: false,
@@ -66,18 +66,18 @@ async function handler(m, { sock }) {
 
     if (!action) {
         const status = groupData.antidocument ? '✅ ON' : '❌ OFF'
-        await m.reply(`📄 *AntiDocument*\n\n> Estado: *${status}*\n\n> \`.antidocument on/off\``)
+        await m.reply(`📄 *AntiDocument*\n\n> Estado: *${status}*\n\n> \`.antidocument activar/desactivar\``)
         return
     }
 
-    if (action === 'on') {
+    if ((action === 'activar' || action === 'on')) {
         db.setGroup(m.chat, { antidocument: true })
         m.react('✅')
         await m.reply(`✅ *AntiDocumento activado*`)
         return
     }
 
-    if (action === 'off') {
+    if ((action === 'desactivar' || action === 'off')) {
         db.setGroup(m.chat, { antidocument: false })
         m.react('❌')
         await m.reply(`❌ *AntiDocumento desactivado*`)

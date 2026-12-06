@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['automedi', 'automed'],
     category: 'group',
     description: 'Activa o desactiva auto media: convierte stickers en imagen/video automáticamente',
-    usage: '.automedia on/off',
+    usage: '.automedia activar/desactivar',
     example: '.automedia on',
     isOwner: false,
     isPremium: false,

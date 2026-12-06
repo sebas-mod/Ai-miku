@@ -28,7 +28,7 @@ async function handler(m, { db }) {
     const mode = String(m.args?.[0] || '').toLowerCase();
     const group = db.getGroup(m.chat) || {};
 
-    if (!['on', 'off'].includes(mode)) {
+    if (!['activar','desactivar','on','off'].includes(mode)) {
         const current = group.spamclose?.enabled === true;
         return m.reply(
             `╭─〔 🛡️ *SPAMCLOSE* 〕\n` +
@@ -40,7 +40,7 @@ async function handler(m, { db }) {
         );
     }
 
-    const enabled = mode === 'on';
+    const enabled = (mode === 'activar' || mode === 'on');
     db.setGroup(m.chat, {
         spamclose: {
             ...(group.spamclose || {}),

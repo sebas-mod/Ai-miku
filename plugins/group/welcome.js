@@ -56,7 +56,7 @@ const pluginConfig = {
   alias: ["wc", "bienvenida"],
   category: "group",
   description: "Configura el mensaje de bienvenida del grupo",
-  usage: ".welcome <on/off>",
+  usage: ".welcome <activar/desactivar>",
   example: ".welcome on",
   isOwner: false,
   isPremium: false,
