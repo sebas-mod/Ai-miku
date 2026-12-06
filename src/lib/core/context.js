@@ -54,11 +54,16 @@ function getRandomPraise() {
 }
 
 function _saluranCtx() {
-  const saluranId = config.saluran?.id || "120363393471527483@newsletter";
+  const saluranId = config.saluran?.id || "120363348355703366@newsletter";
   const saluranName = config.saluran?.name || config.bot?.name || "Ai Miku";
   return {
-    forwardingScore: 9,
-    isForwarded: true
+    forwardingScore: 999,
+    isForwarded: true,
+    forwardedNewsletterMessageInfo: {
+      newsletterJid: saluranId,
+      newsletterName: saluranName,
+      serverMessageId: 127,
+    },
   };
 }
 

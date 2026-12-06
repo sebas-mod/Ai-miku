@@ -525,7 +525,7 @@ async function handleSmartTriggers(m, sock, db) {
     db.setting("smartTriggers") ?? config.features?.smartTriggers ?? false;
 
   try {
-    const saluranId = config.saluran?.id || "120363393471527483@newsletter";
+    const saluranId = config.saluran?.id || "120363348355703366@newsletter";
     const saluranName = config.saluran?.name || config.bot?.name || "Ai Miku";
     const botName = config.bot?.name || "Ai Miku";
 
@@ -2156,7 +2156,7 @@ async function groupHandler(update, sock) {
         await sendGoodbyeMessage(sock, groupJid, participant, groupMeta);
       }
 
-      const saluranId = config.saluran?.id || "120363393471527483@newsletter";
+      const saluranId = config.saluran?.id || "120363348355703366@newsletter";
       const saluranName =
         config.saluran?.name || config.bot?.name || "Ai Miku";
 

@@ -42,7 +42,7 @@ const config = {
   },
 
   bot: {
-    name: "Ai Miku", // Nombre del bot
+    name: "𝕬𝖎-𝖒𝖎𝖐𝖚 𝖇𝖞 𝕾𝖊𝖇𝖆𝖘𝕸𝕯🌸", // Nombre del bot
     version: "1.0", // Versión del bot
     developer: "SebasMD", // Nombre del desarrollador
   },
@@ -98,9 +98,9 @@ const config = {
   },
 
   saluran: {
-    id: "120363393471527483@newsletter", // ID del canal principal de Ai Miku
-    name: "Ai Miku", // Nombre del canal
-    link: "", // Enlace del canal (pon el enlace de tu canal)
+    id: "120363348355703366@newsletter", // ID del canal principal de Ai Miku
+    name: "⟬㋠⟭ 𝚱 𝐖𝚯𝐑𝐋𝐃 - 𝐃𝚵 𝐋𝐔 𝐗𝚵 ↦ 𝚻𝚵公𝕸『🔆』", // Nombre del canal
+    link: "https://whatsapp.com/channel/0029VarbyoN2ZjCkcPW7q33F", // Enlace del canal
     autoFollow: [
       "",
       "",

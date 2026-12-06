@@ -38,7 +38,7 @@ export async function sendMikuNativeMenu(sock, m, {
     forwardingScore: 777,
     isForwarded: true,
     forwardedNewsletterMessageInfo: {
-      newsletterJid: config.saluran?.id || "120363393471527483@newsletter",
+      newsletterJid: config.saluran?.id || "120363348355703366@newsletter",
       newsletterName: config.saluran?.name || botName,
       serverMessageId: 127,
     },
