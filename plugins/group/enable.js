@@ -56,7 +56,6 @@ const FEATURES = [
   { key: "notifdemote", label: "Aviso degradación", desc: "Aviso al degradar miembro", field: "notifDemote" },
   { key: "notifgantitag", label: "Aviso etiqueta", desc: "Aviso al cambiar etiqueta", field: "notifLabelChange" },
   { key: "spamclose", label: "Cerrar por spam", desc: "Cerrar grupo ante spam", field: "spamclose" },
-  { key: "nsfw", label: "NSFW +18", desc: "Activar comandos +18 en el grupo", field: "nsfw" },
 ];
 
 const ALIASES = {
@@ -73,10 +72,6 @@ const ALIASES = {
   mutebot: "mutegc",
   silenciar: "mutegc",
   juegos: "game",
-  modohorny: "nsfw",
-  horny: "nsfw",
-  modo18: "nsfw",
-  menu18: "nsfw",
 };
 
 function statusOf(chat, field) {
@@ -102,9 +97,6 @@ async function handler(m, { sock, command }) {
     const stringOnOff = new Set(["antilinkgc","antilinkall","antiremove","antijudol","antiphising","anticustom","antiswgc","antitagsw"]);
     if (feature.key === "antispam") {
       next.antispam = value;
-    } else if (feature.key === "nsfw") {
-      next.nsfw = value;
-      next.modohorny = value;
     } else if (stringOnOff.has(feature.field)) {
       next[feature.field] = value ? "on" : "off";
     } else {
