@@ -1,215 +1,63 @@
-import { execFile } from 'child_process'
-import { promisify } from 'util'
-import fs from 'fs'
-import path from 'path'
-import config from '../../config.js'
-
-const execFileAsync = promisify(execFile)
+import { execSync } from 'node:child_process'
 
 const pluginConfig = {
-  name: 'update',
-  alias: ['actualizar', 'gitpush', 'pushupdate', 'actualizarbot', 'gitcommit', 'commit', 'pushrepo'],
-  category: 'owner',
-  description: 'Hace commit de cambios y push al repo',
-  usage: '.update [mensaje]',
-  example: '.update fix: traducir comandos',
-  isOwner: true,
-  isPremium: false,
-  isGroup: false,
-  isPrivate: false,
-  cooldown: 30,
-  energi: 0,
-  isEnabled: true
+	name: 'update',
+	alias: ['actualizar', 'gitpull'],
+	category: 'owner',
+	description: 'Actualiza el bot desde el repositorio (git pull).',
+	usage: '.update',
+	example: '.update',
+	isOwner: true,
+	isPremium: false,
+	isGroup: false,
+	isPrivate: false,
+	cooldown: 5,
+	energi: 0,
+	isEnabled: true
 }
 
-const GITHUB_USER = 'sebas-mod'
-const GITHUB_EMAIL = 'luisrojas30921@gmail.com'
-const REPO_URL = 'https://github.com/sebas-mod/Ai-miku.git'
-const TOKEN_KEY = 'githubPushToken'
-
-function loadDotEnv(cwd = process.cwd()) {
-  try {
-    const envPath = path.join(cwd, '.env')
-    if (!fs.existsSync(envPath)) return
-    for (const rawLine of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
-      const line = rawLine.trim()
-      if (!line || line.startsWith('#')) continue
-      const m = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/)
-      if (!m || process.env[m[1]]) continue
-      let val = m[2].trim()
-      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) val = val.slice(1, -1)
-      process.env[m[1]] = val
-    }
-  } catch {}
+const handler = async (m, { conn, text }) => {
+	try {
+		const stdout = execSync('git pull' + (m.fromMe && text ? ' ' + text : ''))
+		let messager = stdout.toString()
+		if (messager.includes('Already up to date.')) messager = '✅ YA ESTÁ ACTUALIZADO A LA VERSIÓN RECIENTE.'
+		if (messager.includes('Updating')) messager = '✅ ' + stdout.toString()
+		conn.reply(m.chat, messager, m)
+	} catch {
+		try {
+			const status = execSync('git status --porcelain')
+			if (status.length > 0) {
+				const conflictedFiles = status
+					.toString()
+					.split('\n')
+					.filter((line) => line.trim() !== '')
+					.map((line) => {
+						if (
+							line.includes('.npm/') ||
+							line.includes('.cache/') ||
+							line.includes('tmp/') ||
+							line.includes('GataBotSession/') ||
+							line.includes('npm-debug.log')
+						) {
+							return null
+						}
+						return '*→ ' + line.slice(3) + '*'
+					})
+					.filter(Boolean)
+				if (conflictedFiles.length > 0) {
+					const errorMessage = '⚠️ Se han encontrado cambios locales en los archivos del bot que entran en conflicto con las nuevas actualizaciones del repositorio. Para actualizar, reinstala el bot o realiza las actualizaciones manualmente.\n\n*ARCHIVOS EN CONFLICTO:*\n\n' + conflictedFiles.join('\n')
+					await conn.reply(m.chat, errorMessage, m)
+				}
+			}
+		} catch (error) {
+			console.error(error)
+			await m.reply('❌ Ocurrió un error al actualizar.')
+		}
+	}
 }
 
-function getDbToken(db) {
-  try {
-    const v = typeof db?.setting === 'function' ? db.setting(TOKEN_KEY) : db?.data?.settings?.[TOKEN_KEY]
-    return typeof v === 'string' ? v.trim() : ''
-  } catch { return '' }
-}
-
-function setDbToken(db, token) {
-  try {
-    if (typeof db?.setting === 'function') db.setting(TOKEN_KEY, token)
-    else if (db?.data?.settings) db.data.settings[TOKEN_KEY] = token
-  } catch {}
-}
-
-function redact(text, token) {
-  let s = String(text || '')
-  for (const t of [token, process.env.GITHUB_TOKEN, process.env.GH_TOKEN, process.env.GIT_TOKEN, process.env.GITHUB_PAT].filter(Boolean)) {
-    s = s.split(t).join('***TOKEN***')
-  }
-  return s.replace(/x-access-token:[^@\s]+@/gi, 'x-access-token:***TOKEN***@').replace(/ghp_[A-Za-z0-9]+/g, '***TOKEN***')
-}
-
-async function runGit(args, cwd = process.cwd(), env = {}, timeoutMs = 90000) {
-  try {
-    const { stdout, stderr } = await execFileAsync('git', args, {
-      cwd,
-      timeout: timeoutMs,
-      maxBuffer: 1024 * 1024 * 10,
-      env: {
-        ...process.env,
-        GIT_TERMINAL_PROMPT: '0',
-        GIT_ASKPASS: '',
-        SSH_ASKPASS: '',
-        GCM_INTERACTIVE: 'Never',
-        ...env
-      }
-    })
-    return { stdout: (stdout || '').trim(), stderr: (stderr || '').trim() }
-  } catch (e) {
-    if (e.killed || /timed out/i.test(String(e.message || ''))) {
-      e.message = `Timeout tras ${Math.round(timeoutMs / 1000)}s: git ${args.join(' ')}`
-    }
-    throw e
-  }
-}
-
-function getToken(db, cwd = process.cwd()) {
-  loadDotEnv(cwd)
-  const envToken = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || process.env.GIT_TOKEN || process.env.GITHUB_PAT || '').trim()
-  if (envToken) return { token: envToken, source: 'env/.env' }
-  const dbToken = getDbToken(db)
-  if (dbToken) return { token: dbToken, source: 'db' }
-  return { token: '', source: '' }
-}
-
-async function ensureOrigin(cwd = process.cwd()) {
-  try { await runGit(['remote', 'set-url', 'origin', REPO_URL], cwd, {}, 15000) }
-  catch { try { await runGit(['remote', 'add', 'origin', REPO_URL], cwd, {}, 15000) } catch {} }
-}
-
-async function handler(m, { db } = {}) {
-  try {
-    const args = Array.isArray(m.args) ? [...m.args] : String(m.text || '').trim().split(/\s+/).filter(Boolean)
-    const sub = (args[0] || '').toLowerCase()
-
-    if (sub === 'token' || sub === 'settoken') {
-      const action = String(args[1] || '').trim()
-      if (!action) {
-        const { source } = getToken(db)
-        return m.reply(`🔑 *TOKEN GITHUB*\n\nEstado: *${source ? `configurado (${source})` : 'no configurado'}*\n\nUso:\n• *${m.prefix}update token <PAT>*\n• *${m.prefix}update token del*\n\n> Opcional: si el host ya tiene SSH/credenciales git, no hace falta.`)
-      }
-      if (/^(del|delete|clear|remove|borrar)$/i.test(action)) {
-        setDbToken(db, '')
-        return m.reply('✅ Token eliminado de la base de datos.')
-      }
-      const token = args.slice(1).join('').trim()
-      if (token.length < 10) return m.reply('❌ Token inválido.')
-      setDbToken(db, token)
-      return m.reply('✅ Token guardado. Borra tu mensaje por seguridad.')
-    }
-
-    const doPush = sub === 'push' ? true : true // .update siempre hace push por defecto
-    const messageParts = sub === 'push' ? args.slice(1) : args
-    const commitMessage = messageParts.join(' ').trim() || 'update: cambios del bot'
-
-    await m.react('⏳').catch(() => {})
-    const before = Date.now()
-
-    const { stdout: statusOut } = await runGit(['status', '--porcelain'], process.cwd(), {}, 30000)
-    const changes = statusOut.split('\n').filter(l => l.trim())
-
-    const { stdout: branch } = await runGit(['rev-parse', '--abbrev-ref', 'HEAD'], process.cwd(), {}, 15000).catch(() => ({ stdout: 'main' }))
-    const currentBranch = (branch || 'main').trim() || 'main'
-
-    if (changes.length === 0) {
-      let pushInfo = ''
-      if (doPush) pushInfo = await doPushRepo(currentBranch, db)
-      await m.react('✅').catch(() => {})
-      return m.reply(`📦 *ACTUALIZACIÓN*\n\nNo hay cambios que confirmar.\n${pushInfo ? `\n${pushInfo}` : ''}`)
-    }
-
-    await runGit(['add', '-A'], process.cwd(), {}, 30000)
-    await ensureOrigin(process.cwd())
-
-    const identityEnv = {
-      GIT_AUTHOR_NAME: GITHUB_USER,
-      GIT_AUTHOR_EMAIL: GITHUB_EMAIL,
-      GIT_COMMITTER_NAME: GITHUB_USER,
-      GIT_COMMITTER_EMAIL: GITHUB_EMAIL
-    }
-    const authorArgs = ['-c', `user.name=${GITHUB_USER}`, '-c', `user.email=${GITHUB_EMAIL}`]
-    const commitMsg = `${commitMessage}\n\nActualizado: ${new Date().toISOString()}`
-    await runGit([...authorArgs, 'commit', '-m', commitMsg, '--no-gpg-sign'], process.cwd(), identityEnv, 60000)
-
-    let pushInfo = ''
-    if (doPush) pushInfo = await doPushRepo(currentBranch, db)
-
-    const elapsed = ((Date.now() - before) / 1000).toFixed(1)
-    const fileList = changes.slice(0, 15).map(c => {
-      const p = c.replace(/^\S+\s+/, '').trim()
-      return p.length > 45 ? p.slice(0, 42) + '...' : p
-    }).join('\n')
-    const okPush = /Push: \*✅/.test(pushInfo)
-
-    await m.react(okPush ? '✅' : '⚠️').catch(() => {})
-    await m.reply(
-      `📦 *ACTUALIZACIÓN ${okPush ? 'EXITOSA' : 'PARCIAL'}*\n\n` +
-      `┃ 🧑 Autor: *${GITHUB_USER}*\n` +
-      `┃ 📝 Mensaje: *${commitMessage}*\n` +
-      `┃ 📄 Archivos: *${changes.length}*\n` +
-      `┃ ${pushInfo}\n` +
-      `┃ ⏱️ Tiempo: *${elapsed}s*\n\n` +
-      `*Archivos:*\n\`\`\`\n${fileList}\n\`\`\``
-    )
-  } catch (error) {
-    const { token } = getToken(db)
-    await m.react('❌').catch(() => {})
-    const msg = redact(String(error.stderr || error.stdout || error.message || 'Error desconocido'), token)
-    await m.reply(`❌ *ACTUALIZACIÓN FALLIDA*\n\n\`\`\`\n${msg.slice(0, 1800)}\n\`\`\``)
-  }
-}
-
-async function doPushRepo(currentBranch, db) {
-  const { token } = getToken(db, process.cwd())
-  try {
-    await ensureOrigin(process.cwd())
-    if (token) {
-      const authUrl = REPO_URL.replace(/^https:\/\//i, `https://x-access-token:${token}@`)
-      await runGit(['-c', 'credential.helper=', 'push', authUrl, `HEAD:${currentBranch}`], process.cwd(), { GIT_TERMINAL_PROMPT: '0' }, 120000)
-    } else {
-      await runGit(['push', 'origin', `HEAD:${currentBranch}`], process.cwd(), { GIT_TERMINAL_PROMPT: '0' }, 120000)
-    }
-    return `📤 Push: *✅ ${currentBranch}*`
-  } catch (pushError) {
-    const msg = redact(String(pushError.stderr || pushError.stdout || pushError.message || pushError.code || ''), token)
-    const firstLine = msg.split('\n').find(l => l.trim()) || 'Error desconocido'
-    if (pushError.killed || /timed out|ETIMEDOUT|timeout/i.test(msg)) {
-      return `📤 Push: *❌ ${currentBranch}*\n↳ Timeout al hacer push. Revisa red o credenciales del host.`
-    }
-    if (/Invalid username or token|Authentication failed|Password authentication is not supported|terminal prompts disabled|could not read Username/i.test(msg)) {
-      return `📤 Push: *❌ ${currentBranch}*\n↳ Falta auth en este host. Configura SSH/credential helper, o usa *.update token <PAT>* (privado) / GITHUB_TOKEN en .env.`
-    }
-    if (/GH013|Repository rule violations|secret/i.test(msg)) {
-      return `📤 Push: *❌ ${currentBranch}*\n↳ GitHub bloqueó el push por protección de secretos.`
-    }
-    return `📤 Push: *❌ ${currentBranch}*\n↳ ${firstLine.slice(0, 280)}`
-  }
-}
+handler.command = /^(update|actualizar|gitpull)$/i
+handler.rowner = true
 
 export { pluginConfig as config, handler }
+export default handler
