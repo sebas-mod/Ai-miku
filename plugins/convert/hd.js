@@ -10,7 +10,7 @@ import sharp from 'sharp'
 
 const pluginConfig = {
     name: "hd",
-    alias: ["hd2", "hdr"],
+    alias: ["hd2", "hdr", "hdhd"],
     category: "convert",
     description: "hd",
     usage: ".hd",

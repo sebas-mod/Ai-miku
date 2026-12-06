@@ -12,7 +12,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "fast",
-    alias: [],
+    alias: ['rapido'],
     category: "audio",
     description: "fast",
     usage: ".fast",

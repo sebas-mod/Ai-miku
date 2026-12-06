@@ -11,7 +11,7 @@ import { isLid, lidToJid } from '../../src/lib/core/lid.js'
 
 const pluginConfig = {
     name: 'unmutemember',
-    alias: ['unmutmember', 'unsilentmember', 'unbisukanmember', 'listmutemember', 'listmute'],
+    alias: ['unmutmember', 'unsilentmember', 'unbisukanmember', 'listmutemember', 'listmute', 'dessilenciarmember'],
     category: 'group',
     description: 'Quita el silencio a un miembro concreto',
     usage: '.unmutemember <@mención/respuesta/número>',
@@ -99,7 +99,7 @@ async function handler(m, { sock }) {
         `╭┈┈⬡「 📋 *DETALLE* 」\n` +
         `┃ 👤 MIEMBRO: @${targetNumber}\n` +
         `┃ 🔊 ESTADO: \`Unmuted\`\n` +
-        `┃ 📊 SILENCIADOS RESTANTES: \`${mutedMembers.length}\` MIEMBRO\n` +
+        `┃ 📊 SILENCIADOS RESTANTES: \`${mutedMembers.length}\` MIEMBROS\n` +
         `╰┈┈⬡`,
         { mentions: [targetJid] }
     )

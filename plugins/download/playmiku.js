@@ -15,7 +15,7 @@ const fallbackToMp3Buffer = MikuRuntime.fallbackToMp3Buffer;
 
 const pluginConfig = {
     name: "playmiku",
-    alias: ["yp", "playaimiku"],
+    alias: ["yp", "playaimiku", "reproducirmiku"],
     category: "download",
     description: "playmiku",
     usage: ".playmiku",

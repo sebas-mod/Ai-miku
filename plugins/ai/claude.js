@@ -12,7 +12,7 @@ const pluginConfig = {
   category: "ai",
   description: "Preguntas y respuestas con Claude AI",
   usage: ".claude <pregunta>",
-  example: ".claude jelaskan cara kerja blockchain",
+  example: ".claude explica cómo funciona blockchain",
   isOwner: false,
   isPremium: false,
   isGroup: false,

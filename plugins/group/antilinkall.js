@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "antilinkall",
-  alias: ["alall", "antialllink"],
+  alias: ["alall", "antialllink", "antienlacetodo"],
   category: "group",
   description: "Anti todo tipo de enlaces (detecta extensiones de dominio)",
   usage: ".antilinkall <on/off/metode> [kick/remove]",
@@ -39,7 +39,7 @@ function handler(m, { sock }) {
       `🔗 *Antilink All*\n\n` +
         `> Estado: *${status === "on" ? "Activado ✅" : "Desactivado ❌"}*\n` +
         `> Modo: *${mode.toUpperCase()}*\n\n` +
-        `*DETEKSI:*\n` +
+        `*DETECCIÓN:*\n` +
         `> • https:// / http:// (con protocolo)\n` +
         `> • www. (subdomain)\n` +
         `> • Domain extension (.com, .id, .io, .net, dll)\n` +

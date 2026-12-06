@@ -55,7 +55,7 @@ const pluginConfig = {
       if (!items.length) return reply(`Sin resultados para "${q}".`)
 
       const shown = items.slice(0, MAX_LIST)
-      let out = `🌌 *NASA ${mediaType.toUpperCase()} SEARCH*\n\n🔎 Query: ${q}\n📄 Página: ${page}\n📊 Total: ${col.metadata?.total_hits || 0}\n📦 Mostrados: ${shown.length}\n\n━━━━━━━━━━━━━━━━━━━━`
+      let out = `🌌 *BÚSQUEDA ${mediaType.toUpperCase()} DE NASA*\n\n🔎 Consulta: ${q}\n📄 Página: ${page}\n📊 Total: ${col.metadata?.total_hits || 0}\n📦 Mostrados: ${shown.length}\n\n━━━━━━━━━━━━━━━━━━━━`
 
       shown.forEach((item, i) => {
           const info = item.data?.[0] || {}

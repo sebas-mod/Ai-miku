@@ -10,9 +10,9 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "ttstalk",
-  alias: ["stalktt", "tiktokstalk"],
+  alias: ["stalktt", "tiktokstalk", "stalkeott"],
   category: "stalker",
-  description: "Cek profil TikTok berdasarkan username",
+  description: "Consulta el perfil de TikTok por nombre de usuario",
   usage: ".ttstalk <username>",
   example: ".ttstalk tiktok",
   isOwner: false, isPremium: false, isGroup: false, isPrivate: false,

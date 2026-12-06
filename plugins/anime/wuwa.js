@@ -64,7 +64,7 @@ import axios from 'axios';
               `┃   ${m.prefix}wuwa sanhua\n` +
               `┃   ${m.prefix}wuwa jiyan\n` +
               `┃\n` +
-              `┃ ✦ *List Karakter*\n` +
+              `┃ ✦ *Lista de personajes*\n` +
               `┃\n` +
               `╰━━━━━━━━━━━━━━━━━━━━━⬣\n` +
               `╭━━━━━━━━━━━━━━━━━━━━━⬣\n` +
@@ -74,7 +74,7 @@ import axios from 'axios';
       }
 
       m.react('💕')
-      await m.reply(`⏳ *PROCESANDO...*\n\n💗 *Ai Miku:* Buscando sábanas ${query} cariño ~ espera un momento, estás bien 🎮`)
+      await m.reply(`⏳ *PROCESANDO...*\n\n💗 *Ai Miku:* Buscando materiales de ${query} cariño ~ espera un momento, estás bien 🎮`)
 
       try {
           const charId = characters[query]
@@ -82,8 +82,8 @@ import axios from 'axios';
           if (!charId) {
               return m.reply(
                   `💔 *NO ENCONTRADO*\n\n` +
-                  `> Personaje *${query}*no encontrado cariño~\n\n` +
-                  `> *List Karakter:*\n${Object.keys(characters).join('\n• ')}`
+                  `> Personaje *${query}* no encontrado cariño~\n\n` +
+                  `> *Lista de personajes:*\n${Object.keys(characters).join('\n• ')}`
               )
           }
 

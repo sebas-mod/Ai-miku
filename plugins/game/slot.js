@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "slot",
-  alias: ["slots", "spin"],
+  alias: ["slots", "spin", "tragamonedas"],
   category: "game",
   description: "Gira la máquina de tragamonedas de cristal de Miku y gana hasta 10x tu apuesta",
   usage: ".slot [apuesta]",

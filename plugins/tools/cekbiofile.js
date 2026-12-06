@@ -11,11 +11,11 @@ const mikuLib = (name) => MikuRuntime.mikuLib(name, typeof libs !== 'undefined' 
 
 const pluginConfig = {
     name: "cekbiofile",
-    alias: ["biofile"],
+    alias: ["biofile", "verificarbiofile"],
     category: "tools",
-    description: "cekbiofile <reply file>",
-    usage: ".cekbiofile <reply file>",
-    example: ".cekbiofile <reply file>",
+    description: "cekbiofile <responde a un archivo>",
+    usage: ".cekbiofile <responde a un archivo>",
+    example: ".cekbiofile <responde a un archivo>",
     isOwner: true,
     isPremium: false,
     isGroup: false,

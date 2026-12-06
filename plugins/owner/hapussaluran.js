@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: ['hapussaluran', 'deletesaluran', 'deletenewsletter'],
-    alias: [],
+    alias: ['borrarsaluran'],
     category: 'owner',
     description: 'Elimina un canal/newsletter',
     usage: '.hapussaluran <id del canal>',
@@ -26,7 +26,7 @@ async function handler(m, { sock }) {
     if (!targetJid) {
         return m.reply(
             '🗑️ *ELIMINAR CANAL*\n\n' +
-            '> `.hapussaluran <id_saluran>` — Elimina el canal\n\n' +
+            '> `.hapussaluran <id_canal>` — Elimina el canal\n\n' +
             '📝 Ejemplo:\n' +
             '> `.hapussaluran 120363xxx@newsletter`\n\n' +
             '⚠️ El canal se eliminará permanentemente'

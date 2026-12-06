@@ -12,7 +12,7 @@ import { saluranCtx } from "../../src/lib/core/context.js";
 
 const pluginConfig = {
   name: "sewa",
-  alias: ["hargasewa", "listsewabot", "buybot"],
+  alias: ["hargasewa", "listsewabot", "buybot", "alquiler"],
   category: "main",
   description: "Muestra la lista de precios de alquiler del bot para grupos y los planes premium",
   usage: ".sewa",

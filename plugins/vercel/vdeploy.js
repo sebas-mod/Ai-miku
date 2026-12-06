@@ -14,8 +14,8 @@ const pluginConfig = {
   alias: ["deployvercel", "vercel"],
   category: "vercel",
   description: "Despliega un archivo HTML o ZIP como sitio web activo en Vercel",
-  usage: ".vdeploy <nombre-proyek> (reply file .html / .zip)",
-  example: ".vdeploy portofolio-ku",
+  usage: ".vdeploy <nombre-proyecto> (responde con archivo .html / .zip)",
+  example: ".vdeploy portafolio-web",
   isOwner: false, isPremium: false, isGroup: false, isPrivate: false,
   cooldown: 10, energi: 2, isEnabled: true,
 };
@@ -78,9 +78,9 @@ async function handler(m) {
     await m.react("✅");
     await m.reply(
       `╭─❖「 ▲ *¡DEPLOY EN VERCEL COMPLETADO!* 」\n` +
-      `│ 📦 Proyek : *${projectName}*\n` +
-      `│ 📄 Files  : *${files.length} file*\n` +
-      `│ 🚦 Status : \`${res?.readyState || "BUILDING"}\`\n` +
+      `│ 📦 Proyecto : *${projectName}*\n` +
+      `│ 📄 Archivos : *${files.length} archivo(s)*\n` +
+      `│ 🚦 Estado : \`${res?.readyState || "BUILDING"}\`\n` +
       `│ 🔗 URL    : ${url}\n` +
       `╰─────────────────────❖`
     );

@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'hapusdata',
-    alias: ['resetdata', 'cleardata', 'wipedata'],
+    alias: ['resetdata', 'cleardata', 'wipedata', 'borrardata'],
     category: 'owner',
     description: 'Restablece todos los datos de la base a los valores por defecto',
     usage: '.hapusdata',
@@ -46,8 +46,8 @@ async function handler(m, { sock }) {
         await sock.sendMessage(m.chat, {
             text:
                 `🗑️ *DATOS RESTABLECIDOS*\n\n` +
-                `> 📁 File direset: *${result.resetCount}/${result.total}*\n` +
-                `> 💾 Backup: \`${result.backupFolder}/\`\n\n` +
+                `> 📁 Archivos restablecidos: *${result.resetCount}/${result.total}*\n` +
+                `> 💾 Copia de seguridad: \`${result.backupFolder}/\`\n\n` +
                 `Todos los datos se han restablecido a los valores por defecto.\n\n` +
                 `> ⚠️ Reinicia el bot para asegurar que los datos estén sincronizados`
         }, { quoted: m })
@@ -57,13 +57,13 @@ async function handler(m, { sock }) {
     const db = getDatabase()
     const dbPath = db.dbPath
     const fileMap = [
-        { key: 'users', label: '👥 Users' },
-        { key: 'groups', label: '👥 Groups' },
+        { key: 'users', label: '👥 Usuarios' },
+        { key: 'groups', label: '👥 Grupos' },
         { key: 'settings', label: '⚙️ Settings' },
         { key: 'stats', label: '📊 Stats' },
         { key: 'sewa', label: '🏪 Sewa' },
         { key: 'premium', label: '⭐ Premium' },
-        { key: 'owner', label: '👑 Owner' },
+        { key: 'owner', label: '👑 Propietario' },
         { key: 'partner', label: '🤝 Partner' },
     ]
 
@@ -89,7 +89,7 @@ async function handler(m, { sock }) {
     txt += `Esta acción eliminará *TODOS* estos datos:\n\n`
 
     for (const { label, entries, size } of existing) {
-        txt += `> ${label}: *${entries}* data (${size})\n`
+        txt += `> ${label}: *${entries}* datos (${size})\n`
     }
 
     txt += `\n> 📦 Total: *${(totalSize / 1024).toFixed(1)} KB*\n`

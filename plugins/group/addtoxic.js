@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'addtoxic',
-    alias: ['tambahtoxic', 'addkata'],
+    alias: ['tambahtoxic', 'addkata', 'agregartoxic'],
     category: 'group',
     description: 'Añade una palabra tóxica a la lista',
     usage: '.addtoxic <palabra>',

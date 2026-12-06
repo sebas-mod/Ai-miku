@@ -15,7 +15,7 @@ import { join } from 'node:path'
 
   const pluginConfig = {
       name: 'igstory',
-      alias: ['igstorypost'],
+      alias: ['igstorypost', 'instagramstory'],
       category: "maker",
       description: 'Crea una simulación de publicación de historia de Instagram con tu foto de perfil y tu imagen.',
       usage: '.igstory [envía o responde a una imagen]',

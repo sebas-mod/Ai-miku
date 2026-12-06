@@ -10,7 +10,7 @@ import { stopJadibot, isJadibotActive, getJadibotStatus } from '../../src/lib/fe
 
 const pluginConfig = {
     name: 'stopjadibot',
-    alias: ['berhentijadibot', 'stopbot', 'unjadibot'],
+    alias: ['berhentijadibot', 'stopbot', 'unjadibot', 'pararbot'],
     category: 'main',
     description: 'Detiene tu sesión de jadibot',
     usage: '.stopjadibot',

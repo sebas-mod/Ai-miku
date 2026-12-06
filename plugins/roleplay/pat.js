@@ -10,7 +10,7 @@ import { executeRpAction } from "../../src/lib/features/miku-roleplay.js";
 
 const pluginConfig = {
   name: "pat",
-  alias: ['elus'],
+  alias: ['elus', 'acariciar'],
   category: "roleplay",
   description: "Acción de rol de acariciar la cabeza con animación anime",
   usage: ".pat @user",

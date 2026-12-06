@@ -12,7 +12,7 @@ import config from "../../config.js";
 
 const pluginConfig = {
   name: "publicthisgc",
-  alias: ["publicgc", "publicgroup", "publicthisgroup"],
+  alias: ["publicgc", "publicgroup", "publicthisgroup", "publicothisgc"],
   category: "group",
   description: "Activa el modo público solo en este grupo",
   usage: ".publicthisgc",

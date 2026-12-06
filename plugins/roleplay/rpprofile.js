@@ -10,7 +10,7 @@ import { getRpStats, getRpTitle, resolveRpTarget } from "../../src/lib/features/
 
 const pluginConfig = {
   name: "rpprofile",
-  alias: ["rpcard", "rpstatus"],
+  alias: ["rpcard", "rpstatus", "rpperfil"],
   category: "roleplay",
   description: "Mira tu tarjeta de perfil de rol, tu ánimo y tus puntos de afecto",
   usage: ".rpprofile [@user]",

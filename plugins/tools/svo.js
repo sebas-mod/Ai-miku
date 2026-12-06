@@ -12,7 +12,7 @@ const pluginConfig = {
     name: "svo",
     alias: [],
     category: "tools",
-    description: "Fitur tools svo",
+    description: "Comando tools svo",
     usage: ".svo",
     example: ".svo",
     isOwner: false,

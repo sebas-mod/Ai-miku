@@ -16,13 +16,11 @@ import {
 
 const pluginConfig = {
   name: "gay",
-  alias: ["howgay"],
+  alias: ["gei"],
   category: "fun",
-  description: "Señala al miembro más gay del grupo",
+  description: "Mide qué tan gay es alguien del grupo",
   usage: ".gay",
   isGroup: true,
-  isBotAdmin: false,
-  isAdmin: false,
   cooldown: 10,
   energi: 2,
   isEnabled: true,
@@ -36,10 +34,7 @@ async function handler(m, { sock }) {
     participants = fresh?.participants || [];
   }
   cacheParticipantLids(participants);
-
-  if (participants.length === 0) {
-    return m.reply(`❌ ¡No hay miembros en el grupo!`);
-  }
+  if (participants.length === 0) return m.reply(`❌ ¡No hay miembros en el grupo!`);
 
   const resolveJid = async (p) => {
     let jid = getMentionJid(p) || p.phoneNumber || p.jid || p.id || p.lid;
@@ -50,15 +45,11 @@ async function handler(m, { sock }) {
     return jid;
   };
 
-  const p1 = participants[Math.floor(Math.random() * participants.length)];
-  const p2 = participants[Math.floor(Math.random() * participants.length)];
-  const orang1 = await resolveJid(p1);
-  const orang2 = await resolveJid(p2);
-
-  const n1 = String(orang1).split("@")[0].split(":")[0];
-  const n2 = String(orang2).split("@")[0].split(":")[0];
-  const text = `@${n1} *es gay con* @${n2}`;
-  await m.reply(text, { mentions: [orang1, orang2] });
+  const target = participants[Math.floor(Math.random() * participants.length)];
+  const jid = await resolveJid(target);
+  const n = String(jid).split("@")[0].split(":")[0];
+  const pct = Math.floor(Math.random() * 101);
+  await m.reply(`🏳️‍🌈 *MEDIDOR GAY*\n\n@${n} es *${pct}%* gay.`, { mentions:[jid] });
 }
 
 export { pluginConfig as config, handler };

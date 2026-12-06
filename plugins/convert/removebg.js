@@ -10,9 +10,9 @@ import config from '../../config.js'
 
 const pluginConfig = {
     name: "removebg",
-    alias: ["nobg", "hapusbg"],
+    alias: ["nobg", "hapusbg", "quitarfondo"],
     category: "convert",
-    description: "Fitur convert removebg",
+    description: "Elimina el fondo de una imagen",
     usage: ".removebg",
     example: ".removebg",
     isOwner: false,

@@ -16,7 +16,7 @@ const te = MikuRuntime.te;
       alias: ["banime"],
       category: "sticker",
       description: 'Crea un sticker brat',
-      usage: '.bratanime <text>',
+      usage: '.bratanime <texto>',
       example: '.bratanime Hola a todos',
       isOwner: false,
       isPremium: false,

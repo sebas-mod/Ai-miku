@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'antilinkgc',
-    alias: ['algc', 'antilinkgrup'],
+    alias: ['algc', 'antilinkgrup', 'antienlacegrupo'],
     category: 'group',
     description: 'Anti enlaces de WhatsApp (grupos, canales, wa.me)',
     usage: '.antilinkgc <on/off/metode> [kick/remove]',
@@ -44,7 +44,7 @@ function handler(m, { sock }) {
             `*DETECCIÓN:*\n` +
             `> • chat.whatsapp.com (grupos)\n` +
             `> • wa.me (contacto)\n` +
-            `> • whatsapp.com/channel (saluran)\n\n` +
+            `> • whatsapp.com/channel (canal)\n\n` +
             `*CÓMO USAR:*\n` +
             `> \`${m.prefix}antilinkgc on\` - Activar\n` +
             `> \`${m.prefix}antilinkgc off\` - Desactivar\n` +

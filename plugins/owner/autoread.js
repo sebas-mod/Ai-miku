@@ -12,7 +12,7 @@ import config from "../../config.js";
 
 const pluginConfig = {
   name: "autoread",
-  alias: ["readchat", "autobaca"],
+  alias: ["readchat", "autobaca", "autoleer"],
   category: "owner",
   description: "Marca como leídos los mensajes entrantes automáticamente",
   usage: ".autoread on/off",

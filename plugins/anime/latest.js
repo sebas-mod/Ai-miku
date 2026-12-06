@@ -37,8 +37,8 @@ import fetch from 'node-fetch'
 
       data.forEach((anime, i) => {
         teks += `*${i + 1}. ${anime.judul}*\n`
-        teks += `📺 Episode : ${anime.lastch}\n`
-        teks += `🕒 Update  : ${anime.lastup}\n`
+        teks += `📺 Episodio : ${anime.lastch}\n`
+        teks += `🕒 Actualización  : ${anime.lastup}\n`
         teks += `🔗 Link    : https://sansekai.my.id/anime/${anime.url}\n\n`
       })
 

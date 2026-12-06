@@ -21,7 +21,7 @@ const pluginConfig = {
     name: "autojpm",
     alias: ["ajpm"],
     category: "jpm",
-    description: "Fitur jpm autojpm",
+    description: "Comando jpm autojpm",
     usage: ".autojpm",
     example: ".autojpm",
     isOwner: true,

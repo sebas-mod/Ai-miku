@@ -14,7 +14,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "gantiscraper",
-  alias: ["replacescraper", "updatescraper", "gantiscrape"],
+  alias: ["replacescraper", "updatescraper", "gantiscrape", "cambiarscraper"],
   category: "owner",
   description: "Cambia el código de un scraper existente en src/scraper",
   usage: ".gantiscraper [nombrefile]",
@@ -257,7 +257,7 @@ async function handler(m, { sock }) {
     let replyText =
       `✅ *SCRAPER ${isNewFile ? "DITAMBAH" : "DIGANTI"}*\n\n` +
       `╭─〔 *DETAIL* 〕───⬡\n` +
-      `│ File: \`${fileName}.js\`\n` +
+      `│ Archivo: \`${fileName}.js\`\n` +
       `│ Folder: \`src/scraper\`\n` +
       `│ Size: \`${code.length} bytes\`\n`;
 
@@ -269,7 +269,7 @@ async function handler(m, { sock }) {
 
     if (backupPath) {
       const relBackup = path.relative(process.cwd(), backupPath);
-      replyText += `💾 *Backup:*\n\`${relBackup}\`\n\n`;
+      replyText += `💾 *Copia de seguridad:*\n\`${relBackup}\`\n\n`;
     }
 
     const reloadSuccess = pluginReloads.filter((item) => item.success);

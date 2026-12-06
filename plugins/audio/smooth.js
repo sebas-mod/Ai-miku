@@ -12,7 +12,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "smooth",
-    alias: [],
+    alias: ['suave'],
     category: "audio",
     description: "smooth",
     usage: ".smooth",

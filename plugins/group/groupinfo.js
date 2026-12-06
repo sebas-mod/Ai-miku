@@ -12,7 +12,7 @@ import * as timeHelper from '../../src/lib/core/time.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'groupinfo',
-    alias: ['infogroup', 'gcinfo', 'infogc', 'gc'],
+    alias: ['infogroup', 'gcinfo', 'infogc', 'gc', 'grupoinfo'],
     category: 'group',
     description: 'Muestra la información completa del grupo',
     usage: '.groupinfo',
@@ -89,7 +89,7 @@ async function handler(m, { sock, db }) {
         text += `AutoSticker: ${featureStatus(group.autosticker)}\n`
         text += `AutoMedia: ${featureStatus(group.automedia)}\n\n`
 
-        text += `🛡️ *PROTEKSI*\n`
+        text += `🛡️ *PROTECCIÓN*\n`
         text += `AntiLink: ${featureStatus(group.antilink)}\n`
         text += `AntiBot: ${featureStatus(group.antibot)}\n`
         text += `AntiToxic: ${featureStatus(group.antitoxic)}\n`
@@ -100,7 +100,7 @@ async function handler(m, { sock, db }) {
         text += `AntiDocument: ${featureStatus(group.antidocument)}`
 
         if (groupMeta.desc) {
-            text += `\n\n📝 *DESKRIPSI*\n${groupMeta.desc}`
+            text += `\n\n📝 *DESCRIPCIÓN*\n${groupMeta.desc}`
         }
 
         const mentions = ownerJid && !ownerJid.includes(':') ? [ownerJid] : []

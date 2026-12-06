@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'notifopengroup',
-    alias: ['notifopen'],
+    alias: ['notifopen', 'notifopengrupo'],
     category: 'group',
     description: 'Activa o desactiva el aviso cuando se abre el grupo',
     usage: '.notifopengroup on/off',

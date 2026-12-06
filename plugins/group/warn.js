@@ -11,7 +11,7 @@ import { getParticipantJid } from '../../src/lib/core/lid.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'warn',
-    alias: ['warning', 'peringatan'],
+    alias: ['warning', 'peringatan', 'advertir'],
     category: 'group',
     description: 'Da una advertencia a un miembro',
     usage: '.warn @user <alasan>',

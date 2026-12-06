@@ -9,7 +9,7 @@
 import { getAllJadibotSessions, getActiveJadibots } from '../../src/lib/features/jadibot-manager.js'
 const pluginConfig = {
     name: 'listjadibot',
-    alias: ['jadibotlist', 'alljadibot'],
+    alias: ['jadibotlist', 'alljadibot', 'listabots'],
     category: 'owner',
     description: 'Muestra todas las sesiones de jadibot guardadas',
     usage: '.listjadibot',
@@ -32,13 +32,13 @@ async function handler(m, { sock }) {
     }
 
     let txt = `🤖 *LISTA DE JADIBOTS*\n\n`
-    txt += `> 📊 Total: *${sessions.length}* session\n`
+    txt += `> 📊 Total: *${sessions.length}* sesiones\n`
     txt += `> 🟢 Activos: *${active.length}*\n`
-    txt += `> ⚫ Offline: *${sessions.length - active.length}*\n\n`
+    txt += `> ⚫ Desconectadas: *${sessions.length - active.length}*\n\n`
 
     sessions.forEach((s, i) => {
         const status = s.isActive ? '🟢' : '⚫'
-        const label = s.isActive ? 'Online' : 'Offline'
+        const label = s.isActive ? 'En línea' : 'Desconectada'
         txt += `${status} *${i + 1}.* @${s.id} — _${label}_\n`
     })
 

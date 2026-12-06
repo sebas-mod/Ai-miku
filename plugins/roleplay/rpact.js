@@ -20,18 +20,18 @@ const pluginConfig = {
 async function handler(m) {
   const p = m.prefix || ".";
   await m.reply(
-    `╭─❖「 🎭 *MIKU ROLEPLAY ACTIONS* 」\n` +
+    `╭─❖「 🎭 *ACCIONES DE ROL DE MIKU* 」\n` +
       `│ 🤗 \`${p}hug @user\` — Abrazo cálido\n` +
       `│ 🥰 \`${p}pat @user\` — Acaricia la cabeza\n` +
       `│ 💋 \`${p}kiss @user\` — Beso dulce\n` +
-      `│ 🫶 \`${p}cuddle @user\` — Manja bareng\n` +
-      `│ 👉 \`${p}poke @user\` — Colek jahil\n` +
-      `│ 🔨 \`${p}bonk @user\` — Getok becanda\n` +
-      `│ 👋 \`${p}slap @user\` — Tampar dramatis\n` +
-      `│ 🦷 \`${p}bite @user\` — Gigit gemas\n` +
-      `│ 💃 \`${p}dance [@user]\` — Joget ceria\n` +
-      `│ 😊 \`${p}blush [@user]\` — Malu-malu\n` +
-      `├───〔 *PROFIL RP* 〕\n` +
+      `│ 🫶 \`${p}cuddle @user\` — Mimos juntos\n` +
+      `│ 👉 \`${p}poke @user\` — Toque juguetón\n` +
+      `│ 🔨 \`${p}bonk @user\` — Golpecito de broma\n` +
+      `│ 👋 \`${p}slap @user\` — Bofetada dramática\n` +
+      `│ 🦷 \`${p}bite @user\` — Mordisco adorable\n` +
+      `│ 💃 \`${p}dance [@user]\` — Baile alegre\n` +
+      `│ 😊 \`${p}blush [@user]\` — Sonrojado/a\n` +
+      `├───〔 *PERFIL DE ROL* 〕\n` +
       `│ 🪪 \`${p}rpprofile\`  |  💭 \`${p}rpmood <texto>\`\n` +
       `╰─────────────────────❖`
   );

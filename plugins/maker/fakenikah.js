@@ -54,7 +54,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
       <text x="550" y="305" text-anchor="middle" font-family="Times New Roman, serif" font-size="28" font-weight="700">${escapeXml(nama1).toUpperCase()}</text>
       <text x="550" y="355" text-anchor="middle" font-family="Times New Roman, serif" font-size="20">dan</text>
       <text x="550" y="405" text-anchor="middle" font-family="Times New Roman, serif" font-size="28" font-weight="700">${escapeXml(nama2).toUpperCase()}</text>
-      <text x="550" y="460" text-anchor="middle" font-family="Times New Roman, serif" font-size="16">Tanggal: ${escapeXml(tanggal)}</text>
+      <text x="550" y="460" text-anchor="middle" font-family="Times New Roman, serif" font-size="16">Fecha: ${escapeXml(tanggal)}</text>
       <text x="550" y="495" text-anchor="middle" font-family="Times New Roman, serif" font-size="16">Tempat: ${escapeXml(tempat)}</text>
       <text x="550" y="535" text-anchor="middle" font-family="Times New Roman, serif" font-size="13">No. Akta: ${escapeXml(aktaNo)}</text>
       <text x="550" y="650" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#666">DOCUMENTO DE EJEMPLO — SIN VALIDEZ OFICIAL</text>

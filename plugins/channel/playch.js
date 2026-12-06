@@ -25,7 +25,7 @@ const toPTT = MikuRuntime.toPTT;
 
 const pluginConfig = {
     name: "playch",
-    alias: [],
+    alias: ['reproducirch'],
     category: "channel",
     description: "playch <canción> | <id@newsletter>",
     usage: ".playch <canción> | <id@newsletter>",
@@ -45,8 +45,8 @@ const pluginConfig = {
 
       if (!input) {
           return reply(
-              '*YOUTUBE PLAY KE SALURAN*\n\n' +
-              `Formato:\n- \`${p}${command} <título de la canción> | <id@newsletter / enlace del canal>\`\n- \`${p}${command} <título de la canción>\` (al canal predeterminado.setch)\n\n` +
+              '*REPRODUCIR YOUTUBE EN EL CANAL*\n\n' +
+              `Formato:\n- \`${p}${command} <título de la canción> | <id@newsletter / enlace del canal>\`\n- \`${p}${command} <título de la canción>\` (al canal predeterminado con .setch)\n\n` +
               `*Ejemplo:*\n- \`${p}${command} estrellas de miel | 12036323xxxxxxxxx@newsletter\``
           )
       }
@@ -123,7 +123,7 @@ const pluginConfig = {
               `*Título:* ${dl.title || first.title}\n` +
               `*Channel:* ${first.author?.name || channelName}\n` +
               `*Target:* ${channelLabel}\n` +
-              `*Sumber:* ${first.url}\n\n` +
+              `*Fuente:* ${first.url}\n\n` +
               `© ${global.namebot || 'Ai Miku MD'}`
           )
           await reactTo(sock, m, '✨')

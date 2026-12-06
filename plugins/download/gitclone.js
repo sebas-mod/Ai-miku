@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "gitclone",
-    alias: [],
+    alias: ['clonargit'],
     category: "download",
     description: "gitclone",
     usage: ".gitclone",

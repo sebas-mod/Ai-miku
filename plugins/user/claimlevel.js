@@ -11,7 +11,7 @@ import { calculateLevel, getRankInfo } from "../../src/lib/data/level.js";
 
 const pluginConfig = {
   name: "claimlevel",
-  alias: ["rewardlevel", "hadiahlevel", "petilevel"],
+  alias: ["rewardlevel", "hadiahlevel", "petilevel", "claimnivel"],
   category: "user",
   description: "Reclama el cofre de recompensa cada 5 niveles",
   usage: ".claimlevel",
@@ -48,9 +48,9 @@ async function handler(m) {
     const nextMilestone = (Math.floor(level / 5) + 1) * 5;
     return m.reply(
       `╭─── ❖ 『 📦 *COFRE DE HITO DE NIVEL* 』 ❖\n` +
-      `│ ✦ Tu nivel: *Lv.${level}*\n` +
+      `│ ✦ Tu nivel: *Nv.${level}*\n` +
       `│ ✦ ¡Has reclamado todos los cofres de hitos disponibles!\n` +
-      `│ 🎯 *Próximo objetivo de cofre:* *Lv.${nextMilestone}* (No es suficiente ${nextMilestone - level} nivel de nuevo)\n` +
+      `│ 🎯 *Próximo objetivo de cofre:* *Nv.${nextMilestone}* (Te faltan ${nextMilestone - level} niveles)\n` +
       `╰──────────────────────────❖`
     );
   }
@@ -83,14 +83,14 @@ async function handler(m) {
   return m.reply(
     `╭─── ❖ 『 🎁 *¡HITO RECLAMADO!* 』 ❖\n` +
     `│ 👤 *Aventurero:* *${user.regName || user.name || m.pushName}*\n` +
-    `│ 🎖️ *Pangkat:* ${rank.title} (Lv.${level})\n` +
-    `│ 🔓 *Milestone Diklaim:* Lv.${unlockedMilestones.join(", Lv.")}\n` +
-    `├─── ❖ 『 💎 *LLENA COFRE ASTRAL* 』 ❖\n` +
-    `│ 💰 *Monedas:* +Rp ${totalKoin.toLocaleString("id-ID")}\n` +
-    `│ ⚡ *Energi:* +${totalEnergi} Energi\n` +
-    `│ 📦 *Mythic Crate:* +${totalCrate} Peti\n` +
+    `│ 🎖️ *Rango:* ${rank.title} (Nv.${level})\n` +
+    `│ 🔓 *Hitos reclamados:* Nv.${unlockedMilestones.join(", Nv.")}\n` +
+    `├─── ❖ 『 💎 *COFRE ASTRAL LLENO* 』 ❖\n` +
+    `│ 💰 *Monedas:* +Rp ${totalKoin.toLocaleString("es-ES")}\n` +
+    `│ ⚡ *Energía:* +${totalEnergi} Energía\n` +
+    `│ 📦 *Cofre mítico:* +${totalCrate} Cofre\n` +
     `╰──────────────────────────❖\n` +
-    `_✦ Sigue aumentando tu nivel para abrir cofres Lv.${(Math.floor(level / 5) + 1) * 5}!_`
+    `_✦ Sigue aumentando tu nivel para abrir cofres en el Nv.${(Math.floor(level / 5) + 1) * 5}!_`
   );
 }
 

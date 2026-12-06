@@ -11,9 +11,9 @@ import config from "../../config.js";
 
 const pluginConfig = {
   name: "setreply",
-  alias: ["replyvariant", "replystyle"],
+  alias: ["replyvariant", "replystyle", "establecerreply"],
   category: "owner",
-  description: "Mengatur variant tampilan reply",
+  description: "Configura la apariencia de las respuestas",
   usage: ".setreply <variant>",
   example: ".setreply v1",
   isOwner: true,

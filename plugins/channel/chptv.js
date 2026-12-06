@@ -16,7 +16,7 @@ const pluginConfig = {
     name: "chptv",
     alias: [],
     category: "channel",
-    description: "chptv <id/link saluran> (reply media)",
+    description: "chptv <id/enlace del canal> (reply media)",
     usage: ".chptv <id/enlace del canal> (reply media)",
     example: ".chptv <id/enlace del canal> (reply media)",
     isOwner: false,
@@ -39,8 +39,8 @@ const pluginConfig = {
           return reply(
               `⭕ *REDONDO VIDEO (PTV) AL CANAL*\n\n` +
               `Concursantes de fotografía/vídeo:\n` +
-              `${p}${cmd} → ke saluran bawaan (.setch)\n` +
-              `${p}${cmd} <id@newsletter / link saluran>\n\n` +
+              `${p}${cmd} → al canal predeterminado (.setch)\n` +
+              `${p}${cmd} <id@newsletter / enlace del canal>\n\n` +
               `Ejemplo:\n${p}${cmd} 120363xxxxxxxxxxxxxxx@newsletter`
           )
       }
@@ -84,7 +84,7 @@ const pluginConfig = {
           })
 
           await reactTo(sock, m, '✅')
-          return reply(`✅Video redondo enviado al canal*${channelLabel}*.`)
+          return reply(`✅ Video redondo enviado al canal *${channelLabel}*.`)
       } catch (err) {
           console.error('[CHPTV ERROR]', err)
           await reactTo(sock, m, '❌')

@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'listantilink',
-    alias: ['antilinklist', 'cekantilink'],
+    alias: ['antilinklist', 'cekantilink', 'listantienlace'],
     category: 'group',
     description: 'Muestra la lista de enlaces bloqueados',
     usage: '.listantilink',

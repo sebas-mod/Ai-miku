@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'slowmode',
-    alias: ['modolento', 'setslowmode'],
+    alias: ['modolento', 'setslowmode', 'slowmodo'],
     category: 'group',
     description: 'Slowmode del grupo — limita la velocidad de los mensajes',
     usage: '.slowmode <on/off/onlycommand> [segundos]',

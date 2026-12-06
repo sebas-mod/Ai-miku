@@ -15,7 +15,7 @@ const pickImage = MikuRuntime.pickImage;
 
 const pluginConfig = {
     name: "tracemoe",
-    alias: [],
+    alias: ['traduciracemoe'],
     category: "anime",
     description: "tracemoe (responde o envía una imagen)",
     usage: ".tracemoe (responde o envía una imagen)",
@@ -198,15 +198,15 @@ const pluginConfig = {
     let caption =
       `*${titleOf(best)}*\n` +
       (best.title_native && best.title_native !== titleOf(best) ? `${best.title_native}\n` : '') +
-      `\nEpisode   : ${best.episode ?? '-'}\n` +
+      `\nEpisodio  : ${best.episode ?? '-'}\n` +
       `Tiempo: ${best.timestamp}\n` +
-      `Kemiripan : ${best.similarity_percent}\n` +
+      `Similitud : ${best.similarity_percent}\n` +
       (best.anilist_url ? `AniList   : ${best.anilist_url}\n` : '') +
       (best.mal_id ? `MyAnimeList: https://myanimelist.net/anime/${best.mal_id}\n` : '')
 
     if (best.similarity < 0.9) caption += `\nSi la similitud es inferior al 90%, los resultados pueden ser menos precisos.\n`
-    if (others.length) caption += `\nKemungkinan lain:\n${others.join('\n')}\n`
-    caption += `\nSisa kuota: ${d.quota_remaining}`
+    if (others.length) caption += `\nOtras posibilidades:\n${others.join('\n')}\n`
+    caption += `\nCuota restante: ${d.quota_remaining}`
 
     if (best.is_adult) return reply(`${caption}\n\nVista previa no publicada debido a contenido para adultos.`)
 

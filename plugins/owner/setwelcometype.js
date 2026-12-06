@@ -12,9 +12,9 @@ import config from "../../config.js";
 import { getDatabase } from "../../src/lib/data/database.js";
 const pluginConfig = {
   name: "setwelcometype",
-  alias: ["welcometype", "welcomevariant", "welcomestyle"],
+  alias: ["welcometype", "welcomevariant", "welcomestyle", "establecerwelcometype"],
   category: "owner",
-  description: "Mengatur variant tampilan welcome message",
+  description: "Configura la apariencia del mensaje de bienvenida",
   usage: ".setwelcometype",
   example: ".setwelcometype",
   isOwner: true,
@@ -41,7 +41,7 @@ const VARIANTS = {
     desc: "Mensaje de texto minimalista sin imagen",
     emoji: "📝",
   },
-  4: { name: "Group", desc: "ContextInfo group style", emoji: "👥" },
+  4: { name: "Grupo", desc: "Estilo de grupo contextInfo", emoji: "👥" },
   5: { name: "Simple", desc: "Texto simple + foto de perfil", emoji: "✨" },
   6: { name: "Video", desc: "Envía un vídeo de presentación", emoji: "🎥" },
   7: { name: "Interactive Quoted", desc: "Mensaje interactivo con cita falsa", emoji: "💬" },
@@ -87,7 +87,7 @@ async function handler(m, { sock, db }) {
     `- *V1 Canvas Image* 🎨 — El bot crea una imagen con la foto de perfil y el nombre del nuevo miembro, y la envía como imagen\n\n` +
     `- *V2 Carousel Cards* 🃏 — Muestra tarjetas carrusel deslizables con botones de acción, ideal para grupos que quieren una vista moderna\n\n` +
     `- *V3 Solo texto* 📝 — Mensaje de texto sin imágenes, ligero y minimalista\n\n` +
-    `- *V4 Group* 👥 — Usa contextInfo estilo reenvío de grupo, con etiqueta de newsletter\n\n` +
+    `- *V4 Grupo* 👥 — Usa contextInfo estilo reenvío de grupo, con etiqueta de newsletter\n\n` +
     `- *V5 Simple* ✨ — Texto sencillo con la foto de perfil del nuevo miembro; discreto pero informativo\n\n` +
     `- *V6 Video* 🎥 — Envía un vídeo de bienvenida atractivo con texto de recibimiento para el miembro\n\n` +
     `- *V7 Interactive Quoted* 💬 — Envía un mensaje interactivo con cita falsa de la persona que entra\n\n` +

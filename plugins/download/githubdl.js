@@ -14,7 +14,7 @@ const te = MikuRuntime.te;
       name: 'githubdl',
       alias: [],
       category: "download",
-      description: 'Download repository GitHub sebagai ZIP',
+      description: 'Descarga un repositorio de GitHub como ZIP',
       usage: '.githubdl <user> <repo> <branch>',
       example: '.githubdl niceplugin NiceBot main',
       isOwner: false,

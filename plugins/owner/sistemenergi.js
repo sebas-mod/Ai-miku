@@ -32,12 +32,12 @@ async function handler(m, { sock }) {
 
   if (!mode || (mode !== "on" && mode !== "off")) {
     return m.reply(
-      `🎛️ *KONTROL SISTEM ENERGI*\n\n` +
+      `🎛️ *CONTROL DEL SISTEMA DE ENERGÍA*\n\n` +
       `Función principal para activar o desactivar globalmente todo el sistema de consumo de energía del bot.\n\n` +
       `*ESTADO ACTUAL:*\n` +
       `- Modo: *${currentStatus ? "ACTIVO 🔋" : "INACTIVO (ILIMITADO) ♾️"}*\n\n` +
       `*USO:*\n` +
-      `- *${m.prefix}sistemenergi on* — Menghidupkan potongan energi\n` +
+      `- *${m.prefix}sistemenergi on* — Activa el consumo de energía\n` +
       `- *${m.prefix}sistemenergi off* — Desactiva el consumo de energía (modo ilimitado)\n\n` +
       `*EJEMPLO DE USO:*\n` +
       `- *${m.prefix}sistemenergi on*`
@@ -55,7 +55,7 @@ async function handler(m, { sock }) {
   return m.reply(
     `✅ *ESTADO DEL SISTEMA DE ENERGÍA ACTUALIZADO*\n\n` +
     `El sistema de energía se ha *${isEnabled ? "ACTIVADO" : "DESACTIVADO"}*.\n\n` +
-    `*Status Terkini:*\n` +
+    `*Estado actual:*\n` +
     `- Modo: *${isEnabled ? "ACTIVO 🔋" : "INACTIVO (ILIMITADO) ♾️"}*\n\n` +
     `_Todos los cambios se guardaron y se aplicarán en breve al sistema del bot._`
   );

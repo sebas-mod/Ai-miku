@@ -52,7 +52,7 @@ import axios from "axios";
         txt += `- *Favorit:* ${char.favorites} | *Votes:* ${char.votes}\n\n`;
       }
 
-      txt += `_Menampilkan ${maxItems} karakter teratas._`;
+      txt += `_Mostrando los ${maxItems} personajes principales._`;
 
       await m.react("✅");
 

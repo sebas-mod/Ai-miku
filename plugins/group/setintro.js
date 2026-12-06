@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'setintro',
-    alias: ['setperkenalan', 'introset'],
+    alias: ['setperkenalan', 'introset', 'establecerintro'],
     category: 'group',
     description: 'Define el mensaje de presentación del grupo (solo admin)',
     usage: '.setintro <mensaje>',

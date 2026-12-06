@@ -15,7 +15,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'self',
-    alias: ['selfmode', 'private-mode'],
+    alias: ['selfmode', 'private-mode', 'privado'],
     category: 'owner',
     description: 'Activa el modo self (solo el dueño y el bot tienen acceso)',
     usage: '.self',

@@ -11,7 +11,7 @@ import axios from 'axios'
 
   const pluginConfig = {
     name: "douyindl",
-    alias: [],
+    alias: ['douyindescargar'],
     category: "download",
     description: "Descarga video/audio de Douyin (TikTok China)",
     usage: ".douyindl <url>",

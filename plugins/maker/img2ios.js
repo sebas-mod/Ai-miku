@@ -15,7 +15,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
     name: "img2ios",
-    alias: ["toios"],
+    alias: ["toios", "imagen2ios"],
     category: "maker",
     description: "Convierte tu foto al estilo de foto de iOS",
     usage: ".img2ios (responde o envía una foto)",

@@ -13,7 +13,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "checkban",
-    alias: ["cekbanwa"],
+    alias: ["cekbanwa", "verificarban"],
     category: "tools",
     description: "checkban <número>",
     usage: ".checkban <número>",
@@ -68,17 +68,17 @@ const pluginConfig = {
           const formatList = (arr) => arr.length ? arr.map((v, i) => `  ${i + 1}. ${v}`).join('\n') : '  No disponible'
 
           const checkedAt = detail.checked_at
-              ? new Date(detail.checked_at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'medium' })
+              ? new Date(detail.checked_at).toLocaleString('es-ES', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'medium' })
               : 'No disponible'
 
           const teks = `
-*WHATSAPP REVISIÓN DE NEUMÁTICOS*
+*VERIFICACIÓN DE BANEO DE WHATSAPP*
 
-┌─「 📱INFORMACIÓN DEL NÚMERO 」
+┌─「 📱 INFORMACIÓN DEL NÚMERO 」
 │ • Número: ${d.phone || number}
 │ • Enmascarado: ${d.masked || '-'}
 │ • Estado: ${statusText}
-│ • Neumáticos: ${banned === true ? 'Sí' : banned === false ? 'No' : 'Desconocido'}
+│ • Baneado: ${banned === true ? 'Sí' : banned === false ? 'No' : 'Desconocido'}
 │ • Registrado WA: ${existsText}
 │ • Registro: ${registeredText}
 └──────────────
@@ -91,11 +91,11 @@ const pluginConfig = {
 │ • Tipo de flash: ${detail.flash_type ?? '-'}
 └──────────────
 
-┌─「 📋 FALLBACK METHODS 」
+┌─「 📋 MÉTODOS ALTERNATIVOS 」
 ${formatList(methods)}
 └──────────────
 
-┌─「 ⭐ RECOMMENDED METHODS 」
+┌─「 ⭐ MÉTODOS RECOMENDADOS 」
 ${formatList(recommended)}
 └──────────────
 

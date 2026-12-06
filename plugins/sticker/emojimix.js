@@ -13,7 +13,7 @@ const config = MikuRuntime.config;
 
 const pluginConfig = {
     name: "emojimix",
-    alias: ["emix"],
+    alias: ["emix", "mezclaemoji"],
     category: "sticker",
     description: "emojimix 😀+😍",
     usage: ".emojimix 😀+😍",
@@ -56,7 +56,7 @@ const pluginConfig = {
     const em = findEmoji(text)
 
     if (em.length < 2) {
-      return reply(`😀 *EMOJI MIX*\n\nGabungkan dua emoji jadi stiker.\nContoh: ${p}emojimix 😀+😍`)
+      return reply(`😀 *EMOJI MIX*\n\nCombina dos emojis para crear un sticker.\nEjemplo: ${p}emojimix 😀+😍`)
     }
 
     const [a, b] = em

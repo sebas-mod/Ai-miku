@@ -390,7 +390,7 @@ const pluginConfig = {
   const fmtDate = (iso) => {
     if (!iso) return '-'
     const d = new Date(iso)
-    return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+    return isNaN(d) ? '-' : d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
   }
 
   async function handler(m, { sock, text, reply, prefix }) {
@@ -401,8 +401,8 @@ const pluginConfig = {
       return reply(
         `*APPTEKA*\n\n` +
         `Buscar app    : ${p}appteka <nombre de la app>\n` +
-        `Detail        : ${p}appteka detail <id/link>\n` +
-        `Descargar APK : ${p}appteka dl <id/link>\n\n` +
+        `Detalle       : ${p}appteka detail <id/enlace>\n` +
+        `Descargar APK : ${p}appteka dl <id/enlace>\n\n` +
         `Ejemplo:\n${p}appteka subway surf\n${p}appteka dl ee8r335328`
       )
     }
@@ -431,8 +431,8 @@ const pluginConfig = {
           return `${i + 1}. *${a.title || a.id}*${meta ? `\n   ${meta}` : ''}\n   id: ${a.id}`
         })
         return reply(
-          `*RESULTADO: ${d.query}*\nSe encontraron ${d.count} aplicaciones\n\n${lines.join('\n\n')}\n\n` +
-          `Detail: ${p}appteka detail <id>\nDownload: ${p}appteka dl <id>`
+          `*RESULTADOS: ${d.query}*\nSe encontraron ${d.count} aplicaciones\n\n${lines.join('\n\n')}\n\n` +
+          `Detalle: ${p}appteka detail <id>\nDescargar: ${p}appteka dl <id>`
         )
       }
 
@@ -441,18 +441,18 @@ const pluginConfig = {
         if (!a) return reply(`No se pudieron leer los detalles.${d.meta?.description ? `\n${d.meta.description}` : ''}`)
         const caption =
           `*${a.title}*\n\n` +
-          `Package  : ${a.package || '-'}\n` +
-          `Versi    : ${a.version || '-'} (${a.version_code || '-'})\n` +
+          `Paquete  : ${a.package || '-'}\n` +
+          `Versión  : ${a.version || '-'} (${a.version_code || '-'})\n` +
           `Tamaño   : ${a.size || '-'}\n` +
           `Categoría : ${a.category || '-'}\n` +
           `Descargas  : ${Number(a.downloads || 0).toLocaleString('es-ES')}\n` +
-          `Developer: ${a.author?.name || '-'}\n` +
+          `Desarrollador: ${a.author?.name || '-'}\n` +
           `Android  : ${a.min_android || '-'} (SDK ${a.min_sdk || '-'})\n` +
           `ABI      : ${(a.abi || []).join(', ') || '-'}\n` +
-          `Update   : ${fmtDate(a.updated_at)}\n` +
+          `Actualización: ${fmtDate(a.updated_at)}\n` +
           `SHA1     : ${a.sha1 || '-'}\n\n` +
-          `Link: ${a.detail_url}\n` +
-          `Download: ${p}appteka dl ${a.id}`
+          `Enlace: ${a.detail_url}\n` +
+          `Descargar: ${p}appteka dl ${a.id}`
         const icon = a.icon || d.meta?.og_image
         if (icon) {
           return sock.sendMessage(m.chat, { image: { url: icon }, caption }, { quoted: m }).catch(() => reply(caption))
@@ -462,8 +462,8 @@ const pluginConfig = {
 
       if (mode === 'download') {
         const caption =
-          `*APPTEKA DOWNLOAD*\n\n` +
-          `File    : ${d.filename}\n` +
+          `*DESCARGA DE APPTEKA*\n\n` +
+          `Archivo : ${d.filename}\n` +
           `Válido hasta: ${d.expires_at ? new Date(d.expires_at).toLocaleString('es-ES') : '-'}\n\n` +
           `Link:\n${d.url}`
 

@@ -242,7 +242,7 @@ function createArrowLine(label, value) {
 function createDashboard(data) {
   const {
     userName = "User",
-    userStatus = "Free User",
+    userStatus = "Usuario gratuito",
     mode = "Public",
     totalUsers = 0,
     userLimit = 25,
@@ -304,7 +304,7 @@ function createUserProfile(data) {
   const {
     name = "User",
     number = "",
-    status = "Free",
+    status = "Gratis",
     limit = 25,
     registeredAt = "",
   } = data;
@@ -410,7 +410,7 @@ function createMainMenu(data) {
   const {
     greeting = "",
     userName = "User",
-    userStatus = "Free User",
+    userStatus = "Usuario gratuito",
     categories = [],
     botInfo = {},
     prefix = config.command?.prefix || ".",

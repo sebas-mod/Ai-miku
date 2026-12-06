@@ -11,7 +11,7 @@ import path from "path";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "enableplugin",
-  alias: ["eplugin", "pluginenable", "onplugin"],
+  alias: ["eplugin", "pluginenable", "onplugin", "activarplugin"],
   category: "owner",
   description: "Reactiva un plugin desactivado",
   usage: ".enableplugin <nombre_plugin>",
@@ -96,7 +96,7 @@ async function handler(m, { sock }) {
         `╭┈┈⬡「 📋 *DETALLE* 」\n` +
         `┃ 📦 Plugin: *${plugin.config.name}*\n` +
         `┃ 📁 Category: *${category}*\n` +
-        `┃ 📄 File: *${file}*\n` +
+        `┃ 📄 Archivo: *${file}*\n` +
         `┃ 🟢 Estado: *Enabled*\n` +
         `╰┈┈⬡\n\n` +
         `> Reinicia el bot o usa la recarga en caliente para aplicarlo.`,

@@ -11,7 +11,7 @@ import fetch from 'node-fetch'
 
 const pluginConfig = {
     name: "music",
-    alias: ["soundcloud"],
+    alias: ["soundcloud", "musica"],
     category: "download",
     description: "music",
     usage: ".music",

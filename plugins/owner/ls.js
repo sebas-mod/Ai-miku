@@ -43,7 +43,7 @@ function buildLsOutput(rawTarget = "") {
   const stat = fs.statSync(targetPath);
   if (!stat.isDirectory()) {
     return (
-      `📄 *FILE INFO*\n\n` +
+      `📄 *INFO DEL ARCHIVO*\n\n` +
       `• Nombre: \`${path.basename(targetPath)}\`\n` +
       `• Path: \`${path.relative(baseDir, targetPath) || "."}\`\n` +
       `• Tamaño: *${formatBytes(stat.size)}*`
@@ -72,7 +72,7 @@ function buildLsOutput(rawTarget = "") {
   const displayRel = path.relative(baseDir, targetPath) || ".";
   const lines = [
     `📂 *LIST DIRECTORY:* \`${displayRel}\``,
-    `📁 Folder: *${folders.length}* | 📄 File: *${files.length}*`,
+    `📁 Carpetas: *${folders.length}* | 📄 Archivos: *${files.length}*`,
     "",
   ];
 

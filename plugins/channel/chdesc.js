@@ -11,7 +11,7 @@ import { need, pickTarget, assertCanPost, explain } from './setch.js'
 
 const pluginConfig = {
     name: "chdesc",
-    alias: [],
+    alias: ['chdecodigo'],
     category: "channel",
     description: "chdesc <texto>",
     usage: ".chdesc <texto>",
@@ -32,7 +32,7 @@ const pluginConfig = {
           assertCanPost(t)
           need(sock, 'newsletterUpdateDescription')
           if (!t.rest) return reply(`Complete la nueva descripción.\nEjemplo: ${p}chdesc Actualización de funciones bot`)
-          if (t.rest.length > 500) return reply('Deskripsi maksimal 500 karakter.')
+          if (t.rest.length > 500) return reply('La descripción debe tener como máximo 500 caracteres.')
           await sock.newsletterUpdateDescription(t.id, t.rest)
           return reply(`✅ Descripción del canal *${t.name}* actualizada.`)
       } catch (err) {

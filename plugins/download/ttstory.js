@@ -81,7 +81,7 @@ import { load } from 'cheerio'
 
   const pluginConfig = {
     name: 'ttstory',
-    alias: [],
+    alias: ['voztory'],
     category: "download",
     description: 'Descarga historias de TikTok desde el usuario',
     usage: '.ttstory <usuario|enlace del perfil> [número|all]',
@@ -132,7 +132,7 @@ import { load } from 'cheerio'
           const { buffer, mime } = await fetchBuffer(s.download_url)
           const caption =
             `📖 *TIKTOK STORY*\n\n` +
-            `- User: @${result.username}\n` +
+            `- Usuario: @${result.username}\n` +
             `- Story: ${s.index}/${result.count}\n` +
             `- ❤️ ${s.likes} | 👁️ ${s.views} | 💬 ${s.comments}`
           if (/^image\//i.test(mime)) {

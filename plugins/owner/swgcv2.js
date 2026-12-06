@@ -139,7 +139,7 @@ async function handler(m, { sock, db }) {
       await handleAntiSwGc(syntheticRawMsg, sock, db);
 
       const mediaType = pendingData.rawContent.text
-        ? "Teks"
+        ? "Texto"
         : pendingData.rawContent.image
           ? "Imagen"
           : pendingData.rawContent.video
@@ -271,14 +271,14 @@ async function handler(m, { sock, db }) {
     }
 
     const groupRows = groupList.map(([id, meta]) => ({
-      title: meta.subject || "Unknown Group",
+      title: meta.subject || "Grupo desconocido",
       description: id,
       id: `${m.prefix}swgcv2 --confirm ${id}`,
     }));
 
     const prefix = m.prefix || ".";
     const mediaType = rawContent.text
-      ? "Teks"
+      ? "Texto"
       : rawContent.image
         ? "Imagen"
         : rawContent.video

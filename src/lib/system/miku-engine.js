@@ -1093,16 +1093,15 @@ const MikuEngine = (() => {
         .replace(/YannRzy(?:\s*Tech)?|Yannrzy/gi, 'Arthazy');
     }
     const badges = {
-      clan: '🏰 MIKU CLAN',
+      clan: '🏰 CLAN MIKU',
       audio: '🎧 MIKU AUDIO',
-      download: '📥 MIKU DOWNLOAD',
-      pushkontak: '📲 CONTACTOS DE MIKU',
+      download: '📥 DESCARGAS DE MIKU',
       sticker: '🎨 MIKU STICKER',
       tools: '🛠️ MIKU TOOLS',
       search: '🔎 MIKU SEARCH',
       maker: '✨ MIKU MAKER',
       jpm: '📡 MIKU JPM',
-      channel: '📢 MIKU CHANNEL',
+      channel: '📢 CANAL DE MIKU',
       anime: '🌸 MIKU ANIME',
     };
     const badge = badges[cat] || '✦ AI MIKU';

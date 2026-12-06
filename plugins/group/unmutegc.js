@@ -11,7 +11,7 @@ import { saluranCtx } from "../../src/lib/core/context.js";
 
 const pluginConfig = {
   name: "unmutegc",
-  alias: ["unmutegrup", "unmutebot", "unblockbot", "unlockbot"],
+  alias: ["unmutegrup", "unmutebot", "unblockbot", "unlockbot", "dessilenciargc"],
   category: "group",
   description: "Desbloquea los comandos del bot para los miembros del grupo",
   usage: ".unmutegc",

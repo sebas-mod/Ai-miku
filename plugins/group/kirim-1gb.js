@@ -16,7 +16,7 @@ let busy = false;
 
 const pluginConfig = {
   name: "kirim",
-  alias: [],
+  alias: ['enviar'],
   category: "group",
   description: "Envía un PDF de 1 GB con 1000 páginas al grupo",
   usage: ".kirim",

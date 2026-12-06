@@ -12,7 +12,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "slow",
-    alias: [],
+    alias: ['lento'],
     category: "audio",
     description: "slow",
     usage: ".slow",

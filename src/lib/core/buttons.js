@@ -79,8 +79,8 @@ export function normalizeButtons(buttons = []) {
     } else if (name === "cta_call") {
       params = { display_text: text, phone_number: String(b.phone ?? b.phone_number ?? "") };
     } else {
-      const sections = b.sections || [{ title: b.sectionTitle || text || "Pilihan", rows: b.rows || [] }];
-      params = { title: b.title || text || "Pilih", sections, ...(b.icon ? { icon: b.icon } : {}) };
+      const sections = b.sections || [{ title: b.sectionTitle || text || "Opciones", rows: b.rows || [] }];
+      params = { title: b.title || text || "Elegir", sections, ...(b.icon ? { icon: b.icon } : {}) };
     }
     out.push({ name, buttonParamsJson: JSON.stringify(params) });
   }
@@ -197,7 +197,7 @@ export async function sendButtons(sock, jid, o = {}, extra = {}) {
 
   if (listBtn) {
     const sections = listBtn.sections || [
-      { title: listBtn.sectionTitle || listBtn.text || "Pilihan", rows: listBtn.rows || [] },
+      { title: listBtn.sectionTitle || listBtn.text || "Opciones", rows: listBtn.rows || [] },
     ];
     const btnTitle = listBtn.title || listBtn.text || "☰ Elegir";
     const paramsJson = JSON.stringify({ title: btnTitle, sections });

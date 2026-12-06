@@ -35,7 +35,7 @@ const drawAvatar = MikuRuntime.canvasDrawAvatar;
 
   const pluginConfig = {
       name: 'igstoryimg',
-      alias: [],
+      alias: ['igstoryimagen'],
       category: "maker",
       description: 'Crea una imagen con diseño de historia de Instagram a partir de tu foto.',
       usage: '.igstoryimg [envía o responde a una imagen]',

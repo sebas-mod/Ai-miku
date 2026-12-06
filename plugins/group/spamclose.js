@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'spamclose',
-    alias: ['spam-close'],
+    alias: ['spam-close', 'spamcerrar'],
     category: 'group',
     description: 'Cierra el grupo automáticamente cuando un miembro manda 5 mensajes seguidos',
     usage: '.spamclose on/off',
@@ -32,7 +32,7 @@ async function handler(m, { db }) {
         const current = group.spamclose?.enabled === true;
         return m.reply(
             `╭─〔 🛡️ *SPAMCLOSE* 〕\n` +
-            `│ Status : *${current ? 'ON 🟢' : 'OFF 🔴'}*\n` +
+            `│ Estado : *${current ? 'ON 🟢' : 'OFF 🔴'}*\n` +
             `│ Disparador: *5 mensajes seguidos*\n` +
             `│ Sticker : *detectado*\n` +
             `╰─╮\n` +

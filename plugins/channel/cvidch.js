@@ -38,10 +38,10 @@ const pluginConfig = {
       try {
           const meta = await sock.newsletterMetadata('jid', idch)
           const tm = meta.thread_metadata || {}
-          const name = tm.name?.text || 'Unknown'
-          const subs = Number(tm.subscribers_count || 0).toLocaleString('id-ID')
+          const name = tm.name?.text || 'Desconocido'
+          const subs = Number(tm.subscribers_count || 0).toLocaleString('es-ES')
           const url = tm.invite ? `https://whatsapp.com/channel/${tm.invite}` : '-'
-          return reply(`*INFO SALURAN*\n\n- Nombre: ${name}\n- Seguidor: ${subs}\n- ID: ${idch}\n- Enlaces: ${url}`)
+          return reply(`*INFO DEL CANAL*\n\n- Nombre: ${name}\n- Seguidores: ${subs}\n- ID: ${idch}\n- Enlace: ${url}`)
       } catch (e) {
           return reply(`*ERROR!*\n\n${e.message}`)
       }

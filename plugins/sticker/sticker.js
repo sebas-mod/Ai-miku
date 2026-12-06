@@ -134,7 +134,7 @@ const ffmpeg = MikuRuntime.ffmpeg;
               `Enviar/responder una imagen o vídeo con título:\n` +
               `\`${m.prefix}sticker\`\n\n` +
               `*ᴏᴘsɪ:*\n` +
-              `> \`--crop\` - Crop jadi kotak\n` +
+              `> \`--crop\` - Recortar a cuadrado\n` +
               `> \`--cambiar tamaño WxH\` - Cambiar tamaño\n` +
               `> \`--circle\` - Bentuk lingkaran\n` +
               `> \`--rounded\` - Sudut melengkung\n\n` +

@@ -10,7 +10,7 @@ import { cfg, store, userData, menfessCari, menfessBalas } from "../../src/lib/f
 
 const pluginConfig = {
   name: "balas",
-  alias: ["balasmenfess", "bm"],
+  alias: ["balasmenfess", "bm", "saldoas"],
   category: "menfess",
   description: "Responde a un menfess de forma anónima",
   usage: ".balas mensaje",

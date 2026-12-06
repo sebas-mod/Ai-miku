@@ -13,7 +13,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "delplugin",
-  alias: ["delpl", "hapusplugin", "removeplugin"],
+  alias: ["delpl", "hapusplugin", "removeplugin", "eliminarplugin"],
   category: "owner",
   description: "Elimina un plugin por su nombre",
   usage: ".delplugin <nombre>",
@@ -82,7 +82,7 @@ async function handler(m, { sock }) {
     return m.reply(
       `✅ *PLUGIN ELIMINADO*\n\n` +
         `╭─〔 *DETAIL* 〕───⬣\n` +
-        `│ File: \`${found.file}\`\n` +
+        `│ Archivo: \`${found.file}\`\n` +
         `│ Folder: \`${found.folder}\`\n` +
         `│ Unload: ${unloadResult.success ? "✅ Éxito" : "⚠️ Pending"}\n` +
         `╰───────⬣\n\n` +

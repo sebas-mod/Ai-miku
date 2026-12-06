@@ -12,7 +12,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "tupai",
-    alias: [],
+    alias: ['ardilla'],
     category: "audio",
     description: "tupai",
     usage: ".tupai",

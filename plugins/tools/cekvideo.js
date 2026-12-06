@@ -98,7 +98,7 @@ const { promisify } = (await import('node:util'))
 
           const teks = `🎬 *IDENTIFICADOR DE METADATOS Y ESPECIFICACIONES DE VIDEO*\n\n` +
               `• 📐 *Resolusi (Px):* ${width} x ${height} px\n` +
-              `• 🔍 *Total Pixel:* ${totalPixels} Pixels\n` +
+              `• 🔍 *Total de píxeles:* ${totalPixels} píxeles\n` +
               `• 🖼️ *Aspect Ratio:* ${aspect}\n` +
               `• ⏱️ *⏱️ *ᴅᴜʀᴀsɪ:** ${formatDuration(duration)} (${duration.toFixed(1)}s)\n` +
               `• 🎞️ *Frame Rate (FPS):* ${fps} FPS\n` +

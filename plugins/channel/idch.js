@@ -47,11 +47,11 @@ async function handler(m, { sock, text, reply, example }) {
                 if (t) channelName = t.replace(/<\/?[^>]+(>|$)/g, '').split('|')[0].trim()
             } catch {}
         }
-        channelName ||= 'WhatsApp Channel'
+        channelName ||= 'Canal de WhatsApp'
 
         const botName = config.bot?.name || 'Ai Miku'
         const teks =
-            `╭─❖「 📢 *CHANNEL ID CHECKER* 」\n` +
+            `╭─❖「 📢 *VERIFICADOR DE ID DE CANAL* 」\n` +
             `│ 🏷️ Nombre: *${channelName}*\n` +
             `│ 🆔 ID   : \`${channelId}\`\n` +
             `╰─────────────────────❖`
@@ -61,7 +61,7 @@ async function handler(m, { sock, text, reply, example }) {
                 .setBody(teks)
                 .setFooter(botName)
                 .addButton('cta_copy', {
-                    display_text: '📋 Copy ID Channel',
+                    display_text: '📋 Copiar ID del canal',
                     copy_code: channelId,
                 })
 

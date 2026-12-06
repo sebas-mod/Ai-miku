@@ -74,7 +74,7 @@ async function handler(m, { sock }) {
     return m.reply(
       `✅ *¡FOTO DE PERFIL ROBADA!*\n\n` +
         `> 🎯 Target: @${targetNumber}\n` +
-        `> 📸 Sumber: ${source}`,
+        `> 📸 Fuente: ${source}`,
       { mentions: [targetJid] },
     );
   } catch (err) {

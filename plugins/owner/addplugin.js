@@ -13,7 +13,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "addplugin",
-  alias: ["addpl", "tambahplugin"],
+  alias: ["addpl", "tambahplugin", "agregarplugin"],
   category: "owner",
   description: "Añade un plugin nuevo a partir del código que respondas",
   usage: ".addplugin [nombrefile] [folder]",
@@ -41,11 +41,11 @@ async function handler(m, { sock }) {
 
   if (!quoted) {
     return m.reply(
-      `📦 *ADD PLUGIN*\n\n` +
+      `📦 *AÑADIR PLUGIN*\n\n` +
         `Responde al código del plugin con el texto:\n` +
         `\`${m.prefix}addplugin\` - Auto detect\n` +
         `\`${m.prefix}addplugin namafile\` - Nombre personalizado\n` +
-        `\`${m.prefix}addplugin namafile folder\` - Nombre y carpeta personalizados`,
+        `\`${m.prefix}addplugin nombrearchivo carpeta\` - Nombre y carpeta personalizados`,
     );
   }
 
@@ -82,7 +82,7 @@ async function handler(m, { sock }) {
 
   if (!fileName) {
     return m.reply(
-      `❌ *ERROR*\n\nNo se pudo detectar el nombre del plugin\nUsa \`${m.prefix}addplugin <namafile>\``,
+      `❌ *ERROR*\n\nNo se pudo detectar el nombre del plugin\nUsa \`${m.prefix}addplugin <nombrearchivo>\``,
     );
   }
 
@@ -110,7 +110,7 @@ async function handler(m, { sock }) {
       await m.react("❌");
       return m.reply(
         `❌ *ERROR*\n\n` +
-          `File \`${fileName}.js\` ya existe en la carpeta \`${folderName}\`\n\n` +
+          `El archivo \`${fileName}.js\` ya existe en la carpeta \`${folderName}\`\n\n` +
           `💡 Usa \`${m.prefix}ganticode ${fileName} ${folderName}\` para reemplazar el código existente`,
       );
     }
@@ -124,10 +124,10 @@ async function handler(m, { sock }) {
 
     await m.react("✅");
     return m.reply(
-      `✅ *PLUGIN DITAMBAH*\n\n` +
+      `✅ *PLUGIN AÑADIDO*\n\n` +
         `╭─〔 *DETAIL* 〕───⬣\n` +
-        `│ File: \`${fileName}.js\`\n` +
-        `│ Folder: \`${folderName}\`\n` +
+        `│ Archivo: \`${fileName}.js\`\n` +
+        `│ Carpeta: \`${folderName}\`\n` +
         `│ Size: \`${code.length} bytes\`\n` +
         `│ Hot Reload: ${reloadResult.success ? "✅ Éxito" : "⚠️ Pending"}\n` +
         `╰───────⬣\n\n` +

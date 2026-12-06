@@ -15,7 +15,7 @@ const pluginConfig = {
     name: 'savedb',
     alias: ['downloaddb', 'getdb', 'guardardb'],
     category: 'owner',
-    description: 'Download file database',
+    description: 'Descarga el archivo de la base de datos',
     usage: '.savedb',
     example: '.savedb',
     isOwner: true,
@@ -32,7 +32,7 @@ async function handler(m, { sock }) {
     }
     const dbPath = path.join(process.cwd(), 'database', 'db.json')
     if (!fs.existsSync(dbPath)) {
-        return m.reply(`❌ File database no encontrado!`)
+        return m.reply(`❌ ¡Archivo de base de datos no encontrado!`)
     }
     try {
         const stats = fs.statSync(dbPath)
@@ -46,7 +46,7 @@ async function handler(m, { sock }) {
             mimetype: 'application/json',
             caption: `📦 *COPIA DE LA BASE DE DATOS*\n\n` +
                 `╭┈┈⬡「 📋 *INFO* 」\n` +
-                `┃ 📁 File: \`db.json\`\n` +
+                `┃ 📁 Archivo: \`db.json\`\n` +
                 `┃ 📊 Size: \`${(stats.size / 1024).toFixed(2)} KB\`\n` +
                 `┃ 📅 Date: \`${now.format('DD/MM/YYYY')}\`\n` +
                 `┃ ⏰ Time: \`${now.format('HH:mm:ss')}\`\n` +

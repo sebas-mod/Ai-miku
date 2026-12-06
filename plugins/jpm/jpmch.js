@@ -18,7 +18,7 @@ const pluginConfig = {
     name: "jpmch",
     alias: ["jpmchannel"],
     category: "jpm",
-    description: "Fitur jpm jpmch",
+    description: "Comando jpm jpmch",
     usage: ".jpmch",
     example: ".jpmch",
     isOwner: true,
@@ -62,7 +62,7 @@ const pluginConfig = {
       if (!channels.length) return reply('❌ No se encontraron canales / bot no ha seguido ningún canal.')
 
       const delay = jpmCfg().delayJpm
-      await reply(`*▢ JPM CHANNEL*\n• Objetivos: ${channels.length} canales\n• Tipo: ${media ? 'Media + Texto' : 'Texto'}\n• Retardo: ${delay}ms\n\nPara con *stopjpm*`)
+      await reply(`*▢ CANAL JPM*\n• Objetivos: ${channels.length} canales\n• Tipo: ${media ? 'Media + Texto' : 'Texto'}\n• Retardo: ${delay}ms\n\nPara con *stopjpm*`)
 
       const { ok, fail } = await jpmLoop(channels, delay, ch =>
           sock.sendMessage(ch.id, media ? mediaContent(media, text) : { text }))

@@ -13,7 +13,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
       name: 'capcutdl',
-      alias: [],
+      alias: ['capcutdescargar'],
       category: "download",
       description: 'Descarga videos de CapCut',
       usage: '.capcutdl <url>',

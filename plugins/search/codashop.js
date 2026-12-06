@@ -114,7 +114,7 @@ import axios from 'axios'
 
   const pluginConfig = {
     name: 'codashop',
-    alias: [],
+    alias: ['codatienda'],
     category: "search",
     description: 'Busca juegos y consulta precios de recargas en Codashop',
     usage: '.codashop <nombre game> | .codashop detail <url/slug>',

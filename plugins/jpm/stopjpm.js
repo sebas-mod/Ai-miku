@@ -12,7 +12,7 @@ const pluginConfig = {
     name: "stopjpm",
     alias: ["stopjasher", "stopjaser"],
     category: "jpm",
-    description: "Fitur jpm stopjpm",
+    description: "Comando jpm stopjpm",
     usage: ".stopjpm",
     example: ".stopjpm",
     isOwner: true,

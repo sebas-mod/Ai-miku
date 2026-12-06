@@ -12,7 +12,7 @@ import te from "../../src/lib/core/error.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 const pluginConfig = {
   name: "sewabot",
-  alias: [],
+  alias: ['alquilerbot'],
   category: "owner",
   description: "Activa y gestiona el sistema de alquiler del bot",
   usage: ".sewabot <on/off/leave/status>",

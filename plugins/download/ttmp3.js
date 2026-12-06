@@ -21,7 +21,7 @@ const ttdown = MikuRuntime.ttdown;
 
   const pluginConfig = {
     name: ["ttmp3"],
-    alias: [],
+    alias: ['tiktokmp3'],
     category: "download",
     description: "Descarga audio de TikTok",
     usage: ".ttmp3 <url>",

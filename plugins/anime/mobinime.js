@@ -144,13 +144,13 @@ ${usedPrefix + command} buscar naruto`
         if (!q) return m.reply('Introduce el título del anime.')
 
         const res = await mob.search(q)
-        if (!res?.data?.length) return m.reply('anime no encontrado')
+        if (!res?.data?.length) return m.reply('Anime no encontrado')
 
         let out = `🔎 *Resultados de la búsqueda*\n\n`
         res.data.slice(0, 10).forEach((v, i) => {
           out += `${i + 1}. *${v.title}*\n`
           out += `   ID: ${v.id}\n`
-          out += `   Episode: ${v.total_eps}\n\n`
+          out += `   Episodios: ${v.total_eps}\n\n`
         })
 
         return m.reply(out.trim())
@@ -162,10 +162,10 @@ ${usedPrefix + command} buscar naruto`
         const d = await mob.detail(q)
 
         let out = `🎬 *${d.title}*\n\n`
-        out += `⭐ Rating : ${d.rating}\n`
-        out += `📺 Episode : ${d.total_eps}\n`
-        out += `📅 Rilis : ${d.release}\n`
-        out += `🏷 Genre : ${d.genre?.join(', ') || '-'}\n\n`
+        out += `⭐ Puntuación : ${d.rating}\n`
+        out += `📺 Episodios : ${d.total_eps}\n`
+        out += `📅 Estreno : ${d.release}\n`
+        out += `🏷 Género : ${d.genre?.join(', ') || '-'}\n\n`
         out += `📝 Sinopsis:\n${d.sinopsis || '-'}`
 
         return m.reply(out)

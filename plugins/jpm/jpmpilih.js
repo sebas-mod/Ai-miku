@@ -18,7 +18,7 @@ const pluginConfig = {
     name: "jpmpilih",
     alias: [],
     category: "jpm",
-    description: "Fitur jpm jpmpilih",
+    description: "Comando jpm jpmpilih",
     usage: ".jpmpilih",
     example: ".jpmpilih",
     isOwner: true,
@@ -63,7 +63,7 @@ const pluginConfig = {
 
           sessions()[sender] = { ...st, step: 'pesan', picked, at: Date.now() }
           const names = picked.map((g, i) => `*${i + 1}.* ${g.name}`).join('\n')
-          return reply(`*▢ GRUP DIPILIH*\n• Totales: ${picked.length} grupo(s)\n\n${names}\n\n📝 Ahora envía el mensaje que deseas difundir (texto o foto/video con subtítulo):`)
+          return reply(`*▢ GRUPO SELECCIONADO*\n• Totales: ${picked.length} grupo(s)\n\n${names}\n\n📝 Ahora envía el mensaje que deseas difundir (texto o foto/vídeo con subtítulo):`)
       }
 
       if (st.step === 'pesan') {

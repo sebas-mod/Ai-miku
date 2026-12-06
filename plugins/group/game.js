@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "game",
-  alias: ["togglegame"],
+  alias: ["togglegame", "juego"],
   category: "group",
   description: "Activa o desactiva los juegos en el grupo",
   usage: ".game <on/off>",

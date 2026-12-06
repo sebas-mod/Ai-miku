@@ -12,7 +12,7 @@ import { calculateLevel, getRankInfo } from "../../src/lib/data/level.js";
 
 const pluginConfig = {
   name: "ceksn",
-  alias: ["sn", "kartudaftar", "idcard"],
+  alias: ["sn", "kartudaftar", "idcard", "verificarsn"],
   category: "user",
   description: "Consulta tu número de serie (SN) y tu tarjeta de registro",
   usage: ".ceksn",
@@ -78,7 +78,7 @@ async function handler(m, { sock }) {
     `╭─── ❖ 『 🪪 *ASTRAL ADVENTURER CARD* 』 ❖\n` +
       `│ 👤 *Nombre legal:* ${user.regName || user.name || m.pushName}\n` +
       `│ 🎂 *Edad:* ${user.regAge ? `${user.regAge} Tahun` : "-"}\n` +
-      `│ 🎖️ *Pangkat:* ${rank.title} (Lv.${lv})\n` +
+      `│ 🎖️ *Rango:* ${rank.title} (Nv.${lv})\n` +
       `│ ⭐ *Bintang:* ${rank.starBar}\n` +
       `│ 🔑 *Serial Number:* \`${sn}\`\n` +
       `│ 📅 *Terdaftar Sejak:* ${regDate}\n` +

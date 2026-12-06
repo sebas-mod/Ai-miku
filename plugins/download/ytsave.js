@@ -13,9 +13,9 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "ytsave",
-    alias: ["savetube", "ytshortdown"],
+    alias: ["savetube", "ytshortdown", "buscarytave"],
     category: "download",
-    description: "Fitur download ytsave",
+    description: "Comando de descarga de YouTube",
     usage: ".ytsave",
     example: ".ytsave",
     isOwner: false,

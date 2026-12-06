@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'deltoxic',
-    alias: ['hapustoxic', 'remtoxic', 'removetoxic'],
+    alias: ['hapustoxic', 'remtoxic', 'removetoxic', 'eliminartoxic'],
     category: 'group',
     description: 'Elimina una palabra tóxica de la lista',
     usage: '.deltoxic <palabra>',

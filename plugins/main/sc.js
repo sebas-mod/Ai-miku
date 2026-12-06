@@ -15,7 +15,7 @@ const WEB_URL = "https://arthazyspace.my.id";
 
 const pluginConfig = {
   name: "sc",
-  alias: ["script"],
+  alias: ["script", "codigo"],
   category: "main",
   description: "Enlace del script del bot Ai Miku",
   usage: ".sc",

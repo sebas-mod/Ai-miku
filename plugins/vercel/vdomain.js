@@ -14,7 +14,7 @@ const pluginConfig = {
   category: "vercel",
   description: "Consulta o añade un dominio personalizado al proyecto de Vercel",
   usage: ".vdomain <proyecto> [dominio-nuevo]",
-  example: ".vdomain webku | .vdomain webku contoh.my.id",
+  example: ".vdomain miweb | .vdomain miweb ejemplo.my.id",
   isOwner: false, isPremium: false, isGroup: false, isPrivate: false,
   cooldown: 5, energi: 0, isEnabled: true,
 };
@@ -38,7 +38,7 @@ async function handler(m) {
         `╭─❖「 🌐 *DOMINIO AÑADIDO* 」\n` +
         `│ 📦 Proyek : *${proj}*\n` +
         `│ 🔗 Domain : *${res?.name || newDomain}*\n` +
-        `│ ✅ Status : ${res?.verified ? "Verificado" : "Esperando configuración DNS"}\n` +
+        `│ ✅ Estado : ${res?.verified ? "Verificado" : "Esperando configuración DNS"}\n` +
         `╰─────────────────────❖`
       );
     }

@@ -13,7 +13,7 @@ const ytdl = MikuRuntime.ytdl;
 
   const pluginConfig = {
     name: "ytmp4",
-    alias: ["ytm4", "videoyt"],
+    alias: ["ytm4", "videoyt", "ytvideo"],
     category: "download",
     description: "Descarga videos de YouTube",
     usage: ".ytmp4 <url>",

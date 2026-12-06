@@ -140,7 +140,7 @@ const pluginConfig = {
     const client = conn || sock
 
     if (!text) {
-      return reply(`⚔️ *HONOR OF KINGS CHARACTER*\n\nBuscando información completa sobre los personajes de Honor of Kings.\n\nEjemplo:\n${usedPrefix}${command} Luban No.7\n${usedPrefix}${command} Wukong\n${usedPrefix}${command} Angela`)
+      return reply(`⚔️ *PERSONAJE DE HONOR OF KINGS*\n\nBuscando información completa sobre los personajes de Honor of Kings.\n\nEjemplo:\n${usedPrefix}${command} Luban No.7\n${usedPrefix}${command} Wukong\n${usedPrefix}${command} Angela`)
     }
 
     await m.react('⏳')
@@ -151,7 +151,7 @@ const pluginConfig = {
       let caption = `⚔️ *HONOR OF KINGS — ${data.title.toUpperCase()}*\n\n`
 
       if (data.profile && Object.keys(data.profile).length > 0) {
-        caption += `📋 *PROFIL KARAKTER:*\n`
+        caption += `📋 *PERFIL DEL PERSONAJE:*\n`
         for (const [key, val] of Object.entries(data.profile)) {
           caption += `• *${key}:* ${val}\n`
         }
@@ -159,7 +159,7 @@ const pluginConfig = {
       }
 
       if (data.skills && data.skills.length > 0) {
-        caption += `⚡ *SKILLS:*\n`
+        caption += `⚡ *HABILIDADES:*\n`
         data.skills.forEach((skill) => {
           caption += `• ${skill}\n`
         })
@@ -167,12 +167,12 @@ const pluginConfig = {
       }
 
       if (data.bio) {
-        caption += `📖 *BIO:*\n${data.bio}\n\n`
+        caption += `📖 *BIOGRAFÍA:*\n${data.bio}\n\n`
       }
 
       if (data.lore) {
         const loreText = data.lore.length > 600 ? data.lore.slice(0, 600) + '...' : data.lore
-        caption += `📜 *LORE / BACKGROUND:*\n${loreText}\n\n`
+        caption += `📜 *HISTORIA / TRASFONDO:*\n${loreText}\n\n`
       }
 
       caption += `🔗 *Wiki:* ${data.url}`

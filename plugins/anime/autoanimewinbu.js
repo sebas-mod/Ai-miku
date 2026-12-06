@@ -61,21 +61,21 @@ const isRunning = MikuRuntime.isRunning;
               saveState({ ...state, enabled: true })
 
               return sock.sendMessage(m.chat, {
-                  text: `✅ *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ sᴛᴀʀᴛᴇᴅ*\n\n` +
+                  text: `✅ *AUTOANIME INICIADO*\n\n` +
                       `> 📲 Grupo objetivo: *${groups.length}*\n` +
                       `> ⏱️ Intervalos: *${interval} minuto*\n` +
-                      `> 🎞️ Filter: *Pixeldrain 720p+*\n` +
+                      `> 🎞️ Filtro: *Pixeldrain 720p+*\n` +
                       `> ⏰ Edad máxima: *24 horas*\n\n` +
                       `Iniciando la primera comprobación...\n\n` +
-                      `▢ ${m.prefix}autoanimewinbu status — 📊 Status\n` +
-                      `▢ ${m.prefix}autoanimewinbu stop — 🛑 Stop`
+                      `▢ ${m.prefix}autoanimewinbu status — 📊 Estado\n` +
+                      `▢ ${m.prefix}autoanimewinbu stop — 🛑 Detener`
               }, { quoted: m })
           }
 
           case 'stop': {
               stopAutoCheck()
               saveState({ ...state, enabled: false })
-              return m.reply(`🛑 *AutoAnime dihentikan*`)
+              return m.reply(`🛑 *AutoAnime detenido*`)
           }
 
           case 'status': {
@@ -83,11 +83,11 @@ const isRunning = MikuRuntime.isRunning;
               const running = isRunning()
               const groups = state.groups || []
 
-              let txt = `📊 *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ sᴛᴀᴛᴜs*\n\n`
-              txt += `> 🔄 Status: *${running ? '🟢 ON' : '🔴 OFF'}*\n`
+              let txt = `📊 *ESTADO DE AUTOANIME*\n\n`
+              txt += `> 🔄 Estado: *${running ? '🟢 ACTIVO' : '🔴 INACTIVO'}*\n`
               txt += `> 💾 Inicio automático: *${state.enabled ? 'Sí' : 'No'}*\n`
               txt += `> 📋 Ya enviado: *${sent.size}* episodios\n`
-              txt += `> ⏱️ Intervalos: *${state.interval || 5} minuto*\n`
+              txt += `> ⏱️ Intervalos: *${state.interval || 5} minutos*\n`
               txt += `> 📲 Grupo objetivo: *${groups.length}*\n`
 
               if (groups.length > 0) {
@@ -207,11 +207,11 @@ const isRunning = MikuRuntime.isRunning;
           default: {
               const running = isRunning()
               return sock.sendMessage(m.chat, {
-                  text: `🎬 *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴡɪɴʙᴜ*\n\n` +
-                      `> Status: *${running ? '🟢 ON' : '🔴 OFF'}*\n\n` +
-                      `*ᴄᴏᴍᴍᴀɴᴅs:*\n` +
+                  text: `🎬 *AUTOANIME WINBU*\n\n` +
+                      `> Estado: *${running ? '🟢 ACTIVO' : '🔴 INACTIVO'}*\n\n` +
+                      `*COMANDOS:*\n` +
                       `> \`${m.prefix}aaw start\`: inicia la verificación automática\n` +
-                      `> \`${m.prefix}aaw stop\` — Hentikan\n` +
+                      `> \`${m.prefix}aaw stop\` — Detener\n` +
                       `> \`${m.prefix}aaw status\` — Ver estado\n` +
                       `> \`${m.prefix}aaw check\` — Verificación manual ahora\n` +
                       `> \`${m.prefix}aaw list\` — Lista del anime más reciente\n` +
@@ -219,8 +219,8 @@ const isRunning = MikuRuntime.isRunning;
                       `> \`${m.prefix}aaw delgroup\` — Eliminar grupo objetivo\n` +
                       `> \`${m.prefix}autoanimewinbu interval 10\` — Cambiar intervalo\n` +
                       `> \`${m.prefix}aaw reset\` — Restablecer el historial enviado\n\n` +
-                      `▢ ${m.prefix}autoanimewinbu ${running ? 'stop' : 'start'} — ${running ? '🛑 Stop' : '▶️ Start'}\n` +
-                      `▢ ${m.prefix}autoanimewinbu status — 📊 Status`
+                      `▢ ${m.prefix}autoanimewinbu ${running ? 'stop' : 'start'} — ${running ? '🛑 Detener' : '▶️ Iniciar'}\n` +
+                      `▢ ${m.prefix}autoanimewinbu status — 📊 Estado`
               }, { quoted: m })
           }
       }

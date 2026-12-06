@@ -15,7 +15,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
       name: 'calledit',
-      alias: [],
+      alias: ['calleditar'],
       category: "maker",
       description: 'Crea una edición de llamada de WhatsApp con la foto que envíes',
       usage: '.calledit <tiempo>/<nombre> + foto',

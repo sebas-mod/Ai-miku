@@ -12,10 +12,10 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "join",
-  alias: ["joingrup", "joingroup", "gabung"],
+  alias: ["joingrup", "joingroup", "gabung", "unirse"],
   category: "owner",
   description: "El bot entra a un grupo con enlace de invitación; también respondiendo a un mensaje que lo contenga",
-  usage: ".join <link> / .join (reply mensaje berisi link)",
+  usage: ".join <enlace> / .join (reply mensaje berisi link)",
   example: ".join https://chat.whatsapp.com/xxx",
   isOwner: true,
   isPremium: false,
@@ -141,7 +141,7 @@ async function handler(m, { sock }) {
     return m.reply(
       `✅ *¡Se unió correctamente!*\n\n` +
         `> 🏠 Nombre: *${result.subject}*\n` +
-        `> 👥 Member: *${result.members}*\n` +
+        `> 👥 Miembros: *${result.members}*\n` +
         `> 👤 Owner: *${result.owner}*`,
       { contextInfo: ctx }
     );

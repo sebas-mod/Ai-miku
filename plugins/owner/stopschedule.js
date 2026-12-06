@@ -10,7 +10,7 @@ import { stopSchedulerByName, getFullSchedulerStatus } from '../../src/lib/syste
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'stopschedule',
-    alias: ['stopscheduler', 'schedstop', 'pauseschedule'],
+    alias: ['stopscheduler', 'schedstop', 'pauseschedule', 'stophorario'],
     category: 'owner',
     description: 'Detiene un programador concreto o todos',
     usage: '.stopschedule <nombre|all>',
@@ -55,7 +55,7 @@ async function handler(m, { sock, args }) {
             await m.reply(`🛑 *PROGRAMADOR DETENIDO*
 
 > Scheduler: *${result.name}*
-> Status: ❌ Dihentikan
+> Estado: ❌ Detenido
 
 _Usa \`.startschedule ${target}\` para volver a activarlo_`);
         } else {

@@ -112,16 +112,16 @@ async function handleCommand(m, sock) {
 
           const processTime = (performance.now() - start).toFixed(2);
 
-          let pingStatus = "🟢 Excellent";
+          let pingStatus = "🟢 Excelente";
           if (latency > 100 && latency <= 300) pingStatus = "🟡 Bien";
-          else if (latency > 300) pingStatus = "🔴 Poor";
+          else if (latency > 300) pingStatus = "🔴 Malo";
 
           const text =
             `⚡ *CASE SYSTEM PING*\n\n` +
             `╭┈┈⬡「 📊 *sᴛᴀᴛᴜs* 」\n` +
             `┃ ◦ Latency: *${latency}ms*\n` +
             `┃ ◦ Process: *${processTime}ms*\n` +
-            `┃ ◦ Status: ${pingStatus}\n` +
+            `┃ ◦ Estado: ${pingStatus}\n` +
             `╰┈┈⬡`;
 
           await m.reply(text);
@@ -165,11 +165,11 @@ async function handleCommand(m, sock) {
           }
 
           let text = `╔══════════════════╗\n`;
-          text += `   📦 *${toSmallCaps("CASE LIST")}*\n`;
+          text += `   📦 *${toSmallCaps("LISTA DE CASOS")}*\n`;
           text += `╚══════════════════╝\n\n`;
           text += `╭┈┈⬡「 📊 *ɪɴꜰᴏ* 」\n`;
-          text += `┃ ◦ Total: *${totalCases}* cases\n`;
-          text += `┃ ◦ Kategori: *${Object.keys(casesByCategory).length}*\n`;
+          text += `┃ ◦ Total: *${totalCases}* casos\n`;
+          text += `┃ ◦ Categorías: *${Object.keys(casesByCategory).length}*\n`;
           text += `╰┈┈⬡\n\n`;
 
           for (const category in casesByCategory) {
@@ -189,7 +189,7 @@ async function handleCommand(m, sock) {
           }
 
           text += `*━━━━━━━━━━━━━━━*\n`;
-          text += `💡 *ᴛɪᴘ:* Usa \`.listallplugin\` para ver los plugins`;
+          text += `💡 *CONSEJO:* Usa \`.listallplugin\` para ver los plugins`;
 
           await sock.sendMessage(
             m.chat,
@@ -241,11 +241,11 @@ async function handleCommand(m, sock) {
           }
 
           let text = `╔══════════════════╗\n`;
-          text += `   🔌 *${toSmallCaps("PLUGIN LIST")}*\n`;
+          text += `   🔌 *${toSmallCaps("LISTA DE PLUGINS")}*\n`;
           text += `╚══════════════════╝\n\n`;
           text += `╭┈┈⬡「 📊 *ɪɴꜰᴏ* 」\n`;
           text += `┃ ◦ Total: *${totalPlugins}* plugins\n`;
-          text += `┃ ◦ Kategori: *${categories.length}*\n`;
+          text += `┃ ◦ Categorías: *${categories.length}*\n`;
           text += `╰┈┈⬡\n\n`;
 
           for (const category of categories.sort()) {
@@ -272,7 +272,7 @@ async function handleCommand(m, sock) {
           }
 
           text += `*━━━━━━━━━━━━━━━*\n`;
-          text += `💡 *ᴛɪᴘ:* Usa \`.listallcase\` para ver los casos`;
+          text += `💡 *CONSEJO:* Usa \`.listallcase\` para ver los casos`;
 
           await sock.sendMessage(
             m.chat,

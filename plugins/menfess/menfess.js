@@ -14,7 +14,7 @@ import {
 
 const pluginConfig = {
   name: "menfess",
-  alias: [],
+  alias: ['menfecaptura'],
   category: "menfess",
   description: "Envía un mensaje anónimo a otro número (chat privado del bot)",
   usage: ".menfess número|mensaje",
@@ -91,7 +91,7 @@ async function handler(m, { sock, text, prefix }) {
   if (kurang) return m.reply(`Tu energía se está acabando. Para un menfess necesitas ${biaya} de energía.`);
 
   const id = menfessId(k);
-  const nama = user?.menfessNama || "Seseorang";
+  const nama = user?.menfessNama || "Alguien";
   let sent;
   try {
     sent = await sock.sendMessage(toJid(jidTujuan), {

@@ -19,7 +19,7 @@ const chatIsIos = MikuRuntime.chatIsIos;
     alias: ["bratimg"],
     category: "sticker",
     description: "Menú de variantes brat y generador de stickers brat",
-    usage: ".brat | .bratimg <text>",
+    usage: ".brat | .bratimg <texto>",
     example: ".bratimg Hola a todos",
     isOwner: false,
     isPremium: false,
@@ -99,7 +99,7 @@ const chatIsIos = MikuRuntime.chatIsIos;
       "🌿 *¿Qué función de brat quieres usar?*\n\n" +
       (text
         ? `Tu texto: _${text}_\n\nSeleccione una variante a través del botón a continuación 👇`
-        : `Aún no has escrito el texto. Tipo *${p}brat <text>* luego seleccione la variante, o seleccione la variante y luego escriba el texto.\n\nEjemplo: ${p}brat Hola a todos`);
+        : `Aún no has escrito el texto. Tipo *${p}brat <texto>* luego seleccione la variante, o seleccione la variante y luego escriba el texto.\n\nEjemplo: ${p}brat Hola a todos`);
     const footer = global.namebot || "Brat Maker";
 
     try {

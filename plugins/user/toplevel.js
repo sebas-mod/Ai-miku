@@ -14,7 +14,7 @@ import { renderTop10, getUserAvatar, fmtInt } from "../../src/lib/core/rank-canv
 
 const pluginConfig = {
   name: "toplevel",
-  alias: ["lblevel", "topxp", "leaderboardlevel", "rankglobal"],
+  alias: ["lblevel", "topxp", "leaderboardlevel", "rankglobal", "topnivel"],
   category: "user",
   description: "Clasificación de los 10 aventureros con más nivel y EXP (imagen)",
   usage: ".toplevel",
@@ -51,7 +51,7 @@ async function handler(m, { sock }) {
       name: u.name,
       avatar: avatars[i],
       isMe: u.id === myId,
-      main: `Lv.${u.level}`,
+      main: `Nv.${u.level}`,
       mainLabel: `${fmtInt(u.exp)} XP`,
       sub: getRankInfo(u.level).title,
     })),

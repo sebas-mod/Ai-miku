@@ -9,10 +9,10 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'setrulesgrup',
-    alias: ['setgrouprules', 'setaturangrup'],
+    alias: ['setgrouprules', 'setaturangrup', 'setrulesgrupo'],
     category: 'group',
     description: 'Define reglas personalizadas del grupo (solo admin)',
-    usage: '.setrulesgrup <text>',
+    usage: '.setrulesgrup <texto>',
     example: '.setrulesgrup 1. No hagas spam\n2. Respeta a los demás',
     isOwner: false,
     isPremium: false,

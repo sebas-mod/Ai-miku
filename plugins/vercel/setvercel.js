@@ -10,7 +10,7 @@ import { setVercelToken, vercelRequest } from "../../src/lib/features/miku-verce
 
 const pluginConfig = {
   name: "setvercel",
-  alias: ["vercelset", "verceltoken"],
+  alias: ["vercelset", "verceltoken", "establecervercel"],
   category: "vercel",
   description: "Guarda y verifica tu token de API de Vercel",
   usage: ".setvercel <token>",
@@ -37,10 +37,10 @@ async function handler(m) {
     setVercelToken(m.sender, token);
     await m.react("✅");
     await m.reply(
-      `╭─❖「 ▲ *VERCEL TOKEN TERVERIFIKASI* 」\n` +
+      `╭─❖「 ▲ *TOKEN DE VERCEL VERIFICADO* 」\n` +
       `│ 👤 Cuenta: *${u.name || u.username || "-"}*\n` +
       `│ 📧 Email : ${u.email || "-"}\n` +
-      `│ ✅ Status: Tersimpan ke akunmu (\`.mytoken\`)\n` +
+      `│ ✅ Estado: Guardado en tu cuenta (\`.mytoken\`)\n` +
       `╰─────────────────────❖`
     );
   } catch (err) {

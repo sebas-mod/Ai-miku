@@ -20,9 +20,9 @@ const JPM_MIN_INTERVAL = MikuRuntime.JPM_MIN_INTERVAL;
 
 const pluginConfig = {
     name: "autojpmtag",
-    alias: [],
+    alias: ['autojpmetiquetar'],
     category: "jpm",
-    description: "Fitur jpm autojpmtag",
+    description: "Comando jpm autojpmtag",
     usage: ".autojpmtag",
     example: ".autojpmtag",
     isOwner: true,

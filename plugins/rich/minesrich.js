@@ -137,7 +137,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
      if(first){first=false;place(i,j);iv=setInterval(function(){tm++;$('tm').textContent=tm;},1000);}
      if(c.m){over=true;clearInterval(iv);for(var a=0;a<R;a++)for(var b=0;b<C;b++)if(g[a][b].m)g[a][b].o=1;c.hit=1;$('ms').textContent='💥 ¡Una mina! Inténtalo de nuevo.';render();return;}
      open(i,j);var safe=0;for(var a2=0;a2<R;a2++)for(var b2=0;b2<C;b2++)if(!g[a2][b2].m&&!g[a2][b2].o)safe++;
-     if(!safe){over=true;clearInterval(iv);var nw=!rec[K]||tm<rec[K];if(nw){rec[K]=tm;try{localStorage.setItem('pix_mines',JSON.stringify(rec));}catch(e){}}$('bs').textContent=rec[K];$('ms').textContent='🎉 Ganaste en '+tm+' detik'+(nw?' — REKOR!':'');}
+     if(!safe){over=true;clearInterval(iv);var nw=!rec[K]||tm<rec[K];if(nw){rec[K]=tm;try{localStorage.setItem('pix_mines',JSON.stringify(rec));}catch(e){}}$('bs').textContent=rec[K];$('ms').textContent='🎉 Ganaste en '+tm+' segundos'+(nw?' — ¡RÉCORD!':'');}
      render();}
     function render(){var bd=$('bd');bd.style.gridTemplateColumns='repeat('+C+',1fr)';bd.innerHTML='';
      for(var i=0;i<R;i++)for(var j=0;j<C;j++){(function(i,j){var c=g[i][j],d=document.createElement('button');d.className='c'+(c.o?' o':'')+(c.hit?' m':'');

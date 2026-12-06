@@ -11,7 +11,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: "cariloker",
-    alias: [],
+    alias: ['buscarloker'],
     category: "tools",
     description: "cariloker <palabra clave>",
     usage: ".cariloker <palabra clave>",
@@ -159,7 +159,7 @@ Prueba otra palabra clave:
           }
 
           textOut +=
-  `> Sumber: Himalayas
+  `> Fuente: Himalayas
 > Lowongan remote / work-from-home`
 
           await sock.sendMessage(jid, {

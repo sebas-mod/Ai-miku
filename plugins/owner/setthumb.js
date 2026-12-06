@@ -7,14 +7,15 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { getDatabase } from '../../src/lib/data/database.js'
-import { getThumbUrl } from '../../src/lib/core/media.js'
+import { getThumbUrl, fetchThumb } from '../../src/lib/core/media.js'
+import sharp from 'sharp'
 import config from '../../config.js'
 
 const pluginConfig = {
     name: 'setthumb',
-    alias: ['setmedia', 'cekmedia'],
+    alias: ['setmedia', 'cekmedia', 'establecerthumb'],
     category: 'owner',
-    description: 'Mengatur URL thumbnail bot',
+    description: 'Configura la URL de la miniatura del bot',
     usage: '.setthumb <key> <url>',
     example: '.setthumb menu https://example.com/menu.jpg',
     isOwner: true,
@@ -61,7 +62,19 @@ async function handler(m, { args }) {
 
     current[name] = value
     db.setting('mediaUrl', current)
-    return m.reply(`✅ *${name}* diatur ke:\n${value}`)
+
+    try {
+        const buf = await fetchThumb(name, false)
+        if (!buf) throw new Error('No se pudo descargar la imagen')
+        const meta = await sharp(buf).metadata()
+        if (!meta.width || !meta.height) throw new Error('El archivo no es una imagen válida')
+    } catch (e) {
+        delete current[name]
+        db.setting('mediaUrl', current)
+        return m.reply(`❌ No se pudo usar esa imagen: ${e.message}\nVerifica que la URL sea directa y accesible.`)
+    }
+
+    return m.reply(`✅ *${name}* configurado a:\n${value}`)
 }
 
 export { pluginConfig as config, handler }

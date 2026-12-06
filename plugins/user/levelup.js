@@ -17,7 +17,7 @@ import {
 
 const pluginConfig = {
   name: "levelup",
-  alias: ["lvlup", "naiklevel", "levelnotif"],
+  alias: ["lvlup", "naiklevel", "levelnotif", "nivelup"],
   category: "user",
   description: "Comprueba la subida de nivel manualmente y ajusta el aviso de subida",
   usage: ".levelup [on/off]",
@@ -84,11 +84,11 @@ async function handler(m) {
     return m.reply(
       `╭─── ❖ 『 🎊 *¡FELICIDADES, SUBISTE DE NIVEL!* 』 ❖\n` +
       `│ ✦ *Aventurero:* *${user.regName || user.name || m.pushName}*\n` +
-      `│ 📈 *Level:* Lv.${recordedLevel} ➜ *Lv.${actualLevel}* (+${diff} Level!)\n` +
+      `│ 📈 *Nivel:* Nv.${recordedLevel} ➜ *Nv.${actualLevel}* (+${diff} niveles)\n` +
       `│ 🎖️ *Nuevo rango:* *${rank.title}* (${rank.starBar})\n` +
       `├─── ❖ 『 🎁 *REGALO RECIBIDO* 』 ❖\n` +
-      `│ 💰 *Bono de monedas:* +Rp ${koinReward.toLocaleString("id-ID")}\n` +
-      `│ ⚡ *Bonus Energi:* +${energiReward} Energi\n` +
+      `│ 💰 *Bono de monedas:* +Rp ${koinReward.toLocaleString("es-ES")}\n` +
+      `│ ⚡ *Bono de energía:* +${energiReward} Energía\n` +
       `╰──────────────────────────❖\n` +
       `_💡 Tipo *${p}Claimlevel* para abrir cofres de premios de nivel de hito!_`
     );
@@ -101,12 +101,12 @@ async function handler(m) {
 
   return m.reply(
     `╭─── ❖ 『 ⚡ *COMPROBAR SUBIDA DE NIVEL* 』 ❖\n` +
-    `│ ✦ EXP Actualmente estás en *Lv.${actualLevel}* (*${rank.title}*).\n` +
+    `│ ✦ Actualmente estás en *Nv.${actualLevel}* (*${rank.title}*).\n` +
     `│ 🔋 *Progres:* [${bar}]\n` +
-    `│ ✨ *Menos:* *${expToNextLevel(totalExp).toLocaleString("id-ID")} EXP* volver a *Lv.${actualLevel + 1}*!\n` +
+    `│ ✨ *Te faltan:* *${expToNextLevel(totalExp).toLocaleString("es-ES")} EXP* para llegar a *Nv.${actualLevel + 1}*!\n` +
     `│ 🔔 *Notificación automática:* ${notifState} (\`${p}levelup on/off\`)\n` +
     `├─── ❖ 『 💡 *CONSEJOS PARA SUBIR DE NIVEL RÁPIDO* 』 ❖\n` +
-    `│ ◦ Utilice \`${p}boostexp\` cada 30 minutos\n` +
+    `│ ◦ Usa \`${p}boostexp\` cada 30 minutos\n` +
     `│ ◦ Completa tus tareas diarias con \`${p}daily\`\n` +
     `╰──────────────────────────❖`
   );

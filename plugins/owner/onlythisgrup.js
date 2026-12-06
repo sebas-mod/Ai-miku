@@ -12,7 +12,7 @@ import te from '../../src/lib/core/error.js'
 
 const pluginConfig = {
     name: 'onlythisgrup',
-    alias: ['onlythisgroup', 'lockgrup', 'lockgroup'],
+    alias: ['onlythisgroup', 'lockgrup', 'lockgroup', 'onlythisgrupo'],
     category: 'owner',
     description: 'El bot solo está activo en este grupo',
     usage: '.onlythisgrup',

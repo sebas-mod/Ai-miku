@@ -16,7 +16,7 @@ import {
 
 const pluginConfig = {
   name: "clearcache",
-  alias: ["autoclearcache", "delcache", "cleandbcache"],
+  alias: ["autoclearcache", "delcache", "cleandbcache", "limpiarcache"],
   category: "owner",
   description: "Limpia o configura la autolimpieza de la carpeta database/cache",
   usage: ".clearcache [status|on|off]",
@@ -40,9 +40,9 @@ async function handler(m) {
   if (arg === "status") {
     const stats = getDatabaseCacheStats();
     return m.reply(
-      `╭─── ❖ 『 🧹 *STATUS AUTO CLEAR CACHE* 』 ❖\n` +
-        `│ 📂 *Folder:* \`database/cache\`\n` +
-        `│ 📄 *Cantidad de archivos:* ${stats.fileCount} file\n` +
+      `╭─── ❖ 『 🧹 *ESTADO DEL BORRADO AUTOMÁTICO DE CACHÉ* 』 ❖\n` +
+        `│ 📂 *Carpeta:* \`database/cache\`\n` +
+        `│ 📄 *Cantidad de archivos:* ${stats.fileCount} archivos\n` +
         `│ 💾 *Tamaño total:* ${stats.formattedSize}\n` +
         `│ ⚙️ *Borrado automático:* ${opt.enabled ? "✅ Activo" : "❌ Inactivo"}\n` +
         `│ ⏱️ *Interval:* Cada ${opt.intervalMinutes || 60} minutos\n` +
@@ -61,18 +61,18 @@ async function handler(m) {
   if (arg === "off") {
     opt.enabled = false;
     stopDatabaseCacheCleaner();
-    return m.reply(`🛑 *Borrado automático \`database/cache\` dinonaktifkan.*`);
+    return m.reply(`🛑 *Borrado automático \`database/cache\` desactivado.*`);
   }
 
   const r = clearDatabaseCache();
   if (r.missing || r.deleted === 0) {
-    return m.reply(`✨ Folder \`database/cache\` ya está limpia (0 archivos).`);
+    return m.reply(`✨ La carpeta \`database/cache\` ya está limpia (0 archivos).`);
   }
 
   return m.reply(
     `╭─── ❖ 『 🧹 *CACHE DATABASE DIBERSIHKAN* 』 ❖\n` +
-      `│ 📂 *Folder:* \`database/cache\`\n` +
-      `│ 🗑️ *Eliminados:* ${r.deleted} file\n` +
+      `│ 📂 *Carpeta:* \`database/cache\`\n` +
+      `│ 🗑️ *Eliminados:* ${r.deleted} archivos\n` +
       `│ 💾 *Ruang Bebas:* ${r.formattedFreed}\n` +
       `│ 🛡️ *Database Utama:* Aman\n` +
       `╰──────────────────────────❖`

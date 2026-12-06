@@ -10,7 +10,7 @@ import config from '../../config.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: ['unblock', 'unblocknomor'],
-    alias: [],
+    alias: [ 'desbloq'],
     category: 'owner',
     description: 'Desbloquea un número de WhatsApp',
     usage: '.unblock <número/responde/mención>',

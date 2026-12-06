@@ -13,9 +13,9 @@ const pluginConfig = {
     name: "chfollow",
     alias: [],
     category: "channel",
-    description: "chfollow <link>",
-    usage: ".chfollow <link>",
-    example: ".chfollow <link>",
+    description: "chfollow <enlace>",
+    usage: ".chfollow <enlace>",
+    example: ".chfollow <enlace>",
     isOwner: true,
     isPremium: false,
     isGroup: false,
@@ -33,7 +33,7 @@ const pluginConfig = {
           return reply(`✅ Ahora siguiendo los canales: *${t.name}*`)
       } catch (err) {
           console.log('[CH] chfollow:', err.message)
-          return reply(`❌ ${explain(err)}${/Belum ada saluran/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chfollow <link saluran>`}`)
+          return reply(`❌ ${explain(err)}${/Belum ada saluran/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chfollow <enlace del canal>`}`)
       }
   }
 

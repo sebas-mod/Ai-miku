@@ -12,7 +12,7 @@ import net from 'net'
 
 const pluginConfig = {
     name: "get",
-    alias: ["fetch"],
+    alias: ["fetch", "obtener"],
     category: "tools",
     description: "Función de obtención de herramientas",
     usage: ".get",

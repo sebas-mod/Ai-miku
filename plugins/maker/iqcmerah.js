@@ -405,7 +405,7 @@ import { fileURLToPath } from 'node:url';
                   `O responde a un mensaje y escribe ${m.prefix}iqcmerah\n\n` +
                   `✅ El texto largo pasa automáticamente a una nueva línea\n` +
                   `✅ El tamaño de la fuente se mantiene legible\n` +
-                  `✅ Support WEmoji / emoji WhatsApp`
+                  `✅ Compatible con WEmoji / emoji de WhatsApp`
               );
           }
 

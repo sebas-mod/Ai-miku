@@ -11,7 +11,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "samaranmenfess",
-  alias: ["setsamaran"],
+  alias: ["setsamaran", "samaranmenfecaptura"],
   category: "menfess",
   description: "Configura el seudónimo que aparece en tus menfess",
   usage: ".samaranmenfess nombre",
@@ -40,7 +40,7 @@ async function handler(m, { text, prefix }) {
     getDatabase().markDirty("users");
     return m.reply("Se eliminó el anonimato; tu menfess aparece como *Alguien*.");
   }
-  if (nama.length > 20) return m.reply("Samaran maksimal 20 karakter.");
+  if (nama.length > 20) return m.reply("El seudónimo debe tener como máximo 20 caracteres.");
   if (/[*_~`\n]/.test(nama)) return m.reply("El seudónimo no puede usar caracteres de formato (* _ ~ `).");
   const salah = menfessIsi(nama, { ...cfg(), maxPanjang: 20 });
   if (salah) return m.reply(salah);

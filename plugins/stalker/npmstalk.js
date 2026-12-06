@@ -12,7 +12,7 @@ const pluginConfig = {
   name: "npmstalk",
   alias: ["stalknpm", "npminfo"],
   category: "stalker",
-  description: "Cek informasi paket NPM (versi, author, download mingguan)",
+  description: "Consulta información de un paquete NPM (versión, autor y descargas semanales)",
   usage: ".npmstalk <nombre-paket>",
   example: ".npmstalk axios",
   isOwner: false, isPremium: false, isGroup: false, isPrivate: false,
@@ -33,18 +33,18 @@ async function handler(m) {
     const latest = data["dist-tags"]?.latest || "-";
     const latestObj = data.versions?.[latest] || {};
     const author = typeof latestObj.author === "string" ? latestObj.author : latestObj.author?.name || "-";
-    const updated = data.time?.modified ? new Date(data.time.modified).toLocaleDateString("id-ID", { dateStyle: "medium" }) : "-";
-    const weekly = Number(dlRes.data?.downloads || 0).toLocaleString("id-ID");
+    const updated = data.time?.modified ? new Date(data.time.modified).toLocaleDateString("es-ES", { dateStyle: "medium" }) : "-";
+    const weekly = Number(dlRes.data?.downloads || 0).toLocaleString("es-ES");
 
     const text =
       `╭─❖「 📦 *NPM PACKAGE STALKER* 」\n` +
-      `│ 🏷️ Paket     : *${data.name}*\n` +
-      `│ 🔖 Versi     : \`v${latest}\`\n` +
-      `│ 👤 Author    : ${author}\n` +
-      `│ 📜 Lisensi   : ${latestObj.license || data.license || "-"}\n` +
+      `│ 🏷️ Paquete   : *${data.name}*\n` +
+      `│ 🔖 Versión   : \`v${latest}\`\n` +
+      `│ 👤 Autor     : ${author}\n` +
+      `│ 📜 Licencia  : ${latestObj.license || data.license || "-"}\n` +
       `│ 📥 Descargas/sem : *${weekly}*\n` +
-      `│ 🕒 Update    : ${updated}\n` +
-      `├───〔 *DESKRIPSI* 〕\n` +
+      `│ 🕒 Actualización: ${updated}\n` +
+      `├───〔 *DESCRIPCIÓN* 〕\n` +
       `│ ${data.description || "-"}\n` +
       `│ 🔗 https://www.npmjs.com/package/${data.name}\n` +
       `╰─────────────────────❖`;

@@ -810,11 +810,11 @@ const pluginConfig = {
       return reply(
         `*ANIBATCH*\n\n` +
         `Buscar anime: ${p}anibatch <título>\n` +
-        `Detail     : ${p}anibatch detail <slug/link>\n` +
-        `Episode    : ${p}anibatch eps <slug/link>\n` +
-        `Streaming  : ${p}anibatch stream <slug> <eps>\n` +
-        `Download   : ${p}anibatch dl <slug> <eps> [480p]\n` +
-        `Algunos pasos: ${p}anibatch dl <babosa> 1-5 [480p]\n\n` +
+        `Detalle    : ${p}anibatch detail <slug/enlace>\n` +
+        `Episodio   : ${p}anibatch eps <slug/enlace>\n` +
+        `En vivo    : ${p}anibatch stream <slug> <eps>\n` +
+        `Descargar  : ${p}anibatch dl <slug> <eps> [480p]\n` +
+        `Lote       : ${p}anibatch dl <babosa> 1-5 [480p]\n\n` +
         `Ejemplo:\n${p}anibatch black clover\n${p}anibatch dl black-clover-sub-indo 6 480p`
       )
     }
@@ -835,10 +835,10 @@ const pluginConfig = {
         if (!query) return reply(`Escribe el título. Ejemplo: ${p}anibatch black clover`)
 
         const res = JSON.parse(await JHAniBatch('search', query, '', { page, sort: 'popular', all: false }))
-        if (!res.status) return reply(`Fallar: ${res.error}`)
+        if (!res.status) return reply(`Error: ${res.error}`)
 
         const items = res.data.items || []
-        if (!items.length) return reply(`animado"${query}" extraviado.`)
+        if (!items.length) return reply(`Anime "${query}" no encontrado.`)
 
         const lines = items.slice(0, 10).map((a, i) => {
           const meta = [a.format, a.status, a.year, a.episodes ? `${a.episodes} eps` : '', a.score ? `puntuación ${a.score}` : '']
@@ -849,25 +849,25 @@ const pluginConfig = {
           `*RESULTADOS: ${query}*\n` +
           `Página ${res.data.page}/${res.data.pages}, total ${res.data.total}\n\n` +
           lines.join('\n\n') +
-          `\n\nDetail: ${p}anibatch detail <slug>\nDownload: ${p}anibatch dl <slug> <eps>`
+          `\n\nDetalle: ${p}anibatch detail <slug>\nDescargar: ${p}anibatch dl <slug> <eps>`
         )
       }
 
       const target = rest[0]
-      if (!target) return reply(`Escribe el enlace de slug o anime. Ejemplo: ${p}anibatch ${mode === 'download' ? 'dl' : mode} trébol-negro-sub-indo`)
+      if (!target) return reply(`Escribe el slug o enlace del anime. Ejemplo: ${p}anibatch ${mode === 'download' ? 'dl' : mode} trebol-negro-sub-indo`)
 
       if (mode === 'detail') {
         const res = JSON.parse(await JHAniBatch('detail', target, '', {}))
-        if (!res.status) return reply(`Fallar: ${res.error}`)
+        if (!res.status) return reply(`Error: ${res.error}`)
         const d = res.data
         const caption =
           `*${d.title || d.slug}*\n\n` +
-          `Tipe    : ${d.type || '-'}\n` +
-          `Status  : ${d.status || '-'}\n` +
-          `Año: ${d.year || '-'}\n` +
-          `Rating  : ${d.rating || '-'}\n` +
-          `Episode : ${d.episode_count || (d.episodes ? d.episodes.length : '-')}\n` +
-          `Genre   : ${(d.genres || []).join(', ') || '-'}\n\n` +
+          `Tipo     : ${d.type || '-'}\n` +
+          `Estado   : ${d.status || '-'}\n` +
+          `Año      : ${d.year || '-'}\n` +
+          `Puntuación: ${d.rating || '-'}\n` +
+          `Episodios: ${d.episode_count || (d.episodes ? d.episodes.length : '-')}\n` +
+          `Géneros  : ${(d.genres || []).join(', ') || '-'}\n\n` +
           `${clip(d.sinopsis, 600) || 'Sinopsis no disponible.'}\n\n` +
           `Link: ${d.url}`
         if (d.poster) {
@@ -878,28 +878,28 @@ const pluginConfig = {
 
       if (mode === 'episodes') {
         const res = JSON.parse(await JHAniBatch('episodes', target, '', {}))
-        if (!res.status) return reply(`Fallar: ${res.error}`)
+        if (!res.status) return reply(`Error: ${res.error}`)
         const eps = res.data.episodes || []
         if (!eps.length) return reply('Episodio no encontrado.')
         return reply(
-          `*EPISODE ${res.data.slug}*\nTotal ${res.data.total}\n\n` +
+          `*EPISODIOS ${res.data.slug}*\nTotal: ${res.data.total}\n\n` +
           eps.map(e => e.episode).join(', ') +
-          `\n\nDownload: ${p}anibatch dl ${res.data.slug} <eps>`
+          `\n\nDescargar: ${p}anibatch dl ${res.data.slug} <eps>`
         )
       }
 
       if (mode === 'stream') {
         const eps = rest[1] && /^\d+$/.test(rest[1]) ? rest[1] : ''
         const res = JSON.parse(await JHAniBatch('stream', target, eps, { resolve: false }))
-        if (!res.status) return reply(`Fallar: ${res.error}`)
+        if (!res.status) return reply(`Error: ${res.error}`)
         const servers = res.data.servers || []
         const lines = servers.slice(0, 8).map((s, i) =>
-          `${i + 1}. ${s.name || s.provider || 'Server'} ${s.quality ? `(${s.quality})` : ''}${s.recommended ? ' [rekomendasi]' : ''}\n   ${s.embed_url}`
+          `${i + 1}. ${s.name || s.provider || 'Servidor'} ${s.quality ? `(${s.quality})` : ''}${s.recommended ? ' [recomendado]' : ''}\n   ${s.embed_url}`
         )
         return reply(
-          `*STREAMING ${res.data.slug}*\nEpisode ${res.data.episode || '-'} | ${res.data.total} server\n\n` +
+          `*TRANSMISIÓN ${res.data.slug}*\nEpisodio ${res.data.episode || '-'} | ${res.data.total} servidores\n\n` +
           lines.join('\n\n') +
-          `\n\nHalaman: ${res.data.url}`
+          `\n\nPágina: ${res.data.url}`
         )
       }
 
@@ -909,7 +909,7 @@ const pluginConfig = {
         if (!eps) return reply(`Escribe el número del episodio. Ejemplo: ${p}anibatch, etc. ${target} 1 480p`)
 
         const res = JSON.parse(await JHAniBatch('download', target, eps, quality ? { q: quality } : {}))
-        if (!res.status) return reply(`Fallar: ${res.error}`)
+        if (!res.status) return reply(`Error: ${res.error}`)
         const d = res.data
 
         if (d.batch) {
@@ -919,9 +919,9 @@ const pluginConfig = {
             const r = it.resolved
             const link = r ? (r.direct_url || r.final_url || (r.links && r.links[0]) || '') : ''
             if (link) return `Eps ${it.episode}${it.quality ? ` (${it.quality})` : ''}:\n${link}`
-            return `Eps ${it.episode}: ${it.status || (r && r.note) || 'enlace no encontrado'}`
+            return `Ep ${it.episode}: ${it.status || (r && r.note) || 'enlace no encontrado'}`
           })
-          return reply(`*DOWNLOAD ${d.slug}*\n\n${lines.join('\n\n')}${items.length > 15 ? `\n\n...dan ${items.length - 15} episode lain, persempit rentangnya.` : ''}`)
+          return reply(`*DESCARGAR ${d.slug}*\n\n${lines.join('\n\n')}${items.length > 15 ? `\n\n...y ${items.length - 15} episodios más; reduce el rango.` : ''}`)
         }
 
         const r = d.resolved || {}
@@ -932,9 +932,9 @@ const pluginConfig = {
         }
 
         const info =
-          `*DOWNLOAD ${d.slug}*\n` +
-          `Episode : ${d.episode || '-'}\n` +
-          (r.filename ? `File    : ${r.filename}\n` : '') +
+          `*DESCARGAR ${d.slug}*\n` +
+          `Episodio : ${d.episode || '-'}\n` +
+          (r.filename ? `Archivo  : ${r.filename}\n` : '') +
           (r.size_mb ? `Tamaño: ${r.size_mb} MB\n` : '') +
           (avail.length ? `Calidades disponibles: ${avail.join(', ')}\n` : '') +
           `\n${link}`
@@ -950,7 +950,7 @@ const pluginConfig = {
         return reply(info)
       }
     } catch (e) {
-      return reply(`Fallar: ${e.message || e}`)
+      return reply(`Error: ${e.message || e}`)
     }
   }
 

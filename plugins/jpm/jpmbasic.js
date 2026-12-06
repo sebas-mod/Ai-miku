@@ -18,7 +18,7 @@ const pluginConfig = {
     name: "jpmbasic",
     alias: ["jpmb", "jaser2"],
     category: "jpm",
-    description: "Fitur jpm jpmbasic",
+    description: "Comando jpm jpmbasic",
     usage: ".jpmbasic",
     example: ".jpmbasic",
     isOwner: true,
@@ -33,11 +33,11 @@ const pluginConfig = {
   async function handler(m, { sock, text, reply, example }) {
       const media = await getMedia(m)
       const pesan = text || m.quoted?.text || ''
-      if (!pesan && !media) return example('mensaje del transmisor (o contestador foto/video + titulo)')
+      if (!pesan && !media) return example('mensaje para difundir (o responde con foto/vídeo + título)')
       if (global.__jpmBasicRunning) return reply('❌ JPM Básico se está ejecutando. Escriba *stopjpmbasic* para detener.')
 
       const groups = await jpmGroups(sock)
-      if (!groups.length) return reply('❌ No hay grupos a los que acudir.')
+      if (!groups.length) return reply('❌ No hay grupos disponibles.')
       const delay = jpmCfg().delayJpm
       await reply(`*▢ JPM BASIC*\n• Objetivos: ${groups.length} grupo\n• Tipo: ${media ? 'Media + Texto' : 'Texto'}\n• Retardo: ${delay}ms\n\nPara con *stopjpmbasic*`)
 

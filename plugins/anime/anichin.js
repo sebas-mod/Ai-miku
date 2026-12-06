@@ -127,7 +127,7 @@ import * as cheerio from 'cheerio'
       const conn = sock;
       const usedPrefix = prefix || m.prefix || ".";
     if (!args[0]) {
-      return m.reply(`📺 *Anichin Menu*
+      return m.reply(`📺 *Menú de Anichin*
 
 ${usedPrefix + command} latest
 ${usedPrefix + command} popular

@@ -9,18 +9,12 @@ const MODES = {
     name: "Multi-Device",
     desc: "Modo por defecto con todas las funciones estándar",
     allowedCategories: null,
-    excludeCategories: ["pushkontak", "store"],
+    excludeCategories: ["store"],
   },
   all: {
     name: "All Features",
     desc: "Se puede acceder a todas las funciones de todos los modos",
     allowedCategories: null,
-    excludeCategories: null,
-  },
-  pushkontak: {
-    name: "Envío de contactos",
-    desc: "Modo especial para enviar contactos a los miembros",
-    allowedCategories: ["owner", "main", "group", "sticker", "pushkontak"],
     excludeCategories: null,
   },
   store: {

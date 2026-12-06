@@ -167,7 +167,7 @@ async function handler(m) {
         if (r.tier) lines.push(`│ 🏷️ *Tier:* ${r.tier}`);
         if (r.validUntil) lines.push(`│ 📅 *Berlaku:* ${r.validUntil}`);
         if (r.uid) lines.push(`│ 🆔 *UID:* ${r.uid}`);
-        if (r.orderId) lines.push(`│ 🧾 *Order:* ${r.orderId}`);
+        if (r.orderId) lines.push(`│ 🧾 *Pedido:* ${r.orderId}`);
       } else {
         lines.push(`│ ⚠️ *Error:* ${r.error || "Desconocido"}`);
       }

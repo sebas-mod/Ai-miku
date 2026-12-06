@@ -14,7 +14,7 @@ const pluginConfig = {
     name: "stalkch",
     alias: [],
     category: "channel",
-    description: "stalkch <link saluran>",
+    description: "stalkch <enlace del canal>",
     usage: ".stalkch <link canal>",
     example: ".stalkch <link canal>",
     isOwner: false,
@@ -61,7 +61,7 @@ const pluginConfig = {
 
   async function handler(m, { sock, args, prefix, reply }) {
       const code = normalize(args[0])
-      if (!code) return reply(`Formato: ${prefix || '.'}stalkch <link saluran>\nEjemplo: ${prefix || '.'}stalkch https://whatsapp.com/channel/0029VbDT59vC1Fu4nO1w6t2d`)
+      if (!code) return reply(`Formato: ${prefix || '.'}stalkch <enlace del canal>\nEjemplo: ${prefix || '.'}stalkch https://whatsapp.com/channel/0029VbDT59vC1Fu4nO1w6t2d`)
       const url = `https://whatsapp.com/channel/${code}`
 
       let info
@@ -84,13 +84,13 @@ const pluginConfig = {
       } catch {}
 
       const caption =
-          `📡 *INFO SALURAN*\n\n` +
+          `📡 *INFO DEL CANAL*\n\n` +
           `Nombre: ${info.name}\n` +
-          `Pengikut: ${info.followers || '-'}\n` +
-          `Tipe: ${info.type || 'Channel'}\n` +
+          `Seguidores: ${info.followers || '-'}\n` +
+          `Tipo: ${info.type || 'Canal'}\n` +
           `Estado: ${info.verified ? '✅ Verificado' : 'Sin verificar'}\n` +
-          `Link: ${url}` +
-          (info.desc ? `\n\nDeskripsi: ${info.desc.slice(0, 600)}` : '')
+          `Enlace: ${url}` +
+          (info.desc ? `\n\nDescripción: ${info.desc.slice(0, 600)}` : '')
 
       try {
           const teks = `${caption}\n\n📋 Copiar enlace: ${url}\n📋 Copiar nombre: ${info.name}\n\n_${global.namebot || 'Ai Miku MD'}_`

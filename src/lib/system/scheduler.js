@@ -225,12 +225,12 @@ function getSchedulerStatus() {
 
 const schedulerRegistry = {
   dailyLimitReset: {
-    name: "Daily Limit Reset",
+    name: "Reinicio diario de límites",
     key: "dailyLimitReset",
     description: "Restablece el límite del usuario a las 00:00",
   },
   groupSchedule: {
-    name: "Group Schedule",
+    name: "Programación de grupos",
     key: "groupSchedule",
     description: "Apertura/cierre automático del grupo",
   },
@@ -264,7 +264,7 @@ function getFullSchedulerStatus() {
   const status = {
     schedulers: [
       {
-        name: "Daily Limit Reset",
+        name: "Reinicio diario de límites",
         key: "limitreset",
         running: activeCronJobs.has("dailyLimitReset"),
         description: "Restablece el límite del usuario a las 00:00",
@@ -272,7 +272,7 @@ function getFullSchedulerStatus() {
         stats: { totalResets: db.getStats("dailyResets") || 0 },
       },
       {
-        name: "Group Schedule",
+        name: "Programación de grupos",
         key: "groupschedule",
         running: activeCronJobs.has("groupSchedule"),
         description: "Apertura/cierre automático programado",
@@ -318,7 +318,7 @@ function stopSchedulerByName(name) {
       activeCronJobs.get("dailyLimitReset").stop();
       activeCronJobs.delete("dailyLimitReset");
       stopped = true;
-      schedulerName = "Daily Limit Reset";
+      schedulerName = "Reinicio diario de límites";
     }
   }
 
@@ -329,7 +329,7 @@ function stopSchedulerByName(name) {
     }
     groupScheduleSock = null;
     stopped = true;
-    schedulerName = "Group Schedule";
+    schedulerName = "Programación de grupos";
   }
 
   if (key === "sewachecker" || key === "sewa") {
@@ -371,7 +371,7 @@ function startSchedulerByName(name, sock, config = null) {
         defaultLimit: cfg.energi?.default ?? 25,
       });
       started = true;
-      schedulerName = "Daily Limit Reset";
+      schedulerName = "Reinicio diario de límites";
     }
   }
 
@@ -379,7 +379,7 @@ function startSchedulerByName(name, sock, config = null) {
     if (sock) {
       startGroupScheduleChecker(sock);
       started = true;
-      schedulerName = "Group Schedule";
+      schedulerName = "Programación de grupos";
     }
   }
 

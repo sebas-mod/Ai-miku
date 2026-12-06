@@ -12,7 +12,7 @@ const pluginConfig = {
     name: "recordweb",
     alias: [],
     category: "tools",
-    description: "Fitur tools recordweb",
+    description: "Comando tools recordweb",
     usage: ".recordweb",
     example: ".recordweb",
     isOwner: false,

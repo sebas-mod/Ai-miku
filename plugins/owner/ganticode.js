@@ -13,7 +13,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "ganticode",
-  alias: ["replaceplugin", "updateplugin", "gantiplugin"],
+  alias: ["replaceplugin", "updateplugin", "gantiplugin", "cambiarcode"],
   category: "owner",
   description: "Cambia el código de un plugin existente",
   usage: ".ganticode [nombrefile] [folder]",
@@ -169,7 +169,7 @@ async function handler(m, { sock }) {
     let replyText =
       `✅ *CODE ${isNewFile ? "DITAMBAH" : "DIGANTI"}*\n\n` +
       `╭─〔 *DETAIL* 〕───⬣\n` +
-      `│ File: \`${fileName}.js\`\n` +
+      `│ Archivo: \`${fileName}.js\`\n` +
       `│ Folder: \`${targetFolder}\`\n` +
       `│ Size: \`${code.length} bytes\`\n`;
 
@@ -183,7 +183,7 @@ async function handler(m, { sock }) {
 
     if (backupPath) {
       const relBackup = path.relative(process.cwd(), backupPath);
-      replyText += `💾 *Backup:*\n\`${relBackup}\`\n\n`;
+      replyText += `💾 *Copia de seguridad:*\n\`${relBackup}\`\n\n`;
     }
 
     replyText += `¡El plugin ya está activo y listo para usar!`;

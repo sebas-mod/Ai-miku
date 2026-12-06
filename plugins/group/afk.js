@@ -10,7 +10,7 @@ const afkStorage = global.afkStorage || (global.afkStorage = new Map())
 
 const pluginConfig = {
     name: 'afk',
-    alias: ['away', 'brb'],
+    alias: ['away', 'brb', 'ausente'],
     category: 'group',
     description: 'Activa el estado AFK con un motivo',
     usage: '.afk <alasan>',

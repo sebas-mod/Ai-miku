@@ -13,7 +13,7 @@ import { URL } from 'url'
 
 const pluginConfig = {
     name: "getweb",
-    alias: [],
+    alias: ['obtenerweb'],
     category: "tools",
     description: "getweb <url>",
     usage: ".getweb <url>",

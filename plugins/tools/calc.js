@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "calc",
-    alias: [],
+    alias: ['calcular'],
     category: "tools",
     description: "calc <ekspresi>",
     usage: ".calc <ekspresi>",

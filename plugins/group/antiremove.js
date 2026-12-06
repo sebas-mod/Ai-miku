@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'antiremove',
-    alias: ['antidelete', 'antihapus', 'antiborrar'],
+    alias: ['antidelete', 'antihapus', 'antiborrar', 'antiquitar'],
     category: 'group',
     description: 'Activa o desactiva el antinborrado de mensajes en el grupo',
     usage: '.antiremove <on/off>',
@@ -48,7 +48,7 @@ async function handler(m, { sock, db }) {
     if (action === 'off') {
         db.setGroup(m.chat, { ...group, antiremove: 'off' })
         m.react('❌')
-        await m.reply(`❌ *AntiRemove dinonaktifkan*`)
+        await m.reply(`❌ *AntiRemove desactivado*`)
         return
     }
 

@@ -19,7 +19,7 @@ const pluginConfig = {
     name: "jpmht",
     alias: [],
     category: "jpm",
-    description: "Fitur jpm jpmht",
+    description: "Comando jpm jpmht",
     usage: ".jpmht",
     example: ".jpmht",
     isOwner: true,

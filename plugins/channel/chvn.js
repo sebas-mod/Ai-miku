@@ -19,7 +19,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "chvn",
-    alias: [],
+    alias: ['chnota'],
     category: "channel",
     description: "chvn <id/enlace del canal> (responde a un audio)",
     usage: ".chvn <id/enlace del canal> (responde a un audio)",
@@ -94,7 +94,7 @@ const pluginConfig = {
               `📢 *AUDIO AL CANAL (VN)*\n\n` +
               `Concursantes de audio:\n` +
               `${p}${cmd} → al canal predeterminado (.setch)\n` +
-              `${p}${cmd} <id@newsletter / link saluran>\n\n` +
+              `${p}${cmd} <id@newsletter / enlace del canal>\n\n` +
               `Ejemplo:\n${p}${cmd} 120363xxxxxxxxxxxxxxx@newsletter`
           )
       }

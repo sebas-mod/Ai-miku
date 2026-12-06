@@ -18,7 +18,7 @@ const uploadToCatbox = MikuRuntime.uploadToCatboxFile;
 
   const pluginConfig = {
       name: 'balogo',
-      alias: [],
+      alias: ['saldoogo'],
       category: "maker",
       description: 'Crea un logo estilo Blue Archive',
       usage: '.balogo <textL> & <textR>',

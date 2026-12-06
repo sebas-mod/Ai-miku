@@ -12,7 +12,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "deep",
-    alias: [],
+    alias: ['profundo'],
     category: "audio",
     description: "deep",
     usage: ".deep",

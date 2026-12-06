@@ -162,7 +162,7 @@ const pluginConfig = {
 
       items.forEach((item, idx) => {
         caption += `*${idx + 1}. ${item.resource_title}*\n`
-        if (item.origin_node) caption += `   🏢 Sumber: *${item.origin_node}*\n`
+        if (item.origin_node) caption += `   🏢 Fuente: *${item.origin_node}*\n`
         if (item.temporal_stamp) caption += `   🕒 Hora: ${item.temporal_stamp}\n`
         caption += `   🔗 Link: ${item.resolved_endpoint}\n\n`
       })

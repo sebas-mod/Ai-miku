@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const pluginConfig = {
   name: 'yts',
-  alias: ['ytsearch', 'buscarvideo', 'buscaryt', 'ytbuscar', 'buscar'],
+  alias: ['ytsearch', 'buscarvideo', 'buscaryt', 'ytbuscar', 'buscar', 'buscarvideos'],
   category: 'download',
   description: 'Busca videos en YouTube con una vista previa bonita.',
   usage: '.yts <búsqueda>',

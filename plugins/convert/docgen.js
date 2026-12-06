@@ -402,7 +402,7 @@ const { create, Pen, hex } = pdfdoc
     p.text('DARI', { size: 8.5, color: '#888888', x: p.left + half, width: half, lh: 1.2 })
     p.text(dari || '(el nombre de tu empresa)', { size: 14, font: 'b', x: p.left + half, width: half, after: 4 })
     p.y = Math.min(y1, p.y)
-    p.text(`Tanggal : ${tgl()}`, { size: 10, color: '#444444', lh: 1.35 })
+    p.text(`Fecha : ${tgl()}`, { size: 10, color: '#444444', lh: 1.35 })
     p.text(`Jatuh tempo : ${tgl(due)}`, { size: 10, color: '#444444', lh: 1.35, after: 14 })
     const cw = [W * 0.46, W * 0.1, W * 0.2, W * 0.24]
     p.row([{ w: cw[0], text: 'DESKRIPSI', font: 'b', color: '#ffffff' }, { w: cw[1], text: 'QTY', font: 'b', color: '#ffffff', align: 'center' }, { w: cw[2], text: 'HARGA', font: 'b', color: '#ffffff', align: 'right' }, { w: cw[3], text: 'JUMLAH', font: 'b', color: '#ffffff', align: 'right' }], { bg: '#1d2b55', size: 9.5 })
@@ -437,7 +437,7 @@ const { create, Pen, hex } = pdfdoc
     p.text(`A la atención de:\n${tujuan}\nen el lugar`, { after: 18 })
     p.text('Atentamente,', { after: 8 })
     p.text('Yo, el abajo firmante:', { after: 6 })
-    kv(p, [['Nama', nama], ['Kelas / Jabatan', kelas]], 100)
+    kv(p, [['Nombre', nama], ['Clase / Cargo', kelas]], 100)
     p.text(`Con esta carta solicito permiso para no poder asistir ${tanggal} porque ${alasan}.`, { lh: 1.6, after: 10 })
     p.text('Por eso presento esta carta de solicitud de permiso. Por su atención y comprensión, señor/señora, le agradezco.', { lh: 1.6, after: 30 })
     p.text('Atentamente,', { x: p.left + p.width - 160, width: 160, after: 52 })
@@ -452,7 +452,7 @@ const { create, Pen, hex } = pdfdoc
     p.text(`A la atención de:\nRR. HH. ${perusahaan}\nen el lugar`, { after: 14 })
     p.text('Atentamente,', { after: 8 })
     p.text(`Según la información de la vacante que conozco, tengo la intención de postularme para ocupar el puesto. ${posisi} en ${perusahaan}. En cuanto a mis datos personales:`, { lh: 1.55, after: 8 })
-    kv(p, [['Nama', nama], ['Pendidikan', pendidikan], ['Keahlian', skill]], 90)
+    kv(p, [['Nombre', nama], ['Educación', pendidikan], ['Habilidades', skill]], 90)
     p.text(`Tengo un gran interés en este campo y capacidad para trabajar de forma independiente o en equipo. Estoy comprometido a trabajar con disciplina, honestidad y responsabilidad, y estoy dispuesto a aprender y desarrollarnos juntos. ${perusahaan}.`, { lh: 1.55, after: 10 })
     p.text('Para su consideración, junto con esta carta adjunto:', { after: 4 })
     p.text('1. Currículum Vitae (CV)\n2. Fotocopia del diploma y expediente académico final.\n3. Fotocopia KTP\n4. Última foto de pasaporte\n5. Certificado de respaldo (si lo hubiera)', { lh: 1.5, after: 10 })
@@ -526,7 +526,7 @@ const { create, Pen, hex } = pdfdoc
       const r = await invoice({ klien: klien.slice(0, 60), items: parseItems(its), diskon, pajak, dari: (dari || '').slice(0, 60) })
       return out(r.buffer, `invoice-${fileName(klien)}`, `🧾 Factura por ${klien}\nTotal: *${rp(r.total)}*`)
     } },
-    suratizin: { desc: 'Permiso de ausencia (colegio/trabajo) listo para imprimir', usage: '<nombre> | <clase/cargo> | <motivo> | <fecha del permiso> | [dirigido a] | [ciudad]', example: 'Rina Putri | Kelas XI IPA 2 | sakit demam | Senin, 12 Oktober 2026 | Wali Kelas | Bandung', args: true, heavy: true, run: async (c) => {
+    suratizin: { desc: 'Permiso de ausencia (colegio/trabajo) listo para imprimir', usage: '<nombre> | <clase/cargo> | <motivo> | <fecha del permiso> | [dirigido a] | [ciudad]', example: 'Rina Putri | 11.º grado | fiebre | Lunes, 12 de octubre de 2026 | Tutor de clase | Bandung', args: true, heavy: true, run: async (c) => {
       const [nama, kelas, alasan, tanggal, tujuan, kota] = parts(c, 4, '<nombre> | <clase/posición> | <razón> | <fecha> | [objetivo] | [ciudad]')
       return out(await suratIzin({ nama: nama.slice(0, 50), kelas: kelas.slice(0, 40), alasan: alasan.slice(0, 160), tanggal: tanggal.slice(0, 60), tujuan: tujuan || 'Estimado/a profesor/a', kota: (kota || '').slice(0, 30) }), `licencia-${fileName(nama)}`, '✉️ Surat izin siap dicetak & ditandatangani.')
     } },

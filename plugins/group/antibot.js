@@ -197,7 +197,7 @@ function handler(m, { sock }) {
     return m.reply(
       `🤖 *AntiBot*\n\n` +
       `> Estado: ${current ? "✅ Activo" : "❌ Inactivo"}\n\n` +
-      `> Deteksi: *Smart Heuristic*\n\n` +
+      `> Detección: *Heurística inteligente*\n\n` +
       `> \`.antibot on/off\``,
     );
   }
@@ -213,7 +213,7 @@ function handler(m, { sock }) {
     db.setGroup(m.chat, { ...groupData, antibot: false });
     db.save();
     m.react("❌");
-    return m.reply(`❌ *AntiBot dinonaktifkan*`);
+    return m.reply(`❌ *AntiBot desactivado*`);
   }
 
   return m.reply(`❌ Usa \`.antibot on\` o \`.antibot off\``);

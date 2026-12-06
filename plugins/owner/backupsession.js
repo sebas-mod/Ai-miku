@@ -13,7 +13,7 @@ import { backupSessionNow, listBackups } from '../../src/lib/system/session-back
 
 const pluginConfig = {
     name: 'backupsession',
-    alias: ['backupsesi', 'bckpsession', 'sessionbackup'],
+    alias: ['backupsesi', 'bckpsession', 'sessionbackup', 'respaldosession'],
     category: 'owner',
     description: 'Respalda manualmente la carpeta session (no hay respaldo automático)',
     usage: '.backupsession',
@@ -51,7 +51,7 @@ async function handler(m) {
         await m.react('✅')
         await m.reply(
             `╭┈┈⬡「 💾 *COPIA DE SESIÓN* 」\n` +
-            `┃ 📁 Lokasi: *database/backup-session/${path.basename(target)}*\n` +
+            `┃ 📁 Ubicación: *database/backup-session/${path.basename(target)}*\n` +
             `┃ 📦 Tamaño: *${fmt(dirSize(target))}*\n` +
             `┃ 🗂️ Copias guardadas: *${listBackups().length}*\n` +
             `╰┈┈┈┈┈┈┈┈⬡\n\n` +

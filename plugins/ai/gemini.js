@@ -216,7 +216,7 @@ const menuBantuan = (p) =>
   `GEMINI\n${GARIS}\n` +
   `• ${p}gemini <pregunta>\n` +
   `• ${p}gemini -e [nombre]  exportar sesión\n` +
-  `• ${p}gemini -r  import sesi (reply file)\n` +
+  `• ${p}gemini -r  importar sesión (responde al archivo)\n` +
   `• ${p}gemini reset  borrar sesión\n` +
   `• responde a la respuesta de Miku  sigue hablando sin comandos`;
 

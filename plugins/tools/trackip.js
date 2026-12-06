@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "trackip",
-    alias: [],
+    alias: ['traducirackip'],
     category: "tools",
     description: "trackip",
     usage: ".trackip",

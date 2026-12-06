@@ -17,7 +17,7 @@ const f = MikuRuntime.f;
 
   const pluginConfig = {
     name: "pindl",
-    alias: [],
+    alias: ['pindescargar'],
     category: "download",
     description: "Descarga imágenes/videos de Pinterest",
     usage: ".pindl <url>",

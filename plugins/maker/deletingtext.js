@@ -13,11 +13,11 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "deletingtext",
-    alias: [],
+    alias: ['eliminaretingtext'],
     category: "maker",
-    description: "deletingtext <text>",
-    usage: ".deletingtext <text>",
-    example: ".deletingtext <text>",
+    description: "deletingtext <texto>",
+    usage: ".deletingtext <texto>",
+    example: ".deletingtext <texto>",
     isOwner: false,
     isPremium: false,
     isGroup: false,

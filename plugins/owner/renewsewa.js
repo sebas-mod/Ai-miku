@@ -13,7 +13,7 @@ import te from "../../src/lib/core/error.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 const pluginConfig = {
   name: "renewsewa",
-  alias: ["perpanjangsewa", "extendsewa"],
+  alias: ["perpanjangsewa", "extendsewa", "renewalquiler"],
   category: "owner",
   description: "Amplía la duración del alquiler del grupo",
   usage: ".renewsewa <enlace/id del grupo> <duración>",
@@ -109,7 +109,7 @@ async function handler(m, { sock }) {
 
   if (!durationMs)
     return m.reply(
-      `❌ Formato de duración no válido\nContoh: 7d, 1m, 1y, lifetime`,
+      `❌ Formato de duración no válido\nEjemplo: 7d, 1m, 1y, lifetime`,
     );
 
   await m.react("🕕");

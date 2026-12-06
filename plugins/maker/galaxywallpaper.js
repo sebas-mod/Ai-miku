@@ -13,11 +13,11 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "galaxywallpaper",
-    alias: [],
+    alias: ['galaxyfondo'],
     category: "maker",
-    description: "galaxywallpaper <text>",
-    usage: ".galaxywallpaper <text>",
-    example: ".galaxywallpaper <text>",
+    description: "galaxywallpaper <texto>",
+    usage: ".galaxywallpaper <texto>",
+    example: ".galaxywallpaper <texto>",
     isOwner: false,
     isPremium: false,
     isGroup: false,

@@ -15,7 +15,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "aidetect",
-    alias: [],
+    alias: ['iadetect'],
     category: "tools",
     description: "aidetect",
     usage: ".aidetect",

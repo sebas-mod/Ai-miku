@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'poll',
-    alias: ['voting', 'vote', 'survei'],
+    alias: ['voting', 'vote', 'survei', 'encuesta'],
     category: 'group',
     description: 'Crea una encuesta/votación en el grupo',
     usage: '.poll <pregunta> | <opsi1>, <opsi2>, ...',

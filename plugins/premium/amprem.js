@@ -172,7 +172,7 @@ async function handler(m) {
   registerAmSession(m, emailFound);
   await m.react("📩").catch(() => {});
   return m.reply(
-    `╭─── ❖ 『 📩 *MAGIC LINK TERKIRIM* 』 ❖\n` +
+    `╭─── ❖ 『 📩 *ENLACE MÁGICO ENVIADO* 』 ❖\n` +
       `│ 📧 *Email:* \`${emailFound}\`\n` +
       `│ ✦ Revisa tu bandeja de entrada/spam, luego copia el enlace *"Iniciar sesión en Alight Creative"* y envíalo directamente a este chat.\n` +
       `│ ⏱️ Límite de tiempo: *5 minutos*\n` +

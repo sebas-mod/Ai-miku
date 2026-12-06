@@ -13,7 +13,7 @@ const pluginConfig = {
     name: "stabilize",
     alias: [],
     category: "tools",
-    description: "Fitur tools stabilize",
+    description: "Comando tools stabilize",
     usage: ".stabilize",
     example: ".stabilize",
     isOwner: false,

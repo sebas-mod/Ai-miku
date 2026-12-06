@@ -11,7 +11,7 @@ import { isLid, lidToJid, resolveAnyLidToJid } from '../../src/lib/core/lid.js'
 
 const pluginConfig = {
     name: 'mutemember',
-    alias: ['mutmember', 'silentmember', 'bisukanmember'],
+    alias: ['mutmember', 'silentmember', 'bisukanmember', 'silenciarmember'],
     category: 'group',
     description: 'Silencia a un miembro concreto (el bot borra sus mensajes)',
     usage: '.mutemember <@mención/respuesta/número>',
@@ -95,7 +95,7 @@ async function handler(m, { sock }) {
         `╭┈┈⬡「 📋 *DETALLE* 」\n` +
         `┃ 👤 MIEMBRO: @${targetNumber}\n` +
         `┃ 🔇 ESTADO: \`Muted\`\n` +
-        `┃ 📊 TOTAL SILENCIADOS: \`${mutedMembers.length}\` MIEMBRO\n` +
+        `┃ 📊 TOTAL SILENCIADOS: \`${mutedMembers.length}\` MIEMBROS\n` +
         `╰┈┈⬡\n\n` +
         `> Todos los mensajes de este miembro se borrarán automáticamente\n` +
         `> Usa \`${m.prefix}unmutemember\` para quitar el silencio`,

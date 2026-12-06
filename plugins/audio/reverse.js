@@ -12,7 +12,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "reverse",
-    alias: [],
+    alias: ['reversa'],
     category: "audio",
     description: "reverse",
     usage: ".reverse",

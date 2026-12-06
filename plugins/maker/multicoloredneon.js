@@ -13,11 +13,11 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "multicoloredneon",
-    alias: [],
+    alias: ['multicoloredneactivar'],
     category: "maker",
-    description: "multicoloredneon <text>",
-    usage: ".multicoloredneon <text>",
-    example: ".multicoloredneon <text>",
+    description: "multicoloredneon <texto>",
+    usage: ".multicoloredneon <texto>",
+    example: ".multicoloredneon <texto>",
     isOwner: false,
     isPremium: false,
     isGroup: false,

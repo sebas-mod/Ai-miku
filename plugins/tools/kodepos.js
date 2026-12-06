@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "kodepos",
-    alias: [],
+    alias: ['codigopostal'],
     category: "tools",
     description: "kodepos <wilayah>",
     usage: ".kodepos <wilayah>",

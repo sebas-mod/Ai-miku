@@ -73,7 +73,7 @@ const te = MikuRuntime.te;
       ctx.drawImage(frameImg, 0, 0, canvas.width, canvas.height);
 
       const buffer = await canvas.encode("png");
-      await sock.sendMessage(m.chat, { image: buffer, caption: "🎤 *JMK48 Member*" }, { quoted: m });
+      await sock.sendMessage(m.chat, { image: buffer, caption: "🎤 *Miembro de JMK48*" }, { quoted: m });
       await m.react("✅");
 
     } catch (err) { await m.react("☢");

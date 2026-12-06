@@ -9,9 +9,9 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'resetwarn',
-    alias: ['clearwarn', 'hapuswarn', 'delwarn'],
+    alias: ['clearwarn', 'hapuswarn', 'delwarn', 'restablecerwarn'],
     category: 'group',
-    description: 'Reset warning member',
+    description: 'Restablece las advertencias de un miembro',
     usage: '.resetwarn @user',
     example: '.resetwarn @user',
     isOwner: false,

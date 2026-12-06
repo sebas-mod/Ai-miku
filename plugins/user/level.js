@@ -20,7 +20,7 @@ import {
 
 const pluginConfig = {
   name: "level",
-  alias: ["lvl", "ceklevel", "rank", "pangkat"],
+  alias: ["lvl", "ceklevel", "rank", "pangkat", "nivel"],
   category: "user",
   description: "Consulta el detalle de nivel, rango Astral, estrellas y progreso de EXP",
   usage: ".level [@user]",
@@ -69,24 +69,24 @@ async function handler(m, { sock }) {
     `╭─── ❖ 『 📊 *ASTRAL LEVEL & RANK* 』 ❖\n` +
     `│ 👤 *Aventurero:* *${user.regName || user.name || targetName}*\n` +
     `│ 🏷️ *Tag:* @${targetJid.split("@")[0]}\n` +
-    `├─── ❖ 『 🎖️ *STATUS PANGKAT* 』 ❖\n` +
-    `│ 🏆 *Pangkat:* *${rank.title}*\n` +
-    `│ ⭐ *Tier Star:* ${rank.starBar} (${rank.stars}/5)\n` +
-    `│ 📈 *Nivel actual:* *Lv.${level}*\n` +
-    `│ ✨ *Total EXP:* ${exp.toLocaleString("id-ID")} XP\n` +
-    `│ 🔋 *Progres Level ${level + 1}:*\n` +
+    `├─── ❖ 『 🎖️ *ESTADO DE RANGO* 』 ❖\n` +
+    `│ 🏆 *Rango:* *${rank.title}*\n` +
+    `│ ⭐ *Estrellas:* ${rank.starBar} (${rank.stars}/5)\n` +
+    `│ 📈 *Nivel actual:* *Nv.${level}*\n` +
+    `│ ✨ *Total EXP:* ${exp.toLocaleString("es-ES")} XP\n` +
+    `│ 🔋 *Progreso al nivel ${level + 1}:*\n` +
     `│ [${bar}] *${pct}%*\n` +
-    `│ ◦ _${expInLevel.toLocaleString("id-ID")} / ${expNeeded.toLocaleString("id-ID")} XP (Menos ${expToNextLevel(exp).toLocaleString("id-ID")} XP)_\n` +
-    `├─── ❖ 『 🎁 *PRIVILEGE & REWARD* 』 ❖\n` +
-    `│ 💰 *Bonus por subir de nivel:* +Rp ${rank.bonusKoin.toLocaleString("id-ID")} / level\n` +
-    `│ ⚡ *Bonus Energi:* +${rank.bonusEnergi} Energi / level\n` +
+    `│ ◦ _${expInLevel.toLocaleString("es-ES")} / ${expNeeded.toLocaleString("es-ES")} XP (Faltan ${expToNextLevel(exp).toLocaleString("es-ES")} XP)_\n` +
+    `├─── ❖ 『 🎁 *PRIVILEGIOS Y RECOMPENSAS* 』 ❖\n` +
+    `│ 💰 *Bono por subir de nivel:* +Rp ${rank.bonusKoin.toLocaleString("es-ES")} / nivel\n` +
+    `│ ⚡ *Bono de energía:* +${rank.bonusEnergi} Energía / nivel\n` +
     (rank.nextRank
-      ? `│ 🚀 *Rank Berikutnya:* ${rank.nextRank.title} (Lv.${rank.nextRank.min})\n`
-      : `│ 🌌 *Status Tier:* Pangkat Tertinggi Tercapai!\n`) +
+      ? `│ 🚀 *Siguiente rango:* ${rank.nextRank.title} (Nv.${rank.nextRank.min})\n`
+      : `│ 🌌 *Nivel:* ¡Rango máximo alcanzado!\n`) +
     (availableMilestones > 0
-      ? `│ 🎉 *Peti Milestone:* *${availableMilestones} Peti Siap Diklaim!* (\`${p}claimlevel\`)\n`
+      ? `│ 🎉 *Cofre de hitos:* *${availableMilestones} cofres listos para reclamar* (\`${p}claimlevel\`)\n`
       : `│ 📦 *Cofre de hitos:* Abre cada nivel múltiplo de 5\n`) +
-    `├─── ❖ 『 🧭 *MENÚ DE MÁS NIVELES* 』 ❖\n` +
+    `├─── ❖ 『 🧭 *MÁS NIVELES* 』 ❖\n` +
     `│ ◦ \`${p}Claimlevel\` — Reclama recompensas de nivel de hito\n` +
     `│ ◦ \`${p}boostexp\` — Entrenamiento astral (+EXP gratis)\n` +
     `│ ◦ \`${p}ranklist\` — Lista de todos los 21 rangos astrales\n` +

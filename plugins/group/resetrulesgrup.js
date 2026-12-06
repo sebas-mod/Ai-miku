@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'resetrulesgrup',
-    alias: ['resetgrouprules'],
+    alias: ['resetgrouprules', 'restablecerrulesgrup'],
     category: 'group',
     description: 'Restablece las reglas del grupo a las de por defecto (solo admin)',
     usage: '.resetrulesgrup',

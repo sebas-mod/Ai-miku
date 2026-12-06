@@ -119,7 +119,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
     (function(){
     var CFG=__CFG__;document.getElementById('who').textContent='Jugador:'+CFG.nama;
     var $=function(i){return document.getElementById(i)};
-    var P='yang dan untuk dengan tidak ini itu dari pada ada akan bisa saya kamu kita mereka rumah makan minum belajar bermain bekerja sekolah teman pagi siang malam hari bulan tahun cepat lambat besar kecil indah cantik tampan baik buruk senang sedih marah takut berani sabar rajin malas pintar bodoh kuat lemah tinggi rendah jauh dekat panas dingin basah kering baru lama muda tua air api tanah angin hujan matahari bintang laut gunung hutan sungai jalan kota desa pasar toko buku kertas pensil meja kursi pintu jendela lampu mobil motor sepeda kereta pesawat kapal'.split(' ');
+    var P='para como este esta esto pero todo toda otro otra mismo misma desde hasta entre cuando donde porque aunque siempre nunca ahora luego antes casa calle mundo gente amigo campo playa monte lago cielo tierra fuego agua aire viento lluvia nieve flor hoja verde azul rojo negro blanco gris grande alto bajo largo corto nuevo viejo joven bueno malo feliz triste simple lento fuerte limpio sucio comer beber vivir sentir hablar mirar tocar jugar correr andar venir tener hacer decir poner poder querer saber dar ser estar leer abrir cerrar buscar llevar traer dejar seguir volver salir entrar subir bajar caer nacer morir amar'.split(' ');
     var T,typed,sec=30,left,iv,started,done,best={};
     try{best=JSON.parse(localStorage.getItem('pix_typing')||'{}');}catch(e){}
     function gen(){var a=[];for(var i=0;i<70;i++)a.push(P[Math.floor(Math.random()*P.length)]);return a.join(' ');}
@@ -129,7 +129,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
     function end(){clearInterval(iv);done=true;$('in').disabled=true;var s=stats();$('wp').textContent=s.w;$('ac').textContent=s.a+'%';
      var nb=s.w>(best[sec]||0);if(nb){best[sec]=s.w;try{localStorage.setItem('pix_typing',JSON.stringify(best));}catch(e){}$('bs').textContent=s.w;}
      var rank=s.w>=80?'Dios del tecleo':s.w>=60?'Experto':s.w>=40?'Decente':s.w>=25?'Principiante':'Tranquilo, despacio';
-     $('rs').textContent=s.w+' WPM • akurasi '+s.a+'% • '+rank+(nb?' • REKOR BARU!':'');}
+     $('rs').textContent=s.w+' WPM • precisión '+s.a+'% • '+rank+(nb?' • ¡NUEVO RÉCORD!':'');}
     $('in').addEventListener('input',function(){if(done)return;typed=this.value;if(!started){started=true;iv=setInterval(function(){left--;$('tm').textContent=left;var s=stats();$('wp').textContent=s.w;$('ac').textContent=s.a+'%';if(left<=0)end();},1000);}
      if(typed.length>=T.length)end();else{var s=stats();$('wp').textContent=s.w;$('ac').textContent=s.a+'%';}render();});
     $('rt').onclick=reset;

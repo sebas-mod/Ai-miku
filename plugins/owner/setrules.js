@@ -9,11 +9,11 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'setrules',
-    alias: ['setbotrules', 'setaturanbot'],
+    alias: ['setbotrules', 'setaturanbot', 'setreglas'],
     category: 'owner',
-    description: 'Set rules/aturan bot custom',
-    usage: '.setrules <text>',
-    example: '.setrules 1. Jangan spam\n2. Hormati sesama',
+    description: 'Configura reglas personalizadas del bot',
+    usage: '.setrules <texto>',
+    example: '.setrules 1. No hacer spam\n2. Respetar a los demás',
     isOwner: true,
     isPremium: false,
     isGroup: false,

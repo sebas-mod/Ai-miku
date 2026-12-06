@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "onlypc",
-  alias: ["onlyprivate", "privateonly"],
+  alias: ["onlyprivate", "privateonly", "activarlypc"],
   category: "owner",
   description: "Activa o desactiva el modo solo chat privado",
   usage: ".onlypc on/off",

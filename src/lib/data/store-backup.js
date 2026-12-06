@@ -137,7 +137,7 @@ async function sendStoreBackup(sock) {
             `╭┈┈⬡「 📋 *ɪɴꜰᴏ* 」\n` +
             `┃ 📅 Hora: ${timeHelper.formatDateTime('DD MMMM YYYY HH:mm:ss')} WIB\n` +
             `┃ 📦 Size: ${sizeDisplay}\n` +
-            `┃ 📁 Files: ${backupInfo.fileCount}\n` +
+            `┃ 📁 Archivos: ${backupInfo.fileCount}\n` +
             `┃ 🔖 Schema: v${SCHEMA_VERSION}\n` +
             `╰┈┈┈┈┈┈┈┈⬡\n\n` +
             `> Copia segura y compatible con versiones futuras.\n` +

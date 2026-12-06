@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
     name: 'autoreadsw',
-    alias: ['autoreadstory', 'readstory', 'bacasw'],
+    alias: ['autoreadstory', 'readstory', 'bacasw', 'autoleersw'],
     category: 'owner',
     description: 'Lee automáticamente todos los estados de WhatsApp',
     usage: '.autoreadsw on/off',

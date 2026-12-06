@@ -43,10 +43,10 @@ function getRandomMessage(templates, jam, menu, label, senderJid) {
 
 function getMealLabel(jam) {
     const hour = parseInt(jam.split(':')[0], 10)
-    if (hour >= 4 && hour < 10) return 'pagi'
-    if (hour >= 10 && hour < 15) return 'siang'
-    if (hour >= 15 && hour < 18) return 'sore'
-    return 'malam'
+    if (hour >= 4 && hour < 10) return 'desayuno'
+    if (hour >= 10 && hour < 15) return 'almuerzo'
+    if (hour >= 15 && hour < 18) return 'merienda'
+    return 'cena'
 }
 
 function clearNotifCronJobs() {

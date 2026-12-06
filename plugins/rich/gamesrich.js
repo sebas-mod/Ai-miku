@@ -10,7 +10,7 @@ import { createRichRunner } from "../../src/lib/features/rich-engine.js";
 
 const pluginConfig = {
   name: "gamesrich",
-  alias: [],
+  alias: ['juegosrich'],
   category: "rich",
   description: 'Arcade mini en una sola tarjeta: Dino Runner, tres en línea, Doom, Flappy y tragamonedas',
   usage: ".gamesrich",

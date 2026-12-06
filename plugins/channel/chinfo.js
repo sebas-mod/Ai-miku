@@ -13,7 +13,7 @@ const pluginConfig = {
     name: "chinfo",
     alias: ["infoch"],
     category: "channel",
-    description: "chinfo <link saluran>",
+    description: "chinfo <enlace del canal>",
     usage: ".chinfo <link canal>",
     example: ".chinfo <link canal>",
     isOwner: false,
@@ -34,20 +34,20 @@ const pluginConfig = {
 
           const md = await metadata(sock, ref)
           const date = md.created
-              ? new Date(md.created * 1000).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric' })
+              ? new Date(md.created * 1000).toLocaleDateString('es-ES', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric' })
               : '-'
           const desc = md.desc ? (md.desc.length > 300 ? `${md.desc.slice(0, 299)}…` : md.desc) : ''
 
           return reply(
-              `ℹ️ *INFO SALURAN*\n\n` +
-              `📢 *SALURAN*\n` +
+              `ℹ️ *INFO DEL CANAL*\n\n` +
+              `📢 *CANAL*\n` +
               `Nombre: ${md.name}${md.verified ? ' ✅' : ''}\n` +
-              `Pengikut : ${md.subs.toLocaleString('id-ID')}\n` +
-              `Dibuat : ${date}\n` +
-              (md.role ? `Peran bot : ${md.role.toLowerCase()}\n` : '') +
+              `Seguidores : ${md.subs.toLocaleString('es-ES')}\n` +
+              `Creado : ${date}\n` +
+              (md.role ? `Rol del bot : ${md.role.toLowerCase()}\n` : '') +
               (md.invite ? `Link : ${link(md.invite)}\n` : '') +
               `\n🆔 *ID (JID)*\n${md.id}` +
-              (desc ? `\n\n📝 *DESKRIPSI*\n${desc}` : '')
+              (desc ? `\n\n📝 *DESCRIPCIÓN*\n${desc}` : '')
           )
       } catch (err) {
           console.log('[CH] chinfo:', err.message)

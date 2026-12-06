@@ -11,11 +11,11 @@ import { need, pickTarget, explain } from './setch.js'
 
 const pluginConfig = {
     name: "chmute",
-    alias: [],
+    alias: ['chsilenciar'],
     category: "channel",
-    description: "chmute <link>",
-    usage: ".chmute <link>",
-    example: ".chmute <link>",
+    description: "chmute <enlace>",
+    usage: ".chmute <enlace>",
+    example: ".chmute <enlace>",
     isOwner: true,
     isPremium: false,
     isGroup: false,
@@ -30,10 +30,10 @@ const pluginConfig = {
           need(sock, 'newsletterMute')
           const t = await pickTarget(sock, text, prefix)
           await sock.newsletterMute(t.id)
-          return reply(`✅ Saluran dibisukan: *${t.name}*`)
+          return reply(`✅ Canal silenciado: *${t.name}*`)
       } catch (err) {
           console.log('[CH] chmute:', err.message)
-          return reply(`❌ ${explain(err)}${/Belum ada saluran/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chmute <link saluran>`}`)
+          return reply(`❌ ${explain(err)}${/Belum ada saluran/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chmute <enlace del canal>`}`)
       }
   }
 

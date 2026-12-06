@@ -18,7 +18,7 @@ const te = MikuRuntime.te;
     alias: ["fwa"],
     category: "maker",
     description: "Crea un perfil de WhatsApp falso",
-    usage: ".fakewa <nombre>|<número>|[status] (responde o envía una foto)",
+    usage: ".fakewa <nombre>|<número>|[estado] (responde o envía una foto)",
     example: ".fakewa Fauzan|08123456789|Sibuk",
     isOwner: false,
     isPremium: false,
@@ -38,7 +38,7 @@ const te = MikuRuntime.te;
     const parts = input.split("|");
     const nama = parts[0]?.trim();
     let nomor = parts[1]?.trim();
-    const status = parts[2]?.trim() || "Busy";
+    const status = parts[2]?.trim() || "Ocupado";
 
     if (!nama || !nomor) {
       return m.reply(`⚠️ Se necesitan los parámetros 'nombre' y 'número'`);
@@ -51,7 +51,7 @@ const te = MikuRuntime.te;
     const type = getContentType(msgObj.message);
 
     if (!type || type !== "imageMessage") {
-      return m.reply(`⚠️ Envía o responde a una foto con el comando \`${m.prefix}${m.command} <nombre>|<número>|[status]\``);
+      return m.reply(`⚠️ Envía o responde a una foto con el comando \`${m.prefix}${m.command} <nombre>|<número>|[estado]\``);
     }
 
     await m.react("🕕");
@@ -89,7 +89,7 @@ const te = MikuRuntime.te;
       ctx.fillStyle = "#25D366";
       ctx.font = "25px Arial";
       ctx.textAlign = "center";
-      ctx.fillText("Edit", avatarX + avatarSize / 2, avatarY + avatarSize + 104);
+      ctx.fillText("Editar", avatarX + avatarSize / 2, avatarY + avatarSize + 104);
 
       const startY = 760;
       const gapY = 150;

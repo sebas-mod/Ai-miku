@@ -14,9 +14,9 @@ const jpmJobs = MikuRuntime.jpmJobs;
 
 const pluginConfig = {
     name: "jpmstatus",
-    alias: [],
+    alias: ['jpmestado'],
     category: "jpm",
-    description: "Fitur jpm jpmstatus",
+    description: "Comando jpm jpmstatus",
     usage: ".jpmstatus",
     example: ".jpmstatus",
     isOwner: true,
@@ -42,7 +42,7 @@ const pluginConfig = {
       } catch {}
 
       return reply(
-          `*▢ STATUS JPM*\n` +
+          `*▢ ESTADO JPM*\n` +
           `• Auto JPM : ${onoff(jobs.autoJpm)}\n` +
           `• Auto JPM Tag : ${onoff(jobs.autoJpmTag)}\n` +
           `• Auto SWGC : ${onoff(jobs.autoSwgc)}\n` +

@@ -14,7 +14,7 @@ const pluginConfig = {
     name: "stopautojpm",
     alias: [],
     category: "jpm",
-    description: "Fitur jpm stopautojpm",
+    description: "Comando jpm stopautojpm",
     usage: ".stopautojpm",
     example: ".stopautojpm",
     isOwner: true,

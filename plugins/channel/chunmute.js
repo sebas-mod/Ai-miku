@@ -11,11 +11,11 @@ import { need, pickTarget, explain } from './setch.js'
 
 const pluginConfig = {
     name: "chunmute",
-    alias: [],
+    alias: ['chdessilenciar'],
     category: "channel",
-    description: "chunmute <link>",
-    usage: ".chunmute <link>",
-    example: ".chunmute <link>",
+    description: "chunmute <enlace>",
+    usage: ".chunmute <enlace>",
+    example: ".chunmute <enlace>",
     isOwner: true,
     isPremium: false,
     isGroup: false,
@@ -33,7 +33,7 @@ const pluginConfig = {
           return reply(`✅ Silencio del canal desactivado: *${t.name}*`)
       } catch (err) {
           console.log('[CH] chunmute:', err.message)
-          return reply(`❌ ${explain(err)}${/Todavía no hay canal/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chunmute <link saluran>`}`)
+          return reply(`❌ ${explain(err)}${/Todavía no hay canal/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chunmute <enlace del canal>`}`)
       }
   }
 

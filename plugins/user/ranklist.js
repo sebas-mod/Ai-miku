@@ -13,7 +13,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "ranklist",
-  alias: ["daftarrank", "tierlevel", "listrank", "infopangkat"],
+  alias: ["daftarrank", "tierlevel", "listrank", "infopangkat", "ranklista"],
   category: "user",
   description: "Muestra la lista completa de los 21 rangos Astral con su nivel requerido y sus bonos",
   usage: ".ranklist",
@@ -37,8 +37,8 @@ async function handler(m, { sock }) {
   const open = ascending.filter((r) => myLevel >= r.min).length;
   const caption =
     `🏆 *KATALOG PANGKAT ASTRAL* 🏆\n\n` +
-    `> Tu nivel: *Lv.${myLevel}* • ${getRankInfo(myLevel).title}\n` +
-    `> Pangkat terbuka: *${open}/${ascending.length}*\n\n` +
+    `> Tu nivel: *Nv.${myLevel}* • ${getRankInfo(myLevel).title}\n` +
+    `> Rango abierto: *${open}/${ascending.length}*\n\n` +
     `_✦ Sube tu nivel jugando y reclama recompensas en *${m.prefix || "."}claimlevel*_`;
 
   try {

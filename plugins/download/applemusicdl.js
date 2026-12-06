@@ -11,7 +11,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: "applemusicdl",
-    alias: ["amcari", "amdl", "amplay", "applecari", "applemusic"],
+    alias: ["amcari", "amdl", "amplay", "applecari", "applemusic", "applemusicdescargar"],
     category: "download",
     description: "applemusicdl amcari <judul>",
     usage: ".applemusicdl amcari <título>",

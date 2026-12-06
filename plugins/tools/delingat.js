@@ -14,7 +14,7 @@ const userOf = MikuRuntime.userOf;
 
 const pluginConfig = {
     name: "delingat",
-    alias: [],
+    alias: ['eliminaringat'],
     category: "tools",
     description: "delingat <no|all>",
     usage: ".delingat <no|all>",

@@ -9,9 +9,9 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: ['autodl', 'autodownload'],
-    alias: [],
+    alias: ['autodescargar'],
     category: 'group',
-    description: 'Toggle auto download link sosmed',
+    description: 'Activa o desactiva la descarga automática de enlaces de redes sociales',
     usage: '.autodl on/off',
     example: '.autodl on',
     isOwner: false,
@@ -36,7 +36,7 @@ function handler(m, { sock }) {
         return m.reply(
             `🔗 *AUTO DESCARGA*\n\n` +
             `> Estado: ${current ? '✅ Activo' : '❌ Inactivo'}\n\n` +
-            `*Platform Support:*\n` +
+            `*Plataformas compatibles:*\n` +
             `> TikTok, Instagram, Facebook\n` +
             `> YouTube, Twitter/X\n` +
             `> Telegram, Discord\n\n` +

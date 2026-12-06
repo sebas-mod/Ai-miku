@@ -10,7 +10,7 @@ import config from '../../config.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'totag',
-    alias: ['tagall2', 'mentionall'],
+    alias: ['tagall2', 'mentionall', 'etiquetarcita'],
     category: 'group',
     description: 'Menciona a todos los miembros respondiendo a un mensaje',
     usage: '.totag (responde a un mensaje)',

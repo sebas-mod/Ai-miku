@@ -211,11 +211,11 @@ const getDatabase = MikuRuntime.getDatabase;
     const shown = detail.chapters.slice(0, MAX_CHAPTERS);
 
     let txt = `📖 *${detail.title}*\n\n`;
-    if (detail.genres?.length) txt += `🏷️ *Genre:* ${detail.genres.join(', ')}\n`;
-    if (detail.metadata?.status) txt += `📌 *Status:* ${detail.metadata.status}\n`;
-    txt += `📚 *Total Chapter:* ${total}\n`;
+    if (detail.genres?.length) txt += `🏷️ *Género:* ${detail.genres.join(', ')}\n`;
+    if (detail.metadata?.status) txt += `📌 *Estado:* ${detail.metadata.status}\n`;
+    txt += `📚 *Total de capítulos:* ${total}\n`;
     if (detail.synopsis) txt += `\n_${detail.synopsis.slice(0, 400)}${detail.synopsis.length > 400 ? '...' : ''}_\n`;
-    txt += `\n╭─「 📑 Chapter terbaru 」\n`;
+    txt += `\n╭─「 📑 Capítulos recientes 」\n`;
     shown.forEach((ch, i) => { txt += `┃ *${i + 1}.* ${ch.title}\n`; });
     txt += `╰────────────\n\n`;
     txt += `> 💡 Responde *número* para leer ese capítulo, o \`cancela\` para salir.`;
@@ -259,7 +259,7 @@ const getDatabase = MikuRuntime.getDatabase;
         `> ¡Busca y lee novelas web directamente en el chat!\n\n` +
         `╭┈┈⬡「 📘 *ᴄᴀʀᴀ ᴘᴀᴋᴀɪ* 」\n` +
         `┃ • ${m.prefix}novel <título> — buscar novela\n` +
-        `┃ • ${m.prefix}novel latest — update terbaru\n` +
+        `┃ • ${m.prefix}novel latest — actualización reciente\n` +
         `╰┈┈┈┈┈┈┈┈⬡\n\n` +
         `> *Ejemplo:* ${m.prefix}novel esclavos de las sombras`
       );
@@ -286,7 +286,7 @@ const getDatabase = MikuRuntime.getDatabase;
 
         await m.react('✅');
         return m.reply(listTxt(
-          '📖 *UPDATE TERBARU INDOWEBNOVEL*',
+          '📖 *ACTUALIZACIÓN RECIENTE DE INDOWEBNOVEL*',
           sliced,
           r => `${r.title}${r.latestChapters[0] ? ` — ${r.latestChapters[0].title}` : ''}`
         ));
@@ -295,7 +295,7 @@ const getDatabase = MikuRuntime.getDatabase;
       const results = await searchNovel(q, 1);
       if (!results.length) {
         await m.react('❌');
-        return m.reply(`❌ Novelas "${q}" no encontrado. Pruebe con otra palabra clave.`);
+        return m.reply(`❌ Novela "${q}" no encontrada. Prueba con otra palabra clave.`);
       }
       const sliced = results.slice(0, MAX_LIST);
 

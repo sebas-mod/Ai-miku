@@ -13,11 +13,11 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "freecreate",
-    alias: [],
+    alias: ['freecrear'],
     category: "maker",
-    description: "freecreate <text>",
-    usage: ".freecreate <text>",
-    example: ".freecreate <text>",
+    description: "freecreate <texto>",
+    usage: ".freecreate <texto>",
+    example: ".freecreate <texto>",
     isOwner: false,
     isPremium: false,
     isGroup: false,

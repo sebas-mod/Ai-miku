@@ -12,7 +12,7 @@ const RedNoteDL = MikuRuntime.RedNoteDL;
 
   const pluginConfig = {
     name: "rednotedl",
-    alias: [],
+    alias: ['rednotedescargar'],
     category: "download",
     description: "Descarga videos/fotos de RedNote (XiaoHongShu)",
     usage: ".rednotedl <url>",

@@ -2,7 +2,7 @@ import { downloadAudio, downloadVideo, resolveYouTube } from '../../src/lib/syst
 
 const pluginConfig = {
     name: "play2",
-    alias: ['reproducir2', 'audio2', 'yt', 'youtube'],
+    alias: ['reproducir2', 'audio2', 'yt', 'youtube', 'musica2'],
     category: "download",
     description: "Descarga música o vídeo de YouTube (Invidious): .play2 <consulta|url> [audio|video]",
     usage: ".play2 <consulta|url> [audio|video]",

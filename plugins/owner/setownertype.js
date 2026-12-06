@@ -12,9 +12,9 @@ import fs from 'fs'
 import path from 'path'
 const pluginConfig = {
     name: 'setownertype',
-    alias: ['ownertype', 'ownervariant', 'ownerstyle'],
+    alias: ['ownertype', 'ownervariant', 'ownerstyle', 'establecerownertype'],
     category: 'owner',
-    description: 'Mengatur variant tampilan owner message',
+    description: 'Configura la apariencia del mensaje del owner',
     usage: '.setownertype',
     example: '.setownertype',
     isOwner: true,

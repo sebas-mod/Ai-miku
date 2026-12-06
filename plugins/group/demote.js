@@ -10,7 +10,7 @@ import { getParticipantJid } from '../../src/lib/core/lid.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'demote',
-    alias: ['unadmin', 'turunkan'],
+    alias: ['unadmin', 'turunkan', 'degradar'],
     category: 'group',
     description: 'Degrada a un admin a miembro normal',
     usage: '.demote @user',

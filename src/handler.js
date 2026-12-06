@@ -270,7 +270,6 @@ let FormData,
   handleBuyerDone,
   kyubigameAnswerHandler,
   family100AnswerHandler,
-  pushkontakAnswerHandler,
   anticustomReplyHandler,
   dafontAnswerHandler,
   gantiAssetAnswerHandler,
@@ -1427,15 +1426,6 @@ async function messageHandler(msg, sock, options = {}) {
     }
 
     try {
-      if (pushkontakAnswerHandler) {
-        const handled = await pushkontakAnswerHandler(m, sock);
-        if (handled) return;
-      }
-    } catch (e) {
-      console.error("[Handler] Pushkontak answer error:", e.message);
-    }
-
-    try {
       if (dafontAnswerHandler) {
         const handled = await dafontAnswerHandler(m, sock);
         if (handled) return;
@@ -1717,7 +1707,6 @@ async function messageHandler(msg, sock, options = {}) {
           "sewa",
           "panel",
           "store",
-          "pushkontak",
         ];
         const jadibotBlockedCommands = [
           "sewa",
@@ -1761,12 +1750,8 @@ async function messageHandler(msg, sock, options = {}) {
         all: { allowed: null, excluded: null, name: "All Features" },
         md: {
           allowed: null,
-          excluded: ["pushkontak", "store", "panel", "otp"],
+          excluded: ["store", "panel", "otp"],
           name: "Multi Device",
-        },
-        pushkontak: {
-          allowed: [...baseAllowed, "pushkontak"],
-          name: "Envío de contactos",
         },
         store: { allowed: [...baseAllowed, "store"], name: "Store" },
         otp: { allowed: [...baseAllowed, "otp"], name: "OTP" },
@@ -1784,7 +1769,6 @@ async function messageHandler(msg, sock, options = {}) {
         ephoto: "md",
         religi: "md",
         info: "md",
-        pushkontak: "pushkontak",
         store: "store",
         otp: "otp",
         jpm: "md",
@@ -1953,7 +1937,7 @@ async function messageHandler(msg, sock, options = {}) {
               ? premiumEnergi
               : defaultEnergi);
         if (currentEnergi < pluginEnergiCost) {
-          await m.reply(config.messages?.energiExceeded || "⚡ Energi habis!");
+          await m.reply(config.messages?.energiExceeded || "⚡ ¡Te quedaste sin energía!");
           return;
         }
         db.updateEnergi(m.sender, -pluginEnergiCost);

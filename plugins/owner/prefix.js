@@ -42,7 +42,7 @@ function isNoPrefix() {
 
 const pluginConfig = {
     name: ['addprefix', 'gantiprefix', 'setprefix', 'delprefix', 'listprefix', 'resetprefix'],
-    alias: [],
+    alias: ['agregarprefix'],
     category: 'owner',
     description: 'Manajemen prefix bot',
     usage: '.addprefix <prefix1> <prefix2>...',
@@ -234,7 +234,7 @@ function handler(m, { sock }) {
             m.reply(
                 `✅ *PREFIJO RESTABLECIDO*\n\n` +
                 `> ¡Se eliminaron todos los prefijos de la base de datos!\n` +
-                `> Noprefix dinonaktifkan!\n` +
+                `> ¡Noprefix desactivado!\n` +
                 `> Solo quedan los prefijos de config.js\n\n` +
                 `*Prefijo activo:* \`${config.command?.prefix || '.'}\``
             )

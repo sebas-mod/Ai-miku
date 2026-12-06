@@ -23,7 +23,7 @@ const pluginConfig = {
     category: "owner",
     description: "Sube imagen, audio, video o texto a un canal",
     usage: ".upch <id del canal> <texto opcional>",
-    example: ".upch 12xxx@newsletter Halo!",
+    example: ".upch 12xxx@newsletter ¡Hola!",
     cooldown: 10,
     energi: 0,
     isOwner: true,
@@ -73,10 +73,10 @@ async function handler(m, { sock }) {
 
     if (!isMedia && !caption) {
         return m.reply(
-            `📤 *UPLOAD SALURAN*\n\n` +
+            `📤 *SUBIR AL CANAL*\n\n` +
             `Envía o responde a un multimedia con el texto:\n` +
             `  \`${m.prefix}upch 12xxx@newsletter <texto opcional>\`\n\n` +
-            `*Support:*\n` +
+            `*Compatible con:*\n` +
             `  🖼️ Imagen\n` +
             `  🎥 Video\n` +
             `  🎵 Audio/VN\n` +

@@ -15,7 +15,7 @@ import te from '../../src/lib/core/error.js'
 
 const pluginConfig = {
     name: 'ping2',
-    alias: ['speed2', 'p2', 'latency2', 'sys2', 'status2'],
+    alias: ['speed2', 'p2', 'latency2', 'sys2', 'status2', 'latencia'],
     category: 'main',
     description: 'Comprueba el rendimiento y el estado del sistema del bot en tiempo real',
     usage: '.ping2',

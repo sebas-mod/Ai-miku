@@ -11,7 +11,7 @@ import fetch from 'node-fetch'
 
   const pluginConfig = {
     name: "shopeedl",
-    alias: [],
+    alias: ['tiendaeedl'],
     category: "download",
     description: "Descarga videos de Shopee",
     usage: ".shopeedl <url>",

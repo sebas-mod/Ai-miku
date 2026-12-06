@@ -395,7 +395,7 @@ const pluginConfig = {
           headers: { 'User-Agent': 'Mozilla/5.0' },
           redirect: 'follow',
         });
-        if (!res.ok) throw new Error(`download HTTP ${res.status}`);
+        if (!res.ok) throw new Error(`descarga HTTP ${res.status}`);
         tmp = join(tmpdir(), `shazam-${Date.now()}.bin`);
         await writeFile(tmp, Buffer.from(await res.arrayBuffer()));
         path = tmp;

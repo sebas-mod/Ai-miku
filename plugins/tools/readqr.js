@@ -12,7 +12,7 @@ const handleApiTool = MikuRuntime.handleApiTool;
 
 const pluginConfig = {
     name: "readqr",
-    alias: [],
+    alias: ['leerqr'],
     category: "tools",
     description: "readqr",
     usage: ".readqr",

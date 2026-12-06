@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'cmdvn',
-    alias: ['voicecommand', 'vncmd'],
+    alias: ['voicecommand', 'vncmd', 'cmdnota'],
     category: 'owner',
     description: 'Activa comandos por nota de voz',
     usage: '.cmdvn <on/off>',
@@ -54,7 +54,7 @@ function handler(m) {
 
     if (subCmd === 'off') {
         db.setting('cmdVn', false)
-        return m.reply(`❌ CMD VN *dinonaktifkan*. Command via text normal.`)
+        return m.reply(`❌ CMD VN *desactivado*. Command via text normal.`)
     }
 
     return m.reply(`❌ Usa \`${m.prefix}cmdvn on\` o \`${m.prefix}cmdvn off\``)

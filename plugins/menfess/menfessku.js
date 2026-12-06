@@ -57,10 +57,10 @@ async function handler(m, { command, prefix }) {
   const diblok = Object.keys(k.menfessPair).filter((x) => x.startsWith(me + "|")).length;
   return m.reply(
     `💌 *MENFESSKU*\n\n` +
-      `👤 Samaran : ${user.menfessNama || "Seseorang"}\n` +
-      `📨 Enviar hoy: ${l.n || 0}/${c.maxPerHari}\n` +
-      `💬 La respuesta de hoy: ${l.nb || 0}/${c.maxBalasPerHari}\n` +
-      `📥 Menerima menfess : ${k.menfessBlock[me] ? "ditolak ⛔" : "terbuka ✅"}\n` +
+      `👤 Seudónimo : ${user.menfessNama || "Alguien"}\n` +
+      `📨 Enviados hoy: ${l.n || 0}/${c.maxPerHari}\n` +
+      `💬 Respuestas hoy: ${l.nb || 0}/${c.maxBalasPerHari}\n` +
+      `📥 Recepción de menfess : ${k.menfessBlock[me] ? "rechazada ⛔" : "abierta ✅"}\n` +
       `🚫 Remitente bloqueado: ${diblok}\n` +
       `🗂 Recibidos ${masuk.length} · Enviados ${keluar.length}` +
       (k.menfessBan[me] ? "\n⛔ Actualmente tienes prohibido usar menfess" : "") +

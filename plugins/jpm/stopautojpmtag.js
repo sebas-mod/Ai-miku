@@ -12,9 +12,9 @@ const jpmStopJob = MikuRuntime.jpmStopJob;
 
 const pluginConfig = {
     name: "stopautojpmtag",
-    alias: [],
+    alias: ['stopautojpmetiquetar'],
     category: "jpm",
-    description: "Fitur jpm stopautojpmtag",
+    description: "Comando jpm stopautojpmtag",
     usage: ".stopautojpmtag",
     example: ".stopautojpmtag",
     isOwner: true,

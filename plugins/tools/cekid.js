@@ -10,11 +10,11 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "cekid",
-    alias: ["id"],
+    alias: ["id", "verificarid"],
     category: "tools",
-    description: "cekid <link>",
-    usage: ".cekid <link>",
-    example: ".cekid <link>",
+    description: "cekid <enlace>",
+    usage: ".cekid <enlace>",
+    example: ".cekid <enlace>",
     isOwner: false,
     isPremium: false,
     isGroup: false,

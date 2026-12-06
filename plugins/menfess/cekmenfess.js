@@ -10,7 +10,7 @@ import { store, numOf } from "../../src/lib/features/menfess.js";
 
 const pluginConfig = {
   name: "cekmenfess",
-  alias: [],
+  alias: ['verificarmenfess'],
   category: "menfess",
   description: "(Dueño) ve el remitente y el contenido de la conversación de menfess",
   usage: ".cekmenfess ID",

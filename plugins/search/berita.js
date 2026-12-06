@@ -20,7 +20,7 @@ const createMikuFeature = (module, exports, require) => {
         }
         const ago = (d) => { const t = Date.parse(d); if (!t) return ''; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'hace un momento' : m < 60 ? `${m} hace minutos` : m < 1440 ? `${Math.round(m / 60)} hace horas` : `${Math.round(m / 1440)} día último` }
         module.exports = {
-          name: 'berita', alias: ['news', 'beritaterkini', 'headline'], category: 'search', cmds: ['berita'], noLimit: false,
+          name: 'berita', alias: ['news', 'beritaterkini', 'headline', 'noticias'], category: 'search', cmds: ['berita'], noLimit: false,
           desc: 'Noticias recientes de Antara: .berita [politik|ekonomi|hukum|olahraga|teknologi|dunia|hiburan|otomotif]',
           run: async ({ text, prefix, reply }) => {
             const k = String(text || 'terkini').trim().toLowerCase()

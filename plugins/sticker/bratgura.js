@@ -18,8 +18,8 @@ const config = MikuRuntime.config;
       alias: ["bgura"],
       category: "sticker",
       description: 'Crea un sticker de anime chibi con texto estilo brat',
-      usage: '.bratanime4 <text>',
-      example: '.bratanime4 Besok cenin',
+      usage: '.bratanime4 <texto>',
+      example: '.bratanime4 Mañana lunes',
       cooldown: 10,
       energi: 1,
       isEnabled: true

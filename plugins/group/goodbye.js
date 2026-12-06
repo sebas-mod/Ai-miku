@@ -59,7 +59,7 @@ function resolvePlaceholders(
 }
 const pluginConfig = {
   name: "goodbye",
-  alias: ["bye", "adios", "despedida"],
+  alias: ["bye", "adios", "despedida", "salida"],
   category: "group",
   description: "Configura el mensaje de despedida del grupo",
   usage: ".goodbye <on/off>",
@@ -486,7 +486,7 @@ async function handler(m, { sock }) {
     `> \`${m.prefix}goodbye on all\` → Global ON (owner)\n` +
     `> \`${m.prefix}goodbye off all\` → Global OFF (owner)\n` +
     `> \`${m.prefix}setgoodbye\` → Mensaje personalizado\n` +
-    `> \`${m.prefix}resetgoodbye\` → Reset default`,
+    `> \`${m.prefix}resetgoodbye\` → Restablecer valores predeterminados`,
   );
 }
 export { pluginConfig as config, handler, sendGoodbyeMessage };

@@ -439,7 +439,7 @@ async function createWelcomeCardV4(
 
   // Member Count Tag
   const tagY = 320;
-  const tagText = `Member #${memberCount}`;
+  const tagText = `Miembro #${memberCount}`;
   ctx.font = "bold 24px Arial";
   const tagWidth = ctx.measureText(tagText).width + 40;
 

@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import { DEFAULT_TOXIC_WORDS } from './antitoxic.js'
 const pluginConfig = {
     name: 'listtoxic',
-    alias: ['toxiclist', 'katatoxic', 'lihatkata'],
+    alias: ['toxiclist', 'katatoxic', 'lihatkata', 'listatoxic'],
     category: 'group',
     description: 'Muestra la lista de palabras tóxicas',
     usage: '.listtoxic',

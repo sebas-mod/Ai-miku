@@ -11,7 +11,7 @@ import { performance } from 'perf_hooks'
 
 const pluginConfig = {
     name: "waping",
-    alias: [],
+    alias: ['wavelocidad'],
     category: "tools",
     description: "waping",
     usage: ".waping",
@@ -148,7 +148,7 @@ const pingHost = async (host, port = 443, timeout = 4000) => {
 
           const avg = activeCount > 0 ? totalLatency / activeCount : 0
 
-          caption += `╭─── 📊 *STATUS KONEKSI SERVER* ───╮\n`
+          caption += `╭─── 📊 *ESTADO DE CONEXIÓN DEL SERVIDOR* ───╮\n`
           caption += `│ • Servidor Activo: *${activeCount}/${allServers.length} Servidores*\n`
           caption += `│ • Rata-rata    : *${activeCount > 0 ? `${avg.toFixed(1)} ms` : '-'}*\n`
           caption += `│ • Calidad     : ${getQuality(avg, activeCount, allServers.length)}\n`

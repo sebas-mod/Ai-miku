@@ -14,7 +14,7 @@ import ffmpegInstaller from '@ffmpeg-installer/ffmpeg'
 
 const pluginConfig = {
     name: "tovn",
-    alias: [],
+    alias: ['anota'],
     category: "convert",
     description: "tovn (responde a un audio/video)",
     usage: ".tovn (responde a un audio/video)",

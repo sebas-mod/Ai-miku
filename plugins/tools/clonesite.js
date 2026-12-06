@@ -510,9 +510,9 @@ const pluginConfig = {
           const caption =
               `🌐 *CLONE SOURCE WEBSITE*\n\n` +
               `• *Target:* ${parsed.href}\n` +
-              `• *File:* ${files.length} (${fmtSize(totalBytes)})\n` +
+              `• *Archivo:* ${files.length} (${fmtSize(totalBytes)})\n` +
               `• *Página:* ${result.pagesCrawled}\n` +
-              `• *Source map dipulihkan:* ${recovered.length} file asli\n` +
+              `• *Mapa de fuente restaurado:* ${recovered.length} archivo original\n` +
               `• *Fallidos/omitidos:* ${errors.length}/${skipped.length}\n` +
               `• *Tamaño del ZIP:* ${fmtSize(zip.length)}\n` +
               `• *Tiempo:* ${((Date.now() - t0) / 1000).toFixed(1)} segundos` +

@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'hapusabsen',
-    alias: ['deleteabsen', 'tutupabsen', 'closeabsen', 'resetabsen'],
+    alias: ['deleteabsen', 'tutupabsen', 'closeabsen', 'resetabsen', 'borrarasistencia'],
     category: 'group',
     description: 'Borra o cierra la sesión de asistencia (solo admin)',
     usage: '.hapusabsen',

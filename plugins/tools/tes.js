@@ -12,7 +12,7 @@ const pluginConfig = {
     name: "tes",
     alias: [],
     category: "tools",
-    description: "Fitur tools tes",
+    description: "Comando tools tes",
     usage: ".tes",
     example: ".tes",
     isOwner: false,

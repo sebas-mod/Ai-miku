@@ -169,7 +169,7 @@ function parseInterval(str) {
 function formatInterval(ms) {
   if (ms >= 24 * 60 * 60 * 1000)
     return `${Math.floor(ms / (24 * 60 * 60 * 1000))} días`;
-  if (ms >= 60 * 60 * 1000) return `${Math.floor(ms / (60 * 60 * 1000))} jam`;
+  if (ms >= 60 * 60 * 1000) return `${Math.floor(ms / (60 * 60 * 1000))} h`;
   return `${Math.floor(ms / (60 * 1000))} minutos`;
 }
 
@@ -270,9 +270,9 @@ async function sendBackupToOwner(backupInfo) {
       `╭┈┈⬡「 📋 *ɪɴꜰᴏ* 」\n` +
       `┃ 📅 Hora: ${timeHelper.formatDateTime("DD MMMM YYYY HH:mm:ss")} WIB\n` +
       `┃ 📦 Size: ${sizeInMB} MB\n` +
-      `┃ 📁 Files: ${backupInfo.fileCount}\n` +
+      `┃ 📁 Archivos: ${backupInfo.fileCount}\n` +
       `┃ ⏱️ Interval: ${formatInterval(state.intervalMs)}\n` +
-      `┃ #️⃣ Backup n.º ${state.backupCount + 1}\n` +
+      `┃ #️⃣ Copia n.º ${state.backupCount + 1}\n` +
       `╰┈┈┈┈┈┈┈┈⬡\n\n` +
       `> ${config.bot?.name || "Ai Miku"} Auto Backup System`;
 

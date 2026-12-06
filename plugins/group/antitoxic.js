@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'antitoxic',
-    alias: ['toxic', 'antitoxik'],
+    alias: ['toxic', 'antitoxik', 'antitoxico'],
     category: 'group',
     description: 'Configura el antitóxico en el grupo',
     usage: '.antitoxic <on/off/warn/metode>',

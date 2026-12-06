@@ -12,7 +12,7 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "dlit",
-    alias: [],
+    alias: ['descargarit'],
     category: "download",
     description: "dlit",
     usage: ".dlit",

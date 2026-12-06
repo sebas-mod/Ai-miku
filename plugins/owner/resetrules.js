@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'resetrules',
-    alias: ['resetbotrules'],
+    alias: ['resetbotrules', 'resetreglas'],
     category: 'owner',
     description: 'Restablece las reglas del bot a los valores predeterminados',
     usage: '.resetrules',

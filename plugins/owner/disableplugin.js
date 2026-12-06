@@ -11,9 +11,9 @@ import path from "path";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "disableplugin",
-  alias: ["dplugin", "plugindisable", "offplugin"],
+  alias: ["dplugin", "plugindisable", "offplugin", "desactivarplugin"],
   category: "owner",
-  description: "Menonaktifkan plugin tertentu",
+  description: "Desactiva un plugin específico",
   usage: ".disableplugin <nombre_plugin>",
   example: ".disableplugin sticker",
   isOwner: true,
@@ -95,9 +95,9 @@ async function handler(m, { sock }) {
       `✅ *PLUGIN DESACTIVADO*\n\n` +
         `╭┈┈⬡「 📋 *DETALLE* 」\n` +
         `┃ 📦 Plugin: *${plugin.config.name}*\n` +
-        `┃ 📁 Category: *${category}*\n` +
-        `┃ 📄 File: *${file}*\n` +
-        `┃ 🔴 Estado: *Disabled*\n` +
+        `┃ 📁 Categoría: *${category}*\n` +
+        `┃ 📄 Archivo: *${file}*\n` +
+        `┃ 🔴 Estado: *Desactivado*\n` +
         `╰┈┈⬡\n\n` +
         `> Reinicia el bot o usa la recarga en caliente para aplicarlo.`,
     );

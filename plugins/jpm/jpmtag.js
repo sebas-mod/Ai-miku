@@ -17,9 +17,9 @@ const tagList = MikuRuntime.tagList;
 
 const pluginConfig = {
     name: "jpmtag",
-    alias: [],
+    alias: ['jpmetiquetar'],
     category: "jpm",
-    description: "Fitur jpm jpmtag",
+    description: "Comando jpm jpmtag",
     usage: ".jpmtag",
     example: ".jpmtag",
     isOwner: true,
@@ -33,11 +33,11 @@ const pluginConfig = {
 
   async function handler(m, { sock, text, reply, example }) {
       const media = await getMedia(m)
-      if (!text && !media) return example('mensaje del transmisor (o contestador foto/video + titulo)')
+      if (!text && !media) return example('mensaje para difundir (o responde con foto/vídeo + título)')
 
       const groups = await jpmGroups(sock)
       const delay = jpmCfg().delayJpmTag
-      await reply(`*▢ ENVIANDO JPM TAG*\n• Grupo total: ${groups.length}\n• Retardo: ${delay}ms`)
+      await reply(`*▢ ENVIANDO JPM TAG*\n• Total de grupos: ${groups.length}\n• Retardo: ${delay}ms`)
 
       const { ok, fail } = await jpmLoop(groups, delay, g => {
           const tag = tagList(g)

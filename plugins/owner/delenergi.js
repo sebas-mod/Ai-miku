@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'delenergi',
-    alias: ['kurangenergi', 'removeenergi', 'hapusenergi', 'delenergy'],
+    alias: ['kurangenergi', 'removeenergi', 'hapusenergi', 'delenergy', 'eliminarenergi'],
     category: 'owner',
     description: 'Reduce la energía de un usuario',
     usage: '.delenergi <cantidad> @user',

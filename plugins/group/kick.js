@@ -17,7 +17,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "kick",
-  alias: ["remove", "tendang"],
+  alias: ["remove", "tendang", "expulsar"],
   category: "group",
   description: "Expulsa a un miembro del grupo",
   usage: ".kick @user",

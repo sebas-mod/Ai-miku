@@ -20,7 +20,7 @@ const te = MikuRuntime.te;
       alias: ["bvid"],
       category: "sticker",
       description: 'Crea un sticker brat animado',
-      usage: '.bratvid <text>',
+      usage: '.bratvid <texto>',
       example: '.bratvid Hola a todos',
       isOwner: false,
       isPremium: false,

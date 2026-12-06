@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "cekoperator",
-    alias: ["operator"],
+    alias: ["operator", "verificaroperator"],
     category: "tools",
     description: "cekoperator",
     usage: ".cekoperator",

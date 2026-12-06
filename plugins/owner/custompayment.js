@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
   name: 'custompayment',
-  alias: ['setpayment', 'setpaytext'],
+  alias: ['setpayment', 'setpaytext', 'custompago'],
   category: 'owner',
   description: 'Configura un texto personalizado para .payment con marcadores',
   usage: '.custompayment <texto> / .custompayment reset',
@@ -37,10 +37,10 @@ async function handler(m) {
       `• \`{owner}\` — Nombre del owner\n` +
       `• \`{methods}\` — Lista de billeteras electrónicas\n` +
       `• \`{banks}\` — Lista de bancos\n` +
-      `• \`{qris}\` — Status QRIS\n\n` +
+      `• \`{qris}\` — Estado QRIS\n\n` +
       `*EJEMPLO:*\n` +
       `> \`${m.prefix}custompayment ¡Hola! Paga a {methods}\`\n\n` +
-      `> \`${m.prefix}custompayment reset\` — Kembalikan ke default`
+      `> \`${m.prefix}custompayment reset\` — Restablecer valores predeterminados`
     )
   }
 

@@ -11,7 +11,7 @@ import { need, normalize, setCurrent, link, ChannelError, explain } from './setc
 
 const pluginConfig = {
     name: "chcreate",
-    alias: ["buatch", "createch"],
+    alias: ["buatch", "createch", "chcrear"],
     category: "channel",
     description: "chcreate <nombre> | <descripción>",
     usage: ".chcreate <nombre> | <deskripsi>",
@@ -37,7 +37,7 @@ const pluginConfig = {
           const md = normalize(await sock.newsletterCreate(name.trim(), desc || undefined))
           if (!md.id) throw new ChannelError('Se crea el canal, pero WhatsApp no devuelve los datos. Consulta la aplicación.')
           setCurrent({ id: md.id, name: md.name || name.trim(), role: md.role || 'OWNER' })
-          return reply(`✅ Saluran dibuat: *${md.name || name.trim()}*\n🆔 ${md.id}${md.invite ? `\n🔗 ${link(md.invite)}` : ''}\nYa se configuró como canal predeterminado (${p}swch, ${p}playch).`)
+          return reply(`✅ Canal creado: *${md.name || name.trim()}*\n🆔 ${md.id}${md.invite ? `\n🔗 ${link(md.invite)}` : ''}\nYa se configuró como canal predeterminado (${p}swch, ${p}playch).`)
       } catch (err) {
           console.log('[CH] chcreate:', err.message)
           return reply(`❌ ${explain(err)}`)

@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'setbirthday',
-    alias: ['setbday', 'setultah', 'settgl'],
+    alias: ['setbday', 'setultah', 'settgl', 'establecerbirthday'],
     category: 'user',
     description: 'Establece la fecha de cumpleaños',
     usage: '.setbirthday <DD-MM>',
@@ -78,13 +78,13 @@ async function handler(m) {
 
     await db.save()
 
-    const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
+    const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
 
     await m.reply(
-        `✅ *ʙɪʀᴛʜᴅᴀʏ ᴅɪsɪᴍᴘᴀɴ!*\n\n` +
+        `✅ *¡ᴄᴜᴍᴘʟᴇᴀñᴏs ɢᴜᴀʀᴅᴀᴅᴏ!*\n\n` +
         `╭┈┈⬡「 🎂 *ᴅᴇᴛᴀɪʟ* 」\n` +
-        `┃ 📅 Tanggal: *${day} ${months[month - 1]}*\n` +
-        `┃ 👤 User: @${cleanJid}\n` +
+        `┃ 📅 Fecha: *${day} ${months[month - 1]}*\n` +
+        `┃ 👤 Usuario: @${cleanJid}\n` +
         `╰┈┈┈┈┈┈┈┈⬡\n\n` +
         `> Bot te felicitará\n` +
         `> cumpleaños en tu día especial! 🎉`,

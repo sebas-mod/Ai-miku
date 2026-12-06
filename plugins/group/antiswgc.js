@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
     name: 'antiswgc',
-    alias: ['antiswgroup', 'antiswmentiongc', 'antiswtaggc'],
+    alias: ['antiswgroup', 'antiswmentiongc', 'antiswtaggc', 'antiswgrupo'],
     category: 'group',
     description: 'Detecta menciones de estado o de grupo tipo SW que llegan al grupo',
     usage: '.antiswgc <on/off>',

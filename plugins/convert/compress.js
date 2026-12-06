@@ -10,9 +10,9 @@ import sharp from 'sharp'
 
 const pluginConfig = {
     name: "compress",
-    alias: [],
+    alias: ['comprecaptura'],
     category: "convert",
-    description: "Fitur convert compress",
+    description: "Comando convert compress",
     usage: ".compress",
     example: ".compress",
     isOwner: false,

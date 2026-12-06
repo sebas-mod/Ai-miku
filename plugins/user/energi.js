@@ -13,7 +13,7 @@ const pluginConfig = {
     name: 'energi',
     alias: ['cekenergi', 'myenergi', 'energy', 'limit', 'ceklimit'],
     category: 'user',
-    description: 'Cek energi user',
+    description: 'Consulta la energía del usuario',
     usage: '.energi [@user]',
     example: '.energi',
     isOwner: false,
@@ -67,22 +67,22 @@ async function handler(m, { sock }) {
 
     const isSelf = targetJid === m.sender
 
-    let userStatus = 'Free'
+    let userStatus = 'Gratis'
     if (isOwner) userStatus = 'Owner'
     else if (isPrem) userStatus = 'Premium'
-    if (!energiEnabled) userStatus += ' (Energi OFF)'
+    if (!energiEnabled) userStatus += ' (Energía OFF)'
 
-    let text = `*〔 ⚡ ENERGI INFO 〕*\n\n`
+    let text = `*〔 ⚡ INFO DE ENERGÍA 〕*\n\n`
 
-text += `*〔 👤 User 〕* ${targetName}\n`
-text += `*〔 ⚡ Energi 〕* ${energiDisplay}\n`
-text += `*〔 📊 Limit Harian 〕* ${isOwner || isPrem || dailyStatus.unlimited ? 'UNLIMITED' : `${dailyStatus.used}/${dailyStatus.limit} dipakai · sisa ${dailyStatus.remaining}`}\n`
-text += `*〔 💎 Status 〕* ${userStatus}\n\n`
+text += `*〔 👤 Usuario 〕* ${targetName}\n`
+text += `*〔 ⚡ Energía 〕* ${energiDisplay}\n`
+text += `*〔 📊 Límite diario 〕* ${isOwner || isPrem || dailyStatus.unlimited ? 'ILIMITADO' : `${dailyStatus.used}/${dailyStatus.limit} usados · restantes ${dailyStatus.remaining}`}\n`
+text += `*〔 💎 Estado 〕* ${userStatus}\n\n`
 
     if (!energiEnabled) {
         text += `🔌 Sistema de energía desactivado: todos los comandos son gratuitos`
     } else if (isSelf && !isUnlimited && finalEnergi < 10) {
-        text += `⚠️ Energi hampir habis!\n`
+        text += `⚠️ ¡La energía está por agotarse!\n`
     } else if (isUnlimited) {
         text += `✨ ¡La energía ilimitada está activa!`
     }

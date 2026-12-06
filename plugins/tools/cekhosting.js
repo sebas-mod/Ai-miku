@@ -12,7 +12,7 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "cekhosting",
-    alias: ["hosting"],
+    alias: ["hosting", "verificarhosting"],
     category: "tools",
     description: "cekhosting <domain>",
     usage: ".cekhosting <domain>",
@@ -114,7 +114,7 @@ const pluginConfig = {
               `🧾 AS Name : ${v(r.asName)}\n` +
               `🔁 Reverse DNS : ${v(r.reverseDns)}\n` +
               `🏙️ Ciudad: ${v(r.city)}\n` +
-              `🌍 Negara : ${v(r.country)}` +
+              `🌍 País : ${v(r.country)}` +
               (r.whoisUrl ? `\n📄 WHOIS : ${r.whoisUrl}` : '')
           )
       } catch (e) {

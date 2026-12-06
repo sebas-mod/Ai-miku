@@ -53,7 +53,7 @@ function resolvePlaceholders(
 }
 const pluginConfig = {
   name: "welcome",
-  alias: ["wc"],
+  alias: ["wc", "bienvenida"],
   category: "group",
   description: "Configura el mensaje de bienvenida del grupo",
   usage: ".welcome <on/off>",

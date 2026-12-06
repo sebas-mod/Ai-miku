@@ -11,7 +11,7 @@ import { cleanSessionFiles } from '../../src/lib/system/session-backup.js'
 
 const pluginConfig = {
     name: 'clearsessions',
-    alias: ['clearsession', 'cleansession', 'clean-session', 'delsession', 'delsessions'],
+    alias: ['clearsession', 'cleansession', 'clean-session', 'delsession', 'delsessions', 'limpiarsessions'],
     category: 'owner',
     description: 'Limpia la sesión de chat y los bloqueos de grupo (creds.json queda intacto, el bot no se desloguea)',
     usage: '.clearsession',

@@ -242,7 +242,7 @@ async function handler(m, { sock }) {
 
   if (sub === "off") {
     db.setGroup(m.chat, { anticustom: "off" });
-    await m.reply("❌ *AntiCustom dinonaktifkan*");
+    await m.reply("❌ *AntiCustom desactivado*");
     return;
   }
 

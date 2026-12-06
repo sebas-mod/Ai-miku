@@ -12,7 +12,7 @@ import te from '../../src/lib/core/error.js'
 
 const pluginConfig = {
     name: 'totalfitur',
-    alias: ['totalfeature', 'totalcmd', 'countplugin', 'distribusi'],
+    alias: ['totalfeature', 'totalcmd', 'countplugin', 'distribusi', 'totalfunciones'],
     category: 'main',
     description: 'Ver el total de funciones/comandos del bot',
     usage: '.totalfitur',
@@ -33,7 +33,7 @@ const ICONS = {
     canvas: '🎨', anime: '🌸', nsfw: '🔞', utility: '🛠️', economy: '💰',
     stalker: '🔎', random: '🎲',
     store: '🛒', panel: '🖥️', convert: '🔄', tts: '🗣️',
-    otp: '🔑', vps: '☁️', pushkontak: '📱', jpm: '🎰', ephoto: '📸',
+    otp: '🔑', vps: '☁️', jpm: '🎰', ephoto: '📸',
     other: '📦'
 }
 

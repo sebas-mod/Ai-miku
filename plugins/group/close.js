@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'close',
-    alias: ['tutup', 'closegroup', 'tutupgroup'],
+    alias: ['tutup', 'closegroup', 'tutupgroup', 'cerrar'],
     category: 'group',
     description: 'Cierra el grupo para que solo los admins puedan escribir',
     usage: '.close',

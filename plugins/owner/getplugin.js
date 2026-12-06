@@ -13,9 +13,9 @@ import { AIRich } from "../../src/lib/core/builder.js";
 
 const pluginConfig = {
   name: "getplugin",
-  alias: ["gp", "getcode", "plugincode", "sourcecode"],
+  alias: ["gp", "getcode", "plugincode", "sourcecode", "obtenerplugin"],
   category: "owner",
-  description: "Dapatkan source code plugin",
+  description: "Obtén el código fuente de un plugin",
   usage: ".getplugin <nombre plugin>",
   example: ".getplugin menu",
   isOwner: true,
@@ -113,7 +113,7 @@ async function handler(m, { sock }) {
   if (!pluginName) {
     return m.reply(
       `📦 *OBTENER PLUGIN*\n\n` +
-        `> Dapatkan source code plugin\n\n` +
+        `> Obtén el código fuente de un plugin\n\n` +
         `╭┈┈⬡「 📋 *FORMATO* 」\n` +
         `┃  .getplugin <nombre>\n` +
         `╰┈┈┈┈┈┈┈┈⬡\n\n` +
@@ -173,7 +173,7 @@ async function handler(m, { sock }) {
         fileName: pluginInfo.file,
         caption:
           `📦 *OBTENER PLUGIN*\n` +
-          `• *File:* \`${pluginInfo.category}/${pluginInfo.file}\`\n` +
+          `• *Archivo:* \`${pluginInfo.category}/${pluginInfo.file}\`\n` +
           `• *Tamaño:* ${(codeBuffer.length / 1024).toFixed(1)} KB`,
       },
       { quoted: m },
@@ -183,7 +183,7 @@ async function handler(m, { sock }) {
   try {
     await new AIRich(sock)
       .addText(
-        `📦 *OBTENER PLUGIN*\n- File : ${pluginInfo.file}\n- Category : ${pluginInfo.category}\n\n`,
+        `📦 *OBTENER PLUGIN*\n- Archivo : ${pluginInfo.file}\n- Categoría : ${pluginInfo.category}\n\n`,
       )
       .addCode("javascript", codeText)
       .send(m.chat);

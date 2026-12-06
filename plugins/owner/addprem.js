@@ -26,7 +26,7 @@ const pluginConfig = {
     "agregarpremium",
     "quitarpremium",
     "listarpremium",
-  ],
+   "darpremium"],
   category: "owner",
   description: "Gestiona usuarios premium con duración flexible (días / meses / horas)",
   usage:

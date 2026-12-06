@@ -144,7 +144,7 @@ import fetch from 'node-fetch';
           ? $('.banner').css('background-image').replace(/^url\(\s*['"]?|['"]?\s*\)$/g, '')
           : null,
         details: {
-          format: cleanText($('div.data-set:contiene("Formato").value').text()),
+          format: cleanText($('div.data-set:contains("Format") .value').text()),
           episodes: cleanText($('div.data-set:contains("Episodes") .value').text()),
           status: cleanText($('div.data-set:contains("Status") .value').text()),
           season: cleanText($('div.data-set:contains("Season") .value').text()),
@@ -173,7 +173,7 @@ import fetch from 'node-fetch';
 
   const pluginConfig = {
     name: "anilist",
-    alias: ["infoanime"],
+    alias: ["infoanime", "anilista"],
     category: "anime",
     usage: "",
     example: "",
@@ -233,16 +233,16 @@ ${detailResults.description.translated}
 
 🎬 *Detalles:*
 - Formato: ${detailResults.details.format}
-- Episodes: ${detailResults.details.episodes}
-- Status: ${detailResults.details.status}
-- Season: ${detailResults.details.season}
-- Score: ${detailResults.details.averageScore}
-- Popularity: ${detailResults.details.popularity}
+- Episodios: ${detailResults.details.episodes}
+- Estado: ${detailResults.details.status}
+- Temporada: ${detailResults.details.season}
+- Puntuación: ${detailResults.details.averageScore}
+- Popularidad: ${detailResults.details.popularity}
 
-🎭 *Genres:*
+🎭 *Géneros:*
 ${detailResults.genres.translated.join(', ')}
 
-🎥 *Studios:*
+🎥 *Estudios:*
 ${detailResults.studios.translated.join(', ')}
 `;
             await conn.sendMessage(
@@ -261,17 +261,17 @@ ${detailResults.studios.translated.join(', ')}
               return m.reply('No se pudieron recuperar datos de anime populares.');
             }
             const populerMessage = `
-🎉 *Trending Anime:*
+🎉 *Anime en tendencia:*
 ${populerResults.trending.map((anime, index) => `${index + 1}. ${anime.title}`).join('\n')}
 
-🔥 *Populer Anime:*
+🔥 *Anime popular:*
 ${populerResults.populer.map((anime, index) => `${index + 1}. ${anime.title}`).join('\n')}
 
-🚀 *Upcoming Anime:*
+🚀 *Próximos animes:*
 ${populerResults.upcoming.map((anime, index) => `${index + 1}. ${anime.title}`).join('\n')}
 
 🏆 *Top Anime:*
-${populerResults.top.map((anime, index) => `${index + 1}. ${anime.title} (Rank: ${anime.rank})`).join('\n')}
+${populerResults.top.map((anime, index) => `${index + 1}. ${anime.title} (Puesto: ${anime.rank})`).join('\n')}
 `;
             await conn.sendMessage(
               m.chat,

@@ -12,7 +12,7 @@ const formatNumber = (n) => Number(n || 0).toLocaleString('id-ID');
 
 const pluginConfig = {
     name: "play",
-    alias: ["putar", "lagu"],
+    alias: ["putar", "lagu", "reproducir"],
     category: "download",
     description: "Busca y reproduce audio de YouTube.",
     usage: ".play <título o url>",

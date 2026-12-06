@@ -10,7 +10,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: "lirik",
-    alias: ["lyrics"],
+    alias: ["lyrics", "letra"],
     category: "convert",
     description: "lirik <título de la canción>",
     usage: ".lirik <título canción>",

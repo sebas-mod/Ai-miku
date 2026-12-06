@@ -14,7 +14,7 @@ const saluranCtx = MikuRuntime.saluranCtx;
 
   const pluginConfig = {
     name: "aio",
-    alias: [],
+    alias: ['iao'],
     category: "download",
     description:
       "Descargador todo en uno (IG, TikTok, FB, Twitter, YouTube, Pinterest, CapCut, etc.)",

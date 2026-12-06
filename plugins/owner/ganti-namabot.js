@@ -11,7 +11,7 @@ import path from 'path'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'ganti-namabot',
-    alias: ['setnamabot', 'setnamebot', 'gantibot'],
+    alias: ['setnamabot', 'setnamebot', 'gantibot', 'cambiarnamabot'],
     category: 'owner',
     description: 'Cambia el nombre del bot en config.js',
     usage: '.ganti-namabot <nombre baru>',

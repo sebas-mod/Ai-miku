@@ -11,9 +11,9 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
     name: 'botmode',
-    alias: ['setmode', 'mode'],
+    alias: ['setmode', 'mode', 'botmodo'],
     category: 'owner',
-    description: 'Mengatur mode bot (md/store/pushkontak/all)',
+    description: 'Configura el modo del bot (md/store/all)',
     usage: '.botmode <mode>',
     example: '.botmode store',
     isOwner: true,
@@ -25,13 +25,12 @@ const pluginConfig = {
     isEnabled: true
 }
 
-const VALID_MODES = ['md', 'store', 'pushkontak', 'otp', 'all']
+const VALID_MODES = ['md', 'store', 'otp', 'all']
 
 const MODE_DESCRIPTIONS = {
-    md: 'Modo por defecto, todas las funciones salvo panel/store/pushkontak',
-    store: 'Mode store manual, main + group + sticker + owner + store',
-    pushkontak: 'Mode pushkontak, main + group + sticker + owner + pushkontak',
-    otp: 'Mode OTP service, main + group + sticker + owner + otp',
+    md: 'Modo por defecto, todas las funciones salvo panel/store',
+    store: 'Modo tienda manual: main + grupos + stickers + owner + store',
+    otp: 'Modo servicio OTP: main + grupos + stickers + owner + otp',
     all: 'Modo completo, TODAS las funciones de todos los modos están disponibles'
 }
 
@@ -66,7 +65,7 @@ async function handler(m, { sock }) {
         txt += `╰┈┈⬡\n\n`
 
         txt += `*FLAG STORE:*\n`
-        txt += `> \`${m.prefix}botmode store\` - Manual order\n`
+        txt += `> \`${m.prefix}botmode store\` - Pedido manual\n`
         txt += `> \`${m.prefix}botmode md\` → Modo predeterminado\n`
         txt += `> \`${m.prefix}botmode all\` → Todas las funciones`
 

@@ -20,7 +20,7 @@ import { getDevice } from "@rexxhayanasi/elaina-baileys";
 
 const pluginConfig = {
   name: "profile",
-  alias: [],
+  alias: ['perfil'],
   category: "user",
   description: "Muestra la tarjeta de perfil completa: nivel, bienes y estado del jugador",
   usage: ".profile [@user]",
@@ -95,7 +95,7 @@ async function handler(m, { sock }) {
   const isOwnerUser = config.isOwner(resolvedJid);
   const isPremiumUser = config.isPremium(resolvedJid);
   const tierBadge = isOwnerUser
-    ? "👑 Supreme Creator / Owner"
+    ? "👑 Creador supremo / Propietario"
     : isPremiumUser
       ? "💎 Astral VIP Premium"
       : isReg
@@ -129,7 +129,7 @@ async function handler(m, { sock }) {
     ? user.regName || user.name || m.pushName || "Aventurero"
     : m.pushName || user.name || "Aventurero";
   const regStatus = isReg
-    ? `✅ Terdaftar (${user.regAge ?? "-"} thn)`
+    ? `✅ Registrado (${user.regAge ?? "-"} años)`
     : `⚠️ No registrado (${m.prefix || "."}lista)`;
   const snCode = isReg && user.serialNumber ? user.serialNumber : "-";
   const regDateRaw = isReg ? user.lastRegisteredAt || user.registeredAt : null;
@@ -154,21 +154,21 @@ async function handler(m, { sock }) {
     `│ 👑 *Estado de la cuenta:* ${tierBadge}\n` +
     `│ 🪪 *Verificación:* ${regStatus}\n` +
     (snCode !== "-" ? `│ 🔑 *Serial ID:* \`${snCode}\`\n` : "") +
-    (regDateFmt ? `│ 📅 *Terdaftar:* ${regDateFmt}\n` : "") +
+    (regDateFmt ? `│ 📅 *Registrado:* ${regDateFmt}\n` : "") +
     (user.birthday ? `│ 🎂 *Cumpleaños:* ${user.birthday}\n` : "") +
-    `│ 🏰 *Clan / Guild:* ${clanName}\n` +
-    `├─── ❖ 『 📈 *PANGKAT & LEVEL* 』 ❖\n` +
-    `│ 🎖️ *Rank:* *${rankInfo.title}*\n` +
-    `│ ⭐ *Tier Star:* ${rankInfo.starBar}\n` +
-    `│ 📊 *Level:* *Lv.${userLevel}* ${rankInfo.nextRank ? `(Target: ${rankInfo.nextRank.title} Lv.${rankInfo.nextRank.min})` : "(MAX TIER)"}\n` +
+    `│ 🏰 *Clan / Gremio:* ${clanName}\n` +
+    `├─── ❖ 『 📈 *RANGO Y NIVEL* 』 ❖\n` +
+    `│ 🎖️ *Rango:* *${rankInfo.title}*\n` +
+    `│ ⭐ *Estrellas:* ${rankInfo.starBar}\n` +
+    `│ 📊 *Nivel:* *Nv.${userLevel}* ${rankInfo.nextRank ? `(Objetivo: ${rankInfo.nextRank.title} Nv.${rankInfo.nextRank.min})` : "(NIVEL MÁXIMO)"}\n` +
     `│ ✨ *Total EXP:* ${fmt(userExp)} XP\n` +
     `│ 🔋 *Progres:* [${getLevelBar(expInLevel, expNeeded, 10)}] *${expPct}%*\n` +
-    `│ ◦ _${fmt(expInLevel)} / ${fmt(expNeeded)} XP menuju Lv.${userLevel + 1}_\n` +
-    `├─── ❖ 『 💰 *KEKAYAAN & ENERGI* 』 ❖\n` +
+    `│ ◦ _${fmt(expInLevel)} / ${fmt(expNeeded)} XP para el Nv.${userLevel + 1}_\n` +
+    `├─── ❖ 『 💰 *RIQUEZA Y ENERGÍA* 』 ❖\n` +
     `│ 💵 *Monedas en cartera:* Rp ${fmt(koin)}\n` +
     `│ 🏦 *Saldo bancario:* Rp ${fmt(bank)}\n` +
-    `│ 🪙 *Oro y diamantes:* ${fmt(gold)} Gold • ${fmt(diamond)} Diamond\n` +
-    `│ ⚡ *Energi Akses:* ${energiDisplay}\n` +
+    `│ 🪙 *Oro y diamantes:* ${fmt(gold)} Oro • ${fmt(diamond)} Diamante\n` +
+    `│ ⚡ *Acceso de energía:* ${energiDisplay}\n` +
     `├─── ❖ 『 ⚔️ *ATRIBUTOS DEL AVENTURERO* 』 ❖\n` +
     `│ ❤️ *HP:* [${statBar(hp, maxHp)}] ${hp}/${maxHp}\n` +
     `│ 💙 *MP:* [${statBar(mp, maxMp)}] ${mp}/${maxMp}\n` +
@@ -184,7 +184,7 @@ async function handler(m, { sock }) {
       .filter(([_, qty]) => Number(qty) > 0)
       .slice(0, 8);
     if (invItems.length > 0) {
-      caption += `├─── ❖ 『 🎒 *KOLEKSI TAS UTAMA* 』 ❖\n`;
+      caption += `├─── ❖ 『 🎒 *COLECCIÓN PRINCIPAL* 』 ❖\n`;
       for (const [item, qty] of invItems) {
         caption += `│ 📦 *${item}:* ${fmt(qty)}x\n`;
       }

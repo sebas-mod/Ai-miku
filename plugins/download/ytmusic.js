@@ -11,7 +11,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: "ytmusic",
-    alias: [],
+    alias: ['ytmusica'],
     category: "download",
     description: "ytmusic",
     usage: ".ytmusic",

@@ -19,7 +19,7 @@ const getVillages = MikuRuntime.getVillages;
 
 const pluginConfig = {
     name: "cuaca",
-    alias: ["infocuaca", "cekcuaca"],
+    alias: ["infocuaca", "cekcuaca", "clima"],
     category: "tools",
     description: "cuaca",
     usage: ".cuaca",

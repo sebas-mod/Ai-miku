@@ -14,7 +14,7 @@ const JHICog = MikuRuntime.JHICog;
 
   const pluginConfig = {
     name: "instagramdl",
-    alias: [],
+    alias: ['instagramdescargar'],
     category: "download",
     description: "Descarga videos/fotos de Instagram (URL, historias, publicaciones, reels, destacadas)",
     usage: ".instagramdl <url | username [mode]>",

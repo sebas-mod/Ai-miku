@@ -10,7 +10,7 @@ import { executeRpAction } from "../../src/lib/features/miku-roleplay.js";
 
 const pluginConfig = {
   name: "bonk",
-  alias: ['getok'],
+  alias: ['getok', 'golpear'],
   category: "roleplay",
   description: "Acción de rol de golpe en la cabeza con animación anime",
   usage: ".bonk @user",

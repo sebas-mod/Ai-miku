@@ -13,7 +13,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
       name: 'snackvideodl',
-      alias: [],
+      alias: ['snackvideodescargar'],
       category: "download",
       description: 'Descarga videos de SnackVideo',
       usage: '.snackvideodl <url>',

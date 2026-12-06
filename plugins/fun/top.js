@@ -6,10 +6,9 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-import te from "../../src/lib/core/error.js";
+import config from "../../config.js";
 import {
   getMentionJid,
-  isBotParticipant,
   resolveFromSock,
   isLid,
   cacheParticipantLids,
@@ -17,75 +16,47 @@ import {
 
 const pluginConfig = {
   name: "top5",
-  alias: ["toplist"],
+  alias: ["topgrupo", "rankinggrupo", "topaleatorio"],
   category: "fun",
-  description: "Top 5 de miembros al azar para cierta categoría",
-  usage: ".top5 <kategori>",
-  example: ".top5 orang pintar",
-  isOwner: false,
-  isPremium: false,
+  description: "Muestra un top 5 aleatorio del grupo",
+  usage: ".top <tema>",
+  example: ".top más lindos",
   isGroup: true,
-  isPrivate: false,
-  isRegistered: true,
   cooldown: 10,
-  energi: 0,
+  energi: 2,
   isEnabled: true,
 };
 
 async function handler(m, { sock }) {
-  const kategori = m.args.join(" ")?.trim();
-
-  if (!kategori) {
-    return m.reply(`\`Ejemplo: ${m.prefix}top5 personas inteligentes\``);
+  if (!m.isGroup) return m.reply(config.messages.groupOnly);
+  const tema = (m.text || "").trim() || "del grupo";
+  let participants = m.groupMetadata?.participants || [];
+  if (participants.length === 0) {
+    const fresh = await sock.groupMetadata(m.chat).catch(() => null);
+    participants = fresh?.participants || [];
   }
+  cacheParticipantLids(participants);
+  if (participants.length < 2) return m.reply(`❌ ¡No hay suficientes miembros en el grupo!`);
 
-  m.react("🕕");
-
-  try {
-    let participants = m.groupMetadata?.participants || [];
-    if (participants.length === 0) {
-      const fresh = await sock.groupMetadata(m.chat).catch(() => null);
-      participants = fresh?.participants || [];
+  const resolveJid = async (p) => {
+    let jid = getMentionJid(p) || p.phoneNumber || p.jid || p.id || p.lid;
+    if (isLid(jid)) {
+      const pn = await resolveFromSock(jid, sock).catch(() => null);
+      if (pn && !isLid(pn)) jid = pn;
     }
-    cacheParticipantLids(participants);
+    return jid;
+  };
 
-    const botNum = String(sock.user?.id || sock.user?.jid || "")
-      .split("@")[0]
-      .split(":")[0]
-      .replace(/\D/g, "");
-
-    const eligible = participants.filter((p) => !isBotParticipant(p, [botNum]));
-    if (eligible.length < 2) {
-      return m.reply(`❌ ¡El grupo tiene menos de 2 miembros!`);
-    }
-
-    const shuffled = [...eligible].sort(() => Math.random() - 0.5).slice(0, 5);
-    const top5 = [];
-    for (const p of shuffled) {
-      let jid = getMentionJid(p) || p.phoneNumber || p.jid || p.id || p.lid;
-      if (isLid(jid)) {
-        const pn = await resolveFromSock(jid, sock).catch(() => null);
-        if (pn && !isLid(pn)) jid = pn;
-      }
-      if (jid) top5.push(jid);
-    }
-
-    const medals = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"];
-    let list = "";
-
-    top5.forEach((jid, index) => {
-      const num = String(jid).split("@")[0].split(":")[0];
-      list += `*${index + 1}* ${medals[index]} @${num}\n`;
-    });
-
-    await m.reply(`🏆 *ᴛᴏᴘ 5 ${kategori.toUpperCase()}*\n${list}`, {
-      mentions: top5,
-    });
-    m.react("✅");
-  } catch (error) {
-    m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+  const shuffled = [...participants].sort(() => Math.random() - 0.5).slice(0, 5);
+  const jids = [];
+  const lines = [];
+  for (let i = 0; i < shuffled.length; i++) {
+    const jid = await resolveJid(shuffled[i]);
+    jids.push(jid);
+    const n = String(jid).split("@")[0].split(":")[0];
+    lines.push(`${i + 1}. @${n}`);
   }
+  await m.reply(`🏆 *TOP 5 ${tema.toUpperCase()}*\n\n${lines.join("\n")}`, { mentions: jids });
 }
 
 export { pluginConfig as config, handler };

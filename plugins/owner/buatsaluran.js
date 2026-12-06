@@ -8,11 +8,11 @@
  */
 const pluginConfig = {
   name: ["buatsaluran", "createsaluran", "createnewsletter"],
-  alias: [],
+  alias: ['crearsaluran'],
   category: "owner",
   description: "Crea un canal/newsletter nuevo",
-  usage: ".buatsaluran <nombre>|<deskripsi>",
-  example: ".buatsaluran Info Bot|Update terbaru bot kami",
+  usage: ".buatsaluran <nombre>|<descripción>",
+  example: ".buatsaluran Info Bot|Últimas novedades de nuestro bot",
   isOwner: true,
   cooldown: 5,
   energi: 0,
@@ -51,9 +51,9 @@ async function handler(m, { sock }) {
     return m.reply(
       `📢 *CANAL CREADO*\n\n` +
         `> Nombre: ${saluranName}\n` +
-        (description ? `> Deskripsi: ${description}\n` : "") +
+        (description ? `> Descripción: ${description}\n` : "") +
         `> ID: ${saluranId}\n` +
-        `> Subscribers: ${result?.subscribers || 0}\n\n` +
+        `> Suscriptores: ${result?.subscribers || 0}\n\n` +
         `_Este canal se puede configurar en config.saluran.id_`,
     );
   } catch (err) {

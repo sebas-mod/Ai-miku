@@ -13,8 +13,8 @@ const createMikuFeature = (module, exports, require) => {
         const BASE = 'https://data.bmkg.go.id/DataMKG/TEWS/'
         const LINE = '━━━━━━━━━━━━━━━━━━━━'
         module.exports = {
-          name: 'gempa', alias: ['infogempa', 'bmkg', 'gempaterkini'], category: 'search', cmds: ['gempa'], noLimit: false,
-          desc: 'Info gempa terbaru BMKG (.gempa, .gempa dirasakan, .gempa m5)',
+          name: 'gempa', alias: ['infogempa', 'bmkg', 'gempaterkini', 'sismo'], category: 'search', cmds: ['gempa'], noLimit: false,
+          desc: 'Información del terremoto más reciente del BMKG (.gempa, .gempa dirasakan, .gempa m5)',
           run: async ({ sock, m, text, prefix, reply }) => {
             const q = String(text || '').trim().toLowerCase()
             try {
@@ -27,7 +27,7 @@ const createMikuFeature = (module, exports, require) => {
                 return reply(`${B('TERREMOTOS M5.0+ RECIENTES')}\n${LINE}\n${l.map((g, i) => `${i + 1}. M${g.Magnitude} • ${g.Tanggal} ${g.Jam}\n   ${g.Wilayah}`).join('\n')}\n\n_Fuente: BMKG_`)
               }
               const { data } = await axios.get(BASE + 'autogempa.json', { timeout: 15000 }), g = data.Infogempa.gempa
-              const cap = [B('TERREMOTO MÁS RECIENTE'), LINE, `Tiempo: ${g.Tanggal}, ${g.Jam}`, `Magnitud : M${g.Magnitude}`, `Profundidad : ${g.Kedalaman}`, `Ubicación : ${g.Lintang}, ${g.Bujur}`, `Zona      : ${g.Wilayah}`, `Sentido   : ${g.Dirasakan || '-'}`, `Potencial : ${g.Potensi || '-'}`, '', `_Otro: ${prefix}gempa dirasakan • ${prefix}gempa m5 • Sumber: BMKG_`].join('\n')
+              const cap = [B('TERREMOTO MÁS RECIENTE'), LINE, `Tiempo: ${g.Tanggal}, ${g.Jam}`, `Magnitud : M${g.Magnitude}`, `Profundidad : ${g.Kedalaman}`, `Ubicación : ${g.Lintang}, ${g.Bujur}`, `Zona      : ${g.Wilayah}`, `Sentido   : ${g.Dirasakan || '-'}`, `Potencial : ${g.Potensi || '-'}`, '', `_Otro: ${prefix}gempa dirasakan • ${prefix}gempa m5 • Fuente: BMKG_`].join('\n')
               if (g.Shakemap) { try { return await sock.sendMessage(m.chat, { image: { url: 'https://static.bmkg.go.id/' + g.Shakemap }, caption: cap }, { quoted: m }) } catch {} }
               return reply(cap)
             } catch (e) { console.log('[gempa]', e.message); return reply('No se pudieron recuperar los datos BMKG: ' + e.message) }

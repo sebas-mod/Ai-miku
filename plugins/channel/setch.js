@@ -10,9 +10,9 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "setch",
-    alias: [],
+    alias: ['establecerch'],
     category: "channel",
-    description: "setch <link saluran> | off",
+    description: "setch <enlace del canal> | off",
     usage: ".setch <link canal> | off",
     example: ".setch <link canal> | off",
     isOwner: true,
@@ -109,7 +109,7 @@ async function handler(m, { sock, text, prefix, reply }) {
 
     if (!arg) {
         return reply(
-            `📌 *SALURAN TUJUAN*\n\n` +
+            `📌 *CANAL DESTINO*\n\n` +
             (cur ? `Nombre: ${cur.name}\nID: ${cur.id}\nRol bot: ${cur.role ? cur.role.toLowerCase() : 'desconocido'}` : 'Aún no configurado') +
             `\n\n📖 *CÓMO USARLO*\n${p}setch <enlace de canal>\n${p}setch off  (eliminar)\nDespués: ${p}swch, ${p}playch, ${p}chname, etc.\n\n💡 El número bot debe ser el administrador/propietario del canal para poder publicar.`
         )
@@ -125,7 +125,7 @@ async function handler(m, { sock, text, prefix, reply }) {
         const md = await metadata(sock, ref)
         setCurrent({ id: md.id, name: md.name, role: md.role })
         const warn = md.role && !isAdminRole(md.role) ? `\n⚠️ Solo cuenta bot "${md.role.toLowerCase()}" en este canal. Primero conviértelo en administrador para que puedas publicar.` : ''
-        return reply(`✅ Saluran bawaan: *${md.name}*\nPengikut: ${md.subs.toLocaleString('id-ID')}${md.role ? `\nPeran bot: ${md.role.toLowerCase()}` : ''}${warn}`)
+        return reply(`✅ Canal predeterminado: *${md.name}*\nSeguidores: ${md.subs.toLocaleString('es-ES')}${md.role ? `\nRol del bot: ${md.role.toLowerCase()}` : ''}${warn}`)
     } catch (err) {
         console.log('[CH] setch:', err.message)
         return reply(`❌ ${explain(err)}`)

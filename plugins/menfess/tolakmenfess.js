@@ -10,7 +10,7 @@ import { cfg, store, saveStore, numOf } from "../../src/lib/features/menfess.js"
 
 const pluginConfig = {
   name: "tolakmenfess",
-  alias: [],
+  alias: ['tolakmenfecaptura'],
   category: "menfess",
   description: "Rechaza todos los menfess o vuelve a abrirlos",
   usage: ".tolakmenfess",

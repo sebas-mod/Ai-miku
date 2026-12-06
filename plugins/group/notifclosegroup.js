@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'notifclosegroup',
-    alias: ['notifclose'],
+    alias: ['notifclose', 'notifclosegrupo'],
     category: 'group',
     description: 'Activa o desactiva el aviso cuando se cierra el grupo',
     usage: '.notifclosegroup on/off',

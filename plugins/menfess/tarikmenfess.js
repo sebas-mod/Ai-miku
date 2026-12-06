@@ -10,7 +10,7 @@ import { store, saveStore, same, menfessCari } from "../../src/lib/features/menf
 
 const pluginConfig = {
   name: "tarikmenfess",
-  alias: ["hapusmenfess"],
+  alias: ["hapusmenfess", "tarikmenfecaptura"],
   category: "menfess",
   description: "Retira (borra) un menfess ya enviado",
   usage: ".tarikmenfess ID",

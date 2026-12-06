@@ -10,9 +10,9 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import * as levelHelper from '../../src/lib/data/level.js'
 const pluginConfig = {
     name: 'addexp',
-    alias: ['tambahexp', 'giveexp', 'addxp'],
+    alias: ['tambahexp', 'giveexp', 'addxp', 'agregarexp'],
     category: 'owner',
-    description: 'Tambah exp user (max 9 Miliar)',
+    description: 'Añade EXP a un usuario (máx. 9 mil millones)',
     usage: '.addexp <cantidad> @user',
     example: '.addexp 10000 @user',
     isOwner: true,
@@ -57,7 +57,7 @@ async function handler(m, { sock }) {
             `⭐ *AÑADIR EXP*\n\n` +
             `> \`.addexp <cantidad>\` - para ti mismo\n` +
             `> \`.addexp <cantidad> @user\` - a un usuario\n` +
-            `> Max: 9.000.000.000 (9B)\n\n` +
+            `> Máx: 9.000.000.000 (9B)\n\n` +
             `\`Ejemplo: ${m.prefix}addexp 10000\``
         )
     }

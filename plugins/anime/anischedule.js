@@ -13,11 +13,11 @@ import { createCanvas } from '@napi-rs/canvas';
 
   const pluginConfig = {
       name: 'anischedule',
-      alias: [],
+      alias: ['anihorario'],
       category: "anime",
       description: 'Muestra el horario de estreno del anime de esta temporada (desde la API de livechart)',
       usage: '.anischedule [día] [temporada]',
-      example: '.anischedule\n.anischedule senin\n.anischedule spring-2025',
+      example: '.anischedule\n.anischedule lunes\n.anischedule spring-2025',
       isOwner: false,
       isPremium: false,
       isGroup: true,
@@ -50,8 +50,8 @@ import { createCanvas } from '@napi-rs/canvas';
   }
 
   const hariIndonesia = {
-      'monday': 'Senin', 'tuesday': 'Selasa', 'wednesday': 'Rabu',
-      'thursday': 'Kamis', 'friday': 'Jumat', 'saturday': 'Sabtu', 'sunday': 'Minggu'
+      'monday': 'Lunes', 'tuesday': 'Martes', 'wednesday': 'Miércoles',
+      'thursday': 'Jueves', 'friday': 'Viernes', 'saturday': 'Sábado', 'sunday': 'Domingo'
   }
 
   const seasonMap = {
@@ -208,11 +208,11 @@ import { createCanvas } from '@napi-rs/canvas';
       for (let i = 0; i < Math.min(schedules.length, maxShow); i++) {
           const anime = schedules[i]
           caption += `*${i+1}. ${anime.title}*\n`
-          caption += `📀 Studio: ${anime.studio || 'Unknown'}\n`
-          if (anime.time && anime.time !== 'TBA') caption += `🕐 Rilis: ${anime.time}\n`
+          caption += `📀 Estudio: ${anime.studio || 'Desconocido'}\n`
+          if (anime.time && anime.time !== 'TBA') caption += `🕐 Estreno: ${anime.time}\n`
           if (anime.day && hariIndonesia[anime.day]) caption += `📆 Día: ${hariIndonesia[anime.day]}\n`
-          if (anime.episodes) caption += `📺 Episode: ${anime.episodes}\n`
-          if (anime.score && anime.score !== 'N/A') caption += `⭐ Score: ${anime.score}\n`
+          if (anime.episodes) caption += `📺 Episodios: ${anime.episodes}\n`
+          if (anime.score && anime.score !== 'N/A') caption += `⭐ Puntuación: ${anime.score}\n`
           caption += `━━━━━━━━━━━━━━━━━━━━\n`
       }
 

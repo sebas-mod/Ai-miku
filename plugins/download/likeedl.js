@@ -13,7 +13,7 @@ const likee = MikuRuntime.likee;
 
   const pluginConfig = {
       name: 'likeedl',
-      alias: [],
+      alias: ['likeedescargar'],
       category: "download",
       description: 'Descarga videos de Likee',
       usage: '.likeedl <url>',

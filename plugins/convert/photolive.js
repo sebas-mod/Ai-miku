@@ -14,7 +14,7 @@ import { prepareWAMessageMedia, generateWAMessageFromContent } from "@rexxhayana
 
 const pluginConfig = {
     name: "photolive",
-    alias: [],
+    alias: ['fotolive'],
     category: "convert",
     description: "photolive (responde a un video)",
     usage: ".photolive (responde a un video)",

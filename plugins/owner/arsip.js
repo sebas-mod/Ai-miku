@@ -11,7 +11,7 @@ const pluginConfig = {
   alias: [],
   category: "owner",
   description: "Archiva o abre el archivo de chats",
-  usage: ".arsip <número/reply> o .arsip buka <número>",
+  usage: ".arsip <número/respuesta> o .arsip buka <número>",
   example: ".arsip 628xxx",
   isOwner: true,
   cooldown: 3,
@@ -72,7 +72,7 @@ async function handler(m, { sock }) {
   if (!targetJid) {
     return m.reply(
       "📁 *ARCHIVAR CHAT*\n\n" +
-        "> `.arsip 628xxx` — Arsipkan chat\n" +
+        "> `.arsip 628xxx` — Archiva el chat\n" +
         "> `.arsip` (en chat privado) — Archiva este chat\n" +
         "> `.arsip` (responde a un mensaje) — Archiva el chat del remitente\n" +
         "> `.arsip buka 628xxx` — Abre el chat archivado\n" +
@@ -86,8 +86,8 @@ async function handler(m, { sock }) {
     const target = targetJid.split("@")[0];
     return m.reply(
       archive
-        ? `📁 *CHAT ARCHIVADO*\n\n > Objetivo: ${target}\n> Estados Unidos \`.arsip abierto ${target}\` para abrirlo`
-        : `📂 *CHAT DESARCHIVADO*\n\n> Target: ${target}`,
+        ? `📁 *CHAT ARCHIVADO*\n\n > Objetivo: ${target}\n> Usa \`.arsip buka ${target}\` para abrirlo`
+        : `📂 *CHAT DESARCHIVADO*\n\n> Objetivo: ${target}`,
     );
   } catch (err) {
     return m.reply(`❌ Error: ${err.message}`);

@@ -12,7 +12,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "earrape",
-    alias: [],
+    alias: ['estridente'],
     category: "audio",
     description: "earrape",
     usage: ".earrape",

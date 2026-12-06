@@ -54,7 +54,7 @@ const sendAlbum = MikuRuntime.sendAlbum;
 
   const pluginConfig = {
     name: "threaddl",
-    alias: [],
+    alias: ['threaddescargar'],
     category: "download",
     description: "¡Descarga fotos y videos de las publicaciones de Threads sin complicarte!",
     usage: ".threaddl <url>",

@@ -18,7 +18,7 @@ const te = MikuRuntime.te;
     category: "maker",
     description: "Crea un meme de Nokia",
     usage: ".nokia <nombre> | <mensaje>",
-    example: ".nokia Bot | Halo dunia",
+    example: ".nokia Bot | Hola mundo",
     isOwner: false,
     isPremium: false,
     isGroup: false,

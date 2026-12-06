@@ -17,7 +17,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const pluginConfig = {
   name: "carifitur",
-  alias: ["searchcmd", "findcmd", "cari", "search", "cf"],
+  alias: ["searchcmd", "findcmd", "cari", "search", "cf", "buscarfitur"],
   category: "main",
   description: "Busca funciones por palabra clave con información completa",
   usage: ".carifitur <palabra>",
@@ -119,7 +119,7 @@ async function loadAllPlugins() {
       listallplugin: ["lplugin", "pluginlist", "allplugin"],
     };
     const caseDescriptions = {
-      cping: "Comprueba el ping del sistema de cases",
+      cping: "Comprueba el ping del sistema de casos",
       listallcase: "Ver la lista de todos los comandos case",
       listallplugin: "Ver la lista de todos los comandos de plugin",
     };

@@ -51,7 +51,7 @@ function currentDateText() {
 async function handler(m, { sock }) {
   await runMenuLoading(sock, m.chat, "estado del bot");
   const db = getDatabase();
-  const role = m.isOwner ? "Owner" : (m.isGroup && m.isAdmin ? "Admin" : "Member");
+  const role = m.isOwner ? "Owner" : (m.isGroup && m.isAdmin ? "Administrador" : "Miembro");
   const waktu = currentDateText();
   const status = getDailyFeatureStatus(db, m.sender, m.groupMetadata?.participants || []);
   const limitText = status.unlimited

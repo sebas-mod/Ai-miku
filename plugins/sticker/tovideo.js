@@ -13,7 +13,7 @@ const ffmpeg = MikuRuntime.ffmpeg;
 
 const pluginConfig = {
     name: "tovideo",
-    alias: ["tovid", "s2vid"],
+    alias: ["tovid", "s2vid", "avideo"],
     category: "sticker",
     description: "tovideo",
     usage: ".tovideo",

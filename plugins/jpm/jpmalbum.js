@@ -19,7 +19,7 @@ const pluginConfig = {
     name: "jpmalbum",
     alias: ["jpmab", "jaseralbum"],
     category: "jpm",
-    description: "Fitur jpm jpmalbum",
+    description: "Comando jpm jpmalbum",
     usage: ".jpmalbum",
     example: ".jpmalbum",
     isOwner: true,

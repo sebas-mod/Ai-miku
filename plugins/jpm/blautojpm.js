@@ -15,7 +15,7 @@ const pluginConfig = {
     name: "blautojpm",
     alias: ["blacklistautojpm", "autojpmbl", "listblautojpm"],
     category: "jpm",
-    description: "Fitur jpm blautojpm",
+    description: "Comando jpm blautojpm",
     usage: ".blautojpm",
     example: ".blautojpm",
     isOwner: true,
@@ -44,7 +44,7 @@ const pluginConfig = {
           if (!targets.length) return reply('❌ Escribe JID grupo (que termina en @g.us), o usa este comando dentro de un grupo.')
           const sisa = list.filter(j => !targets.includes(j))
           jpmSetBlacklist(true, sisa)
-          return reply(`*▢ BLACKLIST AUTO JPM*\n• Eliminado: ${list.length - sisa.length} grupo\n• Resto: ${sisa.length} grupo`)
+          return reply(`*▢ LISTA NEGRA AUTO JPM*\n• Eliminados: ${list.length - sisa.length} grupos\n• Restantes: ${sisa.length} grupos`)
       }
       if (action === 'list' || command.includes('list')) {
           if (!list.length) return reply('*▢ BLACKLIST AUTO JPM*\n• Aún no hay grupos en la lista negra')

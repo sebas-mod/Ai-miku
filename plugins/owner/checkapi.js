@@ -8,7 +8,7 @@ const execFileAsync = promisify(execFile)
 
 const pluginConfig = {
   name: 'checkapi',
-  alias: ['apicheck', 'checkapis', 'revisarapi', 'revisarapis', 'apistatus', 'checkplugin'],
+  alias: ['apicheck', 'checkapis', 'revisarapi', 'revisarapis', 'apistatus', 'checkplugin', 'verificarapi'],
   category: 'owner',
   description: 'Detecta APIs caídas y plugins con errores de sintaxis',
   usage: '.checkapi [apis|plugins|all] [filtro]',

@@ -10,11 +10,11 @@ import { prepareWAMessageMedia, generateWAMessageFromContent } from "@rexxhayana
 
 const pluginConfig = {
     name: "photolive2",
-    alias: [],
+    alias: ['fotolive2'],
     category: "convert",
-    description: "photolive2 (foto y luego video)",
-    usage: ".photolive2 (foto y luego video)",
-    example: ".photolive2 (foto y luego video)",
+    description: "Crea un mensaje de foto en vivo (foto y luego vídeo)",
+    usage: ".photolive2 (foto y luego vídeo)",
+    example: ".photolive2 (responde a una foto y luego a un vídeo)",
     isOwner: false,
     isPremium: false,
     isGroup: false,

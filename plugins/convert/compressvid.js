@@ -17,7 +17,7 @@ const pluginConfig = {
     name: "compressvid",
     alias: [],
     category: "convert",
-    description: "Fitur convert compressvid",
+    description: "Comando convert compressvid",
     usage: ".compressvid",
     example: ".compressvid",
     isOwner: false,

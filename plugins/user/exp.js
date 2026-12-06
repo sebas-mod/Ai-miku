@@ -13,7 +13,7 @@ const pluginConfig = {
     name: 'exp',
     alias: ['cekexp', 'myexp', 'xp'],
     category: 'user',
-    description: 'Cek exp user',
+    description: 'Consulta la EXP del usuario',
     usage: '.exp [@user]',
     example: '.exp',
     isOwner: false,

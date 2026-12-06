@@ -12,9 +12,9 @@ const jpmStopJob = MikuRuntime.jpmStopJob;
 
 const pluginConfig = {
     name: "stopswgc",
-    alias: [],
+    alias: ['stopswgrupo'],
     category: "jpm",
-    description: "Fitur jpm stopswgc",
+    description: "Comando jpm stopswgc",
     usage: ".stopswgc",
     example: ".stopswgc",
     isOwner: true,

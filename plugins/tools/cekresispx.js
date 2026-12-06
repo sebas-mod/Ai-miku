@@ -11,7 +11,7 @@ import crypto from 'crypto'
 
 const pluginConfig = {
     name: "cekresispx",
-    alias: ["resispx"],
+    alias: ["resispx", "verificarresispx"],
     category: "tools",
     description: "cekresispx",
     usage: ".cekresispx",
@@ -210,20 +210,20 @@ const pluginConfig = {
           ``,
           `*Resi SPX:* ${r.tn}`,
           r.slsTn ? `*Resi SLS:* ${r.slsTn}` : null,
-          r.shopeeOrderId ? `*Order ID Shopee:* ${r.shopeeOrderId}` : null,
+          r.shopeeOrderId ? `*ID de pedido de Shopee:* ${r.shopeeOrderId}` : null,
           `*Layanan:* ${r.deliveryType}`,
-          `*Status:* ${r.status}`,
+          `*Estado:* ${r.status}`,
           `*Última actualización:* ${r.latest.time}`,
           ``,
-          hubText('Origen (First Mile Hub)', r.origin),
-          r.transit.length ? `\n*Hub transit:* ${r.transit.map((h) => h.name).join(' → ')}` : null,
-          `\n${hubText('Tujuan (DC)', r.destination)}`,
-          r.trips.length ? `\n*Trip linehaul:* ${r.trips.join(', ')}` : null,
-          r.tags.length ? `*Tag karung/TO:* ${r.tags.join(', ')}` : null,
+          hubText('Origen (centro de primera milla)', r.origin),
+          r.transit.length ? `\n*Centros de tránsito:* ${r.transit.map((h) => h.name).join(' → ')}` : null,
+          `\n${hubText('Destino (DC)', r.destination)}`,
+          r.trips.length ? `\n*Tramos de línea:* ${r.trips.join(', ')}` : null,
+          r.tags.length ? `*Etiquetas de saco/TO:* ${r.tags.join(', ')}` : null,
           ``,
           `*Historial (${shown.length}${shown.length < r.timeline.length ? ` de ${r.timeline.length}` : ''}):*`,
           lines.join('\n\n') || '-',
-          !full && r.timeline.length > shown.length ? `\n_Timeline lengkap: ${p}${command || 'cekresispx'} ${r.tn} full_` : null
+          !full && r.timeline.length > shown.length ? `\n_Línea de tiempo completa: ${p}${command || 'cekresispx'} ${r.tn} full_` : null
       ]
 
       return reply(parts.filter((v) => v !== null).join('\n'))

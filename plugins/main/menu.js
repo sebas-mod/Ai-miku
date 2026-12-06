@@ -6,7 +6,7 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
-import { getThumb } from "../../src/lib/core/media.js";
+import { fetchThumb } from "../../src/lib/core/media.js";
 import {
   prepareWAMessageMedia,
   generateWAMessageFromContent,
@@ -43,7 +43,6 @@ const CATEGORY_EMOJIS = {
   maker: "🎨",
   channel: "📢",
   clan: "🏰",
-  pushkontak: "📲",
   main: "🏠",
   utility: "🔧",
   tools: "🛠️",
@@ -101,18 +100,15 @@ function getSortedCategories(m, botMode) {
     "premium",
     "ephoto",
     "jpm",
-    "pushkontak",
     "store",
   ];
   const modeAllowedMap = {
     md: null,
     store: ["main", "group", "sticker", "owner", "store"],
-    pushkontak: ["main", "group", "sticker", "owner", "pushkontak"],
   };
   const modeExcludeMap = {
-    md: ["pushkontak", "store"],
+    md: ["store"],
     store: null,
-    pushkontak: null,
   };
   const allowedCats = modeAllowedMap[botMode];
   const excludeCats = modeExcludeMap[botMode] || [];
@@ -150,8 +146,8 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   let imageBuffer = null;
   let thumbBuffer = null;
   try {
-    imageBuffer = getThumb("menu");
-    thumbBuffer = getThumb("quoted");
+    imageBuffer = await fetchThumb("menu", false);
+    thumbBuffer = await fetchThumb("quoted", false);
   } catch (e) {
     console.error("No se pudieron cargar los recursos:", e.message);
   }
@@ -175,7 +171,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   const timeStr = `${pad(now.getHours())}.${pad(now.getMinutes())}`;
   const botName = botConfig.bot?.name || "Ai Miku";
   const ownerName = botConfig.owner?.name || botConfig.bot?.developer || "Owner";
-  const role = m.isOwner ? "Owner" : m.isPremium ? "Premium" : "Member";
+  const role = m.isOwner ? "Owner" : m.isPremium ? "Premium" : "Miembro";
   const statusEmoji = m.isOwner ? "👑" : m.isPremium ? "💎" : "🆓";
   const remaining = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
 
@@ -184,7 +180,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
 
   const footerText = [
     "—–·「 PERFIL 」·–—",
-    `   ✧ Usuario : ${m.pushName || "User"}`,
+    `   ✧ Usuario : ${m.pushName || "Usuario"}`,
     `   ✧ Estado  : ${statusEmoji} ${role}`,
     `   ✧ Límite  : ${remaining}`,
     "",
@@ -241,14 +237,6 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
           },
         ],
         icon: "REVIEW",
-      }),
-    },
-    {
-      name: "cta_url",
-      buttonParamsJson: JSON.stringify({
-        display_text: "Comprar Panel",
-        url: "https://zanspiwptero.shoppanel.my.id",
-        merchant_url: "https://zanspiwptero.shoppanel.my.id",
       }),
     },
   ];

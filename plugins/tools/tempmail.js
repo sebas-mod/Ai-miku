@@ -16,7 +16,7 @@ const pluginConfig = {
     name: "tempmail",
     alias: ["emailsementara", "tmail"],
     category: "tools",
-    description: "Fitur tools tempmail",
+    description: "Comando tools tempmail",
     usage: ".tempmail",
     example: ".tempmail",
     isOwner: false,

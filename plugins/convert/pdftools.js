@@ -14,7 +14,7 @@ import { spawnSync, spawn } from 'child_process'
 
 const pluginConfig = {
     name: "pdftoimg",
-    alias: ["pdfsplit", "pdfhapus", "pdfrotate", "pdfinfo", "pdftext", "pdfwm", "pdfnomor", "pdfcompress", "teks2pdf"],
+    alias: ["pdfsplit", "pdfhapus", "pdfrotate", "pdfinfo", "pdftext", "pdfwm", "pdfnomor", "pdfcompress", "teks2pdf", "pdfaimagen"],
     category: "convert",
     description: "pdftoimg",
     usage: ".pdftoimg",
@@ -605,8 +605,8 @@ const specs = {
   },
   pdfnomor: {
     desc: 'Agregue un número de página al final de cada página PDF',
-    usage: '[kiri|tengah|kanan]',
-    example: 'tengah',
+    usage: '[izquierda|centro|derecha]',
+    example: 'centro',
     needs: 'pdf',
     heavy: true,
     run: async (c, f) => {
@@ -614,7 +614,8 @@ const specs = {
       if (!pl) throw fail('La característica `.pdfnomor` requiere el paquete `pdf-lib` (`npm i pdf-lib`).')
       const d = await loadPdfLibDoc(f.buffer)
       const font = await d.embedFont(pl.StandardFonts.Helvetica)
-      const pos = (c.args[0] || 'tengah').toLowerCase()
+      const rawPos = (c.args[0] || 'centro').toLowerCase()
+      const pos = rawPos === 'izquierda' ? 'kiri' : rawPos === 'derecha' ? 'kanan' : rawPos === 'centro' ? 'tengah' : rawPos
       const n = d.getPageCount()
       d.getPages().forEach((pg, i) => {
         const { width } = pg.getSize()

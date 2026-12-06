@@ -17,7 +17,7 @@ const pluginConfig = {
     name: "tiktok-repost",
     alias: ["tiktokrepost"],
     category: "search",
-    description: "Fitur search tiktok-repost",
+    description: "Comando search tiktok-repost",
     usage: ".tiktok-repost",
     example: ".tiktok-repost",
     isOwner: false,

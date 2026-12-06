@@ -11,7 +11,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'delpremall',
-    alias: ['delpremiumall', 'removepremall'],
+    alias: ['delpremiumall', 'removepremall', 'quitarpremiumall'],
     category: 'owner',
     description: 'Quita del premium a todos los miembros del grupo',
     usage: '.delprem all',

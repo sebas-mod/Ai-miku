@@ -12,9 +12,9 @@ import config from '../../config.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
   name: "autobackup",
-  alias: ["autorespaldo", "ab"],
+  alias: ["autorespaldo", "ab", "copiaseguridadauto"],
   category: "owner",
-  description: "Kelola sistem auto backup",
+  description: "Gestiona el sistema de copia de seguridad automática",
   usage: ".autobackup <on/off/status/now> [interval]",
   example: ".autobackup on 5h",
   isOwner: true,
@@ -37,9 +37,9 @@ async function handler(m, { sock }) {
     let txt = `🗂️ *SISTEMA DE COPIA AUTOMÁTICA*\n\n`;
     txt += `╭┈┈⬡「 📊 *ESTADO* 」\n`;
     txt += `┃ 🔘 Estado: ${status.enabled ? "✅ *ON*" : "❌ *OFF*"}\n`;
-    txt += `┃ ⏱️ Interval: ${status.interval}\n`;
+    txt += `┃ ⏱️ Intervalo: ${status.interval}\n`;
     txt += `┃ 📅 Última copia: ${status.lastBackup ? timeHelper.fromTimestamp(status.lastBackup, "DD MMMM YYYY HH:mm:ss") : "-"}\n`;
-    txt += `┃ #️⃣ Total: ${status.backupCount} backup\n`;
+    txt += `┃ #️⃣ Total: ${status.backupCount} copias\n`;
     txt += `┃ 📤 Enviado a: ${ownerNum}\n`;
     txt += `╰┈┈┈┈┈┈┈┈⬡\n\n`;
 
@@ -118,11 +118,11 @@ async function handler(m, { sock }) {
 
       let txt = `🗂️ *ESTADO DE LA COPIA AUTOMÁTICA*\n\n`;
       txt += `╭┈┈⬡「 📊 *INFO* 」\n`;
-      txt += `┃ 🔘 Enabled: ${status.enabled ? "✅ Sí" : "❌ No"}\n`;
-      txt += `┃ ⏱️ Interval: ${status.interval}\n`;
-      txt += `┃ 🔄 Running: ${status.isRunning ? "✅ Sí" : "❌ No"}\n`;
+      txt += `┃ 🔘 Activado: ${status.enabled ? "✅ Sí" : "❌ No"}\n`;
+      txt += `┃ ⏱️ Intervalo: ${status.interval}\n`;
+      txt += `┃ 🔄 En ejecución: ${status.isRunning ? "✅ Sí" : "❌ No"}\n`;
       txt += `┃ 📅 Último: ${status.lastBackup ? timeHelper.fromTimestamp(status.lastBackup, "DD MMMM YYYY HH:mm:ss") : "-"}\n`;
-      txt += `┃ #️⃣ Total: ${status.backupCount} backup\n`;
+      txt += `┃ #️⃣ Total: ${status.backupCount} copias\n`;
       txt += `┃ 📤 Target: ${ownerNum}\n`;
       txt += `╰┈┈┈┈┈┈┈┈⬡`;
 

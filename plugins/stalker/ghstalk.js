@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "ghstalk",
-  alias: ["stalkgh", "githubstalk"],
+  alias: ["stalkgh", "githubstalk", "stalkeogithub"],
   category: "stalker",
   description: "Consulta el perfil y los repositorios populares de un usuario de GitHub",
   usage: ".ghstalk <username>",

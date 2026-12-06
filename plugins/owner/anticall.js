@@ -12,7 +12,7 @@ import config from "../../config.js";
 
 const pluginConfig = {
   name: "anticall",
-  alias: ["antitelpon", "antitelp", "rejectcall"],
+  alias: ["antitelpon", "antitelp", "rejectcall", "antillamada"],
   category: "owner",
   description: "Rechaza automáticamente las llamadas entrantes",
   usage: ".anticall on/off",

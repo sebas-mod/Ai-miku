@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'open',
-    alias: ['buka', 'opengroup', 'bukagroup'],
+    alias: ['buka', 'opengroup', 'bukagroup', 'abrir'],
     category: 'group',
     description: 'Abre el grupo para que todos los miembros puedan escribir',
     usage: '.open',

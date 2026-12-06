@@ -125,7 +125,7 @@ const pluginConfig = {
 
   			for (const server of quality.urls) {
   				if (!server.url) continue;
-  				text += `• ${server.server || 'Server'}: ${server.url}\n`;
+  				text += `• ${server.server || 'Servidor'}: ${server.url}\n`;
   			}
   		}
   	}
@@ -141,13 +141,13 @@ const pluginConfig = {
   	const info = detail.info || {};
 
   	const caption = [
-  		'*ALQANIME AUTO UPDATE*',
+  		'*ACTUALIZACIÓN AUTOMÁTICA DE ALQANIME*',
   		'----------------------------------------',
   		`*Título:* ${title}`,
-  		`*Status:* ${info.status || '-'}`,
-  		`*Tipe:* ${info.tipe || '-'}`,
-  		`*Musim:* ${info.musim || '-'}`,
-  		`*Rilis:* ${info.dirilis || '-'}`,
+  		`*Estado:* ${info.status || '-'}`,
+  		`*Tipo:* ${info.tipe || '-'}`,
+  		`*Temporada:* ${info.musim || '-'}`,
+  		`*Estreno:* ${info.dirilis || '-'}`,
   		`*Studio:* ${info.studio || '-'}`,
   		'----------------------------------------'
   	];
@@ -159,7 +159,7 @@ const pluginConfig = {
   		caption.push('', '*Sinopsis:*', cleanSynopsis);
   	}
 
-  	caption.push('', '*Sumber:* ' + originalUrl);
+  	caption.push('', '*Fuente:* ' + originalUrl);
 
   	const downloads = formatDownloads(detail);
   	if (downloads) {
@@ -202,12 +202,12 @@ const pluginConfig = {
   		try {
   			const url = item.url || `https://alqanime.net/${item.slug}/`;
   			const fallbackText = [
-  				'*ALQANIME AUTO UPDATE*',
+  				'*ACTUALIZACIÓN AUTOMÁTICA DE ALQANIME*',
   				'----------------------------------------',
   				`*Título:* ${item.title || '-'}`,
-  				`*Episode:* ${item.episode || '-'}`,
+  				`*Episodio:* ${item.episode || '-'}`,
   				'----------------------------------------',
-  				'*Sumber:* ' + url,
+  				'*Fuente:* ' + url,
   				'',
   				`© ${botName}`
   			].join('\n');
@@ -337,8 +337,8 @@ const pluginConfig = {
   			'Este grupo ahora recibirá actualizaciones automáticas de anime de AlqAnime.',
   			'',
   			'*Intervalo de verificación:* Cada 5 minutos',
-  			'*Maksimal:* 10 anime / check',
-  			'*Sumber:* AlqAnime',
+  			'*Máximo:* 10 animes por revisión',
+  			'*Fuente:* AlqAnime',
   			'',
   			'Apágalo en cualquier momento con `' + usedPrefix + command + ' off`',
   			'',
@@ -369,12 +369,12 @@ const pluginConfig = {
   		const isEnabled = data.groups[jid] === true;
 
   		const text = [
-  			'*ALQANIME AUTO UPDATE STATUS*',
+  			'*ESTADO DE ACTUALIZACIÓN AUTOMÁTICA DE ALQANIME*',
   			'----------------------------------------',
-  			`*Estado del grupo:* ${isEnabled ? 'AKTIF' : 'NONAKTIF'}`,
+  			`*Estado del grupo:* ${isEnabled ? 'ACTIVO' : 'INACTIVO'}`,
   			'*Intervalo de comprobación:* 5 Minutos',
-  			'*Maksimal / Update:* 10 Anime',
-  			`*Status Watcher:* ${watcherStarted ? 'Berjalan' : 'Standby'}`,
+  			'*Máximo por actualización:* 10 animes',
+  			`*Monitor de estado:* ${watcherStarted ? 'En ejecución' : 'En espera'}`,
   			'',
   			`© ${botName}`
   		].join('\n');

@@ -13,7 +13,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
       name: 'cocofundl',
-      alias: [],
+      alias: ['cocofundescargar'],
       category: "download",
       description: 'Descarga videos de CocoFun',
       usage: '.cocofundl <url>',

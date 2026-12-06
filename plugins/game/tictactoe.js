@@ -10,7 +10,7 @@ import { getActiveGame, setActiveGame, renderTTTBoard } from "../../src/lib/feat
 
 const pluginConfig = {
   name: "tictactoe",
-  alias: ["ttt"],
+  alias: ["ttt", "tateti"],
   category: "game",
   description: "Juega al tres en línea contra la IA de Miku o PvP (@tag)",
   usage: ".ttt [@lawan]",

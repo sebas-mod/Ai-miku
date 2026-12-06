@@ -13,7 +13,7 @@ const fbdown = MikuRuntime.fbdown;
 
   const pluginConfig = {
       name: 'facebookdl',
-      alias: [],
+      alias: ['facebookdescargar'],
       category: "download",
       description: 'Descarga videos de Facebook',
       usage: '.facebookdl <url>',

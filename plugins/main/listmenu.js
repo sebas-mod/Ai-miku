@@ -12,7 +12,7 @@ import { sendMikuNativeMenu } from "../../src/lib/core/native-menu.js";
 
 const pluginConfig = {
   name: "listmenu",
-  alias: ["menugroup", "groupmenu", "listgroup"],
+  alias: ["menugroup", "groupmenu", "listgroup", "listamenu"],
   category: "main",
   description: "Muestra todos los menús de grupo junto con la función de cada comando",
   usage: ".listmenu",

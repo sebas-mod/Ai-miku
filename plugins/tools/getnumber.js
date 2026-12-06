@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "getnumber",
-    alias: [],
+    alias: ['obtenernumber'],
     category: "tools",
     description: "getnumber",
     usage: ".getnumber",

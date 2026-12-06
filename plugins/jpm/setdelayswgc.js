@@ -12,9 +12,9 @@ const jpmSetCfg = MikuRuntime.jpmSetCfg;
 
 const pluginConfig = {
     name: "setdelayswgc",
-    alias: [],
+    alias: ['establecerdelayswgc'],
     category: "jpm",
-    description: "Fitur jpm setdelayswgc",
+    description: "Comando jpm setdelayswgc",
     usage: ".setdelayswgc",
     example: ".setdelayswgc",
     isOwner: true,

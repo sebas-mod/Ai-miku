@@ -59,7 +59,7 @@ async function handler(m, { sock, db }) {
       const { startAutoBioChecker } = await import("../../src/lib/system/scheduler.js");
       startAutoBioChecker(sock);
     } catch (e) {}
-    return m.reply(`✅ *AUTO BIO DIAKTIFKAN*\n\nLa bio del bot de WhatsApp ahora se actualizará automáticamente cada minuto.`);
+    return m.reply(`✅ *AUTO BIO ACTIVADO*\n\nLa bio del bot de WhatsApp ahora se actualizará automáticamente cada minuto.`);
   }
 
   if (option === "off") {

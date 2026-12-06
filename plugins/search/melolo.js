@@ -337,11 +337,11 @@ const pluginConfig = {
                   let responseText = `*🔍 Resultados de búsqueda para "${query}"*\n\n`;
                   results.slice(0, 10).forEach((item, index) => {
                       responseText += `*${index + 1}. ${item.title}*\n`;
-                      responseText += `  Author: ${item.author}\n`;
-                      responseText += `  Status: ${item.status}\n`;
+                      responseText += `  Autor: ${item.author}\n`;
+                      responseText += `  Estado: ${item.status}\n`;
                       responseText += `  ID: \`${item.book_id}\`\n\n`;
                   });
-                  responseText += `Use *${usedPrefix + command} detail <ID>* para ver más detalles.`;
+                  responseText += `Usa *${usedPrefix + command} detail <ID>* para ver más detalles.`;
                   await conn.sendMessage(m.chat, {
                       text: responseText
                   }, {
@@ -365,32 +365,32 @@ const pluginConfig = {
                       });
                   }
 
-                  let caption = `*🎬 Drama Details*\n\n`;
-                  caption += `*Title:* ${details.title}\n`;
+                  let caption = `*🎬 DETALLES DEL DRAMA*\n\n`;
+                  caption += `*Título:* ${details.title}\n`;
                   caption += `*ID:* ${details.book_id}\n`;
-                  caption += `*Status:* ${details.status}\n`;
-                  caption += `*Total Episodes:* ${details.total_episodes}\n`;
-                  caption += `*Tags:* ${details.tags.join(', ')}\n\n`;
-                  caption += `*Synopsis:*\n${details.intro}\n\n`;
-                  caption += `*Episodes (${details.episodes.length}):*\n`;
+                  caption += `*Estado:* ${details.status}\n`;
+                  caption += `*Total de episodios:* ${details.total_episodes}\n`;
+                  caption += `*Etiquetas:* ${details.tags.join(', ')}\n\n`;
+                  caption += `*Sinopsis:*\n${details.intro}\n\n`;
+                  caption += `*Episodios (${details.episodes.length}):*\n`;
 
                   const episodeList = details.episodes
                       .map(ep => {
-                          return `*Title:* ${details.title}
+                          return `*Título:* ${details.title}
     - Ep ${ep.episode}
       ID: \`${ep.video_id}\`
       Duration: ${ep.duration} sec
       Likes: ${ep.likes}
-  *Tags:* ${details.tags.join(', ')}
+  *Etiquetas:* ${details.tags.join(', ')}
 
-  *Synopsis:*
+  *Sinopsis:*
   ${details.intro}
   `;
                       })
                       .join('\n');
                   caption += episodeList;
 
-                  caption += `\n\nUsa *${usedPrefix + command} stream <Episode ID>* para descargar un episodio.`;
+                  caption += `\n\nUsa *${usedPrefix + command} stream <ID del episodio>* para descargar un episodio.`;
 
                   console.log('DEBUG: Caption ready to send');
 
@@ -445,7 +445,7 @@ const pluginConfig = {
                   helpText += `• search\n`;
                   helpText += `• detail\n`;
                   helpText += `• stream\n\n`;
-                  helpText += `Use *${usedPrefix + command}* para ver más ejemplos.`;
+                  helpText += `Usa *${usedPrefix + command}* para ver más ejemplos.`;
                   await conn.sendMessage(m.chat, {
                       text: helpText
                   }, {

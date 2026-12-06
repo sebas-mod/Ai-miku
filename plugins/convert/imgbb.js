@@ -10,7 +10,7 @@ import crypto from 'crypto'
 
 const pluginConfig = {
     name: "imgbb",
-    alias: [],
+    alias: ['imagenbb'],
     category: "convert",
     description: "imgbb (responde a una imagen)",
     usage: ".imgbb (responde a una imagen)",

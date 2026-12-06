@@ -13,7 +13,7 @@ const igDownloadAuto = MikuRuntime.igDownloadAuto;
 
 const pluginConfig = {
     name: "igdl",
-    alias: [],
+    alias: ['descargarig'],
     category: "download",
     description: "igdl",
     usage: ".igdl",

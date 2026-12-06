@@ -53,8 +53,8 @@ const pluginConfig = {
 
       const caption = `📄 Nombre: ${metadata.filename}
 📦 Tipo: ${metadata.mimetype}
-⬇️ Download: ${metadata.download_count}
-👤 Author: ${metadata.author_name}`
+⬇️ Descargas: ${metadata.download_count}
+👤 Autor: ${metadata.author_name}`
 
       await conn.sendFile(m.chat, download, metadata.filename, caption, m)
     }

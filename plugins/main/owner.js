@@ -15,7 +15,7 @@ import { Button, Carousel } from "../../src/lib/core/builder.js";
 
 const pluginConfig = {
   name: "owner",
-  alias: [],
+  alias: ['creador'],
   category: "main",
   description: "Muestra la información del dueño en un carrusel de tarjetas estilo WhatsApp",
   usage: ".owner",

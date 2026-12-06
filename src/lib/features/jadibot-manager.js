@@ -632,10 +632,10 @@ async function startJadibot(sock, m, userJid, usePairing = true, isReconnect = f
       if (m?.chat) {
         await safeSend(sock, m.chat, {
           text:
-            `✅ *ᴊᴀᴅɪʙᴏᴛ ᴛᴇʀʜᴜʙᴜɴɢ*\n\n` +
+            `✅ *JADIBOT CONECTADO*\n\n` +
             `> 📱 Número: *@${id}*\n` +
-            `> 🟢 Status: *Online*\n` +
-            `> ⏱️ Inicio: *${new Date().toLocaleTimeString("id-ID")}*\n\n` +
+            `> 🟢 Estado: *En línea*\n` +
+            `> ⏱️ Inicio: *${new Date().toLocaleTimeString("es-ES")}*\n\n` +
             `¡Tu bot está activo y listo para recibir comandos!\n\n` +
             `> ℹ️ Escribe \`${m.prefix || "."}stopjadibot\` para detenerlo`,
           mentions: [normalizedJid],

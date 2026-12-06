@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "playstore",
-    alias: [],
+    alias: ['reproducirstore'],
     category: "search",
     description: "playstore <package>",
     usage: ".playstore <package>",
@@ -38,8 +38,8 @@ const pluginConfig = {
       const res = await fetch(`https://play.google.com/store/apps/details?id=${encodeURIComponent(pkg)}&hl=id&gl=ID`, {
         headers: { 'User-Agent': UA, 'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7' }, signal: AbortSignal.timeout(20000)
       })
-      if (res.status === 404) throw new Error(`Solicitud "${pkg}"No se encuentra en Google Play.`)
-    if (!res.ok) throw new Error(`Google Play merespons HTTP ${res.status}.`)
+      if (res.status === 404) throw new Error(`La solicitud "${pkg}" no se encontró en Google Play.`)
+    if (!res.ok) throw new Error(`Google Play respondió HTTP ${res.status}.`)
     const html = await res.text()
 
       let ld = {}
@@ -75,15 +75,15 @@ const pluginConfig = {
 
   async function handler(m, { sock, text, reply, prefix, command }) {
       const input = String(text || m.quoted?.text || '').trim()
-      if (!input) return reply(`🛍️ *GOOGLE PLAY STORE*\n\nPenggunaan: *${prefix + command} <package id / link>*\nContoh: ${prefix + command} com.snowcorp.stickerly.android`)
+      if (!input) return reply(`🛍️ *GOOGLE PLAY STORE*\n\nUso: *${prefix + command} <package id / enlace>*\nEjemplo: ${prefix + command} com.snowcorp.stickerly.android`)
       try {
           const a = await scrapePlay(input)
           const caption =
               `🛍️ *${a.title}*\n${a.summary ? `_${a.summary}_\n` : ''}\n` +
-              `• Package : ${a.pkg}\n• Kategori : ${a.category || '-'}\n• Developer : ${a.developer}\n${a.email ? `• Email : ${a.email}\n` : ''}` +
-              `• Calificación: ⭐ ${a.rating || '-'} (${a.reviews} revisar)\n• Instalar: ${a.installs}\n• Precio: ${a.price}\n• Edad: ${a.contentRating}\n• Actualizaciones: ${a.updated}\n` +
+              `• Paquete : ${a.pkg}\n• Categoría : ${a.category || '-'}\n• Desarrollador : ${a.developer}\n${a.email ? `• Email : ${a.email}\n` : ''}` +
+              `• Calificación: ⭐ ${a.rating || '-'} (${a.reviews} reseñas)\n• Instalar: ${a.installs}\n• Precio: ${a.price}\n• Edad: ${a.contentRating}\n• Actualizado: ${a.updated}\n` +
               (a.whatsNew ? `\n*El nuevo*\n${a.whatsNew.slice(0, 400)}\n` : '') +
-              (a.description ? `\n*Deskripsi*\n${a.description.slice(0, 600)}${a.description.length > 600 ? '…' : ''}\n` : '') +
+              (a.description ? `\n*Descripción*\n${a.description.slice(0, 600)}${a.description.length > 600 ? '…' : ''}\n` : '') +
               `\n🔗 ${a.url}`
           if (a.icon) return sock.sendMessage(m.chat, { image: { url: a.icon }, caption }, { quoted: m }).catch(() => reply(caption))
           return reply(caption)

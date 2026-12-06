@@ -12,9 +12,9 @@ const jpmSetCfg = MikuRuntime.jpmSetCfg;
 
 const pluginConfig = {
     name: "setdelayautoswgc",
-    alias: [],
+    alias: ['establecerdelayautoswgc'],
     category: "jpm",
-    description: "Fitur jpm setdelayautoswgc",
+    description: "Comando jpm setdelayautoswgc",
     usage: ".setdelayautoswgc",
     example: ".setdelayautoswgc",
     isOwner: true,

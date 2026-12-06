@@ -15,7 +15,7 @@ const formatWib = MikuRuntime.formatWib;
 
 const pluginConfig = {
     name: "listingat",
-    alias: [],
+    alias: ['listaingat'],
     category: "tools",
     description: "listingat",
     usage: ".listingat",

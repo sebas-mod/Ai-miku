@@ -82,11 +82,11 @@ const pluginConfig = {
         mimetype: `application/${ext}`,
         fileName,
         caption:
-  `📦 MediaFire Downloader
+  `📦 Descargador de MediaFire
 📝 Nombre: ${res.filename}
 📁 Tipo: ${res.filetype}
 📏 Tamaño: ${res.filesize}
-📅 Upload: ${res.uploaded}`
+📅 Subido: ${res.uploaded}`
       }, { quoted: m })
     } catch (e) {
       m.reply(typeof e === 'string' ? e : '❌ Error al obtener el archivo de MediaFire.')

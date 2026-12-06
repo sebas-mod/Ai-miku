@@ -10,10 +10,11 @@ import { getParticipantJids } from '../../src/lib/core/lid.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: ['htpremium', 'hidetagpremium', 'htprem'],
+    alias: ['avisarpremium', 'mencionarpremium'],
     category: 'group',
     description: 'Menciona a todos respondiendo a un mensaje (texto/archivo)',
     usage: '.htprem [mensaje] o responde a un mensaje',
-    example: '.htprem atau responde a un mensaje y luego .htprem',
+    example: '.htprem o responde a un mensaje y luego .htprem',
     isOwner: false,
     isPremium: false,
     isGroup: true,

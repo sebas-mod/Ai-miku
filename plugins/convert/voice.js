@@ -14,7 +14,7 @@ import ffmpegInstaller from '@ffmpeg-installer/ffmpeg'
 
 const pluginConfig = {
     name: "voice",
-    alias: [],
+    alias: [ 'audio'],
     category: "convert",
     description: "voice (responde a un audio/video)",
     usage: ".voice (responde a un audio/video)",

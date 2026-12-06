@@ -477,7 +477,7 @@ const specs = {
     desc: 'Cesta de medios: recopile imágenes/videos/audio/archivos para procesarlos juntos',
     usage: '[list|reset|eliminar <nº>]',
     run: async (c) => {
-      const a = (c.args[0] || '').toLowerCase()
+      const a = (c.args[0] || '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')
       if (a === 'reset' || a === 'kosong') {
         pool.clear(c.sender)
         return '🗑️ La cesta de medios se vació con éxito.'
@@ -491,17 +491,17 @@ const specs = {
         if (!items.length) return '📦 El carrito aún está vacío. Responda el archivo/medio con `.kumpul` para agregar.'
         return uitext.panel('CESTA DE MEDIOS', [
           { head: `📦 *${items.length} ARCHIVOS GUARDADOS*`, lines: items.map((i, n) => `${n + 1}. ${ICON[i.kind]} ${i.name} (${kit.fmtSize(i.buffer.length)})`) },
-          { head: '🛠️ *COMANDOS DE PROCESAMIENTO*', lines: ['.pdfbuat • .kolase • .slideshow • .zipkan', '.gabungvideo • .gabungaudio • .mixav', '.kumpul eliminar <no> •.kumpul restablecer'] }
+          { head: '🛠️ *COMANDOS DE PROCESAMIENTO*', lines: ['.pdfbuat • .collage • .slideshow • .zipkan', '.gabungvideo • .gabungaudio • .mixav', '.kumpul eliminar <nº> • .kumpul reset'] }
         ])
       }
       const f = await du.getFile(c.sock, c.msg).catch(() => null)
       if (!f) {
         const items = pool.list(c.sender)
-        return `📦 Contenido actual del carrito: *${items.length} archivos*.\n\nResponda imagen/video/audio/archivo con *\${c.prefix}kumpul* para agregar, luego procese con:\n\`.pdfbuat\` • \`.kolase\` • \`.slideshow\` • \`.zipkan\` • \`.gabungvideo\` • \`.gabungaudio\` • \`.mixav\``
+        return `📦 Contenido actual del carrito: *${items.length} archivos*.\n\nResponde a una imagen/vídeo/audio/archivo con *${c.prefix}kumpul* para agregar, luego procese con:\n\`.pdfbuat\` • \`.collage\` • \`.slideshow\` • \`.zipkan\` • \`.gabungvideo\` • \`.gabungaudio\` • \`.mixav\``
       }
       const kind = ['image', 'pdf', 'video', 'audio'].includes(f.sniff.kind) ? f.sniff.kind : 'other'
       const n = pool.add(c.sender, { buffer: f.buffer, name: f.name, kind, mime: f.mime })
-      return `✅ Añadido al #${n}: ${ICON[kind]} *${f.name}*\nTotal en la cesta: *${n} file*.`
+      return `✅ Añadido al #${n}: ${ICON[kind]} *${f.name}*\nTotal en la cesta: *${n} archivo(s)*.`
     }
   },
   pdfbuat: {
@@ -510,7 +510,7 @@ const specs = {
     heavy: true,
     run: async (c) => {
       const items = mine(c, 'image')
-      need(items, 1, 'gambar')
+      need(items, 1, 'imagen')
       const jpegPages = []
       for (const it of items) {
         const jpg = await sharp(it.buffer, { failOn: 'none' }).rotate().flatten({ background: '#ffffff' }).jpeg({ quality: 90 }).toBuffer()
@@ -521,13 +521,13 @@ const specs = {
       return { documents: [{ buffer: out, name: `${nameArg(c, 'dokumen')}.pdf`, mime: 'application/pdf', caption: `✅ PDF completado: ${jpegPages.length} páginas • ${kit.fmtSize(out.length)}` }] }
     }
   },
-  kolase: {
+  collage: {
     desc: 'Organiza todas las imágenes de la cesta en un bonito collage.',
     usage: '[número de columnas]',
     heavy: true,
     run: async (c) => {
       const items = mine(c, 'image')
-      need(items, 2, 'gambar')
+      need(items, 2, 'imagen')
       const list = items.slice(0, 16)
       const cols = Math.min(list.length, Math.round(kit.numArg(c.args[0], Math.ceil(Math.sqrt(list.length)), 1, 6)))
       const rows = Math.ceil(list.length / cols)
@@ -541,7 +541,7 @@ const specs = {
         comps.push({ input: t, left: gap + (i % cols) * (cell + gap), top: gap + Math.floor(i / cols) * (cell + gap) })
       }
       const img = await sharp({ create: { width: W, height: H, channels: 3, background: '#ffffff' } }).composite(comps).jpeg({ quality: 92 }).toBuffer()
-      return { image: img, caption: `🖼️ Kolase ${list.length} Foto (${cols}×${rows})` }
+      return { image: img, caption: `🖼️ Collage de ${list.length} fotos (${cols}×${rows})` }
     }
   },
   slideshow: {
@@ -550,7 +550,7 @@ const specs = {
     heavy: true,
     run: async (c) => {
       const items = mine(c, 'image').slice(0, 15)
-      need(items, 2, 'gambar')
+      need(items, 2, 'imagen')
       const d = kit.numArg(c.args[0], 3, 1, 8)
       const fade = Math.min(0.6, d / 3)
       const frames = []
@@ -580,11 +580,11 @@ const specs = {
   },
   zipkan: {
     desc: 'Comprime todos los archivos de la cesta en un solo archivo ZIP',
-    usage: '[nombre arsip]',
+    usage: '[nombre del archivo]',
     heavy: true,
     run: async (c) => {
       const items = pool.list(c.sender)
-      need(items, 1, 'file')
+      need(items, 1, 'archivo')
       const out = await new Promise((resolve, reject) => {
         const archive = archiver('zip', { zlib: { level: 6 } })
         const chunks = []
@@ -600,7 +600,7 @@ const specs = {
         })
         archive.finalize()
       })
-      return { documents: [{ buffer: out, name: `${nameArg(c, 'arsip')}.zip`, mime: 'application/zip', caption: `🗜️ ${items.length} archivos empaquetados en ZIP (${kit.fmtSize(out.length)})` }] }
+      return { documents: [{ buffer: out, name: `${nameArg(c, 'archivo')}.zip`, mime: 'application/zip', caption: `🗜️ ${items.length} archivos empaquetados en ZIP (${kit.fmtSize(out.length)})` }] }
     }
   },
   gabungvideo: {

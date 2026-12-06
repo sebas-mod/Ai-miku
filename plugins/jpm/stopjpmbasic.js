@@ -12,7 +12,7 @@ const pluginConfig = {
     name: "stopjpmbasic",
     alias: ["stopjpmb"],
     category: "jpm",
-    description: "Fitur jpm stopjpmbasic",
+    description: "Comando jpm stopjpmbasic",
     usage: ".stopjpmbasic",
     example: ".stopjpmbasic",
     isOwner: true,
@@ -27,7 +27,7 @@ const pluginConfig = {
   async function handler(m, { reply }) {
       if (!global.__jpmBasicRunning) return reply('❌ No se está ejecutando JPM Basic.')
       global.__jpmBasicStop = true
-      return reply('*▢ STOP JPM BASIC*\n• Status : Menghentikan JPM Basic...')
+      return reply('*▢ DETENER JPM BASIC*\n• Estado : Deteniendo JPM Basic...')
   }
 
 export { pluginConfig as config, handler }

@@ -27,7 +27,7 @@ import {
  */
 const pluginConfig = {
   name: "schedule",
-  alias: ["sched", "jadwal", "timer"],
+  alias: ["sched", "jadwal", "timer", "horario"],
   category: "owner",
   description: "Crea recordatorios o programaciones libres con texto personalizado",
   usage:
@@ -681,10 +681,10 @@ async function handler(m, { sock, args }) {
 📝 Título: ${parsed.title}
 ⏰ Hora: ${parsed.label} WIB
 📍 Objetivo: ${parsed.target.label}
-🔄 Modo: ${parsed.repeat ? "Harian" : "Sekali"}
+🔄 Modo: ${parsed.repeat ? "Diario" : "Una vez"}
 🕕 Próxima vez: ${formatTimeRemaining(msUntil)} más
 
-Text custom:
+Texto personalizado:
 ${truncateText(parsed.customText, 180)}`);
       } catch (error) {
         await m.reply(
@@ -723,10 +723,10 @@ ${truncateText(parsed.customText, 180)}`);
 📝 Título: ${parsed.title}
 ⏰ Hora: ${parsed.label} WIB
 📍 Objetivo: ${parsed.target.label}
-🔄 Modo: ${parsed.repeat ? "Harian" : "Sekali"}
+🔄 Modo: ${parsed.repeat ? "Diario" : "Una vez"}
 🕕 Próxima vez: ${formatTimeRemaining(msUntil)} más
 
-Text custom:
+Texto personalizado:
 ${truncateText(parsed.customText, 180)}`);
       } catch (error) {
         await m.reply(
@@ -773,10 +773,10 @@ ${truncateText(parsed.customText, 180)}`);
 📝 Título: ${parsed.title}
 ⏰ Hora: ${parsed.label} WIB
 📍 Objetivo: ${parsed.target.label}
-🔄 Modo: ${parsed.repeat ? "Harian" : "Sekali"}
+🔄 Modo: ${parsed.repeat ? "Diario" : "Una vez"}
 🕕 Próxima vez: ${formatTimeRemaining(msUntil)} más
 
-Text custom:
+Texto personalizado:
 ${truncateText(parsed.customText, 180)}`);
       } catch (error) {
         await m.reply(
@@ -834,7 +834,7 @@ ${truncateText(parsed.customText, 180)}`);
       await m.reply(
         buildListText(
           filteredTasks,
-          `🏷️ *KATEGORI: ${categoryName.toUpperCase()} (${filteredTasks.length})*`,
+          `🏷️ *CATEGORÍA: ${categoryName.toUpperCase()} (${filteredTasks.length})*`,
         ),
       );
       break;
@@ -893,11 +893,11 @@ ${truncateText(parsed.customText, 180)}`);
 
       const text = `📊 *ESTADO DE LOS RECORDATORIOS*
 
-📝 Jadwal aktif: ${status.scheduledMessagesCount}
+📝 Programaciones activas: ${status.scheduledMessagesCount}
 🏷️ Categorías activas: ${categories.length ? categories.join(", ") : "-"}
-📨 Reminder terkirim: ${status.totalMessagesSent}
-🔄 Daily limit reset: ${status.dailyResetEnabled ? "✅ Active" : "❌ Inactive"}
-📅 Last reset: ${status.lastLimitReset}
+📨 Recordatorios enviados: ${status.totalMessagesSent}
+🔄 Reinicio diario del límite: ${status.dailyResetEnabled ? "✅ Activo" : "❌ Inactivo"}
+📅 Último reinicio: ${status.lastLimitReset}
 
 Usa \`.schedule list\` para ver todos los recordatorios activos.`;
 

@@ -14,7 +14,7 @@ const pluginConfig = {
     name: "webtoapk",
     alias: ["web2apk"],
     category: "tools",
-    description: "Fitur tools webtoapk",
+    description: "Comando tools webtoapk",
     usage: ".webtoapk",
     example: ".webtoapk",
     isOwner: false,

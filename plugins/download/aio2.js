@@ -11,7 +11,7 @@ import fetch from 'node-fetch'
 
 const pluginConfig = {
     name: "aio2",
-    alias: [],
+    alias: ['iao2'],
     category: "download",
     description: "aio2",
     usage: ".aio2",

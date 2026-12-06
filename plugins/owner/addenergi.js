@@ -10,9 +10,9 @@ import config from '../../config.js'
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'addenergi',
-    alias: ['tambahenergi', 'giveenergi', 'addenergy'],
+    alias: ['tambahenergi', 'giveenergi', 'addenergy', 'agregarenergi'],
     category: 'owner',
-    description: 'Tambah energi user',
+    description: 'Añade energía a un usuario',
     usage: '.addenergi <cantidad> @user',
     example: '.addenergi 100 @user',
     isOwner: true,
@@ -89,7 +89,7 @@ async function handler(m, { sock }) {
 
         await m.react('✅')
         await m.reply(
-            `✅ *Energi @${targetJid.split('@')[0]} ahora es ilimitada / sin límite*`,
+            `✅ *La energía de @${targetJid.split('@')[0]} ahora es ilimitada / sin límite*`,
             { mentions: [targetJid] }
         )
     } else {
@@ -97,7 +97,7 @@ async function handler(m, { sock }) {
 
         await m.react('✅')
         await m.reply(
-            `✅ Energi *@${targetJid.split('@')[0]}* se añadieron correctamente *${formatNumber(amount)}*!\nAhora tiene *${formatNumber(newEnergi)}* energi`,
+            `✅ Se añadieron *${formatNumber(amount)}* de energía a *@${targetJid.split('@')[0]}*.\nAhora tiene *${formatNumber(newEnergi)}* de energía`,
             { mentions: [targetJid] }
         )
     }

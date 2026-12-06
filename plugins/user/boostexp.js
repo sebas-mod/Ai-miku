@@ -49,7 +49,7 @@ async function handler(m, { sock }) {
     return m.reply(
       `╭─── ❖ 『 ⏳ *DESCANSO DE ENTRENAMIENTO* 』 ❖\n` +
       `│ ✦ Tu energía espiritual aún se está recuperando.\n` +
-      `│ ⏱️ *Espera:* *${rem} ¡Quedan minutos* para el siguiente ejercicio!\n` +
+      `│ ⏱️ *Espera:* *${rem} minutos* para el siguiente ejercicio.\n` +
       `╰──────────────────────────❖`
     );
   }
@@ -72,13 +72,13 @@ async function handler(m, { sock }) {
 
   await m.react(isCrit ? "🌟" : "✨");
   const caption =
-    `╭─── ❖ 『 ✨ *ASTRAL EXP TRAINING* 』 ❖\n` +
-    `│ 🧘 *Aktivitas:* _${story}_\n` +
-    (isCrit ? `│ 🌟 *RESONANSI SEMPURNA!* (Bonus EXP 2x Lipat!)\n` : "") +
-    `│ 📈 *EXP Diperoleh:* *+${finalExp.toLocaleString("id-ID")} EXP*\n` +
-    `│ 🏆 *Total EXP:* ${(user.exp || 0).toLocaleString("id-ID")} XP\n` +
-    `│ 🎖️ *Level & Rank:* *Lv.${newLv}* (${rank.title})\n` +
-    (res.leveledUp ? `│ 🎊 *LEVEL UP!* Subiste a *Lv.${res.newLevel}*!\n` : "") +
+    `╭─── ❖ 『 ✨ *ENTRENAMIENTO ASTRAL DE EXP* 』 ❖\n` +
+    `│ 🧘 *Actividad:* _${story}_\n` +
+    (isCrit ? `│ 🌟 *¡RESONANCIA PERFECTA!* (¡Bono de EXP x2!)\n` : "") +
+    `│ 📈 *EXP obtenida:* *+${finalExp.toLocaleString("es-ES")} EXP*\n` +
+    `│ 🏆 *Total EXP:* ${(user.exp || 0).toLocaleString("es-ES")} XP\n` +
+    `│ 🎖️ *Nivel y rango:* *Nv.${newLv}* (${rank.title})\n` +
+    (res.leveledUp ? `│ 🎊 *¡SUBISTE DE NIVEL!* Ahora eres *Nv.${res.newLevel}*.\n` : "") +
     `╰──────────────────────────❖`;
 
   try {

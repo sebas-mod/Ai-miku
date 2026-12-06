@@ -22,7 +22,7 @@ import { getCasesByCategory, getCaseCount } from "../../src/case/miku.js";
 
 const pluginConfig = {
   name: "allmenu",
-  alias: ["fullmenu", "am", "allcommand", "semua"],
+  alias: ["fullmenu", "am", "allcommand", "semua", "menucompleto"],
   category: "main",
   description: "Muestra todas las funciones del bot con un diseño ordenado y compacto",
   usage: ".allmenu [categoría]",
@@ -46,7 +46,6 @@ const CATEGORY_EMOJIS = {
   maker: "🎨",
   channel: "📢",
   clan: "🏰",
-  pushkontak: "📲",
   main: "🏠",
   utility: "🔧",
   tools: "🛠️",
@@ -67,7 +66,6 @@ const CATEGORY_EMOJIS = {
   premium: "💎",
   ephoto: "🖌️",
   jpm: "📨",
-  pushkontak: "📨",
   store: "🛍️",
   convert: "🔄",
   vps: "☁️",
@@ -82,7 +80,7 @@ const CATEGORY_ORDER = [
   "sticker", "game",
     "rich", "fun", "group", "economy", "canvas",
   "random", "convert", "info", "menfess", "user", "premium", "store",
-  "ephoto", "jpm", "pushkontak", "vps", "linode", "tts",
+  "ephoto", "jpm", "vps", "linode", "tts",
   "anime", "berita", "owner",
 ];
 
@@ -90,7 +88,6 @@ function getModeFilter(m, botMode) {
   const modeConfig = {
     md: { allowed: null, excluded: ["store", "panel", "otp"] },
     store: { allowed: ["main", "group", "sticker", "owner", "store"], excluded: [] },
-    pushkontak: { allowed: ["main", "group", "sticker", "owner", "pushkontak"], excluded: [] },
     all: { allowed: null, excluded: [] },
   };
 
@@ -178,7 +175,7 @@ async function handler(m, { sock, config: botConfig, db }) {
   const botName = botConfig.bot?.name || "Ai Miku";
   const version = botConfig.bot?.version || "1.0.0";
   const greeting = getTimeGreeting();
-  const role = m.isOwner ? "Owner" : m.isPremium ? "Premium" : "Member";
+  const role = m.isOwner ? "Owner" : m.isPremium ? "Premium" : "Miembro";
   const caseCount = getCaseCount();
   const title = requestedCategory
     ? `${CATEGORY_EMOJIS[requestedCategory.toLowerCase()] || "▪"} ${requestedCategory.toUpperCase()}`
@@ -248,7 +245,7 @@ async function handler(m, { sock, config: botConfig, db }) {
     const remaining8 = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
     const profileSystem8 = [
       "—–·「 PERFIL 」·–—",
-      `   ✧ Usuario : ${m.pushName || "User"}`,
+      `   ✧ Usuario : ${m.pushName || "Usuario"}`,
       `   ✧ Estado  : ${statusEmoji8} ${role}`,
       `   ✧ Límite  : ${remaining8}`,
       "",

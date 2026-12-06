@@ -67,7 +67,7 @@ const pluginConfig = {
 
           if (!name && !size && !mime) return reply('```' + JSON.stringify(data, null, 1).slice(0, 1500) + '```')
           return reply(
-              `📁 *INFO FILE DRIVE*\n\n` +
+              `📁 *INFO DEL ARCHIVO DE DRIVE*\n\n` +
               `• Nombre: ${name || '-'}\n• Tamaño: ${fmtBytes(size) || size || '-'}\n• Tipo: ${mime || '-'}\n` +
               (duration ? `• Duración : ${duration}\n` : '') + (thumb ? `• Thumbnail : ${thumb}\n` : '') + `\n🔗 ${url}`
           )

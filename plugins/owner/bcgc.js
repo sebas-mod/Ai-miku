@@ -22,7 +22,7 @@ const pluginConfig = {
     "setjedabcgc",
     "stopbcgc",
     "stopbroadcastgc",
-  ],
+   "difusiongrupos"],
   category: "owner",
   description:
     "Envía un mensaje a todos los grupos, con todo tipo de multimedia",
@@ -230,7 +230,7 @@ async function handler(m, { sock }) {
           `⏹️ *Difusión a grupos detenida*\n\n` +
             `> ✅ Correctos: *${success}*\n` +
             `> ❌ Fallidos: *${failed}*\n` +
-            `> ⏸️ Sisa: *${groupIds.length - success - failed}*`,
+            `> ⏸️ Restante: *${groupIds.length - success - failed}*`,
         );
         return;
       }

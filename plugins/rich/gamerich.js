@@ -10,7 +10,7 @@ import { createRichRunner } from "../../src/lib/features/rich-engine.js";
 
 const pluginConfig = {
   name: "gamerich",
-  alias: [],
+  alias: ['juegorich'],
   category: "rich",
   description: '2048, Snake, tres en línea contra el bot y adivina el número',
   usage: ".gamerich",
@@ -150,7 +150,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
     (function(){
     var C=__CFG__;var $=function(i){return document.getElementById(i);};
     $('who').textContent='Jugador:'+C.nama;
-    var names=['2048','Snake','XO','Tebak'],cur=0;
+    var names=['2048','Snake','XO','Adivina'],cur=0;
     function tabs(){var h='';names.forEach(function(n,i){h+='<button class="chip'+(i===cur?' on':'')+'" data-i="'+i+'">'+n+'</button>';});$('tabs').innerHTML=h;
      var b=$('tabs').children;for(var j=0;j<b.length;j++){b[j].onclick=function(){cur=+this.getAttribute('data-i');for(var k=0;k<4;k++)$('p'+k).classList.toggle('on',k===cur);if(cur!==1)snakeStop();tabs();};}}
     tabs();
@@ -167,7 +167,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
      for(i=0;i<4;i++){var idx=[];for(j=0;j<4;j++)idx.push(d==='l'?i*4+j:d==='r'?i*4+3-j:d==='u'?j*4+i:(3-j)*4+i);
       l=line(idx.map(function(k){return B[k];}));idx.forEach(function(k,n){nb[k]=l[n];});}
      if(nb.join()===B.join())return;B=nb;add();draw();
-     if(B.indexOf(2048)>-1)$('m0').textContent='🎉 2048! Lanjut terus?';
+     if(B.indexOf(2048)>-1)$('m0').textContent='🎉 2048! ¿Continuar?';
      if(!can()){over=true;$('m0').textContent='¡Juego terminado! Puntos '+S;}}
     function can(){for(var i=0;i<16;i++){if(!B[i])return true;var r=i%4,c=(i-r)/4;if(r<3&&B[i]===B[i+1])return true;if(c<3&&B[i]===B[i+4])return true;}return false;}
     var ds=$('p0').querySelectorAll('[data-m]');for(var i=0;i<ds.length;i++)ds[i].onclick=function(){move(this.getAttribute('data-m'));};
@@ -183,7 +183,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
     function sdraw(){if(!cx)return;cx.fillStyle='#12151b';cx.fillRect(0,0,300,300);cx.fillStyle='#ef4444';cx.fillRect(food.x*CS+2,food.y*CS+2,CS-4,CS-4);
      sn.forEach(function(s,i){cx.fillStyle=i?'#22c55e':'#86efac';cx.fillRect(s.x*CS+1,s.y*CS+1,CS-2,CS-2);});}
     function snakeStop(){alive=false;clearInterval(siv);}
-    function sstart(){if(!cx){$('m1').textContent='Canvas no es compatible aquí';return;}sn=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];dir='r';nd='r';food=sfood();ss=0;$('s1').textContent=0;alive=true;$('m1').textContent='Ayo!';sdraw();clearInterval(siv);siv=setInterval(stick,130);}
+    function sstart(){if(!cx){$('m1').textContent='Canvas no es compatible aquí';return;}sn=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];dir='r';nd='r';food=sfood();ss=0;$('s1').textContent=0;alive=true;$('m1').textContent='¡Vamos!';sdraw();clearInterval(siv);siv=setInterval(stick,130);}
     function stick(){if(!alive)return;dir=nd;var h={x:sn[0].x+(dir==='r'?1:dir==='l'?-1:0),y:sn[0].y+(dir==='d'?1:dir==='u'?-1:0)};
      if(h.x<0||h.y<0||h.x>=N||h.y>=N||sn.some(function(s){return s.x===h.x&&s.y===h.y;})){snakeStop();$('m1').textContent='¡Juego terminado! Puntos '+ss;return;}
      sn.unshift(h);if(h.x===food.x&&h.y===food.y){ss+=10;if(ss>sb)sb=ss;$('s1').textContent=ss;$('b1').textContent=sb;food=sfood();}else sn.pop();sdraw();}
@@ -210,8 +210,8 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
     var sec,lv,gend;
     function greset(){sec=1+Math.floor(Math.random()*100);lv=7;gend=false;$('lv').textContent=lv;$('m3').textContent='Ya he elegido los números...';$('gn').value='';}
     $('gb').onclick=function(){if(gend)return;var g=parseInt($('gn').value,10);if(!(g>=1&&g<=100)){$('m3').textContent='Ingresa un número del 1 al 100';return;}
-     lv--;$('lv').textContent=lv;if(g===sec){gend=true;$('m3').textContent='🎉¡Así es! los numeros'+sec+' (vidas restantes '+lv+')';}
-     else if(lv<=0){gend=true;$('m3').textContent='¡Perdido! los numeros'+sec;}else $('m3').textContent=g<sec?'Terlalu kecil ⬆️':'Terlalu besar ⬇️';$('gn').value='';};
+     lv--;$('lv').textContent=lv;if(g===sec){gend=true;$('m3').textContent='🎉¡Correcto! El número era '+sec+' (vidas restantes '+lv+')';}
+     else if(lv<=0){gend=true;$('m3').textContent='¡Perdido! El número era '+sec;}else $('m3').textContent=g<sec?'Demasiado bajo ⬆️':'Demasiado alto ⬇️';$('gn').value='';};
     $('n3').onclick=greset;greset();
     })();
     </script>

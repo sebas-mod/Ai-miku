@@ -14,7 +14,7 @@ const ytdl = MikuRuntime.ytdl;
 
   const pluginConfig = {
     name: "ytmp3",
-    alias: ["ytm3", "musikyt"],
+    alias: ["ytm3", "musikyt", "youtubeaudio"],
     category: "download",
     description: "Descarga audio de YouTube",
     usage: ".ytmp3 <url>",

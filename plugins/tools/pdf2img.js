@@ -12,7 +12,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "pdf2img",
-    alias: [],
+    alias: ['pdf2imagen'],
     category: "tools",
     description: "pdf2img",
     usage: ".pdf2img",

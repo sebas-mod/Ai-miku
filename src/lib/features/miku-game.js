@@ -97,7 +97,7 @@ export function renderHangman(s) {
   return (
     `╭─❖「 🪢 *HANGMAN — MIKU* 」\n` +
     `${HANGMAN_STAGES[Math.min(6, s.wrong)]}\n` +
-    `│ 🏷️ Kategori : *${s.category}*\n` +
+    `│ 🏷️ Categoría : *${s.category}*\n` +
     `│ 🔤 Kata     : \`${masked}\`\n` +
     `│ ❤️ Vidas    : ${hearts}\n` +
     `│ 📝 Letras   : ${used}\n` +

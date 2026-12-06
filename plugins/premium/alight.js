@@ -137,15 +137,15 @@ async function handler(m, ctx = {}) {
       const pages = Math.ceil(total / perPage)
       const slice = presets.slice((page - 1) * perPage, page * perPage)
 
-      let txt = `✨ *LISTA DE PRESETS ALIGHT MOTION* ✨\n`
-      txt += `Página *${page}/${pages}* • Total *${total}* Preset\n\n`
+      let txt = `✨ *LISTA DE PREAJUSTES DE ALIGHT MOTION* ✨\n`
+      txt += `Página *${page}/${pages}* • Total: *${total}* preajustes\n\n`
 
       slice.forEach((p, i) => {
         const idx = (page - 1) * perPage + i + 1
         txt += `*${idx}. ${p.name}*\n`
-        if (p.author) txt += `   ∘ Kreator : ${p.author}\n`
+        if (p.author) txt += `   ∘ Creador : ${p.author}\n`
         if (p.tiktokUrl) txt += `   ∘ TikTok : ${p.tiktokUrl}\n`
-        txt += `   ∘ Tomar : \`${usedPrefix}ampreset ${p.name}\`\n\n`
+        txt += `   ∘ Usar : \`${usedPrefix}ampreset ${p.name}\`\n\n`
       })
 
       if (page < pages) {
@@ -188,10 +188,10 @@ async function handler(m, ctx = {}) {
 
       const info = await fetchPresetPage(targetName)
 
-      let caption = `🎬 *PRESET ALIGHT MOTION*\n\n`
+      let caption = `🎬 *PREAJUSTE DE ALIGHT MOTION*\n\n`
       caption += `• *Nombre*: ${info.title}\n`
-      if (presetMeta?.author) caption += `• *Kreator* : ${presetMeta.author}\n`
-      if (info.amLink) caption += `• *AM Link* : ${info.amLink}\n`
+      if (presetMeta?.author) caption += `• *Creador* : ${presetMeta.author}\n`
+      if (info.amLink) caption += `• *Enlace AM* : ${info.amLink}\n`
       if (info.driveUrl) caption += `• *Google Drive* : ${info.driveUrl}\n`
       if (info.tiktokUrl) caption += `• *TikTok* : ${info.tiktokUrl}\n`
 
@@ -240,7 +240,7 @@ async function handler(m, ctx = {}) {
             document: xmlBuffer,
             mimetype: 'application/xml',
             fileName: xmlName,
-            caption: `📄 *File XML:* ${xmlName} (${formatBytes(xmlBuffer.length)})`
+            caption: `📄 *Archivo XML:* ${xmlName} (${formatBytes(xmlBuffer.length)})`
           },
           { quoted: m }
         )
@@ -301,7 +301,7 @@ async function handler(m, ctx = {}) {
     if (!input) {
       return m.reply(
         `❓ *Formato de uso:*\n` +
-        `\`${usedPrefix}amdrive <url Google Drive / File ID>\`\n\n` +
+        `\`${usedPrefix}amdrive <URL de Google Drive / ID de archivo>\`\n\n` +
         `Ejemplo:\n\`${usedPrefix}amdrive https://drive.google.com/file/d/xxxx/view0`
       )
     }

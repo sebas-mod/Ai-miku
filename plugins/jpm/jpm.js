@@ -18,7 +18,7 @@ const pluginConfig = {
     name: "jpm",
     alias: ["broadcastgrup"],
     category: "jpm",
-    description: "Fitur jpm jpm",
+    description: "Comando jpm jpm",
     usage: ".jpm",
     example: ".jpm",
     isOwner: true,
@@ -32,11 +32,11 @@ const pluginConfig = {
 
   async function handler(m, { sock, text, reply, example }) {
       const media = await getMedia(m)
-      if (!text && !media) return example('mensaje del transmisor (o contestador foto/video + titulo)')
+      if (!text && !media) return example('mensaje para difundir (o responde con foto/vídeo + título)')
 
       const groups = await jpmGroups(sock)
       const delay = jpmCfg().delayJpm
-      await reply(`*▢ ENVIANDO JPM*\n• Grupo total: ${groups.length}\n• Tipo: ${media ? 'Media + Texto' : 'Texto'}\n• Retardo: ${delay}ms`)
+      await reply(`*▢ ENVIANDO JPM*\n• Total de grupos: ${groups.length}\n• Tipo: ${media ? 'Media + Texto' : 'Texto'}\n• Retardo: ${delay}ms`)
 
       const { ok, fail } = await jpmLoop(groups, delay, g =>
           sock.sendMessage(g.id, media ? mediaContent(media, text) : { text }))

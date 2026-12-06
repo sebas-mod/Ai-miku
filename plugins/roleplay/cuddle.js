@@ -10,7 +10,7 @@ import { executeRpAction } from "../../src/lib/features/miku-roleplay.js";
 
 const pluginConfig = {
   name: "cuddle",
-  alias: ['manja'],
+  alias: ['manja', 'abrazar'],
   category: "roleplay",
   description: "Acción de rol de mimos con animación anime",
   usage: ".cuddle @user",

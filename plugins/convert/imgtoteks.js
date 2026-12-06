@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: "imgtoteks",
-    alias: [],
+    alias: ['imagentoteks'],
     category: "convert",
     description: "imgtoteks",
     usage: ".imgtoteks",

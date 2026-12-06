@@ -10,7 +10,7 @@ import { getFullSchedulerStatus, formatTimeRemaining, getMsUntilTime } from '../
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'cekschedule',
-    alias: ['cekscheduler', 'schedulerstatus', 'schedstatus'],
+    alias: ['cekscheduler', 'schedulerstatus', 'schedstatus', 'cekhorario'],
     category: 'owner',
     description: 'Muestra el estado de todos los programadores del bot',
     usage: '.cekschedule',
@@ -42,7 +42,7 @@ async function handler(m, { sock }) {
 
             if (sched.stats) {
                 if (sched.stats.totalResets) {
-                    text += `   └ Total Resets: ${sched.stats.totalResets}\n`;
+                    text += `   └ Total de reinicios: ${sched.stats.totalResets}\n`;
                 }
                 if (sched.stats.activeMessages !== undefined) {
                     text += `   └ Activos: ${sched.stats.activeMessages} | Enviados: ${sched.stats.totalSent}\n`;

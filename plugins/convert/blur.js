@@ -10,9 +10,9 @@ import sharp from 'sharp'
 
 const pluginConfig = {
     name: "blur",
-    alias: [],
+    alias: ['difuminar'],
     category: "convert",
-    description: "Fitur convert blur",
+    description: "Comando convert blur",
     usage: ".blur",
     example: ".blur",
     isOwner: false,

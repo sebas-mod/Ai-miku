@@ -14,7 +14,7 @@ const pluginConfig = {
   category: "owner",
   description: "Envía un mensaje personal a los miembros del grupo (máx. 100, cada uno recibe su nombre)",
   usage: ".spr <mensaje, usa @user para mencionar al destinatario>",
-  example: ".spr Halo @user, ada info penting untukmu",
+  example: ".spr Hola @user, tengo información importante para ti",
   isOwner: true,
   isPremium: false,
   isGroup: true,

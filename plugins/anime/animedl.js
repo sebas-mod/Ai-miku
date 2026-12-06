@@ -120,7 +120,7 @@ import * as cheerio from 'cheerio';
               })
               if (links.length > 0) {
                   downloads.push({
-                      title: 'Single Episode',
+                      title: 'Episodio único',
                       resolution: resolution || 'All',
                       links: links
                   })
@@ -164,7 +164,7 @@ import * as cheerio from 'cheerio';
                   continue
               } else if (parseInt(targetEpisode) === episodeMatch) {
                   results.push({
-                      type: `Episode ${episodeMatch}`,
+                      type: `Episodio ${episodeMatch}`,
                       title: item.title,
                       resolution: resolution,
                       links: item.links
@@ -181,7 +181,7 @@ import * as cheerio from 'cheerio';
 
       if (!input) {
           return m.reply(
-              `💕 *ᴀɴɪᴍᴇ ᴅᴏᴡɴʟᴏᴀᴅ* 💕\n\n` +
+              `💕 *DESCARGA DE ANIME* 💕\n\n` +
               `╭━━━━━━━━━━━━━━━━━━━━━⬣\n` +
               `┃ ✦ *Cómo usarlo*\n` +
               `┃\n` +
@@ -244,17 +244,17 @@ import * as cheerio from 'cheerio';
               m.react('💔')
               return m.reply(
                   `💔 *NO ENCONTRADO*\n\n` +
-                  `> ${isBatch ? 'Batch download' : `Episode ${episode}`} no encontrado cariño ~\n\n` +
+                  `> ${isBatch ? 'Descarga por lote' : `Episodio ${episode}`} no encontrado, cariño ~\n\n` +
                   `> Prueba con otro título o un episodio diferente 🥺`
               )
           }
 
-          let txt = `💕 *ᴀɴɪᴍᴇ ᴅᴏᴡɴʟᴏᴀᴅ* 💕\n\n`
+          let txt = `💕 *DESCARGA DE ANIME* 💕\n\n`
           txt += `╭━━━━━━━━━━━━━━━━━━━━━⬣\n`
-          txt += `┃ 📺 *ᴛɪᴛʟᴇ*: ${detail.title}\n`
-          if (detail.info.genre) txt += `┃ 🏷️ *ɢᴇɴʀᴇ*: ${detail.info.genre}\n`
-          if (detail.info.status) txt += `┃ 📌 *ꜱᴛᴀᴛᴜꜱ*: ${detail.info.status}\n`
-          if (detail.info.episode) txt += `┃ 📀 *ᴇᴘɪꜱᴏᴅᴇ*: ${detail.info.episode}\n`
+          txt += `┃ 📺 *TÍTULO*: ${detail.title}\n`
+          if (detail.info.genre) txt += `┃ 🏷️ *GÉNERO*: ${detail.info.genre}\n`
+          if (detail.info.status) txt += `┃ 📌 *ESTADO*: ${detail.info.status}\n`
+          if (detail.info.episode) txt += `┃ 📀 *EPISODIO*: ${detail.info.episode}\n`
           txt += `╰━━━━━━━━━━━━━━━━━━━━━⬣\n\n`
 
           for (const dl of matchedDownloads) {

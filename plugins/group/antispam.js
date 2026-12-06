@@ -33,7 +33,7 @@ async function handler(m, { sock, db }) {
 
     if (!action || (!["on", "off", "warning", "kick", "delete"].includes(action) && !delayMatch)) {
         return m.reply(
-            `🛡️ *ANTI SPAM GROUP*\n\n` +
+            `🛡️ *ANTI SPAM DEL GRUPO*\n\n` +
             `Esta función protege al grupo de los miembros que envían mensajes repetidos muy rápido y de forma abusiva, molestando a los demás\n\n` +
             `*Cómo usar:*\n` +
             `> \`${m.prefix}antispam on\` (Activa el antispam)\n` +
@@ -42,9 +42,9 @@ async function handler(m, { sock, db }) {
             `> \`${m.prefix}antispam warning\` (Amonesta hasta 3 veces)\n` +
             `> \`${m.prefix}antispam kick\` (Expulsa al spammer al instante y sin piedad)\n` +
             `> \`${m.prefix}antispam delete\` (Borra todos los mensajes de spam enviados)\n\n` +
-            `*Atur Sensitivitas Jeda (Delay):*\n` +
+            `*Configura la sensibilidad del intervalo (delay):*\n` +
             `> \`${m.prefix}antispam 2\` (Fija un máximo de 2 segundos entre mensajes)\n` +
-            `> \`${m.prefix}antispam 1500\` (Set jarak ke 1500 milidetik)`
+            `> \`${m.prefix}antispam 1500\` (Establece el intervalo en 1500 milisegundos)`
         )
     }
 

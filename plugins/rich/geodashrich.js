@@ -115,7 +115,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
       <div class="chips" id="tabs"></div>
       <canvas id="cv" width="360" height="210"></canvas>
       <div class="bar"><i id="pg"></i></div>
-      <div class="st3"><div><b id="sp">0%</b>Progreso</div><div><b id="sa">1</b>Intentos</div><div><b id="sb">0%</b>Mejor</div><div><b id="sm">Cube</b>Modo</div></div>
+      <div class="st3"><div><b id="sp">0%</b>Progreso</div><div><b id="sa">1</b>Intentos</div><div><b id="sb">0%</b>Mejor</div><div><b id="sm">Cubo</b>Modo</div></div>
       <button class="btn jump" id="jb">⬆ TAP / TAHAN</button>
       <div class="lg"><span><i style="background:#22c55e"></i>Cube</span><span><i style="background:#ec4899"></i>Avión</span><span><i style="background:#f97316"></i>Bola</span><span><i style="background:#ef4444"></i>UFO</span><span><i style="background:#a855f7"></i>Wave</span><span><i style="background:#38bdf8"></i>Gravitasi ↑</span><span><i style="background:#facc15"></i>Gravitasi ↓</span></div>
     </div></div>

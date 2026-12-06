@@ -12,7 +12,7 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "playncs",
-    alias: ["ncssearch", "ncsplay"],
+    alias: ["ncssearch", "ncsplay", "reproducirncs"],
     category: "download",
     description: "playncs",
     usage: ".playncs",

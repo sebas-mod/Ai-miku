@@ -14,7 +14,7 @@ import te from "../../src/lib/core/error.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 const pluginConfig = {
   name: "addsewa",
-  alias: ["sewaadd", "tambahsewa"],
+  alias: ["sewaadd", "tambahsewa", "agregaralquiler"],
   category: "owner",
   description: "Añade un grupo a la lista de alquiler y entra automáticamente",
   usage: ".addsewa <enlace/id del grupo> <duración>",
@@ -150,7 +150,7 @@ async function handler(m, { sock }) {
 
   if (!expiredAt)
     return m.reply(
-      `❌ Formato de duración no válido\n\nContoh: 7d, 1m, 1y, lifetime`,
+      `❌ Formato de duración no válido\n\nEjemplo: 7d, 1m, 1y, lifetime`,
     );
 
   await m.react("🕕");

@@ -45,7 +45,7 @@ import * as cheerio from 'cheerio'
     name: "uhdpaper",
     alias: [],
     category: "maker",
-    description: "Imported plugin",
+    description: "Crea un fondo de pantalla en ultra alta definición",
     usage: "",
     example: "",
     isOwner: false,

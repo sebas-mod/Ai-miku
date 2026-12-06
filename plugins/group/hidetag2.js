@@ -11,7 +11,7 @@ import { getParticipantJids } from '../../src/lib/core/lid.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'hidetag2',
-    alias: ['h2', 'ht2'],
+    alias: ['h2', 'ht2', 'avisar2'],
     category: 'group',
     description: 'Menciona a todos con estilo de cita falsa',
     usage: '.h2 <texto> o responde a un mensaje',

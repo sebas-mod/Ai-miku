@@ -163,7 +163,7 @@ async function askPrizeDetails(m, sock, session) {
       adminJid,
       {
         text:
-          "🎁 *GIVEAWAY CREATOR*\n\n" +
+          "🎁 *SORTEO DEL CREADOR*\n\n" +
           "Pregunta 3/3:\nIndica el premio con este formato:\n" +
           "nombre del premio | detalles del premio\n\n" +
           "Ejemplo: Cuenta Premium | Email: xxx@gmail.com | Contraseña: xxx",

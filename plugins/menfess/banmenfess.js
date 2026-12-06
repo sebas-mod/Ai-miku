@@ -10,7 +10,7 @@ import { store, saveStore, wibDay, menfessNomor } from "../../src/lib/features/m
 
 const pluginConfig = {
   name: "banmenfess",
-  alias: ["unbanmenfess", "listbanmenfess", "statmenfess"],
+  alias: ["unbanmenfess", "listbanmenfess", "statmenfess", "bloquearmenfess"],
   category: "menfess",
   description: "(Dueño) banea o desbanea usuarios de menfess, lista de baneados y estadísticas",
   usage: ".banmenfess número alasan",

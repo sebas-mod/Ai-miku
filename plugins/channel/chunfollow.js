@@ -13,9 +13,9 @@ const pluginConfig = {
     name: "chunfollow",
     alias: [],
     category: "channel",
-    description: "chunfollow <link>",
-    usage: ".chunfollow <link>",
-    example: ".chunfollow <link>",
+    description: "chunfollow <enlace>",
+    usage: ".chunfollow <enlace>",
+    example: ".chunfollow <enlace>",
     isOwner: true,
     isPremium: false,
     isGroup: false,
@@ -33,7 +33,7 @@ const pluginConfig = {
           return reply(`✅ Dejar de seguir canales: *${t.name}*`)
       } catch (err) {
           console.log('[CH] chunfollow:', err.message)
-          return reply(`❌ ${explain(err)}${/Belum ada saluran/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chunfollow <link saluran>`}`)
+          return reply(`❌ ${explain(err)}${/Belum ada saluran/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chunfollow <enlace del canal>`}`)
       }
   }
 

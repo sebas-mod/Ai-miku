@@ -12,7 +12,7 @@ const pluginConfig = {
     name: 'addcmdsticker',
     alias: ['addstickercmd', 'setsticker', 'stickeradd'],
     category: 'group',
-    description: 'Jadikan sticker sebagai shortcut command',
+    description: 'Convierte un sticker en un atajo de comando',
     usage: '.addcmdsticker <command> (reply sticker)',
     example: '.addcmdsticker menu',
     isOwner: false,

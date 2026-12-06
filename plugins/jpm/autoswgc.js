@@ -15,9 +15,9 @@ const sendGroupStatus = MikuRuntime.sendGroupStatus;
 
 const pluginConfig = {
     name: "autoswgc",
-    alias: [],
+    alias: ['autoswgrupo'],
     category: "jpm",
-    description: "Fitur jpm autoswgc",
+    description: "Comando jpm autoswgc",
     usage: ".autoswgc",
     example: ".autoswgc",
     isOwner: true,
@@ -35,7 +35,7 @@ const pluginConfig = {
       if (!caption && !media) return example('texto (o foto/vídeo/audio contestador)')
 
       const delay = jpmCfg().delayAutoSwgc
-      await reply(`*▢ AUTO SWGC ACTIVO*\n• Grupo: ${jid}\n• Intervalo: cada ${delay / 1000} segundo\n\nDetener con *stopswgc*`)
+      await reply(`*▢ AUTO SWGC ACTIVO*\n• Grupo: ${jid}\n• Intervalo: cada ${delay / 1000} segundos\n\nDetener con *stopswgc*`)
 
       jpmStartJob('autoSwgc', delay, async () => {
           await sendGroupStatus(sock, jid, { text: caption, media })

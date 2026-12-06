@@ -109,8 +109,8 @@ const pluginConfig = {
         const caption =
           `*▢ TENCENT NEWS*\n\n` +
           `❀ Título: ${r.title}\n` +
-          (r.date ? `❀ Tanggal : ${r.date}\n` : '') +
-          (r.categories.length ? `❀ Kategori : ${r.categories.join(', ')}\n` : '') +
+          (r.date ? `❀ Fecha : ${r.date}\n` : '') +
+          (r.categories.length ? `❀ Categoría : ${r.categories.join(', ')}\n` : '') +
           `❀ Link : ${r.url}\n\n` +
           cut(r.content, 2500)
 
@@ -135,7 +135,7 @@ const pluginConfig = {
         `   ${x.link}`
       ).join('\n\n')
 
-      await reply(`${head}\n\n${body}\n\n_Leer el contenido del artículo: ${p}tencent <link>_`)
+      await reply(`${head}\n\n${body}\n\n_Leer el contenido del artículo: ${p}tencent <enlace>_`)
       return reactTo(sock, m, '✅')
     } catch (e) {
       await reactTo(sock, m, '❌')

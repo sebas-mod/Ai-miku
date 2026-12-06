@@ -16,7 +16,7 @@ const defaultAvatar = MikuRuntime.defaultAvatar;
 
   const pluginConfig = {
       name: 'fakecall',
-      alias: ["fcall"],
+      alias: ["fcall", "fakectodo"],
       category: "maker",
       description: 'Crea una imagen de llamada falsa de WhatsApp (versiones Android e iOS)',
       usage: '.fakecall [ios] nombre | duración',

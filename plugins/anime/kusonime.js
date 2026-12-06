@@ -231,8 +231,8 @@ import * as cheerio from 'cheerio';
                   const anime = result[i];
                   txt += `╭━━━━━━━━━━━━━━━━━━━━━⬣\n`;
                   txt += `┃ 📺 *${anime.title}*\n`;
-                  txt += `┃ 📅 Rilis: ${anime.released}\n`;
-                  txt += `┃ 🏷️ Genre: ${anime.genre.join(', ')}\n`;
+                  txt += `┃ 📅 Estreno: ${anime.released}\n`;
+                  txt += `┃ 🏷️ Género: ${anime.genre.join(', ')}\n`;
                   txt += `┃ 🔗 ${anime.url}\n`;
                   txt += `╰━━━━━━━━━━━━━━━━━━━━━⬣\n\n`;
               }
@@ -244,7 +244,7 @@ import * as cheerio from 'cheerio';
               result = await kusonime.search(query);
 
               if (!result || result.length === 0) {
-                  return m.reply(`💔 *NO ENCONTRADO*\n\n> anime *${query}*no encontrado cariño~`);
+                  return m.reply(`💔 *NO ENCONTRADO*\n\n> Anime *${query}* no encontrado, cariño~`);
               }
 
               let txt = `💕 *RESULTADOS DE BÚSQUEDA* 💕\n\n> *${query}*\n\n`;
@@ -252,8 +252,8 @@ import * as cheerio from 'cheerio';
                   const anime = result[i];
                   txt += `╭━━━━━━━━━━━━━━━━━━━━━⬣\n`;
                   txt += `┃ 📺 *${anime.title}*\n`;
-                  txt += `┃ 📅 Rilis: ${anime.released}\n`;
-                  txt += `┃ 🏷️ Genre: ${anime.genre.join(', ')}\n`;
+                  txt += `┃ 📅 Estreno: ${anime.released}\n`;
+                  txt += `┃ 🏷️ Género: ${anime.genre.join(', ')}\n`;
                   txt += `┃ 🔗 ${anime.url}\n`;
                   txt += `╰━━━━━━━━━━━━━━━━━━━━━⬣\n\n`;
               }
@@ -265,7 +265,7 @@ import * as cheerio from 'cheerio';
               result = await kusonime.genre(query);
 
               if (!result || result.length === 0) {
-                  return m.reply(`💔 *NO ENCONTRADO*\n\n> Géneros *${query}*no encontrado cariño~`);
+                  return m.reply(`💔 *NO ENCONTRADO*\n\n> Género *${query}* no encontrado, cariño~`);
               }
 
               let txt = `💕 *ᴀɴɪᴍᴇ ɢᴇɴʀᴇ ${query.toUpperCase()}* 💕\n\n`;
@@ -273,8 +273,8 @@ import * as cheerio from 'cheerio';
                   const anime = result[i];
                   txt += `╭━━━━━━━━━━━━━━━━━━━━━⬣\n`;
                   txt += `┃ 📺 *${anime.title}*\n`;
-                  txt += `┃ 📅 Rilis: ${anime.released}\n`;
-                  txt += `┃ 🏷️ Genre: ${anime.genre.join(', ')}\n`;
+                  txt += `┃ 📅 Estreno: ${anime.released}\n`;
+                  txt += `┃ 🏷️ Género: ${anime.genre.join(', ')}\n`;
                   txt += `┃ 🔗 ${anime.url}\n`;
                   txt += `╰━━━━━━━━━━━━━━━━━━━━━⬣\n\n`;
               }
@@ -286,26 +286,26 @@ import * as cheerio from 'cheerio';
               result = await kusonime.detail(query);
 
               const meta = result.metadata;
-              let txt = `💕 *ᴅᴇᴛᴀɪʟ ᴀɴɪᴍᴇ* 💕\n\n`;
+              let txt = `💕 *DETALLE DEL ANIME* 💕\n\n`;
               txt += `╭━━━━━━━━━━━━━━━━━━━━━⬣\n`;
               txt += `┃ 📺 *${meta.title}*\n`;
               txt += `┃\n`;
 
               if (meta.info) {
-                  if (meta.info.japanese) txt += `┃ 🇯🇵 Jepang: ${meta.info.japanese}\n`;
-                  if (meta.info.season) txt += `┃ 📅 Season: ${meta.info.season}\n`;
-                  if (meta.info.episode) txt += `┃ 📀 Episode: ${meta.info.episode}\n`;
-                  if (meta.info.status) txt += `┃ 📌 Status: ${meta.info.status}\n`;
+                  if (meta.info.japanese) txt += `┃ 🇯🇵 Japonés: ${meta.info.japanese}\n`;
+                  if (meta.info.season) txt += `┃ 📅 Temporada: ${meta.info.season}\n`;
+                  if (meta.info.episode) txt += `┃ 📀 Episodios: ${meta.info.episode}\n`;
+                  if (meta.info.status) txt += `┃ 📌 Estado: ${meta.info.status}\n`;
                   if (meta.info.duration) txt += `┃ ⏱️ Duración: ${meta.info.duration}\n`;
-                  if (meta.info.genres && meta.info.genres.length) txt += `┃ 🏷️ Genre: ${meta.info.genres.join(', ')}\n`;
-                  if (meta.info.producers) txt += `┃ 🎬 Produser: ${meta.info.producers}\n`;
+                  if (meta.info.genres && meta.info.genres.length) txt += `┃ 🏷️ Género: ${meta.info.genres.join(', ')}\n`;
+                  if (meta.info.producers) txt += `┃ 🎬 Productor: ${meta.info.producers}\n`;
               }
 
               txt += `┃\n┃ 📖 *Sinopsis:*\n┃ ${meta.sinopsis?.substring(0, 300)}${meta.sinopsis?.length > 300 ? '...' : ''}\n`;
               txt += `╰━━━━━━━━━━━━━━━━━━━━━⬣\n\n`;
 
               if (result.download && result.download.length > 0) {
-                  txt += `💕 *ʟɪɴᴋ ᴅᴏᴡɴʟᴏᴀᴅ* 💕\n\n`;
+                  txt += `💕 *ENLACES DE DESCARGA* 💕\n\n`;
                   for (const batch of result.download) {
                       txt += `╭━━━〔 📦 ${batch.title} 〕━━━⬣\n`;
                       for (const [res, links] of Object.entries(batch.resolutions)) {

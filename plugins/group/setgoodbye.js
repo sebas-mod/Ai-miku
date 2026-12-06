@@ -9,7 +9,7 @@
 import { getDatabase } from "../../src/lib/data/database.js";
 const pluginConfig = {
   name: "setgoodbye",
-  alias: ["customgoodbye"],
+  alias: ["customgoodbye", "setdespedida"],
   category: "group",
   description: "Configura un mensaje de despedida personalizado",
   usage: ".setgoodbye <mensaje>",
@@ -38,7 +38,7 @@ async function handler(m, { sock }) {
         `┃ ◦ \`{desc}\` - Descripción del grupo\n` +
         `┃ ◦ \`{count}\` - Miembros restantes\n` +
         `┃ ◦ \`{owner}\` - Nombre del propietario del grupo\n` +
-        `┃ ◦ \`{date}\` - Tanggal (DD/MM/YYYY)\n` +
+        `┃ ◦ \`{date}\` - Fecha (DD/MM/YYYY)\n` +
         `┃ ◦ \`{time}\` - Hora (HH:mm WIB)\n` +
         `┃ ◦ \`{day}\` - Día (lunes, martes, etc.)\n` +
         `┃ ◦ \`{bot}\` - Nombre del bot\n` +

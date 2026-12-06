@@ -11,7 +11,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "speedtest",
-    alias: [],
+    alias: ['testvelocidad'],
     category: "tools",
     description: "speedtest",
     usage: ".speedtest",

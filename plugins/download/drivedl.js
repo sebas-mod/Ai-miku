@@ -14,7 +14,7 @@ import os, { tmpdir } from 'os'
 
 const pluginConfig = {
     name: "drivedl",
-    alias: [],
+    alias: ['drivedescargar'],
     category: "download",
     description: "drivedl",
     usage: ".drivedl",

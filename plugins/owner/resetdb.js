@@ -13,7 +13,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'resetdb',
-    alias: ['cleardb', 'wipedb'],
+    alias: ['cleardb', 'wipedb', 'restablecerdb'],
     category: 'owner',
     description: 'Restablece todos los datos de la base',
     usage: '.resetdb [confirm]',
@@ -42,9 +42,9 @@ async function handler(m, { sock }) {
         return m.reply(
             `⚠️ *¡ADVERTENCIA!*\n\n` +
             `> Esto eliminará TODOS los datos:\n` +
-            `> • Data user\n` +
-            `> • Data group\n` +
-            `> • Data clan\n` +
+            `> • Datos de usuarios\n` +
+            `> • Datos de grupos\n` +
+            `> • Datos de clanes\n` +
             `> • Todas las estadísticas\n\n` +
             `╭┈┈⬡「 ⚠️ *CONFIRMACIÓN* 」\n` +
             `┃ Escribe: *.resetdb confirm*\n` +
@@ -96,11 +96,11 @@ async function handler(m, { sock }) {
         await m.reply(
             `✅ *¡BASE DE DATOS RESTABLECIDA!*\n\n` +
             `╭┈┈⬡「 📊 *DATOS ELIMINADOS* 」\n` +
-            `┃ 👤 Users: ${userCount}\n` +
-            `┃ 👥 Groups: ${groupCount}\n` +
-            `┃ ⚔️ Clans: ${clanCount}\n` +
+            `┃ 👤 Usuarios: ${userCount}\n` +
+            `┃ 👥 Grupos: ${groupCount}\n` +
+            `┃ ⚔️ Clanes: ${clanCount}\n` +
             `╰┈┈┈┈┈┈┈┈⬡\n\n` +
-            `> Backup disimpan di:\n` +
+            `> Copia de seguridad guardada en:\n` +
             `> \`${path.basename(backupPath)}\``
         )
 

@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "jarak",
-    alias: [],
+    alias: ['distancia'],
     category: "tools",
     description: "jarak <asal | tujuan>",
     usage: ".jarak <asal | tujuan>",

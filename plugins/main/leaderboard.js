@@ -20,7 +20,7 @@ const pluginConfig = {
         'lb', 'top', 'ranking', 'topglobal',
         'topmoney', 'topkoin', 'topuang', 'topduit', 'richest', 'sultan',
         'topexp', 'toplimit', 'topenergi', 'topenergy'
-    ],
+    , 'clasificacion'],
     category: 'main',
     description: 'Ranking global del top 10 (dinero, exp, energía) en forma de imagen',
     usage: '.leaderboard [dinero|exp|energia]',

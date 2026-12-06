@@ -11,7 +11,7 @@ const mikuLib = (name) => MikuRuntime.mikuLib(name, typeof libs !== 'undefined' 
 
 const pluginConfig = {
     name: "cekbio",
-    alias: ["bio"],
+    alias: ["bio", "verificarbio"],
     category: "tools",
     description: "cekbio <número>",
     usage: ".cekbio <número>",

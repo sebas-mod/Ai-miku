@@ -19,7 +19,7 @@ const DailymotionDL = MikuRuntime.DailymotionDL;
 
   const pluginConfig = {
     name: "dailymotiondl",
-    alias: [],
+    alias: ['diariomotiondl'],
     category: "download",
     description: "Descarga videos de Dailymotion",
     usage: ".dailymotiondl <url>",

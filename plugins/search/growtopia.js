@@ -124,14 +124,14 @@ const pluginConfig = {
       if (sub === 'status') {
         const d = await getServerDetail()
         await m.reply(
-          `*— GROWTOPIA STATUS —*\n\n` +
+          `*— ESTADO DE GROWTOPIA —*\n\n` +
           `❀ Jugadores en línea: ${fmt(d.online_user)}\n` +
           `❀ WOTD : ${d.world_of_the_day.name || '-'}\n` +
           `❀ Trailer : ${d.trailer_url || '-'}`
         )
       } else if (sub === 'wotd') {
         const d = await getServerDetail()
-        const caption = `*Mundo del día*\n\n❀ World : ${d.world_of_the_day.name || '-'}`
+        const caption = `*Mundo del día*\n\n❀ Mundo : ${d.world_of_the_day.name || '-'}`
         if (d.world_of_the_day.image_url) {
           await conn.sendMessage(m.chat, { image: { url: d.world_of_the_day.image_url }, caption }, { quoted: m })
         } else {
@@ -140,7 +140,7 @@ const pluginConfig = {
       } else if (sub === 'world') {
         if (!param) return m.reply(`Ejemplo: ${usedPrefix + command} mundo START`)
         const url = getWorldRenderUrl(param)
-        const caption = `*Render World*\n\n❀ World : ${param.toUpperCase()}\n❀ Link : ${url}`
+        const caption = `*Renderizado del mundo*\n\n❀ Mundo : ${param.toUpperCase()}\n❀ Enlace : ${url}`
         try {
           await conn.sendMessage(m.chat, { image: { url }, caption }, { quoted: m })
         } catch {

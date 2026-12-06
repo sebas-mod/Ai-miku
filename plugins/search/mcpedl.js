@@ -13,7 +13,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "mcpedl",
-    alias: [],
+    alias: ['mcpedescargar'],
     category: "search",
     description: "mcpedl",
     usage: ".mcpedl",
@@ -187,7 +187,7 @@ const pluginConfig = {
   async function handler(m, { sock, text, prefix, command, reply }) {
       const input = String(text || m.quoted?.text || '').trim()
       if (!input) {
-          return reply(`Busque el complemento/mapa/textura de Minecraft PE de MCPEDL.\n\nEjemplo:\n${prefix}${command} muebles\n${prefix}${command} muebles | 2\n${prefix}${command} https://mcpedl.com/nama-addon/ (descargar)`)
+          return reply(`Busca el complemento, mapa o textura de Minecraft PE en MCPEDL.\n\nEjemplo:\n${prefix}${command} muebles\n${prefix}${command} muebles | 2\n${prefix}${command} https://mcpedl.com/nombre-del-addon/ (descargar)`)
       }
 
       try {
@@ -198,7 +198,7 @@ const pluginConfig = {
               if (!res.status) throw new Error(res.error)
               const files = res.data.files
               const list = files.slice(0, 8).map(f => `${f.no}. ${f.name}`).join('\n')
-              await reply(`*⛏️ MCPEDL DOWNLOAD*\n\nEncontró ${files.length} archivos (el último en la parte superior):\n${list}\n\nEnviando archivo número 1...`)
+              await reply(`*⛏️ DESCARGA DE MCPEDL*\n\nSe encontraron ${files.length} archivos (el último en la parte superior):\n${list}\n\nEnviando archivo número 1...`)
               const top = files[0]
               try {
                   await sock.sendMessage(m.chat, { document: { url: top.url }, fileName: top.name, mimetype: 'application/octet-stream' }, { quoted: m })
@@ -214,7 +214,7 @@ const pluginConfig = {
 
           const lines = res.data.results.slice(0, 10).map(r =>
               `${r.no}. *${r.title}*\n   ${r.type} • ${r.author}\n   ⬇️ ${r.downloads} • ⭐ ${r.rating} • ${r.updated}\n   ${r.url}`)
-          await reply(`*⛏️ MCPEDL: ${res.data.query}* (asunto. ${res.data.page})\n\n${lines.join('\n\n')}\n\nEnviar enlace de resultado con *${prefix}${command} <enlace>* para descargar.`)
+          await reply(`*⛏️ MCPEDL: ${res.data.query}* (pág. ${res.data.page})\n\n${lines.join('\n\n')}\n\nEnvía el enlace de un resultado con *${prefix}${command} <enlace>* para descargar.`)
           await reactTo(sock, m, '✅')
       } catch (e) {
           await reactTo(sock, m, '❌')

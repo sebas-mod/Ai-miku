@@ -13,9 +13,9 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "soundcloud-dl",
-    alias: ["soundclouddl"],
+    alias: ["soundclouddl", "soundclouddescargar"],
     category: "download",
-    description: "Fitur download soundcloud-dl",
+    description: "Comando de descarga de SoundCloud",
     usage: ".soundcloud-dl",
     example: ".soundcloud-dl",
     isOwner: false,

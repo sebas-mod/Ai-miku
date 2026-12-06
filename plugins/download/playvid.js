@@ -14,7 +14,7 @@ const safeJson = MikuRuntime.safeJson;
 
 const pluginConfig = {
     name: "playvid",
-    alias: [],
+    alias: ['reproducirvid'],
     category: "download",
     description: "playvid",
     usage: ".playvid",

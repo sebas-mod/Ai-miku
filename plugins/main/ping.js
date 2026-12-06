@@ -14,7 +14,7 @@ import te from "../../src/lib/core/error.js"
 
 const pluginConfig = {
   name: "ping",
-  alias: ["speed", "p", "latency", "sys", "status"],
+  alias: ["speed", "p", "latency", "sys", "status", "velocidad"],
   category: "main",
   description: "Comprueba el rendimiento y el estado del sistema del bot en tiempo real (canvas épico)",
   usage: ".ping",

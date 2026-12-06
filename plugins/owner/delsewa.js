@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 const pluginConfig = {
   name: "delsewa",
-  alias: ["sewadel", "hapussewa", "removesewa"],
+  alias: ["sewadel", "hapussewa", "removesewa", "quitaralquiler"],
   category: "owner",
   description: "Elimina un grupo de la lista de alquiler",
   usage: ".delsewa <enlace/id del grupo>",
@@ -84,7 +84,7 @@ async function handler(m, { sock }) {
 
   await m.react("✅");
   await m.reply(
-    `✅ *ALQUILER ELIMINADO*\n\nGrup: *${groupName}*\nID: ${groupId.split("@")[0]}`,
+    `✅ *ALQUILER ELIMINADO*\n\nGrupo: *${groupName}*\nID: ${groupId.split("@")[0]}`,
   );
 
   if (db.db.data.sewa.enabled) {

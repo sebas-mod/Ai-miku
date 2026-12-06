@@ -75,23 +75,23 @@ const createMikuFeature = (module, exports, require) => {
             if (!k || !FEEDS[k]) return reply(`${B('KABAR')}\nLas últimas novedades directamente de RSS medios.\nFuente: ${Object.keys(FEEDS).join(', ')}\nEjemplo: ${prefix}kabar cnn`)
             const { text: xml } = await get(FEEDS[k]), items = parseRss(xml)
             if (!items.length) throw new Error('RSS está vacío o el formato ha cambiado')
-            return reply(`${B('KABAR ' + k.toUpperCase())}\n${LINE}\n` + items.map((x, i) => `${i + 1}. *${clip(x.title, 160)}*\n   ${ago(x.date)}\n   ${x.link}`).join('\n\n') + `\n\n_Sumber: ${k}_`)
+            return reply(`${B('KABAR ' + k.toUpperCase())}\n${LINE}\n` + items.map((x, i) => `${i + 1}. *${clip(x.title, 160)}*\n   ${ago(x.date)}\n   ${x.link}`).join('\n\n') + `\n\n_Fuente: ${k}_`)
           },
 
           async trending({ reply }) {
             const { text: xml } = await get('https://trends.google.com/trending/rss?geo=ID'), items = parseRss(xml, 12)
             if (!items.length) throw new Error('datos de Google Trends vacíos')
-            return reply(`${B('TRENDING INDONESIA')}\n${LINE}\n` + items.map((x, i) => `${i + 1}. ${x.title}${x.traffic ? ` — ${x.traffic} pencarian` : ''}`).join('\n') + '\n\n_Sumber: Google Trends_')
+            return reply(`${B('TRENDING INDONESIA')}\n${LINE}\n` + items.map((x, i) => `${i + 1}. ${x.title}${x.traffic ? ` — ${x.traffic} búsquedas` : ''}`).join('\n') + '\n\n_Fuente: Google Trends_')
           },
 
           async kbbi({ text, prefix, reply }) {
             const w = String(text || '').trim().toLowerCase().replace(/\s+/g, ' ')
-            if (!w || w.length > 40) return reply(`${B('KBBI')}\nContoh: ${prefix}kbbi gawai`)
+            if (!w || w.length > 40) return reply(`${B('KBBI')}\nEjemplo: ${prefix}kbbi gawai`)
             const { text: html } = await get('https://kbbi.web.id/' + encodeURIComponent(w))
             const $ = cheerio().load(html), box = $('#d1').first()
             let body = box.length ? ent(box.html().replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')).replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim() : ''
             if (!body || /no encontrado|no hay|not found/i.test(body.slice(0, 80))) return reply(`La palabra *${w}* no se encontró en KBBI.`)
-            return reply(`${B('KBBI')} — ${w}\n${LINE}\n${clip(body, 1500)}\n\n_Sumber: kbbi.web.id_`)
+            return reply(`${B('KBBI')} — ${w}\n${LINE}\n${clip(body, 1500)}\n\n_Fuente: kbbi.web.id_`)
           },
 
           async resep({ text, prefix, reply }) {
@@ -106,7 +106,7 @@ const createMikuFeature = (module, exports, require) => {
               seen.add(href); out.push({ t, href })
             })
             if (!out.length) return reply(`Receta para *${q}* extraviado.`)
-            return reply(`${B('RECETA')} — ${q}\n${LINE}\n` + out.slice(0, 8).map((x, i) => `${i + 1}. *${clip(x.t, 90)}*\n   ${x.href}`).join('\n\n') + '\n\n_Sumber: Cookpad_')
+            return reply(`${B('RECETA')} — ${q}\n${LINE}\n` + out.slice(0, 8).map((x, i) => `${i + 1}. *${clip(x.t, 90)}*\n   ${x.href}`).join('\n\n') + '\n\n_Fuente: Cookpad_')
           },
 
           async emas({ reply }) {
@@ -170,7 +170,7 @@ const libs = {
 
 const pluginConfig = {
     name: "scrapekit",
-    alias: ["antam", "artikel", "bacaweb", "beritasumber", "emas", "gtrends", "hargaemas", "kabar", "kbbi", "linkpreview", "og", "preview", "readweb", "resep", "rss", "trend", "trending"],
+    alias: ["antam", "artikel", "bacaweb", "beritasumber", "emas", "gtrends", "hargaemas", "kabar", "kbbi", "linkpreview", "og", "preview", "readweb", "resep", "rss", "trend", "trending", "codigorapekit"],
     category: "search",
     description: "scrapekit kabar",
     usage: ".scrapekit kabar",

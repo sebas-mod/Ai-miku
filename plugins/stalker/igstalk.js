@@ -10,9 +10,9 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "igstalk",
-  alias: ["stalkig", "instagramstalk"],
+  alias: ["stalkig", "instagramstalk", "perfilig"],
   category: "stalker",
-  description: "Cek profil Instagram berdasarkan username",
+  description: "Consulta el perfil de Instagram por nombre de usuario",
   usage: ".igstalk <username>",
   example: ".igstalk instagram",
   isOwner: false, isPremium: false, isGroup: false, isPrivate: false,

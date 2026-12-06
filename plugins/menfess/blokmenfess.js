@@ -10,7 +10,7 @@ import { store, saveStore, numOf, same, menfessCari } from "../../src/lib/featur
 
 const pluginConfig = {
   name: "blokmenfess",
-  alias: [],
+  alias: ['blokmenfecaptura'],
   category: "menfess",
   description: "Bloquea o desbloquea a un remitente anónimo",
   usage: ".blokmenfess [ID]",

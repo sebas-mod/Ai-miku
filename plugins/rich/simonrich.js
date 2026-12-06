@@ -52,13 +52,13 @@ canvas{display:block;width:100%;border-radius:13px;background:#0b0714;border:1px
     <div class="logo">💡</div>
     <div class="meta">
       <div class="title">Recuerda el patrón de colores</div>
-      <div class="sub">Ingat lalu ulangi urutan warnanya</div>
+      <div class="sub">Recuerda y repite la secuencia de colores</div>
     </div>
   </div>
   <div class="hud">
     <div class="stat"><b id="lv">0</b><span>Nivel</span></div>
     <div class="stat"><b id="hi">0</b><span>Récord</span></div>
-    <div class="stat"><b id="st">Siap</b><span>Status</span></div>
+    <div class="stat"><b id="st">Listo</b><span>Status</span></div>
   </div>
   <div class="pads">
     <div class="pad p0" id="p0" onclick="tap(0)">🌸</div>

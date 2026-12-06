@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "cekpixel",
-    alias: ["pixel"],
+    alias: ["pixel", "verificarpixel"],
     category: "tools",
     description: "cekpixel",
     usage: ".cekpixel",

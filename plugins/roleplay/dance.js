@@ -10,7 +10,7 @@ import { executeRpAction } from "../../src/lib/features/miku-roleplay.js";
 
 const pluginConfig = {
   name: "dance",
-  alias: ['joget'],
+  alias: ['joget', 'bailar'],
   category: "roleplay",
   description: "Acción de rol de baile con animación anime",
   usage: ".dance [@user]",

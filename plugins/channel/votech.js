@@ -11,7 +11,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: "votech",
-    alias: ["votesaluran"],
+    alias: ["votesaluran", "votarch"],
     category: "channel",
     description: "votech",
     usage: ".votech",
@@ -178,7 +178,7 @@ const pluginConfig = {
       if (args[0].toLowerCase() === 'status') {
           try {
               const up = await checkStatus()
-              return reply(`📡 *Estado de votación API*\n\n• Servidores: ${BASE_URL}\n• Estado: ${up ? 'Online ✅' : 'Sin respuesta ❌'}\n• Tiempo: ${Date.now() - started}ms`)
+              return reply(`📡 *Estado de votación API*\n\n• Servidores: ${BASE_URL}\n• Estado: ${up ? 'En línea ✅' : 'Sin respuesta ❌'}\n• Tiempo: ${Date.now() - started}ms`)
           } catch (e) {
               return reply(`❌ No se pudo verificar el estado: ${errMessage(e)}`)
           }
@@ -194,15 +194,15 @@ const pluginConfig = {
       try {
           const r = await vote(url, pesan)
           return reply(
-              `✅ *Vote Terkirim*\n\n` +
-              `• Saluran : ${r.channel ?? '-'}\n` +
+              `✅ *Voto enviado*\n\n` +
+              `• Canal : ${r.channel ?? '-'}\n` +
               `• Post    : ${r.post ?? '-'}\n` +
               `• Total   : ${r.total ?? '-'}\n` +
               `• Tener éxito: ${r.success ?? '-'}\n` +
               `• Fallar: ${r.failed ?? '-'}\n` +
               `• Tiempo: ${Date.now() - started}ms\n\n` +
               `${r.message || 'Voto enviado con éxito'}\n\n` +
-              `_Creator: ${CREATOR} • ${SALURAN}_`
+              `_Creador: ${CREATOR} • ${SALURAN}_`
           )
       } catch (e) {
           console.error('[VOTECH]', errMessage(e))

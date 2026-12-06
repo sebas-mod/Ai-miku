@@ -14,7 +14,7 @@ const pluginConfig = {
     name: "iqcwmp",
     alias: ["wmp"],
     category: "maker",
-    description: "Fitur maker iqcwmp",
+    description: "Crea una imagen estilo IQC para Windows Media Player",
     usage: ".iqcwmp",
     example: ".iqcwmp",
     isOwner: false,

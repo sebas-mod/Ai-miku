@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import * as timeHelper from '../../src/lib/core/time.js'
 const pluginConfig = {
     name: 'checksewa',
-    alias: ['ceksewa', 'sisasewa'],
+    alias: ['ceksewa', 'sisasewa', 'verificarsewa'],
     category: 'group',
     description: 'Consulta cuánto queda de alquiler del bot en este grupo',
     usage: '.checksewa',
@@ -64,7 +64,7 @@ function handler(m) {
             `♾️ *ESTADO DEL ALQUILER*\n\n` +
             `Grupo: *${groupName}*\n` +
             `Estado: *Permanent* ♾️\n` +
-            `Terdaftar sejak: *${addedDate}*\n\n` +
+            `Registrado desde: *${addedDate}*\n\n` +
             `El bot quedará activo para siempre en este grupo.`
         )
     }
@@ -89,7 +89,7 @@ function handler(m) {
     text += `Grupo: *${groupName}*\n`
     text += `Tiempo restante: *${countdown.text}*\n`
     text += `Berakhir: *${expiredStr}*\n`
-    text += `Terdaftar sejak: *${addedDate}*`
+    text += `Registrado desde: *${addedDate}*`
 
     if (isAlmostExpired) {
         text += `\n\n⚠️ ¡El alquiler está a punto de terminar! Contacta al dueño del bot para renovarlo.`

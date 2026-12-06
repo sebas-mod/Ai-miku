@@ -9,7 +9,7 @@
 import { sendStoreBackup, SCHEMA_VERSION } from '../../src/lib/data/store-backup.js'
 const pluginConfig = {
     name: 'backupdb',
-    alias: ['dbbackup', 'backupstore', 'storebackup'],
+    alias: ['dbbackup', 'backupstore', 'storebackup', 'respaldodb'],
     category: 'owner',
     description: 'Respalda la base de datos/store y lo envía al dueño',
     usage: '.backupdb',
@@ -40,7 +40,7 @@ async function handler(m, { sock }) {
         await m.reply(
             `✅ *¡Copia de seguridad completada!*\n\n` +
             `📦 Size: ${result.size}\n` +
-            `📁 Files: ${result.files}\n` +
+            `📁 Archivos: ${result.files}\n` +
             `🔖 Schema: v${SCHEMA_VERSION}\n\n` +
             `> Copia segura, compatible con futuras actualizaciones.\n` +
             `> Copia enviada al propietario principal.`

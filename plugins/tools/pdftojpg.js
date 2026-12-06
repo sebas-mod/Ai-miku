@@ -72,6 +72,7 @@ import FormData from 'form-data'
 
   const pluginConfig = {
     name: 'pdftojpg',
+    alias: ['pdfajpg'],
     category: "tools",
     description: 'Convierte páginas PDF en imágenes JPG',
     usage: '.pdftojpg [dpi: 72-300] (reply PDF)',

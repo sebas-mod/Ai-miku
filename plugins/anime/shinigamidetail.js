@@ -81,8 +81,8 @@ import axios from "axios";
     const number = item.chapter_number ?? null;
     const title = String(item.chapter_title || "").trim();
 
-    if (number && title) return `Chapter ${number} - ${title}`;
-    if (number) return `Chapter ${number}`;
+    if (number && title) return `Capítulo ${number} - ${title}`;
+    if (number) return `Capítulo ${number}`;
     if (title) return title;
 
     return null;
@@ -157,7 +157,7 @@ import axios from "axios";
     if (!input) {
       return await m.reply(
         `*¡Formato incorrecto!*\n\n` +
-        `📌 *Cara Penggunaan:*\n` +
+        `📌 *Cómo usar:*\n` +
         `Escribe \`${pfx}${command} <URL Series / Manga ID>\`\n\n` +
         `💡 *Ejemplo:*\n` +
         `\`${pfx}${command} https://g.shinigami.asia/series/fc727dec-d1f5-43e8-a77d-37382f636659\``
@@ -191,22 +191,22 @@ import axios from "axios";
         : [];
 
       let caption = `📚 *${(formattedDetail.Title || "UNTITLED").toUpperCase()}*\n`;
-      if (formattedDetail.Alternative_title) caption += `Alternative: _${formattedDetail.Alternative_title}_\n`;
+      if (formattedDetail.Alternative_title) caption += `Alternativo: _${formattedDetail.Alternative_title}_\n`;
       caption += `────────────────────────────\n`;
-      caption += `⭐ *Rating:* ${formattedDetail.Rating || '-'}/10\n`;
-      caption += `🏷️ *Genre:* ${formattedDetail.Genre.length ? formattedDetail.Genre.join(", ") : '-'}\n`;
-      caption += `👤 *Author:* ${formattedDetail.Author.length ? formattedDetail.Author.join(", ") : '-'}\n`;
-      caption += `🎨 *Artist:* ${formattedDetail.Artist.length ? formattedDetail.Artist.join(", ") : '-'}\n`;
+      caption += `⭐ *Puntuación:* ${formattedDetail.Rating || '-'}/10\n`;
+      caption += `🏷️ *Género:* ${formattedDetail.Genre.length ? formattedDetail.Genre.join(", ") : '-'}\n`;
+      caption += `👤 *Autor:* ${formattedDetail.Author.length ? formattedDetail.Author.join(", ") : '-'}\n`;
+      caption += `🎨 *Artista:* ${formattedDetail.Artist.length ? formattedDetail.Artist.join(", ") : '-'}\n`;
       caption += `📌 *Tipo / Formato:* ${formattedDetail.Type.join(", ") || '-'} / ${formattedDetail.Format.join(", ") || '-'}\n`;
-      caption += `STATUS: *${formattedDetail.Status || '-'}* | Rilis: *${formattedDetail.Release_year || '-'}*\n`;
-      caption += `👁️ *Views:* ${formattedDetail.View_count || 0} | 🔖 *Bookmarks:* ${formattedDetail.Bookmark_count || 0}\n\n`;
+      caption += `ESTADO: *${formattedDetail.Status || '-'}* | Estreno: *${formattedDetail.Release_year || '-'}*\n`;
+      caption += `👁️ *Visitas:* ${formattedDetail.View_count || 0} | 🔖 *Marcadores:* ${formattedDetail.Bookmark_count || 0}\n\n`;
 
       if (formattedDetail.Description) {
         const cleanDesc = formattedDetail.Description.replace(/<[^>]*>?/gm, '');
-        caption += `📝 *Deskripsi:*\n${cleanDesc.length > 300 ? cleanDesc.slice(0, 300) + '...' : cleanDesc}\n\n`;
+        caption += `📝 *Descripción:*\n${cleanDesc.length > 300 ? cleanDesc.slice(0, 300) + '...' : cleanDesc}\n\n`;
       }
 
-      caption += `📋 *${chapterResult.length} Chapter Terbaru:*\n`;
+      caption += `📋 *${chapterResult.length} capítulos recientes:*\n`;
       if (chapterResult.length > 0) {
         chapterResult.forEach(ch => {
           caption += `• *${ch.Title}*\n  🔗 ${ch.Url}\n`;

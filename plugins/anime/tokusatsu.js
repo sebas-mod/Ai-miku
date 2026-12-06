@@ -129,7 +129,7 @@ import * as cheerio from 'cheerio';
       caption += detail.episodes.length
         ? detail.episodes.map((ep, i) => `${i + 1}. ${ep.title}\n${ep.url}`).join('\n\n')
         : '❌ Episodio no encontrado.';
-      caption += `\n\n🌐 Sumber: ${target}`;
+      caption += `\n\n🌐 Fuente: ${target}`;
       if (detail.cover) {
         try {
           return await sock.sendMessage(m.chat, { image: { url: detail.cover }, caption }, { quoted: m });

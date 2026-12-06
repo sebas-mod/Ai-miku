@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: ['hapusgrup', 'deletegrup', 'delgrup'],
-    alias: [],
+    alias: ['borrargrup'],
     category: 'owner',
     description: 'Sale del grupo o lo elimina',
     usage: '.hapusgrup (dentro del grupo) o .hapusgrup <jid>',

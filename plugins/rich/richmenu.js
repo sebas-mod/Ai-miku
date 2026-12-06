@@ -65,7 +65,6 @@ const CATEGORY_EMOJIS = {
   convert: "🔄",
   premium: "💎",
   jpm: "📨",
-  pushkontak: "📲",
 };
 
 let _cachedMenuThumb = { url: "", dataUri: "" };
@@ -126,7 +125,6 @@ function buildCategoryPayload(m) {
     "user",
     "premium",
     "jpm",
-    "pushkontak",
     "owner",
   ];
 
@@ -160,7 +158,7 @@ function buildCategoryPayload(m) {
       const rawDesc =
         (typeof c === "object" && c?.description) ||
         pluginObj?.config?.description ||
-        `Fitur ${cmdName}`;
+        `Comando ${cmdName}`;
       allCmds.push({
         cmd: cmdName,
         cat,

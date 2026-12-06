@@ -12,7 +12,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "bass",
-    alias: [],
+    alias: ['graves'],
     category: "audio",
     description: "bass",
     usage: ".bass",

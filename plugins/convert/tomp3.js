@@ -14,9 +14,9 @@ import ffmpegInstaller from '@ffmpeg-installer/ffmpeg'
 
 const pluginConfig = {
     name: "tomp3",
-    alias: [],
+    alias: ['amp3'],
     category: "convert",
-    description: "Fitur convert tomp3",
+    description: "Convierte audio a MP3",
     usage: ".tomp3",
     example: ".tomp3",
     isOwner: false,

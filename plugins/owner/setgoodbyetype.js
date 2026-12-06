@@ -12,7 +12,7 @@ import config from "../../config.js";
 import { getDatabase } from "../../src/lib/data/database.js";
 const pluginConfig = {
   name: "setgoodbyetype",
-  alias: ["goodbyetype", "goodbyevariant", "goodbyestyle"],
+  alias: ["goodbyetype", "goodbyevariant", "goodbyestyle", "establecergoodbyetype"],
   category: "owner",
   description: "Configura la variante de visualización del mensaje de despedida",
   usage: ".setgoodbyetype",
@@ -41,7 +41,7 @@ const VARIANTS = {
     desc: "Mensaje de texto minimalista sin imagen",
     emoji: "📝",
   },
-  4: { name: "Group", desc: "ContextInfo group style", emoji: "👥" },
+  4: { name: "Grupo", desc: "Estilo de grupo contextInfo", emoji: "👥" },
   5: { name: "Simple", desc: "Texto simple + foto de perfil", emoji: "✨" },
   6: { name: "Video", desc: "Envía un vídeo de despedida", emoji: "🎥" },
   7: { name: "Interactive Quoted", desc: "Mensaje interactivo con cita falsa", emoji: "💬" },
@@ -87,7 +87,7 @@ async function handler(m, { sock, db }) {
     `- *V1 Canvas Image* 🎨 — El bot crea una imagen con la foto de perfil y el nombre del miembro que sale, y la envía como imagen\n\n` +
     `- *V2 Carousel Cards* 🃏 — Muestra tarjetas carrusel deslizables con botones de acción, ideal para una vista moderna\n\n` +
     `- *V3 Solo texto* 📝 — Mensaje de texto sin imágenes, ligero y minimalista\n\n` +
-    `- *V4 Group* 👥 — Usa contextInfo estilo reenvío de grupo, con etiqueta de newsletter\n\n` +
+    `- *V4 Grupo* 👥 — Usa contextInfo estilo reenvío de grupo, con etiqueta de newsletter\n\n` +
     `- *V5 Simple* ✨ — Texto sencillo con la foto de perfil del miembro que sale; discreto pero informativo\n\n` +
     `- *V6 Video* 🎥 — Envía un vídeo de despedida estético con texto automático para el miembro\n\n` +
     `- *V7 Interactive Quoted* 💬 — Envía un mensaje interactivo con cita falsa de la persona que sale\n\n` +

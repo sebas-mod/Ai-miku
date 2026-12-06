@@ -55,7 +55,7 @@ const libs = {
 
 const pluginConfig = {
     name: "gimage",
-    alias: ["carigambar", "gimg"],
+    alias: ["carigambar", "gimg", "buscarimagen"],
     category: "search",
     description: "gimage <query>",
     usage: ".gimage <query>",
@@ -96,7 +96,7 @@ const pluginConfig = {
           const firstItem = results[0];
           await client.sendMessage(m.chat, {
               image: { url: firstItem.url },
-              caption: `*Google Image Search*\n\n🔍 *Query:* ${text}\n🖼️ *Título:* ${firstItem.title}\n🌐 *Sumber:* ${firstItem.source}`
+              caption: `*Google Image Search*\n\n🔍 *Consulta:* ${text}\n🖼️ *Título:* ${firstItem.title}\n🌐 *Fuente:* ${firstItem.source}`
           }, { quoted: m });
           await client.sendMessage(m.chat, { react: { text: '✅', key: m.key } });
       } catch (err) {

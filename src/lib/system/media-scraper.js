@@ -3016,7 +3016,7 @@ export const premku = {
     body += `\n\nEscribe el comando de abajo para elegir un producto:\n` +
       slice.map((x) => `▢ ${p}${target} ${x.id} — ${cut(x.name, 24)}`).join('\n')
     if (page > 1) body += `\n▢ ${p}pkproduk ${page - 1}${suffix} — ⬅️ Anterior`
-    if (page < pages) body += `\n▢ ${p}pkproduk ${page + 1}${suffix} — ➡️ Berikutnya`
+    if (page < pages) body += `\n▢ ${p}pkproduk ${page + 1}${suffix} — ➡️ Siguiente`
     body += `\n${ui.menuText}`
     return ui.send(body)
   },
@@ -3025,13 +3025,13 @@ export const premku = {
     const { rp, icon } = premku
     const accounts = Array.isArray(o.accounts) ? o.accounts : []
     const st = String(o.status || '').toLowerCase()
-    let body = `*${icon(st)} ORDER*\n\n🧾 Invoice : ${o.invoice || '-'}`
+    let body = `*${icon(st)} PEDIDO*\n\n🧾 Factura : ${o.invoice || '-'}`
     if (o.ref_id) body += `\n🔖 Ref : ${o.ref_id}`
-    if (o.product) body += `\n📦 Produk : ${o.product}`
-    if (o.qty != null) body += `\n🔢 Qty : ${o.qty}`
+    if (o.product) body += `\n📦 Producto : ${o.product}`
+    if (o.qty != null) body += `\n🔢 Cant. : ${o.qty}`
     if (o.price != null) body += `\n💵 Precio : ${rp(o.price)}`
     if (o.total != null) body += `\n🧮 Total : ${rp(o.total)}`
-    if (o.status) body += `\n📌 Status : *${o.status}*`
+    if (o.status) body += `\n📌 Estado : *${o.status}*`
     if (o.balance_after != null) body += `\n💳 Saldo restante : ${rp(o.balance_after)}`
     if (message) body += `\n💬 ${message}`
 
@@ -3041,13 +3041,13 @@ export const premku = {
     } else if (lines.length) {
       body += `\n\n*🔐 ${lines.length} cuentas* enviadas como archivo .txt`
       try {
-        await conn.sendMessage(m.chat, { document: Buffer.from(lines.join('\n')), mimetype: 'text/plain', fileName: `${o.invoice || 'akun'}.txt` }, { quoted: m })
+        await conn.sendMessage(m.chat, { document: Buffer.from(lines.join('\n')), mimetype: 'text/plain', fileName: `${o.invoice || 'cuenta'}.txt` }, { quoted: m })
       } catch {}
     }
 
     const aksi = []
-    if (o.invoice) aksi.push(`▢ ${p}pkstatus ${o.invoice} — 🔍 Cek Status`)
-    aksi.push(`▢ ${p}pkproduk — 🛍️ Produk`, `▢ ${p}pkriwayat — 🧾 Riwayat`, ui.menuText)
+    if (o.invoice) aksi.push(`▢ ${p}pkstatus ${o.invoice} — 🔍 Ver estado`)
+    aksi.push(`▢ ${p}pkproduk — 🛍️ Productos`, `▢ ${p}pkriwayat — 🧾 Historial`, ui.menuText)
     return ui.send(`${body}\n\n${aksi.join('\n')}`)
   }
 }

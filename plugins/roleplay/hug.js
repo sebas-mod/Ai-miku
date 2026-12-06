@@ -10,7 +10,7 @@ import { executeRpAction } from "../../src/lib/features/miku-roleplay.js";
 
 const pluginConfig = {
   name: "hug",
-  alias: ['peluk'],
+  alias: ['peluk', 'abrazar2'],
   category: "roleplay",
   description: "Acción de rol de abrazo con animación anime",
   usage: ".hug @user",

@@ -14,9 +14,9 @@ const pluginConfig = {
     name: "amfinder",
     alias: [],
     category: "premium",
-    description: "amfinder <url tiktok>",
-    usage: ".amfinder <url tiktok>",
-    example: ".amfinder <url tiktok>",
+    description: "amfinder <url de TikTok>",
+    usage: ".amfinder <url de TikTok>",
+    example: ".amfinder <url de TikTok>",
     isOwner: false,
     isPremium: true,
     isGroup: false,
@@ -82,7 +82,7 @@ async function searchEngineXrina(url) {
   if (!links.length) throw new Error('Preajuste no encontrado en el motor 1.')
   return {
     source: 'Xrina Engine',
-    title: r.title || r.desc || 'Preset Alight Motion',
+    title: r.title || r.desc || 'Preajuste de Alight Motion',
     author: r.author || r.username || '-',
     thumbnail: r.thumbnail || r.cover || null,
     links
@@ -113,7 +113,7 @@ async function searchEngineIzzcs(url) {
   if (!links.length) throw new Error('Preajuste no encontrado en el motor 2.')
   return {
     source: 'Izzcs Engine',
-    title: d?.title || 'Preset Alight Motion',
+    title: d?.title || 'Preajuste de Alight Motion',
     author: d?.author || '-',
     thumbnail: d?.thumbnail || d?.cover || null,
     links
@@ -123,10 +123,10 @@ async function searchEngineIzzcs(url) {
 async function searchEngineComments(url) {
   const fullUrl = await resolveTikTokUrl(url)
   const videoId = extractVideoId(fullUrl)
-  if (!videoId) throw new Error('ID El vídeo TikTok no se puede reconocer.')
+  if (!videoId) throw new Error('No se pudo reconocer el ID del vídeo de TikTok.')
 
   const foundLinks = new Set()
-  let title = 'TikTok Preset'
+  let title = 'Preajuste de TikTok'
   let author = '-'
   let thumbnail = null
 
@@ -156,7 +156,7 @@ async function searchEngineComments(url) {
     }
   }
 
-  if (!foundLinks.size) throw new Error('No se encontraron enlaces preestablecidos en la descripción o comentarios de este video.')
+  if (!foundLinks.size) throw new Error('No se encontraron enlaces preestablecidos en la descripción o comentarios de este vídeo.')
   return {
     source: 'TikTok Comment Scanner',
     title,
@@ -177,8 +177,8 @@ async function handler(m, ctx = {}) {
 
   if (!inputUrl || !/tiktok\.com/i.test(inputUrl)) {
     return m.reply(
-      `🔍 *ALIGHT MOTION PRESET FINDER*\n\n` +
-      `Busque el enlace preestablecido de Alight Motion (5 MB / XML / Drive) desde el enlace de vídeo TikTok.\n\n` +
+      `🔍 *BUSCADOR DE PREAJUSTES DE ALIGHT MOTION*\n\n` +
+      `Busca el enlace del preajuste de Alight Motion (5 MB / XML / Drive) desde el enlace del vídeo de TikTok.\n\n` +
       `📌 *Cómo usarlo:*\n` +
       `\`${usedPrefix + command} <URL del vídeo TikTok>\`\n\n` +
       `_Powered by Ai Miku_`
@@ -201,11 +201,11 @@ async function handler(m, ctx = {}) {
     return m.reply('❌ *Preajuste no encontrado* en el vídeo TikTok.')
   }
 
-  let caption = `✨ *PRESET ALIGHT MOTION ENCONTRADO* ✨\n\n`
+  let caption = `✨ *PREAJUSTE DE ALIGHT MOTION ENCONTRADO* ✨\n\n`
   caption += `• *Título*: ${result.title}\n`
-  if (result.author && result.author !== '-') caption += `• *Kreator* : ${result.author}\n`
-  caption += `• *Sumber* : ${result.source}\n`
-  caption += `• *Total Link* : ${result.links.length}\n\n`
+  if (result.author && result.author !== '-') caption += `• *Creador* : ${result.author}\n`
+  caption += `• *Fuente* : ${result.source}\n`
+  caption += `• *Enlaces totales* : ${result.links.length}\n\n`
   caption += `🔗 *Lista de enlaces preestablecidos:*\n`
   result.links.slice(0, 15).forEach((lnk, i) => {
     caption += `${i + 1}. ${lnk}\n`

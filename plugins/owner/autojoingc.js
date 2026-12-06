@@ -11,7 +11,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "autojoingc",
-  alias: ["autojoin", "autojoingroup"],
+  alias: ["autojoin", "autojoingroup", "autojoingrupo"],
   category: "owner",
   description: "Entra automáticamente a los grupos cuyos enlaces se detecten en el chat",
   usage: ".autojoingc on/off",
@@ -38,7 +38,7 @@ async function handler(m) {
   db.setting("autoJoinGc", enabled);
   await db.save();
   m.reply(
-    `${enabled ? "✅" : "❌"} Auto join group *${enabled ? "diaktifkan" : "dinonaktifkan"}*`,
+    `${enabled ? "✅" : "❌"} Unirse automáticamente a grupos *${enabled ? "activado" : "desactivado"}*`,
   );
 }
 async function autoJoinDetector(m, sock) {

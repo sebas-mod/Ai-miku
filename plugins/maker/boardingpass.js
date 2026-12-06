@@ -13,7 +13,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
     name: "boardingpass",
-    alias: ["nasapass", "boarding"],
+    alias: ["nasapass", "boarding", "boardingpacaptura"],
     category: "maker",
     description: "Crea un ticket de embarque de la NASA personalizado",
     usage: ".boardingpass <nombre>",

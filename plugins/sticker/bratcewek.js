@@ -16,7 +16,7 @@ const te = MikuRuntime.te;
       alias: ["bcewek"],
       category: "sticker",
       description: 'Crea un sticker brat',
-      usage: '.bratcewek <text>',
+      usage: '.bratcewek <texto>',
       example: '.bratcewek Hola a todos',
       isOwner: false,
       isPremium: false,

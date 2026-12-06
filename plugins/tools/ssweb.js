@@ -13,7 +13,7 @@ const webRecord = MikuRuntime.webRecord;
 
 const pluginConfig = {
     name: "ssweb",
-    alias: ["ss", "screenshotweb"],
+    alias: ["ss", "screenshotweb", "capturaweb"],
     category: "tools",
     description: "ssweb",
     usage: ".ssweb",

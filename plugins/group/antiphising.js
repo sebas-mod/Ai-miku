@@ -53,7 +53,7 @@ function handler(m) {
 
     if (option === 'off') {
         db.setGroup(m.chat, { antiphising: 'off' })
-        return m.reply('❌ *AntiPhising dinonaktifkan*')
+        return m.reply('❌ *AntiPhising desactivado*')
     }
 
     if (option.startsWith('metode')) {

@@ -14,7 +14,7 @@ const guard = MikuRuntime.guard;
 
 const pluginConfig = {
     name: "cekgempa",
-    alias: [],
+    alias: ['ceksismo'],
     category: "search",
     description: "cekgempa",
     usage: ".cekgempa",
@@ -54,7 +54,7 @@ const pluginConfig = {
           const lines = items.slice(0, 15).map((g, i) =>
               `${i + 1}. M ${show(g.Magnitude)} | ${show(g.Tanggal)} ${show(g.Jam)}\n    ${show(g.Wilayah)}`
           )
-          return reply(`🌋 *${list.title}*\n\n${lines.join('\n')}\n\n_Sumber: BMKG_`)
+          return reply(`🌋 *${list.title}*\n\n${lines.join('\n')}\n\n_Fuente: BMKG_`)
       }
 
       const json = await fetchJSON(`${BASE}/autogempa.json`)
@@ -62,15 +62,15 @@ const pluginConfig = {
       if (!g || typeof g !== 'object') throw new FriendlyError('Los datos del terremoto aún no están disponibles desde BMKG.')
 
       const caption =
-          `🌋 *GEMPA TERBARU*\n\n` +
+          `🌋 *TERREMOTO MÁS RECIENTE*\n\n` +
           `Tiempo: ${show(g.Tanggal)} ${show(g.Jam)}\n` +
           `Magnitudo   : ${show(g.Magnitude)}\n` +
-          `Kedalaman   : ${show(g.Kedalaman)}\n` +
-          `Lokasi      : ${show(g.Wilayah)}\n` +
-          `Koordinat   : ${show(g.Lintang)}, ${show(g.Bujur)}\n` +
-          `Potensi     : ${show(g.Potensi)}\n` +
-          `Dirasakan   : ${show(g.Dirasakan)}\n\n` +
-          `_Sumber: BMKG_`
+          `Profundidad : ${show(g.Kedalaman)}\n` +
+          `Ubicación   : ${show(g.Wilayah)}\n` +
+          `Coordenadas : ${show(g.Lintang)}, ${show(g.Bujur)}\n` +
+          `Potencial   : ${show(g.Potensi)}\n` +
+          `Sentido     : ${show(g.Dirasakan)}\n\n` +
+          `_Fuente: BMKG_`
 
       const shakemap = show(g.Shakemap, '')
       if (shakemap) {

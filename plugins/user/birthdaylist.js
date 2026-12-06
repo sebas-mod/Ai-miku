@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'birthdaylist',
-    alias: ['bdaylist', 'listultah', 'ultahlist'],
+    alias: ['bdaylist', 'listultah', 'ultahlist', 'birthdaylista'],
     category: 'user',
     description: 'Muestra la lista de cumpleaños de los miembros',
     usage: '.birthdaylist',

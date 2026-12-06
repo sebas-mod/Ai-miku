@@ -359,7 +359,7 @@ export async function renderLevelUp({
   drawAvatar(ctx, await toImage(avatar), 235, 315, 135, GOLD, 8);
 
   const X = 440;
-  text(ctx, "LEVEL UP!", X, 112, { size: 32, weight: "800", color: GOLD });
+  text(ctx, "¡SUBISTE DE NIVEL!", X, 112, { size: 32, weight: "800", color: GOLD });
   text(ctx, cleanText(name), X, 176, { size: 56, weight: "800", maxW: 700, shadow: true });
 
   // número de nivel anterior -> nuevo (escalado para que siempre quepa)
@@ -403,7 +403,7 @@ export async function renderLevelUp({
     return cx + cw + 16;
   };
   let nx = chip(X, `+Rp ${fmtInt(koinBonus)}`);
-  chip(nx, `+${fmtInt(energiBonus)} Energi`);
+  chip(nx, `+${fmtInt(energiBonus)} Energía`);
 
   // progreso al siguiente nivel
   const pct = Math.min(100, Math.floor((expInLevel / Math.max(1, expNeeded)) * 100));
@@ -444,7 +444,7 @@ export async function renderBoostExp({
 
   if (leveledUp) {
     panel(ctx, 930, 128, 210, 56, 28, GOLD);
-    text(ctx, `LEVEL UP! Lv.${newLevel}`, 1035, 166, { size: 24, weight: "800", color: "#2a1d00", align: "center", maxW: 190 });
+    text(ctx, `¡NIVEL ${newLevel}!`, 1035, 166, { size: 24, weight: "800", color: "#2a1d00", align: "center", maxW: 190 });
   }
 
   const gain = `+${fmtInt(expGain)}`;
@@ -463,7 +463,7 @@ export async function renderBoostExp({
     text(ctx, "RESONANSI SEMPURNA  x2", X + 165, 384, { size: 22, weight: "800", color: "#2a1d00", align: "center" });
   }
 
-  text(ctx, `Lv.${level}  •  ${cleanText(rankTitle, "")}`, X, 440, { size: 30, weight: "bold", color: "#c9fff4", maxW: 700 });
+  text(ctx, `Nv.${level}  •  ${cleanText(rankTitle, "")}`, X, 440, { size: 30, weight: "bold", color: "#c9fff4", maxW: 700 });
   text(ctx, `Total EXP ${fmtInt(totalExp)} XP`, X, 478, { size: 24, weight: "bold", color: "rgba(255,255,255,0.7)" });
 
   const pct = Math.min(100, Math.floor((expInLevel / Math.max(1, expNeeded)) * 100));
@@ -590,7 +590,7 @@ export async function renderRankList({
     if (myLevel >= r.min) curIdx = i;
   });
   const curTitle = curIdx >= 0 ? cleanText(ranks[curIdx].title, "") : "-";
-  text(ctx, `${cleanText(name)}  •  Lv.${myLevel}  •  ${curTitle}`, 195, 158, {
+  text(ctx, `${cleanText(name)}  •  Nv.${myLevel}  •  ${curTitle}`, 195, 158, {
     size: 28,
     weight: "bold",
     color: "rgba(255,255,255,0.78)",
@@ -632,8 +632,8 @@ export async function renderRankList({
 
     const main = unlocked ? "#fff" : "rgba(255,255,255,0.5)";
     text(ctx, cleanText(r.title, "-"), x + 22, y + 52, { size: 28, weight: "800", color: main, maxW: 255 });
-    text(ctx, `Min. Lv.${r.min}`, x + 22, y + 90, { size: 24, weight: "bold", color: unlocked ? CYAN : "rgba(255,255,255,0.4)" });
-    text(ctx, `+Rp ${fmtCompact(r.bonusKoin)}  •  +${r.bonusEnergi} Energi`, x + 22, y + 124, {
+    text(ctx, `Nv. mín. ${r.min}`, x + 22, y + 90, { size: 24, weight: "bold", color: unlocked ? CYAN : "rgba(255,255,255,0.4)" });
+    text(ctx, `+Rp ${fmtCompact(r.bonusKoin)}  •  +${r.bonusEnergi} Energía`, x + 22, y + 124, {
       size: 21,
       weight: "bold",
       color: unlocked ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.35)",

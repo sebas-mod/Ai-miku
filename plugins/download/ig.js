@@ -13,7 +13,7 @@ const sendAlbum = MikuRuntime.sendAlbum;
 
 const pluginConfig = {
     name: "igexport",
-    alias: ["ig", "instagram"],
+    alias: ["ig", "instagram", "instagramexport"],
     category: "download",
     description: "igexport",
     usage: ".igexport",

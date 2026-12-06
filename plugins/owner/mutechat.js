@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: ['mutechat', 'mute'],
-    alias: [],
+    alias: ['silenciarchat'],
     category: 'owner',
     description: 'Mute/unmute chat',
     usage: '.mutechat <número/reply> o .mutechat buka <número>',

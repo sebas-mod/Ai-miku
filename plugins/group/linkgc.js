@@ -10,7 +10,7 @@ import config from '../../config.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'linkgc',
-    alias: ['linkgrup', 'getlink', 'gclink'],
+    alias: ['linkgrup', 'getlink', 'gclink', 'enlacegrupo'],
     category: 'group',
     description: 'Obtén el enlace de invitación del grupo',
     usage: '.linkgc',

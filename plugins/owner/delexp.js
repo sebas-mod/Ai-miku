@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'delexp',
-    alias: ['kurangexp', 'removeexp', 'delxp'],
+    alias: ['kurangexp', 'removeexp', 'delxp', 'eliminarexp'],
     category: 'owner',
     description: 'Reduce la EXP de un usuario',
     usage: '.delexp <cantidad> @user',

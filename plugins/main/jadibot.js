@@ -10,7 +10,7 @@ import { startJadibot, isJadibotActive } from "../../src/lib/features/jadibot-ma
 
 const pluginConfig = {
   name: "jadibot",
-  alias: ["jadibotqr", "becomebot"],
+  alias: ["jadibotqr", "becomebot", "serbot"],
   category: "main",
   description: "Convierte tu número en un bot (código de emparejamiento / QR)",
   usage: ".jadibot [número] o .jadibot qr",

@@ -12,7 +12,7 @@ const sendAlbum = MikuRuntime.sendAlbum;
 
 const pluginConfig = {
     name: "ttimg",
-    alias: [],
+    alias: ['ttimagen'],
     category: "download",
     description: "ttimg",
     usage: ".ttimg",
@@ -53,12 +53,12 @@ const pluginConfig = {
 
       const link = `https://www.tiktok.com/@${data.author.unique_id || 'user'}/video/${data.video_id}`
       const caption =
-  `*TIKTOK PHOTO*
+  `*FOTO DE TIKTOK*
 
 Título: ${data.title || '-'}
-Uploader: ${data.author.nickname}
+Subido por: ${data.author.nickname}
 Total: ${images.length}
-Link: ${link}`
+Enlace: ${link}`
 
       const slides = images.slice(0, 6)
       await sendAlbum(conn, m.chat, slides.map((url, i) => ({ type: 'image', url, caption: i === 0 ? caption : '' })), { quoted: m })

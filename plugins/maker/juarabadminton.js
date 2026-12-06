@@ -13,7 +13,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
     name: "juarabadminton",
-    alias: ["sertifikatbadminton", "badmintoncert", "badminton"],
+    alias: ["sertifikatbadminton", "badmintoncert", "badminton", "juarabadmintactivar"],
     category: "maker",
     description: "Crea un certificado de campeón de bádminton personalizado",
     usage: ".juarabadminton <nombre>",

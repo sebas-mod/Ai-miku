@@ -11,7 +11,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: "ttmusic",
-    alias: [],
+    alias: ['ttmusica'],
     category: "download",
     description: "ttmusic",
     usage: ".ttmusic",

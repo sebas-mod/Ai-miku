@@ -53,7 +53,7 @@ function handler(m) {
 
     if (option === 'off') {
         db.setGroup(m.chat, { antijudol: 'off' })
-        return m.reply('❌ *AntiJudol dinonaktifkan*')
+        return m.reply('❌ *AntiJudol desactivado*')
     }
 
     if (option.startsWith('metode')) {

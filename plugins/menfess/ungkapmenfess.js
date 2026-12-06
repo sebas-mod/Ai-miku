@@ -10,7 +10,7 @@ import { store, saveStore, same, toJid, menfessCari } from "../../src/lib/featur
 
 const pluginConfig = {
   name: "ungkapmenfess",
-  alias: ["reveal"],
+  alias: ["reveal", "ungkapmenfecaptura"],
   category: "menfess",
   description: "El remitente revela su identidad al destinatario (por decisión propia)",
   usage: ".ungkapmenfess ID ya",

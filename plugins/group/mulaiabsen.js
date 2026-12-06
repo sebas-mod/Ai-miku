@@ -9,7 +9,7 @@
 import config from "../../config.js";
 const pluginConfig = {
   name: "mulaiabsen",
-  alias: ["startabsen", "bukaabsen", "openabsen"],
+  alias: ["startabsen", "bukaabsen", "openabsen", "iniciarasistencia"],
   category: "group",
   description: "Inicia la sesión de asistencia en el grupo (solo admin)",
   usage: ".mulaiabsen [keterangan]",

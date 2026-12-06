@@ -51,7 +51,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
       <text x="550" y="315" text-anchor="middle" font-family="Times New Roman, serif" font-size="30" font-weight="700">${escapeXml(nama).toUpperCase()}</text>
       <text x="550" y="380" text-anchor="middle" font-family="Times New Roman, serif" font-size="19">se le concede permiso por el siguiente motivo:</text>
       <text x="550" y="430" text-anchor="middle" font-family="Times New Roman, serif" font-size="24" font-weight="700">${escapeXml(alasan).toUpperCase()}</text>
-      <text x="550" y="500" text-anchor="middle" font-family="Times New Roman, serif" font-size="16">Tanggal: ${escapeXml(tanggal)}</text>
+      <text x="550" y="500" text-anchor="middle" font-family="Times New Roman, serif" font-size="16">Fecha: ${escapeXml(tanggal)}</text>
       <text x="790" y="580" text-anchor="middle" font-family="Times New Roman, serif" font-size="15">Director</text>
       <text x="790" y="625" text-anchor="middle" font-family="Times New Roman, serif" font-size="16">Dr. Ai Miku, M.Pd</text>
       <text x="550" y="690" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#666">DOCUMENTO DE EJEMPLO — SIN VALIDEZ OFICIAL</text>

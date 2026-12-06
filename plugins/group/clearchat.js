@@ -9,7 +9,7 @@
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: ['clearchat', 'cc', 'cleangc', 'deletechat', 'delchat'],
-    alias: [],
+    alias: ['limpiarchat'],
     category: 'group',
     description: 'Limpia el chat del grupo',
     usage: '.clearchat',

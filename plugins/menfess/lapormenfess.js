@@ -10,7 +10,7 @@ import { store, same, menfessCari, menfessLapor } from "../../src/lib/features/m
 
 const pluginConfig = {
   name: "lapormenfess",
-  alias: ["reportmenfess"],
+  alias: ["reportmenfess", "lapormenfecaptura"],
   category: "menfess",
   description: "Reporta al dueño los menfess ofensivos o spam",
   usage: ".lapormenfess [ID] alasan",

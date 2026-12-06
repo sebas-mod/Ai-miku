@@ -201,7 +201,7 @@ async function handler(m, { sock }) {
         text += `• *${m.prefix}autoreply add <disparador>|<respuesta>* — Añadir respuesta personalizada\n`
         text += `• *${m.prefix}autoreply del <disparador>* — Borrar respuesta personalizada\n`
         text += `• *${m.prefix}autoreply list* — Ver todos los disparadores de este grupo\n`
-        text += `• *${m.prefix}autoreply reset* — Borrar TODAS las personalizaciones de este grupo\n\n`
+        text += `• *${m.prefix}autoreply restablecer* — Borrar TODAS las personalizaciones de este grupo\n\n`
 
         if (m.isOwner) {
             text += `*GESTIÓN GLOBAL (DUEÑO):*\n`
@@ -403,7 +403,7 @@ async function handler(m, { sock }) {
         return m.reply(text)
     }
 
-    if (action === 'reset' || action === 'clear') {
+    if (action === 'reset' || action === 'clear' || action === 'restablecer') {
         const customReplies = groupData.customReplies || []
         for (const r of customReplies) {
             if (r.image) {

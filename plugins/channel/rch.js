@@ -54,7 +54,7 @@ const pluginConfig = {
           return reply(
               `✅ *¡Reacción enviada exitosamente!*\n\n` +
               `💬 Reaction : ${reaction}\n` +
-              `📢 Channel : WhatsApp Channel\n` +
+              `📢 Canal : Canal de WhatsApp\n` +
               `📝 Estado: reacción enviada correctamente al mensaje del canal`
           )
       } catch (error) {

@@ -113,7 +113,7 @@ function parseListOptions(input) {
 
 const pluginConfig = {
   name: "listdaftar",
-  alias: ["listuser", "registeredusers", "daftarlist"],
+  alias: ["listuser", "registeredusers", "daftarlist", "listadaftar"],
   category: "user",
   description:
     "Ver la lista de usuarios registrados con filtros y paginación",

@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: "tts2",
-    alias: ["tts2list", "listtts2"],
+    alias: ["tts2list", "listtts2", "voz2"],
     category: "convert",
     description: "tts <voz> | <texto>",
     usage: ".tts <voz> | <texto>",
@@ -238,7 +238,7 @@ async function generateVoice(text, voiceObj) {
 function formatVoiceCatalog() {
   const groups = {}
   for (const x of V) (groups[x.c] ||= []).push(x)
-  let out = `🎙️ *KATALOG SUARA MULTILINGUAL (${V.length} KARAKTER)*\n`
+  let out = `🎙️ *CATÁLOGO DE VOCES MULTILINGÜE (${V.length} PERSONAJES)*\n`
   out += `Uso: *.tts <voz> | <texto>*\nEjemplo: *.tts furina | ¡Hola, buenos días!*\n`
   for (const [cat, items] of Object.entries(groups)) {
     out += `\n*── ${cat} (${items.length}) ──*\n`
@@ -258,10 +258,10 @@ async function handler(m, { conn, sock, text, args, usedPrefix = '.', command = 
 
   if (!raw && !m.quoted?.text) {
     return m.reply(
-      `🎙️ *TEXT TO SPEECH MULTILINGUAL (${V.length} SUARA)*\n\n` +
+      `🎙️ *TEXTO A VOZ MULTILINGÜE (${V.length} VOCES)*\n\n` +
       `• \`${usedPrefix + cmd} <texto>\` (sonido predeterminado)\n` +
       `• \`${usedPrefix + cmd} <nombre_sonido> | <texto>\`\n` +
-      `• \`${usedPrefix + cmd} lista\` (ver lista ${V.length} carácter de voz)`
+      `• \`${usedPrefix + cmd} lista\` (ver lista de ${V.length} voces)`
     )
   }
 

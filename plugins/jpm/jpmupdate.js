@@ -14,9 +14,9 @@ const jpmLoop = MikuRuntime.jpmLoop;
 
 const pluginConfig = {
     name: "jpmupdate",
-    alias: ["updatejpm", "broadcastupdate", "shareupdate"],
+    alias: ["updatejpm", "broadcastupdate", "shareupdate", "jpmactualizar"],
     category: "jpm",
-    description: "Fitur jpm jpmupdate",
+    description: "Comando jpm jpmupdate",
     usage: ".jpmupdate",
     example: ".jpmupdate",
     isOwner: true,
@@ -29,7 +29,7 @@ const pluginConfig = {
 }
 
   async function handler(m, { sock, text, prefix, reply, example }) {
-      if (!text) return example('v3.0 | ✨ Nueva característica:\\n- animado\\n- Documentos (use \\n para nuevas líneas)')
+      if (!text) return example('v3.0 | ✨ Nueva característica:\\n- animado\\n- Documentos (usa \\n para nuevas líneas)')
       if (global.__jpmRunning) return reply('❌ JPM se está ejecutando. Escriba *stopjpm* para detener.')
 
       let version = global.versi || 'v1.0'
@@ -46,16 +46,16 @@ const pluginConfig = {
 
       const tanggal = new Date().toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'long', year: 'numeric' })
       const botName = global.namebot || 'Ai Miku'
-      const pesan = `🚀 *UPDATE!! | ${version}*\n\n📅 *Fecha:* ${tanggal}\n\n*CHANGELOG:*\n${changelog.replace(/\\n/g, '\n')}\n\n*CATATAN TERBARU:*\n> 💡 Tipo *${prefix}menu* para ver estas funciones.\n> 📢 _Gracias por usar ${botName}_`
+      const pesan = `🚀 *¡ACTUALIZACIÓN! | ${version}*\n\n📅 *Fecha:* ${tanggal}\n\n*CAMBIOS:*\n${changelog.replace(/\\n/g, '\n')}\n\n*NOTA RECIENTE:*\n> 💡 Escribe *${prefix}menu* para ver estas funciones.\n> 📢 _Gracias por usar ${botName}_`
 
       const contextInfo = global.idSaluran
           ? { forwardingScore: 9999, isForwarded: true, forwardedNewsletterMessageInfo: { newsletterJid: global.idSaluran, newsletterName: global.nameSaluran || botName, serverMessageId: 127 } }
           : undefined
       const delay = jpmCfg().delayJpm
-      await reply(`*▢ JPM UPDATE*\n• Versión: ${version}\n• Objetivos: ${groups.length} grupo\n• Retardo: ${delay}ms`)
+      await reply(`*▢ ACTUALIZACIÓN JPM*\n• Versión: ${version}\n• Objetivos: ${groups.length} grupos\n• Retardo: ${delay}ms`)
 
       const { ok, fail } = await jpmLoop(groups, delay, g => sock.sendMessage(g.id, { text: pesan, ...(contextInfo ? { contextInfo } : {}) }))
-      return reply(`*▢ JPM UPDATE TERMINADO*\n• Correctos: ${ok} grupo\n• Fallidos: ${fail} grupo`)
+      return reply(`*▢ ACTUALIZACIÓN JPM TERMINADA*\n• Correctos: ${ok} grupos\n• Fallidos: ${fail} grupos`)
   }
 
 export { pluginConfig as config, handler }

@@ -44,7 +44,7 @@ async function handler(m) {
 
     await m.react("✅");
     await m.reply(
-      `╭─❖「 ▲ *STATUS DEPLOYMENT VERCEL* 」\n` +
+      `╭─❖「 ▲ *ESTADO DE DESPLIEGUE DE VERCEL* 」\n` +
       `${rows.join("\n")}\n` +
       `╰─────────────────────❖`
     );

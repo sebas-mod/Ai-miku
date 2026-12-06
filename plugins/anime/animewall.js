@@ -152,7 +152,7 @@ import { createCanvas } from '@napi-rs/canvas';
       if (wallpaper.isFallback) {
           ctx.fillText('⚠️ Usando alternativa (puede que la API esté caída)', w/2, 175)
       } else {
-          ctx.fillText('✨ ¡Wallpaper listo para descargar, darling~! ✨', w/2, 175)
+          ctx.fillText('✨ ¡Fondo de pantalla listo para descargar! ✨', w/2, 175)
       }
 
       ctx.fillStyle = '#00000050'
@@ -197,7 +197,7 @@ import { createCanvas } from '@napi-rs/canvas';
 
       caption += `📡 *Source:* ${wallpaper.source}\n`
       caption += `\n`
-      caption += `📌 *Cara download:*\n`
+      caption += `📌 *Cómo descargar:*\n`
       caption += `1. Haga clic en la imagen de arriba\n`
       caption += `2. Pulsa "...", elige "Guardar como imagen"\n`
       caption += `\n`
@@ -206,7 +206,7 @@ import { createCanvas } from '@napi-rs/canvas';
           caption += `⚠️ *Nota:* API está ocupado, este es un fondo de pantalla de respaldo.\n`
       }
 
-      caption += `💕 *Ai Miku:* ${query ? `Nih wallpaper ${query} darling~` : 'Wallpaper aleatorio para ti, darling~'} 🦋`
+      caption += `💕 *Ai Miku:* ${query ? `Aquí tienes el fondo de ${query}` : 'Fondo de pantalla aleatorio para ti'} 🦋`
 
       return caption
   }
@@ -236,7 +236,7 @@ import { createCanvas } from '@napi-rs/canvas';
 
               await sock.sendMessage(m.chat, {
                   image: { url: wallpaper.url },
-                  caption: `🖼️ *Wallpaper ${query ? query.toUpperCase() : 'Random'}* 🖼️\n\n📡 Source: ${wallpaper.source}\n💕 Ai Miku: Semoga suka darling~`
+                  caption: `🖼️ *Fondo de pantalla ${query ? query.toUpperCase() : 'aleatorio'}* 🖼️\n\n📡 Fuente: ${wallpaper.source}\n💕 Ai Miku: ¡Espero que te guste!`
               }, { quoted: m })
 
           } catch (imgErr) {

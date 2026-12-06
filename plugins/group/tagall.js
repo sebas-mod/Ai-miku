@@ -15,7 +15,7 @@ import {
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "tagall",
-  alias: ["all", "everyone"],
+  alias: ["all", "everyone", "etiquetar"],
   category: "group",
   description: "Menciona a todos los miembros del grupo",
   usage: ".tagall <mensaje>",

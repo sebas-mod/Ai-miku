@@ -13,9 +13,9 @@ import { fileURLToPath } from 'node:url'
 
 const pluginConfig = {
     name: "getcontact",
-    alias: ["getcont", "contacto"],
+    alias: ["getcont", "contacto", "obtenercontact"],
     category: "premium",
-    description: "gc login <nomor>",
+    description: "gc login <número>",
     usage: ".gc login <número>",
     example: ".gc login <número>",
     isOwner: false,
@@ -313,7 +313,7 @@ async function handler(m, ctx = {}) {
 
       const session = await initAuth(targetPhone)
 
-      let msg = `✅ *Sesi VerifyKit Dibuat*\n\n`
+      let msg = `✅ *Sesión de VerifyKit creada*\n\n`
       msg += `> 📱 Número: ${session.phoneNumber}\n\n`
       msg += `🔗 *Deeplink:*\n${session.deeplink}\n\n`
       msg += `📌 *Langkah Selanjutnya:*\n`
@@ -332,7 +332,7 @@ async function handler(m, ctx = {}) {
       return m.reply(
         `✅ *¡VERIFICACIÓN CORRECTA!*\n\n` +
         `> 📱 Número: ${result.credentials.phoneNumber}\n` +
-        `> 📅 Tanggal: ${result.credentials.validationDate}\n\n` +
+        `> 📅 Fecha: ${result.credentials.validationDate}\n\n` +
         `Ahora puedes buscar datos de otras personas con el comando:\n` +
         `${prefix}gc <número de destino>`
       )
@@ -351,7 +351,7 @@ async function handler(m, ctx = {}) {
     caption += `┃ 📝 Nombre: ${res.name || '-'} ${res.surname || ''}\n`
     caption += `┃ 🏷️ Display: ${res.displayName || '-'}\n`
     caption += `┃ 📧 Email: ${res.email || '-'}\n`
-    caption += `┃ 📊 Total Tag: ${res.tagCount}\n`
+    caption += `┃ 📊 Total de etiquetas: ${res.tagCount}\n`
     caption += `╰┈┈┈┈┈┈┈┈⬡\n\n`
 
     if (res.tags && res.tags.length > 0) {

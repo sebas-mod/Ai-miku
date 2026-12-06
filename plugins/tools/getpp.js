@@ -12,7 +12,7 @@ const toPN = MikuRuntime.toPN;
 
 const pluginConfig = {
     name: "getpp",
-    alias: [],
+    alias: ['fotoperfilver'],
     category: "tools",
     description: "getpp @user1 @user2 ...",
     usage: ".getpp @user1 @user2 ...",

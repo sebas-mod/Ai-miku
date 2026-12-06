@@ -9,11 +9,11 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'jadwalgroup',
-    alias: ['schedulegroup', 'jdwlgrup', 'autoopenclose'],
+    alias: ['schedulegroup', 'jdwlgrup', 'autoopenclose', 'horariogroup'],
     category: 'group',
     description: 'Programa la apertura y el cierre automáticos del grupo',
     usage: '.jadwalgroup <open/close> <HH:MM> [mensaje]',
-    example: '.jadwalgroup open 06:00 ¡Buenos días {group}! Grupo abierto.',
+    example: '.jadwalgroup abrir 06:00 ¡Buenos días {group}! Grupo abierto.',
     isOwner: false,
     isPremium: false,
     isGroup: true,
@@ -86,8 +86,8 @@ async function handler(m, { sock }) {
             `🔓 Apertura: ${openMsg}\n` +
             `🔒 Cierre: ${closeMsg}\n\n` +
             `*Cómo se usa:*\n` +
-            `\`${m.prefix}jadwalgroup open 06:00 Mensaje personalizado\`\n` +
-            `\`${m.prefix}jadwalgroup close 22:00 Mensaje personalizado\`\n` +
+            `\`${m.prefix}jadwalgroup abrir 06:00 Mensaje personalizado\`\n` +
+            `\`${m.prefix}jadwalgroup cerrar 22:00 Mensaje personalizado\`\n` +
             `\`${m.prefix}jadwalgroup setopen Mensaje personalizado\`\n` +
             `\`${m.prefix}jadwalgroup setclose Mensaje personalizado\`\n` +
             `\`${m.prefix}jadwalgroup eliminar open\` / \`${m.prefix}jadwalgroup eliminar close\`\n\n` +
@@ -120,7 +120,8 @@ async function handler(m, { sock }) {
     }
 
     if (action === 'hapus' || action === 'eliminar' || action === 'delete' || action === 'remove') {
-        const type = args[1]?.toLowerCase();
+        const rawType = args[1]?.toLowerCase();
+        const type = rawType === 'abrir' ? 'open' : rawType === 'cerrar' ? 'close' : rawType;
         if (type !== 'open' && type !== 'close') {
             return m.reply(`⚠️ Usa: \`${m.prefix}jadwalgroup eliminar open\` o \`${m.prefix}jadwalgroup eliminar close\``);
         }
@@ -146,8 +147,8 @@ async function handler(m, { sock }) {
             `⚠️ *VALIDACIÓN FALLIDA*\n\n` +
             `> ¡La acción debe ser \`open\`, \`close\`, \`setopen\` o \`setclose\`!\n\n` +
             `> Ejemplo:\n` +
-            `> \`${m.prefix}jadwalgroup open 06:00 ¡Buenos días {group}!\`\n` +
-            `> \`${m.prefix}jadwalgroup close 22:00 Hora de descansar, {group}.\``
+            `> \`${m.prefix}jadwalgroup abrir 06:00 ¡Buenos días {group}!\`\n` +
+            `> \`${m.prefix}jadwalgroup cerrar 22:00 Hora de descansar, {group}.\``
         );
         return;
     }

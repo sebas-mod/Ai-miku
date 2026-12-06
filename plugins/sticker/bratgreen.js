@@ -17,7 +17,7 @@ const drawBrat = MikuRuntime.drawBrat;
     alias: ["bgreen"],
     category: "sticker",
     description: "Crea un sticker brat verde",
-    usage: ".bratgreen <text>",
+    usage: ".bratgreen <texto>",
     example: ".bratgreen Hola a todos",
     isOwner: false,
     isPremium: false,

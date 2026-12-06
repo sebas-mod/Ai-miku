@@ -16,7 +16,7 @@ const pluginConfig = {
   alias: ["reg", "register", "verifikasi", "verify"],
   category: "user",
   description: "Regístrate como aventurero oficial en Ai Miku",
-  usage: ".daftar <nombre>.<umur>",
+  usage: ".daftar <nombre>.<edad>",
   example: ".daftar Arthazy.19",
   isOwner: false,
   isPremium: false,
@@ -136,8 +136,8 @@ async function handler(m, { sock }) {
         `├─── ❖ 『 🎁 *BONUS PENDAFTARAN* 』 ❖\n` +
         `│ 💰 *+Rp 25.000* monedas iniciales\n` +
         `│ ✨ *+15.000* EXP de aventurero\n` +
-        `│ ⚡ *+15* Energi Tambahan\n` +
-        `│ 🧪 *+5* Health Potion & *1* Common Crate\n` +
+        `│ ⚡ *+15* Energía adicional\n` +
+        `│ 🧪 *+5* Pociones de vida y *1* Cofre común\n` +
         `╰──────────────────────────❖\n` +
         `_✦ ¡Regístrate ahora para desbloquear todas las funciones, clanes y juegos!_`
     );
@@ -233,15 +233,15 @@ async function handler(m, { sock }) {
     `│ 👤 *Nombre:* ${name}\n` +
     `│ 🎂 *Edad:* ${age} Año\n` +
     `│ 🏷️ *Tag:* @${cleanTag}\n` +
-    `│ 🎖️ *Pangkat:* ${rankInfo.title} (Lv.${newLevel})\n` +
+    `│ 🎖️ *Rango:* ${rankInfo.title} (Nv.${newLevel})\n` +
     `│ 🔑 *Serial ID:* \`${sn}\`\n` +
-    `│ 📅 *Terdaftar:* ${dateFmt}\n` +
+    `│ 📅 *Registrado:* ${dateFmt}\n` +
     (isFirstReg
       ? `├─── ❖ 『 🎁 *PAQUETE INICIAL RECIBIDO* 』 ❖\n` +
-        `│ 💰 *Monedas:* +Rp ${bonusKoin.toLocaleString("id-ID")}\n` +
-        `│ ✨ *EXP:* +${bonusExp.toLocaleString("id-ID")} EXP\n` +
-        `│ ⚡ *Energi:* +${bonusEnergi} Energi\n` +
-        `│ 🧪 *Item:* +5 Health Potion & +1 Common Crate\n`
+        `│ 💰 *Monedas:* +Rp ${bonusKoin.toLocaleString("es-ES")}\n` +
+        `│ ✨ *EXP:* +${bonusExp.toLocaleString("es-ES")} EXP\n` +
+        `│ ⚡ *Energía:* +${bonusEnergi} Energía\n` +
+        `│ 🧪 *Objetos:* +5 Pociones de vida y +1 Cofre común\n`
       : "") +
     `├─── ❖ 『 🚀 *LANGKAH SELANJUTNYA* 』 ❖\n` +
     `│ ◦ \`${p}profile\` — Ver tu perfil completo\n` +

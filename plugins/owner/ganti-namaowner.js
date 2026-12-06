@@ -13,7 +13,7 @@ import { getOwnerName } from "../../config.js";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "ganti-namaowner",
-  alias: ["setnamaowner", "setnameowner", "setownername"],
+  alias: ["setnamaowner", "setnameowner", "setownername", "cambiarnamaowner"],
   category: "owner",
   description: "Cambia el nombre del dueño (principal o adicional)",
   usage: ".ganti-namaowner <número> <nombre nuevo>",

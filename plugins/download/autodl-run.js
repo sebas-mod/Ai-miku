@@ -15,7 +15,7 @@ const pluginConfig = {
     name: "autodl-run",
     alias: ["autodlrun"],
     category: "download",
-    description: "Fitur download autodl-run",
+    description: "Comando de descarga automática autodl-run",
     usage: ".autodl-run",
     example: ".autodl-run",
     isOwner: false,

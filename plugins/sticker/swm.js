@@ -14,7 +14,7 @@ const addExifToWebp = MikuRuntime.addExifToWebp;
 
   const pluginConfig = {
       name: 'swm',
-      alias: [],
+      alias: ['smarca'],
       category: "sticker",
       description: 'Cambia el nombre del pack y el autor de un sticker',
       usage: '.swm <packname> o .swm <packname>|<author>',
@@ -37,8 +37,8 @@ const addExifToWebp = MikuRuntime.addExifToWebp;
               `> Responda sticker con el título:\n` +
               `> \`${m.prefix}swm packname\`\n\n` +
               `*EJEMPLO:*\n` +
-              `> \`${m.prefix}swm NamaPack\`\n` +
-              `> \`${m.prefix}swm NamaPack|NamaAuthor\` _(packname + author)_`
+              `> \`${m.prefix}swm NombrePack\`\n` +
+              `> \`${m.prefix}swm NombrePack|NombreAutor\` _(nombre del pack + autor)_`
           )
       }
 
@@ -53,8 +53,8 @@ const addExifToWebp = MikuRuntime.addExifToWebp;
               `❌ *ERROR*\n\n` +
               `> Ingresa el nombre del paquete\n\n` +
               `*EJEMPLO:*\n` +
-              `> \`${m.prefix}swm NamaPack\`\n` +
-              `> \`${m.prefix}swm NamaPack|NamaAuthor\` _(+ author)_`
+              `> \`${m.prefix}swm NombrePack\`\n` +
+              `> \`${m.prefix}swm NombrePack|NombreAutor\` _(+ autor)_`
           )
       }
 

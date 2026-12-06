@@ -11,7 +11,7 @@ import sharp from 'sharp'
 
 const pluginConfig = {
     name: "toimg",
-    alias: ["stikertoimg", "s2img"],
+    alias: ["stikertoimg", "s2img", "aimagen"],
     category: "sticker",
     description: "toimg",
     usage: ".toimg",

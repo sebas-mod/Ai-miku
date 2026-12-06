@@ -10,7 +10,7 @@ import yts from "yt-search";
 
 const pluginConfig = {
   name: "ytstalk",
-  alias: ["stalkyt", "youtubestalk"],
+  alias: ["stalkyt", "youtubestalk", "buscaryttalk"],
   category: "stalker",
   description: "Consulta la información de un canal de YouTube por nombre o handle",
   usage: ".ytstalk <nombre channel>",
@@ -34,10 +34,10 @@ async function handler(m, { sock }) {
 
     const caption =
       `╭─❖「 ▶️ *YOUTUBE STALKER* 」\n` +
-      `│ 📺 Channel    : *${ch.name || "-"}*\n` +
-      `│ 👥 Subscriber : *${ch.subCountLabel || Number(ch.subCount || 0).toLocaleString("id-ID")}*\n` +
-      `│ 🎬 Video      : *${ch.videoCountLabel || ch.videoCount || "-"}*\n` +
-      `│ 🔗 Link       : ${ch.url || "-"}\n` +
+      `│ 📺 Canal      : *${ch.name || "-"}*\n` +
+      `│ 👥 Suscriptores : *${ch.subCountLabel || Number(ch.subCount || 0).toLocaleString("es-ES")}*\n` +
+      `│ 🎬 Videos     : *${ch.videoCountLabel || ch.videoCount || "-"}*\n` +
+      `│ 🔗 Enlace     : ${ch.url || "-"}\n` +
       `╰─────────────────────❖`;
 
     const thumb = ch.image || ch.thumbnail;

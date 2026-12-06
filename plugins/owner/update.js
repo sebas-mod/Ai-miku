@@ -141,7 +141,7 @@ async function handler(m, { db } = {}) {
       let pushInfo = ''
       if (doPush) pushInfo = await doPushRepo(currentBranch, db)
       await m.react('✅').catch(() => {})
-      return m.reply(`📦 *UPDATE*\n\nNo hay cambios que confirmar.\n${pushInfo ? `\n${pushInfo}` : ''}`)
+      return m.reply(`📦 *ACTUALIZACIÓN*\n\nNo hay cambios que confirmar.\n${pushInfo ? `\n${pushInfo}` : ''}`)
     }
 
     await runGit(['add', '-A'], process.cwd(), {}, 30000)
@@ -169,7 +169,7 @@ async function handler(m, { db } = {}) {
 
     await m.react(okPush ? '✅' : '⚠️').catch(() => {})
     await m.reply(
-      `📦 *UPDATE ${okPush ? 'EXITOSO' : 'PARCIAL'}*\n\n` +
+      `📦 *ACTUALIZACIÓN ${okPush ? 'EXITOSA' : 'PARCIAL'}*\n\n` +
       `┃ 🧑 Autor: *${GITHUB_USER}*\n` +
       `┃ 📝 Mensaje: *${commitMessage}*\n` +
       `┃ 📄 Archivos: *${changes.length}*\n` +
@@ -181,7 +181,7 @@ async function handler(m, { db } = {}) {
     const { token } = getToken(db)
     await m.react('❌').catch(() => {})
     const msg = redact(String(error.stderr || error.stdout || error.message || 'Error desconocido'), token)
-    await m.reply(`❌ *UPDATE FALLÓ*\n\n\`\`\`\n${msg.slice(0, 1800)}\n\`\`\``)
+    await m.reply(`❌ *ACTUALIZACIÓN FALLIDA*\n\n\`\`\`\n${msg.slice(0, 1800)}\n\`\`\``)
   }
 }
 

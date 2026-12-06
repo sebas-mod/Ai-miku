@@ -9,7 +9,7 @@
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'cekonline',
-    alias: ['checkonline', 'online', 'siapayangonline', 'whosonline'],
+    alias: ['checkonline', 'online', 'siapayangonline', 'whosonline', 'verificaronline'],
     category: 'group',
     description: 'Consulta qué miembros del grupo están en línea',
     usage: '.cekonline',
@@ -102,7 +102,7 @@ async function handler(m, { sock }) {
             }
 
             text += `╰┈┈⬡\n\n`
-            text += `> 🟢 Online | ⌨️ Mengetik | 🎤 Rekam Audio`
+            text += `> 🟢 En línea | ⌨️ Escribiendo | 🎤 Grabando audio`
         }
 
         m.react('✅')

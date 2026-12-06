@@ -125,7 +125,7 @@ async function handler(m) {
         `│ 📧 *Email:* \`${acc.email}\`\n` +
         `│ 🔑 *Password:* \`${acc.password}\`\n` +
         `│ 🆔 *Device ID:* \`${acc.device_id}\`\n` +
-        `│ 🏷️ *Status:* ${status}\n` +
+        `│ 🏷️ *Estado:* ${status}\n` +
         `│ 🕒 *Hora:* ${timeFmt}\n` +
         `╰──────────────────────────❖\n` +
         `_✦ Guarde su dispositivo ID para recuperar la misma cuenta en viu.com (no cambie la contraseña)._`

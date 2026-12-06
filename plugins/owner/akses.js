@@ -19,7 +19,7 @@ const pluginConfig = {
     "listaccess",
   ],
   category: "owner",
-  description: "Grant temporary/permanent command access to users",
+  description: "Concede acceso temporal o permanente a comandos",
   usage: ".addakses <cmd> <duration> <user>",
   example: ".addakses addowner 30d @user",
   isOwner: true,
@@ -55,7 +55,7 @@ async function handler(m, { sock, plugins }) {
   if (isAdd) {
     if (!target)
       return m.reply(
-        `❌ *Objetivo no válido*\n\nTag user / Reply chat / Escribe el número objetivo`,
+        `❌ *Objetivo no válido*\n\nEtiqueta a un usuario, responde a su mensaje o escribe su número`,
       );
     const cleanArgs = m.args.filter(
       (a) => !a.includes("@") && !/^\d{10,}$/.test(a),
@@ -66,7 +66,7 @@ async function handler(m, { sock, plugins }) {
           `Formato: \`${m.prefix}addakses <command> <durasi> <target>\`\n\n` +
           `*Ejemplo:*\n` +
           `> \`${m.prefix}addakses addowner 30d @user\` (30 días)\n` +
-          `> \`${m.prefix}addakses unban permanent @user\` (Selamanya)\n\n` +
+          `> \`${m.prefix}addakses unban permanent @user\` (para siempre)\n\n` +
           `*Duración disponible:* 1h, 1d, 30d, 1y`,
       );
     }
@@ -100,7 +100,7 @@ async function handler(m, { sock, plugins }) {
 
     let txt = `📊 *ACCESO DE USUARIO*\n\n`;
     txt += `Target: @${target.split("@")[0]}\n`;
-    txt += `Total: *${activeAccess.length}* commands\n`;
+    txt += `Total: *${activeAccess.length}* comandos\n`;
     txt += `━━━━━━━━━━━━━━━\n\n`;
 
     activeAccess.forEach((acc, i) => {
@@ -185,7 +185,7 @@ async function handler(m, { sock, plugins }) {
       return m.reply(`⚠️ Este usuario no tiene acceso a ningún comando.`);
     }
     const rows = activeAccess.map((acc) => {
-      const exp = acc.expired ? ms(acc.expired - now) : "Permanent";
+      const exp = acc.expired ? ms(acc.expired - now) : "Permanente";
       return {
         title: `Eliminar: ${acc.cmd}`,
         description: `Duración restante: ${exp}`,

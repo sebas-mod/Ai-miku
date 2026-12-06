@@ -16,7 +16,7 @@ import archiver from 'archiver'
 
 const pluginConfig = {
     name: "cekfile",
-    alias: ["rename", "unzip", "csv2json", "json2csv", "todoc"],
+    alias: ["rename", "unzip", "csv2json", "json2csv", "todoc", "verificarfile"],
     category: "convert",
     description: "cekfile",
     usage: ".cekfile",
@@ -335,7 +335,7 @@ const du = {
     if (buf.slice(0, 4).equals(Buffer.from([0x50, 0x4B, 0x03, 0x04]))) {
       const ext = path.extname(fileName).slice(1).toLowerCase()
       if (['docx', 'xlsx', 'pptx', 'odt'].includes(ext)) return { kind: 'office', ext, mime: declaredMime || 'application/octet-stream', label: `Documentos de oficina (${ext.toUpperCase()})` }
-      return { kind: 'zip', ext: 'zip', mime: 'application/zip', label: 'Arsip ZIP' }
+      return { kind: 'zip', ext: 'zip', mime: 'application/zip', label: 'Archivo ZIP' }
     }
     if (buf.slice(0, 3).toString() === 'ID3' || (buf[0] === 0xFF && (buf[1] & 0xE0) === 0xE0)) return { kind: 'audio', ext: 'mp3', mime: 'audio/mpeg', label: 'audio MP3' }
     if (buf.slice(0, 4).toString() === 'OggS') return { kind: 'audio', ext: 'ogg', mime: 'audio/ogg', label: 'Audio OGG/Opus' }
@@ -500,7 +500,7 @@ const specs = {
     needs: 'file',
     run: async (c, f) => {
       const h = (a) => crypto.createHash(a).update(f.buffer).digest('hex')
-      return uitext.panel('ANALISIS FILE', [
+      return uitext.panel('ANÁLISIS DE ARCHIVO', [
         { head: '📄 *INFORMACIÓN DEL ARCHIVO*', lines: [`Nombre: ${f.name}`, `Tamaño: ${kit.fmtSize(f.buffer.length)} (${f.buffer.length.toLocaleString('id-ID')} bytes)`] },
         { head: '🔍 *DETECTAR FORMATO*', lines: [`Detectado: ${f.sniff.label}`, `Extensión original:.${f.sniff.ext}`, `MIME : ${f.mime}`, path.extname(f.name).slice(1).toLowerCase() && path.extname(f.name).slice(1).toLowerCase() !== f.sniff.ext ? `⚠️ Extensión de nombre (.${path.extname(f.name).slice(1)}) es diferente del contenido del archivo` : ''].filter(Boolean) },
         { head: '🔐 *HASH CHECKSUM*', lines: [`MD5 : ${h('md5')}`, `SHA-1 : ${h('sha1')}`, `SHA-256 : ${h('sha256')}`] }
@@ -531,7 +531,7 @@ const specs = {
       const total = entries.reduce((s, e) => s + (e.uncompressedSize || e.buffer.length), 0)
       const list = entries.map((e, i) => `${i + 1}. ${e.name}`).join('\n')
       if (entries.length > 15 || total > 30 * 1024 * 1024) {
-        return `📦 ZIP berisi ${entries.length} file (${kit.fmtSize(total)}) — melebihi batas pengiriman (maks 15 file / 30 MB).\n\n${list.slice(0, 1500)}`
+        return `📦 El ZIP contiene ${entries.length} archivos (${kit.fmtSize(total)}) y supera el límite de envío (máx. 15 archivos / 30 MB).\n\n${list.slice(0, 1500)}`
       }
       const documents = entries.map((e) => {
         const sn = du.sniff(e.buffer, e.name)

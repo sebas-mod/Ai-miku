@@ -10,10 +10,11 @@ import { getParticipantJids } from '../../src/lib/core/lid.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: ['ht', 'hidetag'],
+    alias: ['avisar', 'mencionar'],
     category: 'group',
     description: 'Menciona a todos respondiendo a un mensaje (texto/archivo)',
     usage: '.ht [mensaje] o responde a un mensaje',
-    example: '.ht atau responde a un mensaje y luego .ht',
+    example: '.ht o responde a un mensaje y luego .ht',
     isOwner: false,
     isPremium: false,
     isGroup: true,

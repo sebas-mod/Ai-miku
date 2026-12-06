@@ -12,7 +12,7 @@ const pluginConfig = {
   name: "wordlerich",
   alias: [],
   category: "rich",
-  description: 'Adivina palabras de 5 letras en indonesio: palabra diaria y aleatoria',
+  description: 'Adivina palabras de 5 letras en español: palabra diaria y aleatoria',
   usage: ".wordlerich",
   example: ".wordlerich",
   isOwner: false,
@@ -125,7 +125,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
     (function(){
     var CFG=__CFG__;document.getElementById('who').textContent='Jugador:'+CFG.nama;
     var $=function(i){return document.getElementById(i)};
-    var WORDS='abadi acara agama alami angin apung arang atlet aroma badai bahan balon bambu bantu barat batik bebek belut benar besar bijak bisik bukti bulan bunga cabai cinta cuaca dalam damai dapur darah datar dunia emosi gajah garam gelas gemuk harap harga harus hasil hujan hutan indah jalan jaket jujur kabar kaget kamar kamus kanan kapal karya kasur kebun kecil kerja kuasa kursi lampu lemak lemon makan malam mampu mandi mawar mimpi minta mulai murah musim nasib nenek nyata orang padat pagar pahit pasar pasir pasti pedas pelan pikir pintu pohon putih rajin rindu rumah sabar salju sayur segar sehat semut senja siang sinar suara sudut tahun tanah tegas telur tidur tikus tinta tubuh tulis ujian untuk usaha utara wajah waktu warna yakin zaman'.split(' ').filter(function(w){return w.length===5});
+    var WORDS='abrir acaso ahora amigo ambos antes apoyo arena armar arroz aviso banco barco beber bello bolsa brazo bueno caber calor campo carne carta casas causa cielo cinco claro clase coche comer corto cosas creer dejar desde dices dolor donde dulce decir ellas ellos error estar estos feliz feria firme fondo gente grupo gusta haber hacer hasta hecho igual joven juego junto largo leche libro lugar madre mejor menor meter mismo mundo nunca nuevo noche padre parte pasar perro pesar playa poder poner prima primo puede punto radio saber sacar salir salud serio sitio sobre suelo suele tarea tener texto tonto tomar tarde temer todos traer valor vamos verbo verde viaje viejo venir veces volar yacer'.split(' ').filter(function(w){return w.length===5});
     var ROWS=6,word,cur,row,done,mode='d',stat={w:0,p:0};
     try{stat=JSON.parse(localStorage.getItem('pix_wordle')||'{"w":0,"p":0}');}catch(e){}
     function seed(){var d=new Date(),s=d.getFullYear()*372+d.getMonth()*31+d.getDate();return WORDS[(s*7919)%WORDS.length];}
@@ -135,7 +135,7 @@ module.exports = { quoteOf, apply: (o) => o, enabled: () => false }
     function st(){$('st').textContent='Ganadas '+stat.w+' de '+stat.p+' partidas';}
     function paint(){var r=$('r'+row).children;for(var j=0;j<5;j++){r[j].textContent=cur[j]||'';r[j].classList.toggle('f',!!cur[j]);}}
     function key(k){if(done)return;if(k==='⌫'){cur=cur.slice(0,-1);paint();}else if(k==='OK'){submit();}else if(cur.length<5&&/^[a-z]$/.test(k)){cur+=k;paint();}}
-    function submit(){if(cur.length<5){var r0=$('r'+row);r0.classList.add('shake');setTimeout(function(){r0.classList.remove('shake')},300);$('ms').textContent='Complete 5 letras primero';return;}
+    function submit(){if(cur.length<5){var r0=$('r'+row);r0.classList.add('shake');setTimeout(function(){r0.classList.remove('shake')},300);$('ms').textContent='Completa las 5 letras primero';return;}
      $('ms').textContent='';var res=['x','x','x','x','x'],used={},i;
      for(i=0;i<5;i++)if(cur[i]===word[i]){res[i]='g';}else used[word[i]]=(used[word[i]]||0)+1;
      for(i=0;i<5;i++)if(res[i]!=='g'&&used[cur[i]]>0){res[i]='y';used[cur[i]]--;}
@@ -174,7 +174,7 @@ module.exports = {
   name: 'wordlerich',
   alias: [],
   category: 'rich',
-  desc: "Adivina palabras de 5 letras en indonesio: palabra diaria y aleatoria",
+  desc: "Adivina palabras de 5 letras en español: palabra diaria y aleatoria",
   run: async ({ sock, m, pushname }) => {
     const html = buildWordleHtml({ playerName: pushname || String(m.sender).split('@')[0] })
     await sendHtmlCard(sock, m, html, 'Adivina la palabra en vivo', '🔤')

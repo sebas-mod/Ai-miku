@@ -47,14 +47,14 @@ const pluginConfig = {
 
           let content, kind
           if (media) {
-              if (media.mtype === 'imageMessage') [content, kind] = [{ image: media.buffer, caption: t.rest }, 'gambar']
+              if (media.mtype === 'imageMessage') [content, kind] = [{ image: media.buffer, caption: t.rest }, 'imagen']
               else if (media.mtype === 'videoMessage') [content, kind] = [{ video: media.buffer, caption: t.rest }, 'video']
               else [content, kind] = [{ audio: media.buffer, mimetype: media.mime || 'audio/mpeg', ptt: !!media.node?.ptt }, 'audio']
           } else {
               const body = t.rest || m.quoted?.text || m.quoted?.caption || ''
               if (!body) {
                   return reply(
-                      `📣 *POSTING SALURAN*\n\n` +
+                      `📣 *PUBLICACIÓN EN CANAL*\n\n` +
                       `${p}swch <texto> → publicar texto\n` +
                       `Enviar/responder + fotos o vídeos ${p}swch <título>\n` +
                       `Responder audio + ${p}swch → publicar audio\n` +
@@ -63,12 +63,12 @@ const pluginConfig = {
                   )
               }
               if (body.length > 2000) return reply('El texto es demasiado largo (máximo 2000 caracteres).')
-              ;[content, kind] = [{ text: body }, 'teks']
+              ;[content, kind] = [{ text: body }, 'texto']
           }
 
           assertCanPost(t)
           await sock.sendMessage(t.id, content)
-          return reply(`✅ Actualización (${kind}) enviado al canal *${t.name}*.`)
+          return reply(`✅ Publicación (${kind}) enviada al canal *${t.name}*.`)
       } catch (err) {
           console.log('[CH] swch:', err.message)
           return reply(`❌ ${explain(err)}`)

@@ -87,7 +87,7 @@ function buildSyntheticSwGcRawMessage(sock, remoteJid, content, messageId) {
 
 const pluginConfig = {
   name: "swgc",
-  alias: ["statusgrup", "swgroup", "groupstory", "toswgc"],
+  alias: ["statusgrup", "swgroup", "groupstory", "toswgc", "swgrupo"],
   category: "owner",
   description: "Publica un estado/historia en un grupo elegido (borde verde)",
   usage: ".swgc <texto> o responde a un media",
@@ -166,7 +166,7 @@ async function handler(m, { sock, db }) {
       }
 
       const mediaType = pendingData.rawContent.text
-        ? "Teks"
+        ? "Texto"
         : pendingData.rawContent.image
           ? "Imagen"
           : pendingData.rawContent.video
@@ -298,14 +298,14 @@ async function handler(m, { sock, db }) {
     }
 
     const groupRows = groupList.map(([id, meta]) => ({
-      title: meta.subject || "Unknown Group",
+      title: meta.subject || "Grupo desconocido",
       description: id,
       id: `${m.prefix}swgc --confirm ${id}`,
     }));
 
     const prefix = m.prefix || ".";
     const mediaType = rawContent.text
-      ? "Teks"
+      ? "Texto"
       : rawContent.image
         ? "Imagen"
         : rawContent.video

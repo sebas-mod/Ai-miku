@@ -16,7 +16,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "cekwa",
-    alias: ["wa"],
+    alias: ["wa", "verificarwa"],
     category: "tools",
     description: "cekwa @tag / reply",
     usage: ".cekwa @tag / reply",
