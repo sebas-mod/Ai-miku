@@ -109,7 +109,7 @@ async function handler(m, { sock }) {
   );
   try {
     const projectRoot = process.cwd();
-    const timestamp = moment().tz("Asia/Jakarta").format("YYYY-MM-DD_HH-mm-ss");
+    const timestamp = moment().tz("America/Argentina/Buenos_Aires").format("YYYY-MM-DD_HH-mm-ss");
     const botName =
       config.bot?.name?.replace(/[^a-zA-Z0-9]/g, "") || "mikuBot";
     const zipFileName = `${botName}_backup_${timestamp}.zip`;
@@ -206,7 +206,7 @@ async function handler(m, { sock }) {
           `┃ 📝 NOMBRE: \`${zipFileName}\`\n` +
           `┃ 📊 TAMAÑO: \`${fileSizeMB} MB\`\n` +
           `┃ 📁 ARCHIVO: \`${fileCount}\`\n` +
-          `┃ 📅 FECHA: \`${moment().tz("Asia/Jakarta").format("DD/MM/YYYY")}\`\n` +
+          `┃ 📅 FECHA: \`${moment().tz("America/Argentina/Buenos_Aires").format("DD/MM/YYYY")}\`\n` +
           `╰┈┈⬡`,
         contextInfo: {
           forwardingScore: 9999,
