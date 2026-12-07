@@ -35,34 +35,34 @@ async function handler(m, { sock }) {
     if (!arg) {
         const status = current ? '✅ Activado' : '❌ Desactivado'
         return m.reply(
-            `🖼️ *AUTOSTICKER*\n\n` +
-            `> Estado: ${status}\n\n` +
-            `> Usa:\n` +
-            `> \`${m.prefix}autosticker on\` - activar\n` +
-            `> \`${m.prefix}autosticker off\` - nonaktifkan\n\n` +
+            `🖼️ *AUTOSTICKER*\\n\\n` +
+            `> Estado: ${status}\\n\\n` +
+            `> Usa:\\n` +
+            `> \\`${m.prefix}autosticker on\\` - activar\\n` +
+            `> \\`${m.prefix}autosticker off\\` - nonaktifkan\\n\\n` +
             `> _Convierte imágenes y videos en stickers automáticamente_`
         )
     }
 
     if (arg === 'on' || arg === '1' || arg === 'aktif') {
         if (current) {
-            return m.reply(`🖼️ *AUTOSTICKER*\n\n> ¡Ya estaba activado!`)
+            return m.reply(`🖼️ *AUTOSTICKER*\\n\\n> ¡Ya estaba activado!`)
         }
         db.setGroup(m.chat, { autosticker: true })
         await db.save()
-        return m.reply(`🖼️ *AUTOSTICKER*\n\n> ✅ ¡Activado correctamente!\n> Las imágenes y vídeos se convertirán solos en sticker`)
+        return m.reply(`🖼️ *AUTOSTICKER*\\n\\n> ✅ ¡Activado correctamente!\\n> Las imágenes y vídeos se convertirán solos en sticker`)
     }
 
     if (arg === 'off' || arg === '0' || arg === 'nonaktif') {
         if (!current) {
-            return m.reply(`🖼️ *AUTOSTICKER*\n\n> ¡Ya estaba desactivado!`)
+            return m.reply(`🖼️ *AUTOSTICKER*\\n\\n> ¡Ya estaba desactivado!`)
         }
         db.setGroup(m.chat, { autosticker: false })
         await db.save()
-        return m.reply(`🖼️ *AUTOSTICKER*\n\n> ❌ ¡Desactivado correctamente!`)
+        return m.reply(`🖼️ *AUTOSTICKER*\\n\\n> ❌ ¡Desactivado correctamente!`)
     }
 
-    return m.reply(`❌ Usa: \`${m.prefix}autosticker on/off\``)
+    return m.reply(`❌ Usa: \\`${m.prefix}autosticker on/off\\``)
 }
 
 async function autoStickerHandler(m, sock) {
@@ -77,6 +77,13 @@ async function autoStickerHandler(m, sock) {
         try {
             const { autoAudioStickerHandler } = await import('../../src/lib/features/auto-audio-sticker.js')
             await autoAudioStickerHandler(m, sock)
+        } catch { }
+
+        // Auto-descarga de enlaces (YouTube, TikTok, MediaFire, FB, Twitter/X, etc.)
+        // Va con el mismo interruptor .autodl on.
+        try {
+            const { handleAutoDownload } = await import('../../src/lib/features/auto-download.js')
+            handleAutoDownload(m, sock, m.text || m.body || '').catch(() => { })
         } catch { }
 
         const db = getDatabase()
