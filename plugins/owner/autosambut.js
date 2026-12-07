@@ -13,7 +13,7 @@ const pluginConfig = {
   alias: ["sambutowner"],
   category: "group",
   description: "Configura el saludo automático cuando el owner vuelve tras estar inactivo",
-  usage: ".autosambut on/off/delay/add/del/list",
+  usage: ".autosambut activar/desactivar/delay/add/del/list",
   example: ".autosambut on",
   isOwner: true,
   isGroup: true,
@@ -84,7 +84,7 @@ async function handler(m, { sock, db }) {
       `Límite de inactividad: *${formatTime(delayMs)}*\n` +
       `Mensajes aleatorios: *${totalPesan} saludos*\n\n` +
       `*USO PRINCIPAL:*\n` +
-      `• *${m.prefix}autosambut on/off* — Activa/desactiva la función en este grupo\n` +
+      `• *${m.prefix}autosambut activar/desactivar* — Activa/desactiva la función en este grupo\n` +
       `• *${m.prefix}autosambut delay <tiempo>* — Cambia el límite de inactividad\n\n` +
       `*AJUSTES DE MENSAJES ALEATORIOS (LISTA):*\n` +
       `• *${m.prefix}autosambut list* — Ver todos los saludos registrados\n` +
@@ -97,8 +97,8 @@ async function handler(m, { sock, db }) {
     );
   }
 
-  if (action === "on" || action === "off") {
-    const isEnable = action === "on";
+  if (action === "on" || action === "activar" || action === "off" || action === "desactivar") {
+    const isEnable = action === "on" || action === "activar";
     if (isGlobal) {
       const groups = await sock.groupFetchAllParticipating();
       let count = 0;
