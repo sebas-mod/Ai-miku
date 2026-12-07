@@ -68,19 +68,19 @@ async function handler(m, { sock }) {
   if (!action) {
     const status = groupData.antimedia ? "✅ ON" : "❌ OFF";
     await m.reply(
-      `🖼️ *AntiMedia*\n\n> Estado: *${status}*\n\n> \`.antimedia on/off\``,
+      `🖼️ *AntiMedia*\n\n> Estado: *${status}*\n\n> \`.antimedia activar/desactivar\``,
     );
     return;
   }
 
-  if (action === "on") {
+  if (action === "on" || action === "activar") {
     db.setGroup(m.chat, { antimedia: true });
     m.react("✅");
     await m.reply(`✅ *AntiMedia activado*`);
     return;
   }
 
-  if (action === "off") {
+  if (action === "off" || action === "desactivar") {
     db.setGroup(m.chat, { antimedia: false });
     m.react("❌");
     await m.reply(`❌ *AntiMedia desactivado*`);
