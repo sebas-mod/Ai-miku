@@ -2152,7 +2152,7 @@ const _dataid = (() => {
     const BULAN = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
     function nowWib() {
-        const t = new Date(Date.now() + 7 * 3600 * 1000)
+        const t = new Date(Date.now() - 3 * 3600 * 1000)
         return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }
     }
 
