@@ -27,21 +27,21 @@ function startMemoryMonitor() {
     if (mem.rss >= RSS_LIMIT) {
       logger.warn(
         "memory",
-        `la memoria (RSS) llegó a ${formatMB(mem.rss)} y superó el límite de ${formatMB(RSS_LIMIT)}, reiniciando`,
+        `RSS ${formatMB(mem.rss)} exceeded ${formatMB(RSS_LIMIT)} limit, restarting`,
       );
       process.exit(1);
     }
 
     logger.system(
       "memory",
-      `rss ${formatMB(mem.rss)} · memoria ${formatMB(mem.heapUsed)}/${formatMB(mem.heapTotal)}`,
+      `rss ${formatMB(mem.rss)} · heap ${formatMB(mem.heapUsed)}/${formatMB(mem.heapTotal)}`,
     );
   }, CHECK_INTERVAL);
 
   if (monitorTimer.unref) monitorTimer.unref();
   logger.success(
     "memory",
-    `monitor activo, límite ${formatMB(RSS_LIMIT)}, revisión cada ${CHECK_INTERVAL / 60000}m`,
+    `monitoring active, limit ${formatMB(RSS_LIMIT)}, check every ${CHECK_INTERVAL / 60000}m`,
   );
 }
 
