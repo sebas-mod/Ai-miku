@@ -15,7 +15,7 @@ const pluginConfig = {
   alias: ["autorespaldo", "ab", "copiaseguridadauto"],
   category: "owner",
   description: "Gestiona el sistema de copia de seguridad automática",
-  usage: ".autobackup <on/off/status/now> [interval]",
+  usage: ".autobackup <activar/desactivar/status/now> [interval]",
   example: ".autobackup on 5h",
   isOwner: true,
   isPremium: false,
