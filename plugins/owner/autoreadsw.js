@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['autoreadstory', 'readstory', 'bacasw', 'autoleersw'],
     category: 'owner',
     description: 'Lee automáticamente todos los estados de WhatsApp',
-    usage: '.autoreadsw on/off',
+    usage: '.autoreadsw activar/desactivar',
     example: '.autoreadsw on',
     isOwner: true,
     isPremium: false,
@@ -39,7 +39,7 @@ async function handler(m) {
         )
     }
 
-    if (action === 'on') {
+    if (action === 'on' || action === 'activar') {
         db.setting('autoReadSW', { enabled: true })
         db.save()
         await m.react('✅')
@@ -49,7 +49,7 @@ async function handler(m) {
         )
     }
 
-    if (action === 'off') {
+    if (action === 'off' || action === 'desactivar') {
         db.setting('autoReadSW', { enabled: false })
         db.save()
         await m.react('✅')
