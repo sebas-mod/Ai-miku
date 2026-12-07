@@ -87,7 +87,7 @@ async function removeBgLocal(buffer, mime) {
   return Buffer.from(await blob.arrayBuffer());
 }
 
-async function handler(m, { sock, usedPrefix = ".", command = "sinfondo" }) {
+async function handler(m, { sock, usedPrefix = ".", command = "sinfondo", args = [] }) {
   const q = m.quoted || m;
   const mime = q.mimetype || q.msg?.mimetype || q.message?.[q.type]?.mimetype || "";
   if (!/image\/(jpe?g|png|webp)/.test(mime)) {
@@ -106,27 +106,33 @@ async function handler(m, { sock, usedPrefix = ".", command = "sinfondo" }) {
     if (media.buffer.length > MAX_BYTES) return m.reply("❌ La imagen es muy pesada (maximo 10 MB).");
 
     let result = null;
-    let localError = null;
-    try {
-      result = await removeBgLocal(media.buffer, media.mime || mime);
-    } catch (e) {
-      localError = e;
-      result = null;
-    }
-    if (!result) {
-      try {
-        result = await removeBgFallback(media.buffer, media.mime || mime);
-      } catch (e) {
-        if (localError && localError.message === "LOCAL_NO_DISPONIBLE") throw e;
-        throw e;
-      }
-    }
+    try { result = await removeBgLocal(media.buffer, media.mime || mime); } catch { result = null; }
+    if (!result) result = await removeBgFallback(media.buffer, media.mime || mime);
 
-    await sock.sendMessage(
-      m.chat,
-      { document: result, mimetype: "image/png", fileName: "sin-fondo.png", caption: "✨ Aqui tienes tu imagen sin fondo." },
-      { quoted: m }
-    );
+    const asDoc = (args[0] || "").toLowerCase() === "doc";
+    const now = new Date().toLocaleString("es-EC", { timeZone: "America/Guayaquil", hour12: true });
+    const caption = [
+      "╭━━━〔 ✨ *SIN FONDO* 〕━━━⬣",
+      "┃",
+      `┃ 👤 *Pedido por:* ${m.pushName || "Usuario"}`,
+      "┃ ✅ *Estado:* Completado",
+      "┃ 🖼️ *Formato:* PNG transparente",
+      `┃ 📅 *Fecha:* ${now}`,
+      "┃",
+      "╰━━━━━━━━━━━━━━━━⬣",
+      "",
+      `> _Usa *${usedPrefix + command} doc* para enviarlo como documento._`,
+    ].join("\n");
+
+    if (asDoc) {
+      await sock.sendMessage(
+        m.chat,
+        { document: result, mimetype: "image/png", fileName: "sin-fondo.png", caption },
+        { quoted: m }
+      );
+    } else {
+      await sock.sendMessage(m.chat, { image: result, caption }, { quoted: m });
+    }
     await m.react?.("✅").catch(() => {});
   } catch (e) {
     console.error(`[sinfondo] ${e?.message || e}`);
