@@ -36,7 +36,7 @@ async function handler(m, { sock }) {
       `🛡️ *Anti Culik*\n\n` +
         `El bot saldrá solo del grupo si lo añade alguien desconocido sin permiso.\n\n` +
         `*STATUS:*\n` +
-        `> Modo: *${status === "on" ? "Activado ✅" : "Desactivado ❌"}*\n\n` +
+        `> Modo: *${status === "on" || status === "activar" ? "Activado ✅" : "Desactivado ❌"}*\n\n` +
         `*USO:*\n` +
         `> *${m.prefix}anticulik on* — Activar\n` +
         `> *${m.prefix}anticulik off* — Desactivar\n\n` +
@@ -44,7 +44,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "on") {
+  if (option === "on" || option === "activar") {
     db.setting("anticulik", "on");
     const ctx = saluranCtx();
     return m.reply(
@@ -56,7 +56,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "off") {
+  if (option === "off" || option === "desactivar") {
     db.setting("anticulik", "off");
     return m.reply(
       `🛡️ *Anti Secuestro Inactivo*\n\n` +
