@@ -268,7 +268,7 @@ async function sendBackupToOwner(backupInfo) {
     const caption =
       `🗂️ *AUTO BACKUP*\n\n` +
       `╭┈┈⬡「 📋 *INFO* 」\n` +
-      `┃ 📅 Hora: ${timeHelper.formatDateTime("DD MMMM YYYY HH:mm:ss")} WIB\n` +
+      `┃ 📅 Hora: ${timeHelper.formatDateTime("DD MMMM YYYY HH:mm:ss")}\n` +
       `┃ 📦 Tamaño: ${sizeInMB} MB\n` +
       `┃ 📁 Archivos: ${backupInfo.fileCount}\n` +
       `┃ ⏱️ Intervalo: ${formatInterval(state.intervalMs)}\n` +
@@ -321,7 +321,7 @@ function startAutoBackup(sock) {
   stopAutoBackup();
 
   const cronExp = intervalToCron(state.intervalMs);
-  activeCronJob = new CronJob(cronExp, doBackup, null, true, "Asia/Jakarta");
+  activeCronJob = new CronJob(cronExp, doBackup, null, true, "America/Argentina/Buenos_Aires");
   logger.info(
     "AutoBackup",
     `iniciada con intervalo: ${formatInterval(state.intervalMs)} (cron: ${cronExp})`,
