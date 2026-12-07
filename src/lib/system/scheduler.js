@@ -15,7 +15,7 @@ import config from "../../../config.js";
 
 const scheduledTasks = new Map();
 const activeCronJobs = new Map();
-const TZ = "America/Argentina/Buenos_Aires";
+const TZ = "Asia/Jakarta";
 
 function getMsUntilTime(hour, minute = 0) {
   const now = moment.tz(TZ);
@@ -53,12 +53,12 @@ function startDailyLimitReset(options = {}) {
         const resetCount = db.resetAllEnergi(defaultLimit, -1);
         logger.success(
           "Scheduler",
-          `¡límite diario reiniciado! ${resetCount} usuarios reiniciados (normales: ${defaultLimit}, premium: ∞)`,
+          `Daily limit reset complete! ${resetCount} users reset (regular: ${defaultLimit}, premium: ∞)`,
         );
         db.incrementStat("dailyResets");
         db.setting("lastLimitReset", new Date().toISOString());
       } catch (error) {
-        logger.error("Scheduler", `falló el reinicio del límite diario: ${error.message}`);
+        logger.error("Scheduler", `Daily limit reset failed: ${error.message}`);
       }
     },
     null,
@@ -69,7 +69,7 @@ function startDailyLimitReset(options = {}) {
   activeCronJobs.set("dailyLimitReset", job);
   logger.info(
     "Scheduler",
-    `reinicio diario del límite activado a las ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")} (${TZ})`,
+    `Daily limit reset enabled at ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")} (${TZ})`,
   );
 }
 
@@ -113,7 +113,7 @@ async function scheduleMessage(options, sock) {
     async () => {
       try {
         await sock.sendMessage(jid, message);
-        logger.success("Scheduler", `mensaje programado enviado: ${id}`);
+        logger.success("Scheduler", `Scheduled message sent: ${id}`);
         const db = getDatabase();
         db.incrementStat("scheduledMessagesSent");
 
@@ -142,7 +142,7 @@ async function scheduleMessage(options, sock) {
 
   logger.info(
     "Scheduler",
-    `mensaje programado: ${id} a las ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
+    `Message scheduled: ${id} at ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
   );
   return task;
 }
@@ -154,7 +154,7 @@ function cancelScheduledMessage(id) {
   }
   if (scheduledTasks.has(id)) {
     scheduledTasks.delete(id);
-    logger.info("Scheduler", `mensaje programado cancelado: ${id}`);
+    logger.info("Scheduler", `Cancelled scheduled message: ${id}`);
     return true;
   }
   return false;
@@ -173,7 +173,7 @@ function saveScheduledMessages() {
     const db = getDatabase();
     const tasks = Array.from(scheduledTasks.values());
     db.setting("scheduledMessages", tasks);
-    logger.debug("Scheduler", `guardados ${tasks.length} mensajes programados`);
+    logger.debug("Scheduler", `Saved ${tasks.length} scheduled messages`);
   } catch (error) {
     logger.error(
       "Scheduler",
@@ -191,7 +191,7 @@ function loadScheduledMessages(sock) {
         scheduleMessage(task, sock);
       }
     }
-    logger.info("Scheduler", `cargados ${savedTasks.length} mensajes programados`);
+    logger.info("Scheduler", `Loaded ${savedTasks.length} scheduled messages`);
   } catch (error) {
     logger.error(
       "Scheduler",
@@ -204,19 +204,19 @@ function stopAllSchedulers() {
   saveScheduledMessages();
   for (const [id, job] of activeCronJobs) {
     job.stop();
-    logger.debug("Scheduler", `detenido: ${id}`);
+    logger.debug("Scheduler", `Stopped: ${id}`);
   }
   activeCronJobs.clear();
   if (groupScheduleSock) groupScheduleSock = null;
   sewaSock = null;
-  logger.info("Scheduler", "todos los planificadores detenidos");
+  logger.info("Scheduler", "All schedulers stopped");
 }
 
 function getSchedulerStatus() {
   const db = getDatabase();
   return {
     dailyResetEnabled: activeCronJobs.has("dailyLimitReset"),
-    lastLimitReset: db.setting("lastLimitReset") || "Nunca",
+    lastLimitReset: db.setting("lastLimitReset") || "Never",
     scheduledMessagesCount: scheduledTasks.size,
     totalResets: db.getStats("dailyResets"),
     totalMessagesSent: db.getStats("scheduledMessagesSent"),
@@ -235,12 +235,12 @@ const schedulerRegistry = {
     description: "Apertura/cierre automático del grupo",
   },
   sewaChecker: {
-    name: "Revisor de alquileres",
+    name: "Sewa Checker",
     key: "sewaChecker",
     description: "Revisa alquileres vencidos cada 10 minutos",
   },
   scheduledMessages: {
-    name: "Planificador de mensajes",
+    name: "Schedule Planner",
     key: "scheduledMessages",
     description: "Recordatorios y horarios libres del dueño",
   },
@@ -268,7 +268,7 @@ function getFullSchedulerStatus() {
         key: "limitreset",
         running: activeCronJobs.has("dailyLimitReset"),
         description: "Restablece el límite del usuario a las 00:00",
-        lastRun: db.setting("lastLimitReset") || "Nunca",
+        lastRun: db.setting("lastLimitReset") || "Never",
         stats: { totalResets: db.getStats("dailyResets") || 0 },
       },
       {
@@ -280,7 +280,7 @@ function getFullSchedulerStatus() {
         stats: {},
       },
       {
-        name: "Revisor de alquileres",
+        name: "Sewa Checker",
         key: "sewa",
         running: activeCronJobs.has("sewaChecker"),
         description: "Revisa alquileres vencidos cada 10 minutos",
@@ -288,7 +288,7 @@ function getFullSchedulerStatus() {
         stats: {},
       },
       {
-        name: "Planificador de mensajes",
+        name: "Schedule Planner",
         key: "messages",
         running: scheduledTasks.size > 0,
         description: "Recordatorios y horarios personalizados del dueño",
@@ -337,7 +337,7 @@ function stopSchedulerByName(name) {
       activeCronJobs.get("sewaChecker").stop();
       activeCronJobs.delete("sewaChecker");
       stopped = true;
-      schedulerName = "Revisor de alquileres";
+      schedulerName = "Sewa Checker";
     }
     sewaSock = null;
   }
@@ -345,15 +345,15 @@ function stopSchedulerByName(name) {
   if (key === "scheduledmessages" || key === "messages" || key === "msg") {
     for (const [id] of scheduledTasks) cancelScheduledMessage(id);
     stopped = true;
-    schedulerName = "Planificador de mensajes";
+    schedulerName = "Schedule Planner";
   }
 
   if (key === "all") {
     stopAllSchedulers();
-    return { stopped: true, name: "Todos los planificadores" };
+    return { stopped: true, name: "All Schedulers" };
   }
 
-  if (stopped) logger.info("Scheduler", `detenido: ${schedulerName}`);
+  if (stopped) logger.info("Scheduler", `Stopped: ${schedulerName}`);
   return { stopped, name: schedulerName };
 }
 
@@ -387,7 +387,7 @@ function startSchedulerByName(name, sock, config = null) {
     if (sock && !activeCronJobs.has("sewaChecker")) {
       startSewaChecker(sock);
       started = true;
-      schedulerName = "Revisor de alquileres";
+      schedulerName = "Sewa Checker";
     }
   }
 
@@ -395,7 +395,7 @@ function startSchedulerByName(name, sock, config = null) {
     if (sock) {
       loadScheduledMessages(sock);
       started = true;
-      schedulerName = "Planificador de mensajes";
+      schedulerName = "Schedule Planner";
     }
   }
 
@@ -404,11 +404,11 @@ function startSchedulerByName(name, sock, config = null) {
       initScheduler(cfg, sock);
       startGroupScheduleChecker(sock);
       startSewaChecker(sock);
-      return { started: true, name: "Todos los planificadores" };
+      return { started: true, name: "All Schedulers" };
     }
   }
 
-  if (started) logger.info("Scheduler", `iniciado: ${schedulerName}`);
+  if (started) logger.info("Scheduler", `Started: ${schedulerName}`);
   return { started, name: schedulerName };
 }
 
@@ -432,7 +432,7 @@ function initScheduler(config, sock = null) {
     TZ,
   );
 
-  logger.success("Scheduler", "planificador iniciado");
+  logger.success("Scheduler", "Scheduler initialized");
 }
 
 let groupScheduleSock = null;
@@ -478,7 +478,7 @@ async function startGroupScheduleChecker(sock) {
               } catch {}
 
               const openTemplate = group.scheduleOpenMsg ||
-                `🔓 *AUTO ABIERTO*\n\n> Grupo abierto automáticamente según el horario.\n> Hora: {time}`;
+                `🔓 *ᴀᴜᴛᴏ ᴏᴘᴇɴ*\n\n> Grupo abierto automáticamente según el horario.\n> Hora: {time} WIB`;
               const openText = String(openTemplate)
                 .replace(/\{group\}/gi, groupName)
                 .replace(/\{time\}/gi, currentTime)
@@ -493,7 +493,7 @@ async function startGroupScheduleChecker(sock) {
               notifiedGroups.add(notifyKey);
               logger.success(
                 "GroupSchedule",
-                `grupo ${groupId} abierto a las ${currentTime}`,
+                `Opened group ${groupId} at ${currentTime}`,
               );
             } catch (e) {
               if (
@@ -506,7 +506,7 @@ async function startGroupScheduleChecker(sock) {
                 );
                 try {
                   await groupScheduleSock.sendMessage(groupId, {
-                    text: `⚠️ *NO SE PUDO ABRIR EL GRUPO*\n\n> El bot no es administrador y no puede cambiar los ajustes del grupo.\n> Hazlo administrador para activar esta función.`,
+                    text: `⚠️ *ɴᴏ sᴇ ᴘᴜᴅᴏ ᴀʙʀɪʀ ᴇʟ ɢʀᴜᴘᴏ*\n\n> El bot no es administrador y no puede cambiar los ajustes del grupo.\n> Hazlo administrador para activar esta función.`,
                   });
                 } catch { }
               } else {
@@ -533,7 +533,7 @@ async function startGroupScheduleChecker(sock) {
               } catch {}
 
               const closeTemplate = group.scheduleCloseMsg ||
-                `🔒 *AUTO CERRADO*\n\n> Grupo cerrado automáticamente según el horario.\n> Hora: {time}`;
+                `🔒 *ᴀᴜᴛᴏ ᴄʟᴏsᴇ*\n\n> Grupo cerrado automáticamente según el horario.\n> Hora: {time} WIB`;
               const closeText = String(closeTemplate)
                 .replace(/\{group\}/gi, groupName)
                 .replace(/\{time\}/gi, currentTime)
@@ -548,7 +548,7 @@ async function startGroupScheduleChecker(sock) {
               notifiedGroups.add(notifyKey);
               logger.success(
                 "GroupSchedule",
-                `grupo ${groupId} cerrado a las ${currentTime}`,
+                `Closed group ${groupId} at ${currentTime}`,
               );
             } catch (e) {
               if (
@@ -561,7 +561,7 @@ async function startGroupScheduleChecker(sock) {
                 );
                 try {
                   await groupScheduleSock.sendMessage(groupId, {
-                    text: `⚠️ *NO SE PUDO CERRAR EL GRUPO*\n\n> El bot no es administrador y no puede cambiar los ajustes del grupo.\n> Hazlo administrador para activar esta función.`,
+                    text: `⚠️ *ɴᴏ sᴇ ᴘᴜᴅᴏ ᴄᴇʀʀᴀʀ ᴇʟ ɢʀᴜᴘᴏ*\n\n> El bot no es administrador y no puede cambiar los ajustes del grupo.\n> Hazlo administrador para activar esta función.`,
                   });
                 } catch { }
               } else {
@@ -577,7 +577,7 @@ async function startGroupScheduleChecker(sock) {
 
         if (now.second() === 0 && now.minute() === 0) notifiedGroups.clear();
       } catch (error) {
-        logger.error("GroupSchedule", `error del verificador: ${error.message}`);
+        logger.error("GroupSchedule", `Checker error: ${error.message}`);
       }
     },
     null,
@@ -588,7 +588,7 @@ async function startGroupScheduleChecker(sock) {
   activeCronJobs.set("groupSchedule", job);
   logger.info(
     "Scheduler",
-    "verificador de horarios de grupo iniciado (CronJob, cada minuto)",
+    "Group schedule checker started (CronJob, every minute)",
   );
 }
 
@@ -696,11 +696,11 @@ async function startSewaChecker(sock) {
         db.db.write();
         logger.success(
           "Scheduler",
-          `revisión de alquileres: ${expiredCount} vencidos, ${warnedCount} avisados`,
+          `Sewa check: ${expiredCount} expired, ${warnedCount} warned`,
         );
       }
     } catch (error) {
-      logger.error("Scheduler", `falló la revisión de alquileres: ${error.message}`);
+      logger.error("Scheduler", `Sewa check failed: ${error.message}`);
     }
   };
 
@@ -708,7 +708,7 @@ async function startSewaChecker(sock) {
 
   const job = new CronJob("*/10 * * * *", doCheck, null, true, TZ);
   activeCronJobs.set("sewaChecker", job);
-  logger.info("Scheduler", "revisor de alquileres activado (CronJob, cada 10 minutos)");
+  logger.info("Scheduler", "Sewa checker enabled (CronJob, every 10 minutes)");
 }
 
 function startAutoBioChecker(sock) {
@@ -750,7 +750,7 @@ function startAutoBioChecker(sock) {
 
       await sock.updateProfileStatus(newBio);
     } catch (error) {
-      logger.error("Scheduler", `falló la revisión de la biografía: ${error.message}`);
+      logger.error("Scheduler", `AutoBio check failed: ${error.message}`);
     }
   };
 
@@ -761,7 +761,7 @@ function startAutoBioChecker(sock) {
   activeCronJobs.set("autoBioChecker", {
     stop: () => clearInterval(timerId)
   });
-  logger.info("Scheduler", `actualizador de biografía activado (cada ${intervalMs / 1000}s)`);
+  logger.info("Scheduler", `AutoBio checker enabled (Interval, every ${intervalMs / 1000}s)`);
 }
 
 export {
