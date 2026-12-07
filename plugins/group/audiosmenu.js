@@ -64,8 +64,19 @@ ${listaGlobal} ${listaLocal.length > 0 ? `\n\n---\n\n\`<LISTA LOCAL/>\`\n\n${lis
     await conn.sendMessage(m.chat, { text: str, contextInfo }, { quoted: m });
   }
 };
+const pluginConfig = {
+  name: "menuaudios",
+  alias: ["menu2", "audios", "menú2", "memu2", "menuaudio", "menuaudios", "memuaudios", "memuaudio", "audio"],
+  category: "audios",
+  description: "Menú de audios automáticos",
+  usage: ".audios",
+  example: ".audios",
+  isGroup: true,
+  isEnabled: true,
+};
+
 handler.help = ["menu2", "audios", "audios activar", "audios desactivar"];
-handler.tags = ["group"];
+handler.tags = ["audios"];
 handler.command = /^(menu2|audios|menú2|memu2|menuaudio|menuaudios|memuaudios|memuaudio|audios|audio)(\s+(activar|desactivar))?$/i;
 handler.register = true;
 export default handler;
