@@ -35,12 +35,12 @@ const pluginConfig = {
 
 const CATEGORY_EMOJIS = {
   owner: "👑",
-  jadibot: "🤖",
   rich: "🕹️",
   stalker: "🔎",
   roleplay: "🎭",
   vercel: "▲",
   audio: "🎧",
+  audios: "🎵",
   maker: "🎨",
   channel: "📢",
   clan: "🏰",
@@ -81,7 +81,6 @@ function getSortedCategories(m, botMode) {
   const categoryOrder = [
     "owner",
     "main",
-    "jadibot",
     "utility",
     "tools",
     "fun",
@@ -173,7 +172,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   const user = (await db.getUser(m.sender)) || {};
 
   const now = new Date(
-    new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" })
+    new Date().toLocaleString("en-US", { timeZone: "Asia/Makassar" })
   );
   const pad = (n) => String(n).padStart(2, "0");
   const timeStr = `${pad(now.getHours())}.${pad(now.getMinutes())}`;
@@ -188,7 +187,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     `╭ ✦ : *${botName}* ﹒‹𝟹`,
     `│ 🧼 ᐧ Hola, ${m.pushName || "Usuario"} ´ˎ˗`,
     "│ : 🌸 ⬡ Tu asistente en WhatsApp ㇌",
-    `╰ ✦ • ⺌ ${timeStr} .❀`,
+    `╰ ✦ • ⺌ ${timeStr} WITA .❀`,
     "",
     "︵‿୨♡୧‿︵︵‿୨♡୧‿︵",
     "✿﹕ PERFIL",
