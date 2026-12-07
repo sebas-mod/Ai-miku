@@ -14,7 +14,7 @@ const pluginConfig = {
   alias: ["autojoin", "autojoingroup", "autojoingrupo"],
   category: "owner",
   description: "Entra automáticamente a los grupos cuyos enlaces se detecten en el chat",
-  usage: ".autojoingc on/off",
+  usage: ".autojoingc activar/desactivar",
   example: ".autojoingc on",
   isOwner: true,
   isPremium: false,
@@ -28,13 +28,13 @@ const GROUP_LINK_REGEX = /chat\.whatsapp\.com\/([a-zA-Z0-9]{18,24})/gi;
 async function handler(m) {
   const db = getDatabase();
   const arg = (m.args?.[0] || "").toLowerCase();
-  if (!arg || !["on", "off"].includes(arg)) {
+  if (!arg || !["on", "off", "activar", "desactivar"].includes(arg)) {
     const current = db.setting("autoJoinGc") || false;
     return m.reply(
       `🔗 *UNIRSE AUTOMÁTICAMENTE A GRUPOS*\n\nEstado: *${current ? "ON ✅" : "OFF ❌"}*\n\n\`${m.prefix}autojoingc on\` — activar\n\`${m.prefix}autojoingc off\` — desactivar`,
     );
   }
-  const enabled = arg === "on";
+  const enabled = arg === "on" || arg === "activar";
   db.setting("autoJoinGc", enabled);
   await db.save();
   m.reply(
