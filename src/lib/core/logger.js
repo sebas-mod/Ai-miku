@@ -98,7 +98,7 @@ const logger = {
   },
 };
 
-function createSpinner(label = "SYS", text = "loading") {
+function createSpinner(label = "SYS", text = "cargando") {
   let active = false;
   return {
     start() {
@@ -138,7 +138,7 @@ async function typeLine(text) {
   console.log(`${makeTag("OK", "ok")} ${cWhite(clean)}`);
 }
 
-async function runLoader(text = "memuat") {
+async function runLoader(text = "cargando") {
   console.log(`${makeTag("OK", "ok")} ${cGreen(text)}`);
 }
 
@@ -147,29 +147,29 @@ async function playBootSequence(info = {}) {
   const line = gradient()("━".repeat(52));
   console.log("");
   console.log(`  ${line}`);
-  console.log(`  ${makeTag("BOOT", "boot")} ${cPink.bold(name)} ${cYellow(`v${version}`)} ${cGray("by")} ${cCyan.bold(developer)}`);
-  console.log(`  ${makeTag("MODE", "info")} ${cGreen.bold(String(mode).toUpperCase())} ${cGray("• Multi-Device Engine Ready")}`);
+  console.log(`  ${makeTag("BOOT", "boot")} ${cPink.bold(name)} ${cYellow(`v${version}`)} ${cGray("por")} ${cCyan.bold(developer)}`);
+  console.log(`  ${makeTag("MODE", "info")} ${cGreen.bold(String(mode).toUpperCase())} ${cGray("• Motor multi-dispositivo listo")}`);
   console.log(`  ${line}`);
 }
 
 function getTypeTag(msgType, isNewsletter) {
-  if (isNewsletter) return "📢 Channel";
+  if (isNewsletter) return "📢 Canal";
   const map = {
-    imageMessage: "🖼️ Image",
-    videoMessage: "🎬 Video",
+    imageMessage: "🖼️ Imagen",
+    videoMessage: "🎬 Vídeo",
     audioMessage: "🎵 Audio",
     stickerMessage: "✨ Sticker",
-    documentMessage: "📄 Document",
-    contactMessage: "👤 Contact",
-    locationMessage: "📍 Location",
-    viewOnceMessageV2: "👁️ 1xView",
-    extendedTextMessage: "💬 Text",
-    conversation: "💬 Text",
-    interactiveResponseMessage: "🔘 Button",
-    pollCreationMessage: "📊 Poll",
-    reactionMessage: "❤️ Reaction",
+    documentMessage: "📄 Documento",
+    contactMessage: "👤 Contacto",
+    locationMessage: "📍 Ubicación",
+    viewOnceMessageV2: "👁️ Ver 1 vez",
+    extendedTextMessage: "💬 Texto",
+    conversation: "💬 Texto",
+    interactiveResponseMessage: "🔘 Botón",
+    pollCreationMessage: "📊 Encuesta",
+    reactionMessage: "❤️ Reacción",
   };
-  return map[msgType] || "💬 Message";
+  return map[msgType] || "💬 Mensaje";
 }
 
 function logMessage(info) {
@@ -199,10 +199,10 @@ function logMessage(info) {
   const typeTag = getTypeTag(messageType, isNewsletter || chatType === "newsletter");
   const isGroup = chatType === "group";
   const chatBadge = isNewsletter || chatType === "newsletter"
-    ? cYellow.bold("📢 SALURAN")
+    ? cYellow.bold("📢 CANAL")
     : isGroup
     ? cPink.bold(`👥 GRUPO (${clean(groupName || "Grupo de WhatsApp", 40)})`)
-    : cCyan.bold("👤 CHAT PRIBADI");
+    : cCyan.bold("👤 CHAT PRIVADO");
   const text = clean(message, 500) || `[${typeTag} sin texto]`;
   const time = timeHelper.formatTime("HH:mm:ss");
   const date = timeHelper.formatTime("DD/MM/YYYY");
@@ -210,10 +210,10 @@ function logMessage(info) {
   const edge = isGroup ? cPink : isNewsletter ? cYellow : cCyan;
   console.log("");
   console.log(` ${edge("╭━━━〔")} ${cWhite.bold("✨ AI MIKU")} ${cGray("•")} ${chatBadge} ${edge("〕━━━╮")}`);
-  console.log(` ${edge("┃")} ${cCyan.bold("👤 Pengirim :")} ${cWhite.bold(senderName)} ${cGray(`(+${num})`)}`);
-  console.log(` ${edge("┃")} ${cPurple.bold("🕒 Hora     :")} ${cYellow(`${date} ${time} WIB`)}`);
-  console.log(` ${edge("┃")} ${cGreen.bold("🏷️ Tipe     :")} ${cGreen(typeTag)}`);
-  console.log(` ${edge("┃")} ${cPink.bold("💬 Pesan    :")} ${cWhite(text)}`);
+  console.log(` ${edge("┃")} ${cCyan.bold("👤 Remitente:")} ${cWhite.bold(senderName)} ${cGray(`(+${num})`)}`);
+  console.log(` ${edge("┃")} ${cPurple.bold("🕒 Hora     :")} ${cYellow(`${date} ${time}`)}`);
+  console.log(` ${edge("┃")} ${cGreen.bold("🏷️ Tipo     :")} ${cGreen(typeTag)}`);
+  console.log(` ${edge("┃")} ${cPink.bold("💬 Mensaje  :")} ${cWhite(text)}`);
   console.log(` ${edge("╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯")}`);
 }
 
@@ -223,11 +223,11 @@ function logPlugin(name, category) {
 
 function logConnection(status, info = "") {
   if (status === "connected") {
-    console.log(`${makeTag("ONLINE", "ok")} ${cGreen.bold("WhatsApp Terhubung!")} ${info ? cCyan(`— ${info}`) : ""}`);
+    console.log(`${makeTag("ONLINE", "ok")} ${cGreen.bold("¡WhatsApp conectado!")} ${info ? cCyan(`— ${info}`) : ""}`);
   } else if (status === "connecting") {
-    console.log(`${makeTag("WAIT", "wait")} ${cYellow.bold("Menghubungkan ke WhatsApp...")} ${info ? cGray(`— ${info}`) : ""}`);
+    console.log(`${makeTag("WAIT", "wait")} ${cYellow.bold("Conectando con WhatsApp...")} ${info ? cGray(`— ${info}`) : ""}`);
   } else {
-    console.log(`${makeTag("DISC", "fail")} ${cRed.bold("Koneksi Terputus")} ${info ? cYellow(`— ${info}`) : ""}`);
+    console.log(`${makeTag("DISC", "fail")} ${cRed.bold("Conexión perdida")} ${info ? cYellow(`— ${info}`) : ""}`);
   }
 }
 

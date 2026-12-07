@@ -105,7 +105,7 @@ const fileStatCache = new Map();
 function startDevWatcher(pluginsPath) {
   if (pluginWatcher) pluginWatcher.close();
 
-  logger.system("dev", "Hot-Reload watcher active for plugins");
+  logger.system("dev", "Recarga en caliente activa para los plugins");
 
   pluginWatcher = fs.watch(
     pluginsPath,
@@ -125,7 +125,7 @@ function startDevWatcher(pluginsPath) {
           const pluginName = path.basename(filename, ".js");
           const { unloadPlugin } = await import("./src/lib/core/plugins.js");
           const result = unloadPlugin(pluginName);
-          if (result.success) logger.warn("plugin", `removed ${filename}`);
+          if (result.success) logger.warn("plugin", `eliminado ${filename}`);
           return;
         }
 
@@ -149,13 +149,13 @@ function startDevWatcher(pluginsPath) {
           if (!result.success) {
             logger.error(
               "plugin",
-              `reload failed: ${filename}: ${result.error}`,
+              `falló la recarga: ${filename}: ${result.error}`,
             );
           }
         } catch (error) {
           logger.error(
             "plugin",
-            `reload failed: ${filename}: ${error.message}`,
+            `falló la recarga: ${filename}: ${error.message}`,
           );
         }
       }, 500);
@@ -164,7 +164,7 @@ function startDevWatcher(pluginsPath) {
     },
   );
 
-  logger.debug("dev", `Monitoring directory: ${pluginsPath}`);
+  logger.debug("dev", `Vigilando carpeta: ${pluginsPath}`);
 }
 
 let srcWatcher = null;
@@ -172,7 +172,7 @@ let srcWatcher = null;
 function startSrcWatcher(srcPath) {
   if (srcWatcher) srcWatcher.close();
 
-  logger.system("dev", "Hot-Reload watcher active for src");
+  logger.system("dev", "Recarga en caliente activa para src");
 
   srcWatcher = fs.watch(srcPath, { recursive: true }, (eventType, filename) => {
     if (!filename || !filename.endsWith(".js")) return;
@@ -184,16 +184,16 @@ function startSrcWatcher(srcPath) {
       reloadDebounce.delete("src_" + filename);
       const fullPath = path.join(srcPath, filename);
       if (!fs.existsSync(fullPath)) {
-        logger.warn("dev", `src file removed: ${filename}`);
+        logger.warn("dev", `archivo src eliminado: ${filename}`);
         return;
       }
-      logger.success("dev", `src changed: ${filename}`);
+      logger.success("dev", `src modificado: ${filename}`);
     }, 500);
 
     reloadDebounce.set("src_" + filename, timeout);
   });
 
-  logger.debug("dev", `Monitoring directory: ${srcPath}`);
+  logger.debug("dev", `Vigilando carpeta: ${srcPath}`);
 }
 
 function setupAntiCrash() {
@@ -212,15 +212,15 @@ function setupAntiCrash() {
     );
     if (isIgnored) return;
 
-    logErrorBox("uncaught exception", error.message);
+    logErrorBox("excepción no capturada", error.message);
     console.error(c.gray(error.stack));
-    logger.system("system", "Engine is still running");
+    logger.system("system", "El motor sigue funcionando");
   });
 
   process.on("unhandledRejection", (reason, promise) => {
-    logErrorBox("unhandled rejection", String(reason));
-    console.error(c.gray("Promise:"), promise);
-    logger.system("system", "Engine is still running");
+    logErrorBox("promesa rechazada", String(reason));
+    console.error(c.gray("Promesa:"), promise);
+    logger.system("system", "El motor sigue funcionando");
   });
 
   process.on("warning", (warning) => {
@@ -229,26 +229,26 @@ function setupAntiCrash() {
 
   process.on("SIGINT", async () => {
     console.log("");
-    logger.system("system", "Received STOP signal (SIGINT)");
-    logger.info("database", "Saving data to local storage...");
+    logger.system("system", "Señal de parada recibida (SIGINT)");
+    logger.info("database", "Guardando los datos en el disco...");
     try {
       const db = getDatabase();
       db.save();
-      logger.success("database", "All data successfully saved");
+      logger.success("database", "Todos los datos guardados correctamente");
     } catch (error) {
-      logger.warn("database", `save failed: ${error.message}`);
+      logger.warn("database", `error al guardar: ${error.message}`);
     }
-    logger.info("system", "Engine stopped safely");
+    logger.info("system", "Motor detenido de forma segura");
     process.exit(0);
   });
 
   process.on("SIGTERM", () => {
     console.log("");
-    logger.system("system", "Received TERMINATE signal (SIGTERM)");
+    logger.system("system", "Señal de terminación recibida (SIGTERM)");
     process.exit(0);
   });
 
-  logger.success("system", "Anti-Crash Protection is Active");
+  logger.success("system", "Protección anti-caídas activada");
 }
 
 function printMikuWelcome() {
@@ -330,7 +330,7 @@ async function main() {
   await initDatabase(dbPath);
   const db = getDatabase();
 
-  await spinText("system", "Starting local asset cache server...", { tone: "accent" });
+  await spinText("system", "Iniciando el servidor local de recursos...", { tone: "accent" });
   await preloadThumbs();
 
   const savedMode = db.setting("botMode");
@@ -345,12 +345,12 @@ async function main() {
   const bCount = Array.isArray(savedBanned) ? savedBanned.length : 0;
   logger.success(
     "database",
-    `Database initialized | Mode: ${config.mode} | Premium: ${pCount} | Banned: ${bCount}`,
+    `Base de datos lista | Modo: ${config.mode} | Premium: ${pCount} | Bloqueados: ${bCount}`,
   );
 
   const pluginsPath = path.join(process.cwd(), "plugins");
   const pluginCount = await loadPlugins(pluginsPath);
-  logger.success("plugin", `${pluginCount} modules loaded successfully`);
+  logger.success("plugin", `${pluginCount} plugins cargados correctamente`);
 
   if (config.dev?.enabled && config.dev?.watchPlugins)
     startDevWatcher(pluginsPath);
@@ -362,13 +362,13 @@ async function main() {
   initScheduler(config);
 
   const bootTime = Date.now() - startTime;
-  logger.success("boot", `System initialized in ${bootTime}ms`);
+  logger.success("boot", `Sistema iniciado en ${bootTime}ms`);
   divider();
-  await spinText("network", "Opening WhatsApp connection tunnel...", {
+  await spinText("network", "Abriendo el túnel de conexión con WhatsApp...", {
     duration: 900,
     tone: "accent",
   });
-  logConnection("connecting", "Establishing session and handshake protocol");
+  logConnection("connecting", "Estableciendo sesión y protocolo de enlace");
   console.log("");
 
   await startConnection({
@@ -444,7 +444,7 @@ async function main() {
             await import("./src/lib/features/jadibot-manager.js");
           const sessions = getAllJadibotSessions();
           if (sessions.length > 0) {
-            logger.info("JADIBOT", `Restoring ${sessions.length} session(s)`);
+            logger.info("JADIBOT", `Restaurando ${sessions.length} sesión(es)`);
             for (const session of sessions) {
               try {
                 await restartJadibotSession(sock, session.id);
@@ -452,7 +452,7 @@ async function main() {
               } catch (e) {
                 logger.error(
                   "JADIBOT",
-                  `Failed restore ${session.id}: ${e.message}`,
+                  `Error al restaurar ${session.id}: ${e.message}`,
                 );
               }
             }
@@ -467,7 +467,7 @@ async function main() {
         startSessionCleaner();
         startDatabaseCacheCleaner();
         startDailyPruner();
-        logger.success("ready", `All subsystems are fully operational${devLabel}`);
+        logger.success("ready", `Todos los subsistemas están operativos${devLabel}`);
         divider();
       }
     },
@@ -475,7 +475,7 @@ async function main() {
 }
 
 main().catch((error) => {
-  logErrorBox("Fatal Error", error.message);
+  logErrorBox("Error fatal", error.message);
   console.error(c.gray(error.stack));
   process.exit(1);
 });
