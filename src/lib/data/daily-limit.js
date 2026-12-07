@@ -22,10 +22,9 @@ export function isDailyLimitExemptCommand(command) {
   return DAILY_LIMIT_EXEMPT_COMMANDS.has(String(command || "").toLowerCase());
 }
 
-// El límite diario se reinicia según la hora local del dueño (Argentina, UTC-3).
 export function getJakartaDateKey(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Argentina/Buenos_Aires",
+    timeZone: "Asia/Jakarta",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
