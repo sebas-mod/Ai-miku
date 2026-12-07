@@ -37,9 +37,10 @@ function handler(m, { sock }) {
             `🔗 *AUTO DESCARGA*\n\n` +
             `> Estado: ${current ? '✅ Activo' : '❌ Inactivo'}\n\n` +
             `*Plataformas compatibles:*\n` +
-            `> TikTok, Instagram, Facebook\n` +
-            `> YouTube, Twitter/X\n` +
-            `> Telegram, Discord\n\n` +
+            `> YouTube (manda el audio)\n` +
+            `> TikTok (video o fotos)\n` +
+            `> MediaFire (manda el archivo)\n` +
+            `> Facebook, Twitter/X, Threads, Reddit\n\n` +
             `*Uso:*\n` +
             `> \`${m.prefix}autodl on\` - Activar\n` +
             `> \`${m.prefix}autodl off\` - Desactivar`
@@ -52,7 +53,7 @@ function handler(m, { sock }) {
         return m.reply(
             `✅ *AUTO-DESCARGA ACTIVADA*\n\n` +
             `> ¡Envía un enlace de redes sociales y el bot lo descargará automáticamente!\n` +
-            `> Support: TikTok, IG, FB, YouTube, Twitter/X`
+            `> Soporta: YouTube, TikTok, MediaFire, FB, Twitter/X`
         )
     }
 
