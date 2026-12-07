@@ -125,11 +125,11 @@ const pingHost = async (host, port = 443, timeout = 4000) => {
           let totalLatency = 0
           let activeCount = 0
 
-          const waktu = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })
+          const waktu = new Date().toLocaleTimeString('id-ID', { timeZone: 'America/Argentina/Buenos_Aires' })
 
           let caption = `╭─── 🌐 *WHATSAPP NETWORK BENCHMARK* ───╮\n`
           caption += `│ 📡 *DNS Lookup :* \`${dnsText}\`\n`
-          caption += `│ 🕒 *Tiempo de prueba:* \`${waktu} WIB\`\n`
+          caption += `│ 🕒 *Tiempo de prueba:* \`${waktu}\`\n`
           caption += `╰────────────────────────────────────────╯\n\n`
 
           for (const group of serverList) {
