@@ -28,7 +28,7 @@ const pluginConfig = {
 
 function currentDateText() {
   const parts = new Intl.DateTimeFormat("es-ES", {
-    timeZone: "Asia/Jakarta",
+    timeZone: "America/Argentina/Buenos_Aires",
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -61,14 +61,14 @@ async function handler(m, { sock }) {
   const text = `🤖 *HOLA, SOY EL BOT Ai Miku* 🔥\n\n` +
     `¿En qué te puedo ayudar?\n\n` +
     `╭─〔 *ESTADO DEL BOT* 〕\n` +
-    `│ 🕒 Hora    : *${waktu.jam} WIB*\n` +
+    `│ 🕒 Hora    : *${waktu.jam}*\n` +
     `│ 📅 Día     : *${waktu.hari}*\n` +
     `│ 🗓️ Fecha   : *${waktu.tanggal} ${waktu.bulan} ${waktu.tahun}*\n` +
     `│ 👤 Usuario : @${String(m.sender || "").split("@")[0]}\n` +
     `│ 🛡️ Rol     : *${role}*\n` +
     `│ 📊 Límite  : *${limitText}*\n` +
     `╰───────────────\n\n` +
-    `✅ El bot está listo. El límite diario se reinicia a las *00.00 WIB*.`;
+    `✅ El bot está listo. El límite diario se reinicia a las *00.00*.`;
 
   return sock.sendMessage(
     m.chat,
