@@ -7,9 +7,9 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import moment from 'moment-timezone'
-const TIMEZONE = 'America/Argentina/Buenos_Aires'
+const TIMEZONE = 'Asia/Jakarta'
 
-moment.locale('es')
+moment.locale('id')
 
 function now() {
     return moment.tz(TIMEZONE)
