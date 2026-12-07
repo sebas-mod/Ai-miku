@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['autostiker', 'autostick'],
     category: 'group',
     description: 'Activa o desactiva auto sticker: convierte imagen/video en sticker automáticamente',
-    usage: '.autosticker on/off',
+    usage: '.autosticker activar/desactivar',
     example: '.autosticker on',
     isOwner: false,
     isPremium: false,
@@ -44,7 +44,7 @@ async function handler(m, { sock }) {
         )
     }
 
-    if (arg === 'on' || arg === '1' || arg === 'aktif') {
+    if (arg === 'on' || arg === 'activar' || arg === '1' || arg === 'aktif') {
         if (current) {
             return m.reply(`🖼️ *AUTOSTICKER*\n\n> ¡Ya estaba activado!`)
         }
@@ -53,7 +53,7 @@ async function handler(m, { sock }) {
         return m.reply(`🖼️ *AUTOSTICKER*\n\n> ✅ ¡Activado correctamente!\n> Las imágenes y vídeos se convertirán solos en sticker`)
     }
 
-    if (arg === 'off' || arg === '0' || arg === 'nonaktif') {
+    if (arg === 'off' || arg === 'desactivar' || arg === '0' || arg === 'nonaktif') {
         if (!current) {
             return m.reply(`🖼️ *AUTOSTICKER*\n\n> ¡Ya estaba desactivado!`)
         }
@@ -62,7 +62,7 @@ async function handler(m, { sock }) {
         return m.reply(`🖼️ *AUTOSTICKER*\n\n> ❌ ¡Desactivado correctamente!`)
     }
 
-    return m.reply(`❌ Usa: \`${m.prefix}autosticker on/off\``)
+    return m.reply(`❌ Usa: \`${m.prefix}autosticker activar/desactivar\``)
 }
 
 async function autoStickerHandler(m, sock) {
