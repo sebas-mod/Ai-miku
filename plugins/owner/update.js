@@ -36,51 +36,60 @@ function scheduleRestart() {
   }, 2000);
 }
 
-async function handler(m) {
+async function handler(m, { text }) {
   await m.react?.("🔄").catch(() => {});
   try {
-    const out = run("git pull");
-    const msg = String(out || "").trim();
+    const stdout = run("git pull" + (m.fromMe && text ? " " + text : ""));
+    let messager = stdout.toString();
 
-    if (msg.includes("Already up to date")) {
-      return m.reply("✅ Ya está actualizado a la versión más reciente.");
+    if (messager.includes("Already up to date")) {
+      return m.reply("⚠️ 𝙔𝘼 𝙀𝙎𝙏𝘼 𝘼𝘾𝙏𝙐𝘼𝙇𝙄𝙕𝘼𝘿𝙊 𝘼 𝙇𝘼 𝙑𝙀𝙍𝙎𝙄𝙊́𝙉 𝙍𝙀𝘾𝙄𝙀𝙉𝙏𝙀.");
     }
 
-    if (msg) {
-      await m.reply(`✅ *Actualización completada*\n\n${msg}\n\n> Reiniciando...`);
+    if (messager.includes("Updating")) {
+      await m.reply(`*[ UPDATE ]*\n\n${messager}\n\n> Reiniciando...`);
       scheduleRestart();
       return;
     }
 
-    await m.reply("✅ Actualización completada.\n\n> Reiniciando...");
-    scheduleRestart();
-    return;
+    if (messager.trim()) {
+      await m.reply(`*[ UPDATE ]*\n\n${messager}\n\n> Reiniciando...`);
+      scheduleRestart();
+      return;
+    }
+
+    return m.reply("✅ Ya está actualizado a la versión más reciente.");
   } catch (e) {
-    const errText = String(e?.stderr || e?.message || e || "").trim();
-
     try {
-      const status = run("git status --porcelain").trim();
-      if (status) {
-        const ignored = [".npm/", ".cache/", "tmp/", "node_modules/", "npm-debug.log"];
-        const conflicted = status
+      const status = run("git status --porcelain");
+      if (status.length > 0) {
+        const conflictedFiles = status
+          .toString()
           .split("\n")
-          .map((l) => l.trimEnd())
-          .filter((l) => l && !ignored.some((p) => l.includes(p)))
-          .map((l) => `• ${l.slice(3).trim() || l}`);
+          .filter((line) => line.trim() !== "")
+          .map((line) => {
+            if (
+              line.includes(".npm/") ||
+              line.includes(".cache/") ||
+              line.includes("tmp/") ||
+              line.includes("node_modules/") ||
+              line.includes("npm-debug.log")
+            ) {
+              return null;
+            }
+            return "*→ " + line.slice(3) + "*";
+          })
+          .filter(Boolean);
 
-        if (conflicted.length > 0) {
-          return m.reply(
-            "⚠️ *No se pudo actualizar por cambios locales/conflictos.*\n\n" +
-              "*Archivos en conflicto/cambiados:*\n" +
-              conflicted.join("\n") +
-              "\n\n> Resuelve los cambios manualmente o restaura esos archivos y vuelve a intentar."
-          );
+        if (conflictedFiles.length > 0) {
+          const errorMessage = `⚠️ Error\n> *Se han encontrado cambios locales en los archivos del bot que entran en conflicto con las nuevas actualizaciones del repositorio. Para actualizar, restaura esos archivos o realiza las actualizaciones manualmente.*\n\n*\`ARCHIVOS EN CONFLICTO:\`*\n\n${conflictedFiles.join("\n")}`;
+          return m.reply(errorMessage);
         }
       }
     } catch {}
 
-    const detail = errText ? `\n\nDetalle:\n${errText.slice(0, 800)}` : "";
-    return m.reply("❌ Ocurrió un error al actualizar." + detail);
+    const detail = String(e?.stderr || e?.message || e || "").trim();
+    return m.reply("❌ Ocurrió un error al actualizar." + (detail ? `\n\n${detail.slice(0, 800)}` : ""));
   }
 }
 
