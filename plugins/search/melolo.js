@@ -92,7 +92,7 @@ const pluginConfig = {
           "mcc_mnc": "46002",
           "carrier_region_v2": "460",
           "user_language": "id",
-          "time_zone": "Asia/Jakarta",
+          "time_zone": "America/Argentina/Buenos_Aires",
           "ui_language": "in",
           "cdid": generateUUID(),
       }
