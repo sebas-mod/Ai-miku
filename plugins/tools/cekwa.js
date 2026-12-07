@@ -45,8 +45,8 @@ const pluginConfig = {
       const d = new Date(n > 1e12 ? n : n * 1000)
       return d.toLocaleString('id-ID', {
           day: '2-digit', month: '2-digit', year: 'numeric',
-          hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Jakarta'
-      }) + ' WIB'
+          hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/Argentina/Buenos_Aires'
+      })
   }
 
   const block = (title, value) => `┏━━⟬ ${title} ⟭\n┗╼⪼ ${value}\n\n`
