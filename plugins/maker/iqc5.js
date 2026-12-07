@@ -65,7 +65,7 @@ import { createCanvas } from '@napi-rs/canvas';
 
   function getClock() {
       return new Intl.DateTimeFormat('id-ID', {
-          timeZone: 'Asia/Jakarta',
+          timeZone: 'America/Argentina/Buenos_Aires',
           hour: '2-digit',
           minute: '2-digit',
           hour12: false,
