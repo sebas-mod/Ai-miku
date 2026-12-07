@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { getDatabase } from "../../src/lib/data/database.js";
 
 const audiosPath = path.resolve("./src/audios.json");
 let audios = {};
@@ -10,6 +11,19 @@ try {
 }
 
 let handler = async (m, { conn }) => {
+  const _arg = (m.text || m.body || "").trim().toLowerCase().split(/\s+/)[0];
+  if (_arg === "on" || _arg === "off") {
+    if (!m.isGroup) return m.reply("Este comando solo funciona en grupos.");
+    try {
+      const db = getDatabase();
+      const enabled = _arg === "on";
+      db.setGroup(m.chat, { audios: enabled });
+      return m.reply(enabled ? "✅ Audios automáticos activados en este grupo." : "❌ Audios automáticos desactivados en este grupo.");
+    } catch (e) {
+      console.error("[❌] Error toggling audios:", e);
+      return m.reply("Ocurrió un error al cambiar la configuración.");
+    }
+  }
   const nombreBot = conn.user?.name || "Bot";
   const isPrincipal = conn === global.conn;
   const tipo = isPrincipal ? "Bot Oficial" : "Sub Bot";
@@ -45,6 +59,6 @@ ${listaGlobal} ${listaLocal.length > 0 ? `\n\n---\n\n\`<LISTA LOCAL/>\`\n\n${lis
 };
 handler.help = ["menu2", "audios"];
 handler.tags = ["main"];
-handler.command = /^(menu2|audios|menú2|memu2|menuaudio|menuaudios|memuaudios|memuaudio|audios|audio)$/i;
+handler.command = /^(menu2|audios|menú2|memu2|menuaudio|menuaudios|memuaudios|memuaudio|audios|audio)(\s+(on|off))?$/i;
 handler.register = true;
 export default handler;
