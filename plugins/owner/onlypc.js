@@ -13,7 +13,7 @@ const pluginConfig = {
   alias: ["onlyprivate", "privateonly", "activarlypc"],
   category: "owner",
   description: "Activa o desactiva el modo solo chat privado",
-  usage: ".onlypc on/off",
+  usage: ".onlypc activar/desactivar",
   example: ".onlypc on",
   isOwner: true,
   isPremium: false,
@@ -40,7 +40,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "on") {
+  if (option === "on" || option === "activar") {
     db.setting("onlyPc", true);
     db.setting("onlyGc", false);
     await m.react("✅");
@@ -51,7 +51,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "off") {
+  if (option === "off" || option === "desactivar") {
     db.setting("onlyPc", false);
     await m.react("❌");
     return m.reply(
