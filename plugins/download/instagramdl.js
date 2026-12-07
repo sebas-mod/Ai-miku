@@ -33,6 +33,10 @@ const HEADERS = {
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
 };
 
+function esVideo(url) {
+  return /\.mp4|video|reel/i.test(String(url || ""));
+}
+
 function normalizar(url, tipo) {
   const u = String(url || "");
   if (!/^https?:\/\//i.test(u)) return null;
@@ -98,9 +102,7 @@ async function handler(m, { sock }) {
 
   const match = texto.match(IG_REGEX);
   if (!match) {
-    return m.reply(
-      `❌ Ese link no parece de Instagram.\n> Ejemplo: \`${prefix}instagramdl https://www.instagram.com/p/xxxx/\``
-    );
+    return m.reply(`❌ Ese link no parece de Instagram.\n> Ejemplo: \`${prefix}instagramdl https://www.instagram.com/p/xxxx/\``);
   }
 
   const link = `https://www.instagram.com/${match[1]}/${match[2]}/`;
@@ -167,9 +169,7 @@ async function handler(m, { sock }) {
 
     if (!enviados) throw new Error("Encontré los archivos pero no pude enviarlos.");
 
-    await m.reply(
-      `✅ Listo, ${enviados} archivo(s) de Instagram ♡\n> 💡 *${prefix}instagramdl* + link para otra descarga`
-    ).catch(() => {});
+    await m.reply(`✅ Listo, ${enviados} archivo(s) de Instagram ♡\n> 💡 *${prefix}instagramdl* + link para otra descarga`).catch(() => {});
     await m.react("✅").catch(() => {});
   } catch (err) {
     console.error("[INSTAGRAMDL]", err.message);
