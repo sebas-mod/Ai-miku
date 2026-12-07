@@ -11,7 +11,7 @@ const pluginConfig = {
     alias: ['notifdegradar'],
     category: 'group',
     description: 'Activa o desactiva el aviso cuando alguien pierde el admin',
-    usage: '.notifdemote on/off',
+    usage: '.notifdemote activar/desactivar',
     example: '.notifdemote on',
     isOwner: false,
     isPremium: false,
@@ -30,18 +30,18 @@ function handler(m, { sock, db }) {
     const args = m.args[0]?.toLowerCase()
     const group = db.getGroup(m.chat) || {}
 
-    if (!['on', 'off'].includes(args)) {
+    if (!['on', 'off', 'activar', 'desactivar'].includes(args)) {
         const status = group.notifDemote === true ? '✅ Activo' : '❌ Inactivo'
         return m.reply(`👤 *NOTIF. DEGRADACIÓN*\n\n> Estado: ${status}\n\n*Uso:*\n\`${m.prefix}notifdemote on\` - Activar\n\`${m.prefix}notifdemote off\` - Desactivar`)
     }
 
-    if ((args === 'activar' || args === 'on')) {
+    if ((args === 'activar' || args === 'on' || args === 'activar')) {
         group.notifDemote = true
         db.setGroup(m.chat, group)
         return m.reply(`✅ *NOTIF DEGRADACIÓN ACTIVADO*`)
     }
 
-    if ((args === 'desactivar' || args === 'off')) {
+    if ((args === 'desactivar' || args === 'off' || args === 'desactivar')) {
         group.notifDemote = false
         db.setGroup(m.chat, group)
         return m.reply(`❌ *NOTIF DEGRADACIÓN DESACTIVADO*`)
