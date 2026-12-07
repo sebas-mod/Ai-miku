@@ -11,7 +11,7 @@ const pluginConfig = {
     alias: ['notifascender'],
     category: 'group',
     description: 'Activa o desactiva el aviso cuando alguien es nombrado admin',
-    usage: '.notifpromote on/off',
+    usage: '.notifpromote activar/desactivar',
     example: '.notifpromote on',
     isOwner: false,
     isPremium: false,
@@ -30,18 +30,18 @@ function handler(m, { sock, db }) {
     const args = m.args[0]?.toLowerCase()
     const group = db.getGroup(m.chat) || {}
 
-    if (!['on', 'off'].includes(args)) {
+    if (!['on', 'off', 'activar', 'desactivar'].includes(args)) {
         const status = group.notifPromote === true ? '✅ Activo' : '❌ Inactivo'
         return m.reply(`👑 *NOTIF. ASCENSO*\n\n> Estado: ${status}\n\n*Uso:*\n\`${m.prefix}notifpromote on\` - Activar\n\`${m.prefix}notifpromote off\` - Desactivar`)
     }
 
-    if ((args === 'activar' || args === 'on')) {
+    if ((args === 'activar' || args === 'on' || args === 'activar')) {
         group.notifPromote = true
         db.setGroup(m.chat, group)
         return m.reply(`✅ *NOTIF ASCENSO ACTIVADO*`)
     }
 
-    if ((args === 'desactivar' || args === 'off')) {
+    if ((args === 'desactivar' || args === 'off' || args === 'desactivar')) {
         group.notifPromote = false
         db.setGroup(m.chat, group)
         return m.reply(`❌ *NOTIF ASCENSO DESACTIVADO*`)
