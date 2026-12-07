@@ -53,12 +53,11 @@ ${listaGlobal} ${listaLocal.length > 0 ? `\n\n---\n\n\`<LISTA LOCAL/>\`\n\n${lis
     };
   }
 
-  const imgPath = path.resolve("./src/assets/thumbs/audiosmenu.jpg");
-  let imgBuffer = null;
-  try { imgBuffer = fs.readFileSync(imgPath); } catch (e) { console.error("[❌] No se pudo leer la imagen del menú de audios:", e); }
-  if (imgBuffer) {
-    await conn.sendMessage(m.chat, { image: imgBuffer, caption: str, contextInfo }, { quoted: m });
-  } else {
+  const imgUrl = "https://cdn.zass.in/lRBctyGvxA.jpeg";
+  try {
+    await conn.sendMessage(m.chat, { image: { url: imgUrl }, caption: str, contextInfo }, { quoted: m });
+  } catch (e) {
+    console.error("[❌] No se pudo enviar la imagen del menú de audios:", e);
     await conn.sendMessage(m.chat, { text: str, contextInfo }, { quoted: m });
   }
 };
