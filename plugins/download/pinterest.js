@@ -115,11 +115,7 @@ async function handler(m, { sock }) {
       const pie = `📌 *${i + 1}/${lista.length}*` + (pin.autor ? `\n> 👤 ${pin.autor}` : "");
       try {
         if (buffer) {
-          await sock.sendMessage(
-            m.chat,
-            { image: buffer, caption: pie },
-            { quoted: i === 0 ? m : undefined }
-          );
+          await sock.sendMessage(m.chat, { image: buffer, caption: pie }, { quoted: i === 0 ? m : undefined });
         } else {
           await sock.sendMessage(
             m.chat,
