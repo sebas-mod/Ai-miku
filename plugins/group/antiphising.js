@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['antiphishing', 'antiscamlink', 'nophising'],
     category: 'group',
     description: 'Detecta contenido de phishing en el grupo',
-    usage: '.antiphising <on/off/metode> [kick/remove]',
+    usage: '.antiphising <activar/desactivar/metode> [kick/remove]',
     example: '.antiphising on',
     isOwner: false,
     isPremium: false,
@@ -46,12 +46,12 @@ function handler(m) {
         )
     }
 
-    if ((option === 'activar' || option === 'on')) {
+    if ((option === 'activar' || option === 'on' || option === 'activar')) {
         db.setGroup(m.chat, { antiphising: 'on' })
         return m.reply('✅ *AntiPhising activado*')
     }
 
-    if ((option === 'desactivar' || option === 'off')) {
+    if ((option === 'desactivar' || option === 'off' || option === 'desactivar')) {
         db.setGroup(m.chat, { antiphising: 'off' })
         return m.reply('❌ *AntiPhising desactivado*')
     }
@@ -79,7 +79,7 @@ function handler(m) {
         return m.reply('✅ *AntiPhising en modo BORRAR activado*')
     }
 
-    return m.reply('❌ ¡Opción no válida! Usa: `on`, `off`, `metode kick` o `metode remove`')
+    return m.reply('❌ ¡Opción no válida! Usa: `activar`, `desactivar`, `metode kick` o `metode remove`')
 }
 
 export { pluginConfig as config, handler }
