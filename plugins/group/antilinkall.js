@@ -13,7 +13,7 @@ const pluginConfig = {
   alias: ["alall", "antialllink", "antienlacetodo"],
   category: "group",
   description: "Anti todo tipo de enlaces (detecta extensiones de dominio)",
-  usage: ".antilinkall <on/off/metode> [kick/remove]",
+  usage: ".antilinkall <activar/desactivar/metode> [kick/remove]",
   example: ".antilinkall activar",
   isOwner: false,
   isPremium: false,
@@ -37,7 +37,7 @@ function handler(m, { sock }) {
 
     return m.reply(
       `🔗 *Antilink All*\n\n` +
-        `> Estado: *${status === "on" ? "Activado ✅" : "Desactivado ❌"}*\n` +
+        `> Estado: *${status === "on" || status === "activar" ? "Activado ✅" : "Desactivado ❌"}*\n` +
         `> Modo: *${mode.toUpperCase()}*\n\n` +
         `*DETECCIÓN:*\n` +
         `> • https:// / http:// (con protocolo)\n` +
@@ -52,7 +52,7 @@ function handler(m, { sock }) {
     );
   }
 
-  if (option === "on") {
+  if (option === "on" || option === "activar") {
     db.setGroup(m.chat, { antilinkall: "on" });
     return m.reply(
       `✅ *Antilink All activado*\n\n` +
@@ -60,7 +60,7 @@ function handler(m, { sock }) {
     );
   }
 
-  if (option === "off") {
+  if (option === "off" || option === "desactivar") {
     db.setGroup(m.chat, { antilinkall: "off" });
     return m.reply(`❌ *Antilink All desactivado*\n\n> Los enlaces ya no se filtrarán`);
   }
