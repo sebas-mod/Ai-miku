@@ -626,7 +626,7 @@ function buildListText(tasks, header = null) {
     text += `• *${getTaskTitle(task)}*\n`;
     text += `  🆔 ${task.id}\n`;
     text += `  🏷️ ${getTaskCategory(task)}\n`;
-    text += `  ⏰ ${formatClock(task.hour, task.minute)} WIB\n`;
+    text += `  ⏰ ${formatClock(task.hour, task.minute)}\n`;
     text += `  📍 ${getTaskTargetLabel(task)}\n`;
     text += `  🔄 ${task.repeat ? "Diario" : "Una vez"}\n`;
     text += `  🕕 ${formatTimeRemaining(msUntil)} más\n`;
@@ -643,7 +643,7 @@ function buildDetailText(task) {
 🆔 ID: \`${task.id}\`
 🏷️ Categoría: ${getTaskCategory(task)}
 📝 Título: ${getTaskTitle(task)}
-⏰ Hora: ${formatClock(task.hour, task.minute)} WIB
+⏰ Hora: ${formatClock(task.hour, task.minute)}
 📍 Objetivo: ${getTaskTargetLabel(task)}
 🔄 Modo: ${task.repeat ? "Diario" : "Una vez"}
 🕕 Próxima vez: ${formatTimeRemaining(msUntil)} más
@@ -679,7 +679,7 @@ async function handler(m, { sock, args }) {
 🆔 ID: \`${id}\`
 🏷️ Categoría: ${parsed.category}
 📝 Título: ${parsed.title}
-⏰ Hora: ${parsed.label} WIB
+⏰ Hora: ${parsed.label}
 📍 Objetivo: ${parsed.target.label}
 🔄 Modo: ${parsed.repeat ? "Diario" : "Una vez"}
 🕕 Próxima vez: ${formatTimeRemaining(msUntil)} más
@@ -721,7 +721,7 @@ ${truncateText(parsed.customText, 180)}`);
 ⚡ Preset: ${parsed.presetKey}
 🏷️ Categoría: ${parsed.category}
 📝 Título: ${parsed.title}
-⏰ Hora: ${parsed.label} WIB
+⏰ Hora: ${parsed.label}
 📍 Objetivo: ${parsed.target.label}
 🔄 Modo: ${parsed.repeat ? "Diario" : "Una vez"}
 🕕 Próxima vez: ${formatTimeRemaining(msUntil)} más
@@ -771,7 +771,7 @@ ${truncateText(parsed.customText, 180)}`);
 🆔 ID: \`${task.id}\`
 🏷️ Categoría: ${parsed.category}
 📝 Título: ${parsed.title}
-⏰ Hora: ${parsed.label} WIB
+⏰ Hora: ${parsed.label}
 📍 Objetivo: ${parsed.target.label}
 🔄 Modo: ${parsed.repeat ? "Diario" : "Una vez"}
 🕕 Próxima vez: ${formatTimeRemaining(msUntil)} más
