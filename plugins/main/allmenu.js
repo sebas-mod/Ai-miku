@@ -123,7 +123,7 @@ function headerBlock({ botName, pushName, time, subtitle }) {
     `╭ ✦ : *${botName}* ﹒‹𝟹`,
     `│ 🧼 ᐧ Hola, ${pushName || "Usuario"} ´ˎ˗`,
     `│ : 🌸 ⬡ ${subtitle} ㇌`,
-    `╰ ✦ • ⺌ ${time} WITA .❀`,
+    `╰ ✦ • ⺌ ${time} .❀`,
   ].join("\n");
 }
 
@@ -153,7 +153,7 @@ function profileSystemBlock({
     `│ 🌸 ᐧ Versión : v${version}`,
     `│ 🌸 ᐧ Funciones : ${total}`,
   ];
-  if (time) lines.push(`│ 🌸 ᐧ Hora : ${time} WITA`);
+  if (time) lines.push(`│ 🌸 ᐧ Hora : ${time}`);
   if (uptimeText) lines.push(`│ 🌸 ᐧ Activo desde : ${uptimeText}`);
   lines.push("╰ ✦ • ⺌ Disfruta de las funciones .❀");
   return lines.join("\n");
@@ -226,7 +226,7 @@ async function handler(m, { sock, config: botConfig, db }) {
   const ownerNameFallback = botConfig.owner?.name || botConfig.bot?.developer || "Arthazy";
   const statusEmojiFallback = m.isOwner ? "👑" : m.isPremium ? "💎" : "🆓";
   const remainingFallback = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
-  const nowText = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Makassar" }));
+  const nowText = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" }));
   const timeText = `${String(nowText.getHours()).padStart(2, "0")}.${String(nowText.getMinutes()).padStart(2, "0")}`;
 
   let text = headerBlock({
@@ -278,7 +278,7 @@ async function handler(m, { sock, config: botConfig, db }) {
     }
     const paramsJson8 = JSON.stringify({ title: "☰ Menú", sections: categorySections8 });
 
-    const now8 = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Makassar" }));
+    const now8 = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" }));
     const time8 = `${String(now8.getHours()).padStart(2, "0")}.${String(now8.getMinutes()).padStart(2, "0")}`;
     const messageTime8 = m.messageTimestamp ? m.messageTimestamp * 1000 : Date.now();
     const ping8 = Math.max(1, Date.now() - messageTime8);
@@ -327,7 +327,7 @@ async function handler(m, { sock, config: botConfig, db }) {
           }],
           locationMessage: {
             name: `──「 ${botName} 」──`,
-            address: `⏱ ${uptimeText8} · ◷ ${time8} WITA · ⌁ ${ping8}ms`,
+            address: `⏱ ${uptimeText8} · ◷ ${time8} · ⌁ ${ping8}ms`,
             ...(thumbnail8 ? { jpegThumbnail: thumbnail8 } : {}),
           },
           contentText: [
