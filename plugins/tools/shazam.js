@@ -340,7 +340,7 @@ const pluginConfig = {
   async function tag(uri, sampleMs, opts = {}) {
     const language = opts.language || 'en-US';
     const country = opts.country || 'US';
-    const timezone = opts.timezone || 'Asia/Jakarta';
+    const timezone = opts.timezone || 'America/Argentina/Buenos_Aires';
     const lang = language.split('-')[0].toLowerCase();
 
     const u1 = randomUUID().toUpperCase();
@@ -381,7 +381,7 @@ const pluginConfig = {
       duration = DEFAULT_WINDOW,
       language = 'en-US',
       country = 'US',
-      timezone = 'Asia/Jakarta',
+      timezone = 'America/Argentina/Buenos_Aires',
       windows = 3,
     } = opts;
 
