@@ -39,6 +39,7 @@ const pluginConfig = {
 
 const CATEGORY_EMOJIS = {
   owner: "👑",
+  jadibot: "🤖",
   main: "🏠",
   tools: "🛠️",
   ai: "🤖",
@@ -80,7 +81,7 @@ async function getInlineThumbDataUri(url) {
       timeout: 10000,
     });
     const raw = Buffer.from(res.data);
-    // Pertahankan rasio asli gambar agar foto tampil penuh tanpa terpotong
+    // Mantiene la proporción original de la imagen para que la foto se vea completa
     const compressed = await sharp(raw)
       .rotate()
       .resize({ width: 760, withoutEnlargement: true })
@@ -100,6 +101,7 @@ function buildCategoryPayload(m) {
 
   const order = [
     "main",
+    "jadibot",
     "tools",
     "ai",
     "download",
@@ -184,7 +186,7 @@ function buildMikuRichMenuHtml(
     : "";
 
   return `<!doctype html>
-<html lang="id">
+<html lang="es">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
@@ -348,7 +350,7 @@ html,body{background:transparent;color:var(--ink);font-family:var(--sys);width:1
       </div>
       <div class="foot">
         <span>✦ ${escapeHtml(botName)}</span>
-        <span>by ${escapeHtml(ownerName)}</span>
+        <span>por ${escapeHtml(ownerName)}</span>
       </div>
     </div>
   </div>
@@ -407,7 +409,7 @@ function copyTextSafe(text) {
 function render() {
   const kw = qEl.value.trim().toLowerCase();
 
-  // Modo 1: Inicio = Categorías de funciones del bot (main, tools, ai, etc.)
+  // Modo 1: inicio = categorías de funciones del bot (main, jadibot, tools, ai, etc.)
   if (!activeCat && !kw) {
     backBtn.style.display = "none";
     heroTitleEl.textContent = "✦ Categorías de funciones del bot";
@@ -437,7 +439,7 @@ function render() {
     return;
   }
 
-  // Modo 2: Lista de funciones dentro de categoría o resultados de búsqueda
+  // Modo 2: lista de funciones dentro de una categoría o resultados de búsqueda
   backBtn.style.display = activeCat ? "inline-block" : "none";
   const catObj = CATEGORIES.find((c) => c.id === activeCat);
   heroTitleEl.textContent = kw
@@ -559,7 +561,7 @@ async function handler(m, { sock }) {
       catList
         .map((c) => `│ ${c.icon} *${c.name}* (${c.count} funciones)`)
         .join("\n") +
-      `\n╰──────────────────────────❖`;
+        `\n╰──────────────────────────❖`;
     await m.reply(fallback);
   }
 }
