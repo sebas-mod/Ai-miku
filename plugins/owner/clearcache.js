@@ -50,7 +50,7 @@ async function handler(m) {
     );
   }
 
-  if (arg === "on") {
+  if (arg === "on" || arg === "activar") {
     opt.enabled = true;
     startDatabaseCacheCleaner();
     return m.reply(
@@ -58,7 +58,7 @@ async function handler(m) {
     );
   }
 
-  if (arg === "off") {
+  if (arg === "off" || arg === "desactivar") {
     opt.enabled = false;
     stopDatabaseCacheCleaner();
     return m.reply(`🛑 *Borrado automático \`database/cache\` desactivado.*`);
