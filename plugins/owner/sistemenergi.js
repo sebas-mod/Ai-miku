@@ -46,7 +46,7 @@ async function handler(m, { sock }) {
 
   await m.react("🕕");
 
-  const isEnabled = mode === "on";
+  const isEnabled = mode === "on" || mode === "activar";
 
   db.setting("energi", isEnabled);
   await db.save();
