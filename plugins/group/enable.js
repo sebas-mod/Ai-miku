@@ -11,8 +11,8 @@ import { getDatabase } from "../../src/lib/data/database.js";
 import { sendMikuNativeMenu } from "../../src/lib/core/native-menu.js";
 
 const pluginConfig = {
-  name: "enable",
-  alias: ["disable", "activar", "desactivar", "groupsettings", "gsettings", "ajustesgrupo", "configgrupo", "gruposet"],
+  name: "ajustesgroup",
+  alias: ["enable", "disable", "activar", "desactivar", "groupsettings", "gsettings", "ajustesgrupo", "configgrupo", "gruposet"],
   category: "group",
   description: "Activa o desactiva funciones del grupo",
   usage: ".activar <opcion> / .desactivar <opcion>",
@@ -79,7 +79,7 @@ const ALIASES = {
 function statusOf(chat, field) {
   let v = chat?.[field];
   if (v && typeof v === "object" && "enabled" in v) v = v.enabled;
-  return v === true || v === "on" || v === "true";
+  return v === true || v === "on" || v === "activar" || v === "true";
 }
 
 async function handler(m, { sock, command }) {
