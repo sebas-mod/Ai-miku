@@ -116,7 +116,7 @@ async function handler(m) {
     const acc = await fetchViuAccount(deviceId);
     const status = acc.is_new ? "🆕 Nueva cuenta" : "♻️ Cuenta existente";
     const timeFmt = new Date(acc.fetched_at).toLocaleString("id-ID", {
-      timeZone: "Asia/Jakarta",
+      timeZone: "America/Argentina/Buenos_Aires",
     });
 
     await m.react("✅").catch(() => {});
