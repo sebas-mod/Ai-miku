@@ -32,20 +32,20 @@ async function handler(m, { sock, db }) {
         const status = group.antiremove || 'off'
         await m.reply(
             `🗑️ *AntiRemove*\n\n` +
-            `> Estado: *${status === 'on' ? '✅ Activo' : '❌ Inactivo'}*\n\n` +
+            `> Estado: *${status === 'on' || status === 'activar' ? '✅ Activo' : '❌ Inactivo'}*\n\n` +
             `> \`.antiremove activar/desactivar\``
         )
         return
     }
 
-    if ((action === 'activar' || action === 'on')) {
+    if ((action === 'activar' || action === 'on' || action === 'activar')) {
         db.setGroup(m.chat, { ...group, antiremove: 'on' })
         m.react('✅')
         await m.reply(`✅ *AntiRemove activado*\n> Los mensajes eliminados se reenviarán.`)
         return
     }
 
-    if ((action === 'desactivar' || action === 'off')) {
+    if ((action === 'desactivar' || action === 'off' || action === 'desactivar')) {
         db.setGroup(m.chat, { ...group, antiremove: 'off' })
         m.react('❌')
         await m.reply(`❌ *AntiRemove desactivado*`)
