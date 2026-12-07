@@ -25,9 +25,6 @@ let handler = async (m, { sock }) => {
       return m.reply("Ocurrió un error al cambiar la configuración.");
     }
   }
-  const nombreBot = conn.user?.name || "Bot";
-  const isPrincipal = conn === global.conn;
-  const tipo = isPrincipal ? "Bot Oficial" : "Sub Bot";
   const taguser = "@" + m.sender.split("@")[0];
   const chatId = m.chat?.trim();
   const globalAudios = Object.keys(audios.global || {}).sort();
