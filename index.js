@@ -252,22 +252,25 @@ function setupAntiCrash() {
 }
 
 function printMikuWelcome() {
-  const banner = [
-    "███████╗██╗     ██╗   ██╗███████╗██╗ █████╗ ",
-    "██╔════╝██║     ╚██╗ ██╔╝██╔════╝██║██╔══██╗",
-    "█████╗  ██║      ╚████╔╝ ███████╗██║███████║",
-    "██╔══╝  ██║       ╚██╔╝  ╚════██║██║██╔══██║",
-    "███████╗███████╗   ██║   ███████║██║██║  ██║",
-    "╚══════╝╚══════╝   ╚═╝   ╚══════╝╚═╝╚═╝  ╚═╝",
-  ].join("\n");
-  const rainbow = (text) => {
-    const colors = [31, 33, 32, 36, 34, 35];
-    return [...text].map((ch, i) => `\x1b[1;${colors[i % colors.length]}m${ch}\x1b[0m`).join("");
-  };
-  console.log("\n" + rainbow(banner) + "\n");
-  console.log("\x1b[1;36mHALLO SELAMAT DATANG DI Ai Miku\x1b[0m");
-  console.log("\x1b[1;33mNAMA BOT: \x1b[1;37mAi Miku\x1b[0m");
-  console.log("\x1b[1;35mUSER: \x1b[1;37mFREE\x1b[0m");
+  const R = "\x1b[0m";
+  const B = "\x1b[1m";
+  const fg = (n) => `\x1b[38;5;${n}m`;
+
+  const botName = config.bot?.name || "Ai Miku";
+  const version = config.bot?.version || "1.0.0";
+  const ownerName = config.bot?.owner || "sebas";
+  const mode = String(config.mode || "public").toUpperCase();
+
+  // Degradado pastel: rosa → lila → celeste → menta
+  const palette = [219, 213, 177, 141, 111, 117, 81, 121];
+  const paint = (text, offset = 0) =>
+    [...text]
+      .map(
+        (ch, i) =>
+          `${B}${fg(palette[(i + offset) % palette.length])}m${ch}${R}`,
+      )
+      .join("");
+
   const pairingDigits = String(config.session?.pairingNumber || "").replace(/\D/g, "");
   const maskedNumber =
     pairingDigits.length > 7
@@ -277,11 +280,32 @@ function printMikuWelcome() {
         : "";
   const nomorText =
     config.session?.usePairingCode === false
-      ? "SCAN QR CODE"
+      ? "ESCANEA EL CÓDIGO QR"
       : maskedNumber
         ? `${maskedNumber} (desde config.js)`
         : "ESCRIBE EL NÚMERO EN LA TERMINAL";
-  console.log(`\x1b[1;32mNÚMERO: \x1b[1;37m${nomorText}\x1b[0m`);
+
+  const title = [...botName.toUpperCase()].join(" ");
+  const rule = paint("━".repeat(54));
+  const label = (text) => `${fg(183)}${text.padEnd(9)}${R} ${B}${fg(219)}`;
+
+  console.log("");
+  console.log(`  ${rule}`);
+  console.log("");
+  console.log(
+    `     ${fg(213)}⋆.ೃ࿔*:･⋆✴︎˚｡⋆${R}  ${paint(title)}  ${fg(213)}⋆｡˚✴︎⋆･:࿔*ೃ.⋆${R}`,
+  );
+  console.log(`        ${fg(177)}✦  ${fg(183)}bienvenido de nuevo, ${ownerName}${R}  ✦${R}`);
+  console.log("");
+  console.log(`  ${rule}`);
+  console.log("");
+  console.log(`  ${fg(219)}╭ ✦ :${R} ${B}${fg(213)}${ownerName}${R} ${fg(219)}﹒‹𝟹${R}`);
+  console.log(`  ${fg(219)}│${R} 🧼 ${label("Bot")}${botName}${R}`);
+  console.log(`  ${fg(219)}│${R} 🌸 ${label("Versión")}${version}${R}`);
+  console.log(`  ${fg(219)}│${R} 🌙 ${label("Modo")}${mode}${R}`);
+  console.log(`  ${fg(219)}│${R} 🍥 ${label("Número")}${nomorText}${R}`);
+  console.log(`  ${fg(219)}╰ ✦ • ⺌ ${fg(177)}todo listo, iniciando el bot...${R} .❀`);
+  console.log("");
 }
 
 async function main() {
