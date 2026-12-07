@@ -285,7 +285,7 @@ function printMikuWelcome() {
         ? `${maskedNumber} (desde config.js)`
         : "ESCRIBE EL NÚMERO EN LA TERMINAL";
 
-  const title = [...botName.toUpperCase()].join(" ");
+  const title = botName.toUpperCase();
   const rule = paint("━".repeat(54));
   const label = (text) => `${fg(183)}${text.padEnd(9)}${R} ${B}${fg(219)}`;
 
@@ -295,7 +295,7 @@ function printMikuWelcome() {
   console.log(
     `     ${fg(213)}⋆.ೃ࿔*:･⋆✴︎˚｡⋆${R}  ${paint(title)}  ${fg(213)}⋆｡˚✴︎⋆･:࿔*ೃ.⋆${R}`,
   );
-  console.log(`        ${fg(177)}✦  ${fg(183)}bienvenido de nuevo, ${ownerName}${R}  ✦${R}`);
+  console.log(`        ${fg(177)}✦  ${fg(183)}${ownerName}${R}  ✦${R}`);
   console.log("");
   console.log(`  ${rule}`);
   console.log("");
