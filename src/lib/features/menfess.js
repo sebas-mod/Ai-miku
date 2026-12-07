@@ -96,7 +96,7 @@ function saveUsers() {
 }
 
 export function wibDay(t = Date.now()) {
-  return new Date(t).toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+  return new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });
 }
 
 // ───────── validasi & pencatatan ─────────
