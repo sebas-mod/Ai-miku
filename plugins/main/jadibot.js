@@ -16,7 +16,7 @@ const pluginConfig = {
   usage: ".jadibot [número] o .jadibot qr",
   example: ".jadibot",
   isOwner: false,
-  isPremium: true,
+  isPremium: false,
   isGroup: false,
   isPrivate: false,
   cooldown: 15,
@@ -36,14 +36,14 @@ async function handler(m, { sock }) {
   // Permite escribir el número a mano si m.sender sigue siendo @lid o se quiere otro número
   if (!useQR && arg0 && /^\+?[0-9]{10,15}$/.test(arg0.replace(/[\s-]/g, ""))) {
     let num = arg0.replace(/[^0-9]/g, "");
-    if (num.startsWith("0")) num = "62" + num.slice(1);
+    if (num.startsWith("0")) num = "54" + num.slice(1);
     targetJid = `${num}@s.whatsapp.net`;
   }
 
   if (!targetJid || !targetJid.includes("@s.whatsapp.net")) {
     return m.reply(
       `❌ No se pudo identificar tu número de WhatsApp.\n` +
-        `> Prueba con: \`${m.prefix || "."}jadibot 628xxxxxxxxxx\``
+        `> Prueba con: \`${m.prefix || "."}jadibot 549xxxxxxxxxx\``
     );
   }
 
