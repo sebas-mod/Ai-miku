@@ -280,6 +280,7 @@ let FormData,
   detectBot,
   autoStickerHandler,
   autoMediaHandler,
+  audiosMenuHandler,
   checkAntidocument,
   checkAntisticker,
   checkAntimedia,
@@ -338,6 +339,9 @@ try {
 try {
   autoStickerHandler = (await import("../plugins/group/autosticker.js"))
     .autoStickerHandler;
+} catch { }
+try {
+  audiosMenuHandler = (await import("../plugins/group/audios.js")).before;
 } catch { }
 try {
   autoMediaHandler = (await import("../plugins/group/automedia.js"))
@@ -1526,6 +1530,10 @@ async function messageHandler(msg, sock, options = {}) {
 
       if (autoStickerHandler && m.isGroup) {
         autoStickerHandler(m, sock).catch(() => { });
+      }
+
+      if (audiosMenuHandler && m.isGroup) {
+        audiosMenuHandler(m, { conn: sock }).catch(() => { });
       }
 
       if (autoMediaHandler && m.isGroup) {
