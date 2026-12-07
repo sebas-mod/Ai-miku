@@ -125,7 +125,7 @@ async function enforceDailyFeatureLimit(m, db) {
   await m.reply(
     `🚫 *LÍMITE DIARIO AGOTADO*\n\n` +
       `Ya usaste *${DAILY_FEATURE_LIMIT}/${DAILY_FEATURE_LIMIT}* funciones hoy.\n` +
-      `Podrás volver a usarlas mañana a partir de las *00.00 WIB*.\n\n` +
+      `Podrás volver a usarlas mañana a partir de las *00.00*.\n\n` +
       `> Consulta tu uso con: \`${m.prefix}limit\``,
   );
   return false;
