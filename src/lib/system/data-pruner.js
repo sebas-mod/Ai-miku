@@ -55,7 +55,7 @@ function startDailyPruner() {
 
             if (prunedUsers > 0 || prunedGroups > 0) {
                 db.save()
-                logger.system('pruner', `eliminados ${prunedUsers} usuarios y ${prunedGroups} grupos (sin actividad hace más de ${INACTIVE_THRESHOLD / 86400000}d)`)
+                logger.system('pruner', `removed ${prunedUsers} users, ${prunedGroups} groups (>${INACTIVE_THRESHOLD / 86400000}d inactive)`)
             }
         } catch (error) {
             logger.error('pruner', error.message)
@@ -63,7 +63,7 @@ function startDailyPruner() {
     }, PRUNE_INTERVAL)
 
     if (prunerTimer.unref) prunerTimer.unref()
-    logger.success('pruner', `limpieza automática de inactivos (>${INACTIVE_THRESHOLD / 86400000}d), cada ${PRUNE_INTERVAL / 3600000}h`)
+    logger.success('pruner', `auto-prune >${INACTIVE_THRESHOLD / 86400000}d inactive, every ${PRUNE_INTERVAL / 3600000}h`)
 }
 
 function stopDailyPruner() {
