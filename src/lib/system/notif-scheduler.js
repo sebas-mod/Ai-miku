@@ -10,29 +10,25 @@ import { getDatabase } from '../data/database.js'
 import { logger } from '../core/logger.js'
 import { CronJob } from 'cron'
 
-const TZ = 'Asia/Jakarta'
+const TZ = 'America/Argentina/Buenos_Aires'
 
 let sock = null
 const notifCronJobs = new Map()
 let refreshJob = null
 
 const MAKAN_MESSAGES = [
-    '🍽️ *¡Hora de comer {label}!*\n\n⏰ *{jam} WIB*\n\nNo te saltes la comida, tu cuerpo necesita energía para seguir rindiendo 💪\n{menu}\n\n📌 _Configurado por @{sender}_',
+    '🍽️ *¡Hora de comer {label}!*\n\n⏰ *{jam}*\n\nNo te saltes la comida, tu cuerpo necesita energía para seguir rindiendo 💪\n{menu}\n\n📌 _Configurado por @{sender}_',
     '🥗 *¡Ey @{sender}, ya son las {jam}!*\n\nEs hora de llenar el estómago 🍛\n¡Come algo nutritivo para mantenerte en forma!\n{menu}',
-    '🍜 *Recordatorio de comida {label}*\n\n⏰ *{jam} WIB*\n\nEl estómago vacío te pone de mal humor 😤\nCome algo antes de seguir con tus cosas\n{menu}\n\n📌 _Configurado por @{sender}_',
+    '🍜 *Recordatorio de comida {label}*\n\n⏰ *{jam}*\n\nEl estómago vacío te pone de mal humor 😤\nCome algo antes de seguir con tus cosas\n{menu}\n\n📌 _Configurado por @{sender}_',
     '🍜 *¡A COMER, @{sender}!*\n\n¿Qué tal? {menu}',
 ]
 
 const TIDUR_MESSAGES = [
-    '🌙 *¡Hora de descansar!*\n\n⏰ *{jam} WIB*\n\nSuelta el celu y cierra los ojos 😴\n¡Dormir bien deja la cabeza fresca para mañana!\n_Buenas noches_ 🌟\n\n📌 _Configurado por @{sender}_',
+    '🌙 *¡Hora de descansar!*\n\n⏰ *{jam}*\n\nSuelta el celu y cierra los ojos 😴\n¡Dormir bien deja la cabeza fresca para mañana!\n_Buenas noches_ 🌟\n\n📌 _Configurado por @{sender}_',
     '💤 *¡Ya son las {jam}, @{sender}!*\n\nDescansa, no te quedes trasnochando 🛏️\nLa salud es la mejor inversión\n_Dulces sueños_ ✨',
-    '😴 *Recordatorio de sueño*\n\n⏰ *{jam} WIB*\n\nLa pantalla es enemiga del buen descanso 📵\n¡Silencia las notificaciones y a la cama!\n_Buenas noches_ 🌜\n\n📌 _Configurado por @{sender}_',
+    '😴 *Recordatorio de sueño*\n\n⏰ *{jam}*\n\nLa pantalla es enemiga del buen descanso 📵\n¡Silencia las notificaciones y a la cama!\n_Buenas noches_ 🌜\n\n📌 _Configurado por @{sender}_',
     '*¡A DORMIR, @{sender}!*\n\n⏰ Ya son las *{jam}*',
 ]
-
-function tipoTexto(type) {
-    return type === 'makan' ? 'comida' : 'sueño'
-}
 
 function getRandomMessage(templates, jam, menu, label, senderJid) {
     const idx = Math.floor(Math.random() * templates.length)

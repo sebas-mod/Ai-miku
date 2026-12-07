@@ -106,7 +106,7 @@ async function createDatabaseBackup() {
 
 async function sendStoreBackup(sock) {
     if (!sock) {
-        console.error('[StoreBackup] Socket not provided')
+        console.error('[StoreBackup] socket no proporcionado')
         return { success: false, error: 'Socket no inicializado' }
     }
 
@@ -124,7 +124,7 @@ async function sendStoreBackup(sock) {
     const ownerJid = `${ownerNumber}@s.whatsapp.net`
 
     try {
-        console.log('[StoreBackup] Creating database backup...')
+        console.log('[StoreBackup] creando la copia de la base de datos...')
         const backupInfo = await createDatabaseBackup()
 
         const sizeInKB = (backupInfo.size / 1024).toFixed(2)
@@ -133,15 +133,15 @@ async function sendStoreBackup(sock) {
             : `${sizeInKB} KB`
 
         const caption =
-            `🗃️ *ꜱᴛᴏʀᴇ ʙᴀᴄᴋᴜᴘ*\n\n` +
-            `╭┈┈⬡「 📋 *ɪɴꜰᴏ* 」\n` +
-            `┃ 📅 Hora: ${timeHelper.formatDateTime('DD MMMM YYYY HH:mm:ss')} WIB\n` +
-            `┃ 📦 Size: ${sizeDisplay}\n` +
+            `🗃️ *STORE BACKUP*\n\n` +
+            `╭┈┈⬡「 📋 *INFO* 」\n` +
+            `┃ 📅 Hora: ${timeHelper.formatDateTime('DD/MM/YYYY HH:mm:ss')}\n` +
+            `┃ 📦 Tamaño: ${sizeDisplay}\n` +
             `┃ 📁 Archivos: ${backupInfo.fileCount}\n` +
-            `┃ 🔖 Schema: v${SCHEMA_VERSION}\n` +
+            `┃ 🔖 Formato: v${SCHEMA_VERSION}\n` +
             `╰┈┈┈┈┈┈┈┈⬡\n\n` +
             `> Copia segura y compatible con versiones futuras.\n` +
-            `> ${config.bot?.name || 'Ai Miku'} Store Backup System`
+            `> ${config.bot?.name || 'Ai Miku'} · sistema de copias`
 
         await sock.sendMessage(ownerJid, {
             document: { url: backupInfo.path },
@@ -154,11 +154,11 @@ async function sendStoreBackup(sock) {
             await fs.promises.unlink(backupInfo.path)
         } catch {}
 
-        console.log(`[StoreBackup] Backup sent to owner (${sizeDisplay})`)
+        console.log(`[StoreBackup] copia enviada al propietario (${sizeDisplay})`)
         return { success: true, size: sizeDisplay, files: backupInfo.fileCount }
 
     } catch (error) {
-        console.error('[StoreBackup] Error:', error.message)
+        console.error('[StoreBackup] error:', error.message)
         return { success: false, error: error.message }
     }
 }
