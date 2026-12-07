@@ -34,7 +34,7 @@ async function handler(m, { db }) {
         const status = group.antiswgc || 'off'
         await m.reply(
             `📡 *ANTISWGC*\n\n` +
-            `> Estado: *${status === 'on' ? '✅ Activo' : '❌ Inactivo'}*\n\n` +
+            `> Estado: *${status === 'on' || status === 'activar' ? '✅ Activo' : '❌ Inactivo'}*\n\n` +
             `> Esta función detecta las menciones masivas de estado como:\n` +
             `> • groupStatusMentionMessage\n` +
             `> • groupMentionedMessage\n` +
@@ -46,13 +46,13 @@ async function handler(m, { db }) {
         return
     }
 
-    if ((action === 'activar' || action === 'on')) {
+    if ((action === 'activar' || action === 'on' || action === 'activar')) {
         db.setGroup(m.chat, { ...group, antiswgc: 'on' })
         await m.reply('✅ *AntiSWGC activo*\n\n> Las menciones masivas de estado se eliminarán automáticamente.')
         return
     }
 
-    if ((action === 'desactivar' || action === 'off')) {
+    if ((action === 'desactivar' || action === 'off' || action === 'desactivar')) {
         db.setGroup(m.chat, { ...group, antiswgc: 'off' })
         await m.reply('❌ *AntiSWGC desactivado*')
         return
