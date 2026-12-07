@@ -10,15 +10,15 @@ import config from "../../../config.js";
 import { getDatabase } from "../data/database.js";
 
 // ─────────────────────────────────────────────────────────────
-//  MENFESS — mensajes anónimos por chat privado del bot
-//  Los datos se guardan en database/main/menfess.json
+//  MENFESS — pesan anonim lewat chat pribadi bot
+//  Data tersimpan di database/main/menfess.json
 //    menfess      : { ID: { from, to, t, last, pesan, log[], kirim[], tutup?, dilapor?, terungkap? } }
-//    menfessMsg   : { idPesanWA: ID }       (para poder rastrear la respuesta al menfess)
-//    menfessPair  : { "destinatario|remitente": true }   (el remitente está bloqueado por el destinatario)
-//    menfessBlock : { numero: true }         (rechaza todos los menfess)
-//    menfessBan   : { numero: { t, alasan, oleh } }
-//    menfessLapor : { numero: { n, last } }  (cantidad de reportes contra el remitente)
-//  Todas las claves usan solo el NÚMERO (sin @dominio) para que sean estables.
+//    menfessMsg   : { idPesanWA: ID }       (supaya reply pesan bot bisa dilacak ke menfess-nya)
+//    menfessPair  : { "penerima|pengirim": true }   (pengirim diblok oleh penerima)
+//    menfessBlock : { nomor: true }         (menolak semua menfess)
+//    menfessBan   : { nomor: { t, alasan, oleh } }
+//    menfessLapor : { nomor: { n, last } }  (jumlah laporan terhadap pengirim)
+//  Semua kunci pakai NOMOR saja (tanpa @domain) supaya stabil.
 // ─────────────────────────────────────────────────────────────
 
 const DEFAULTS = {
@@ -46,11 +46,11 @@ const KEYS = [
   "menfessLapor",
 ];
 
-// ───────── base ─────────
+// ───────── dasar ─────────
 
 export const cfg = () => ({ ...DEFAULTS, ...(config.menfess || {}) });
 
-/** Solo el número del JID (quita dominio y sufijo de dispositivo). */
+/** Nomor saja dari JID (buang domain & device suffix). */
 export const numOf = (jid) =>
   String(jid || "")
     .replace(/@.+$/, "")
@@ -62,7 +62,7 @@ export const same = (a, b) => {
   return Boolean(x) && x === numOf(b);
 };
 
-/** JID de destino para enviar el mensaje. Mantiene el dominio @lid si era así. */
+/** JID tujuan untuk mengirim pesan. Pertahankan domain @lid kalau memang begitu. */
 export const toJid = (jid) => {
   const s = String(jid || "");
   const domain = s.includes("@") ? s.split("@")[1] : "s.whatsapp.net";
@@ -83,7 +83,7 @@ export function saveStore() {
   } catch {}
 }
 
-/** Datos del usuario en la base de Miku (se crean si no existen). */
+/** Data user dari database Miku (dibuat kalau belum ada). */
 export function userData(jid) {
   const db = getDatabase();
   return db.getUser(jid) || db.setUser(jid) || null;
@@ -96,12 +96,12 @@ function saveUsers() {
 }
 
 export function wibDay(t = Date.now()) {
-  return new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });
+  return new Date(t).toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
 }
 
-// ───────── validación y registro ─────────
+// ───────── validasi & pencatatan ─────────
 
-/** 08xx / 8xx / +62 8xx → 628xx. Devuelve una cadena vacía si no es válido. */
+/** 08xx / 8xx / +62 8xx → 628xx. Mengembalikan string kosong kalau tidak valid. */
 export function menfessNomor(input) {
   let n = String(input || "").replace(/\D/g, "");
   if (!n) return "";
@@ -120,7 +120,7 @@ export function menfessId(k) {
   return Date.now().toString(36).slice(-5).toUpperCase();
 }
 
-/** Devuelve el texto de error si el contenido no está permitido, o null si está bien. */
+/** Mengembalikan teks error kalau isi pesan tidak boleh, atau null kalau aman. */
 export function menfessIsi(pesan, c = cfg()) {
   const t = String(pesan || "").trim();
   if (!t) return "El mensaje no puede estar vacío.";
@@ -149,7 +149,7 @@ function logHariIni(user) {
   return user.menfessLog;
 }
 
-/** Comprueba límites diarios y espera. Devuelve el texto de error o null. */
+/** Cek batas harian & jeda. Mengembalikan teks error atau null. */
 export function menfessBatas(user, c = cfg()) {
   if (!user) return null;
   const l = user.menfessLog?.day === wibDay() ? user.menfessLog : { n: 0, nb: 0 };
@@ -183,12 +183,12 @@ export function menfessFooter(prefix = ".", id = "") {
   return `_Responder anónimo: responde a este mensaje · Bloquear: ${prefix}blokmenfess · Reportar: ${prefix}lapormenfess ${id} motivo_`;
 }
 
-/** Borra menfess viejos + limpia el mapa de mensajes huérfanos para que la base no crezca. */
+/** Hapus menfess lama + petakan pesan yatim supaya database tidak membengkak. */
 export function menfessRapikan(k) {
   const c = cfg();
   const now = Date.now();
   const batas = now - c.simpanHari * 86400000;
-  const batasLapor = now - c.simpanHari * 4 * 86400000; // los reportes se guardan más tiempo como prueba
+  const batasLapor = now - c.simpanHari * 4 * 86400000; // laporan disimpan lebih lama sebagai bukti
   for (const [id, d] of Object.entries(k.menfess)) {
     const t = d.last || d.t || 0;
     if (t < (d.dilapor ? batasLapor : batas)) delete k.menfess[id];
@@ -200,10 +200,10 @@ export function menfessRapikan(k) {
 }
 
 /**
- * Busca el menfess de un jid (como remitente o destinatario).
- *  - id        : ID de 5 caracteres
- *  - quotedId  : ID del mensaje de WhatsApp que se respondió
- *  - sin ninguno: el más nuevo y todavía activo (primero como destinatario)
+ * Cari menfess milik jid (sebagai pengirim atau penerima).
+ *  - id        : ID 5 karakter
+ *  - quotedId  : ID pesan WA yang di-reply
+ *  - tanpa keduanya: yang terbaru & masih aktif (utamakan sebagai penerima)
  */
 export function menfessCari(k, jid, { id = "", quotedId = "" } = {}) {
   const ikut = (d) => d && (same(d.from, jid) || same(d.to, jid));
@@ -225,9 +225,9 @@ export function menfessCari(k, jid, { id = "", quotedId = "" } = {}) {
   return pick ? { id: pick[0], d: pick[1] } : null;
 }
 
-// ───────── acciones ─────────
+// ───────── aksi ─────────
 
-/** Envía una respuesta anónima dentro de un menfess (destinatario → remitente, o remitente → destinatario). */
+/** Kirim balasan anonim di dalam satu menfess (penerima → pengirim, atau pengirim → penerima). */
 export async function menfessBalas(sock, { jid, user, id, d, pesan, prefix = "." }) {
   const c = cfg();
   const k = store();
@@ -281,7 +281,7 @@ export async function menfessBalas(sock, { jid, user, id, d, pesan, prefix = "."
   return { ok: true, msg: `✅ Respuesta enviada de forma anónima ${penerima ? "al remitente" : "al destinatario"} (anónimo #${id}).` };
 }
 
-/** Reporta un menfess ofensivo o spam al dueño. El remitente se banea solo después de varios reportes. */
+/** Laporkan menfess yang melecehkan / spam ke owner. Pengirim diban otomatis setelah beberapa laporan. */
 export async function menfessLapor(sock, { jid, id, d, alasan = "" }) {
   const c = cfg();
   const k = store();
@@ -303,7 +303,7 @@ export async function menfessLapor(sock, { jid, id, d, alasan = "" }) {
   saveStore();
 
   const info =
-    `🚨 *REPORTE DE MENFESS* #${id}\n\n` +
+    `🚨 *LAPORAN MENFESS* #${id}\n\n` +
     `Reportado por: ${numOf(jid)}\nRemitente   : ${dari}\nMotivo      : ${alasan || "-"}\n` +
     `Total de reportes al remitente: ${rec.n}${diban ? " (baneado automáticamente)" : ""}\n\n` +
     `Ver el contenido: ${config.command?.prefix || "."}cekmenfess ${id}`;
@@ -316,8 +316,8 @@ export async function menfessLapor(sock, { jid, id, d, alasan = "" }) {
 }
 
 /**
- * Responde sin comando: contestas al mensaje del menfess del bot en el chat privado, escribes tu respuesta y listo.
- * Lo llama handler.js para los mensajes que no son comandos. Devuelve true si el mensaje ya fue manejado.
+ * Balas tanpa perintah: reply pesan menfess dari bot di chat pribadi, tulis balasanmu, selesai.
+ * Dipanggil dari handler.js untuk pesan non-command. Mengembalikan true kalau pesan sudah ditangani.
  */
 export async function menfessReplyHandler(m, { sock }) {
   try {
@@ -343,14 +343,14 @@ export async function menfessReplyHandler(m, { sock }) {
     await m.reply(r.msg);
     return true;
   } catch (e) {
-    console.error("[menfess] error al responder:", e.message);
+    console.error("[menfess] reply handler:", e.message);
     return false;
   }
 }
 
 /**
- * Cobra la energía por una acción de menfess. Dueño/partner/premium y energía infinita van gratis.
- * Devuelve { biaya, bayar, kurang }.
+ * Bayar energi untuk aksi menfess. Owner/partner/premium & energi tak terbatas gratis.
+ * Mengembalikan { biaya, bayar, kurang }.
  */
 export function menfessBiaya(m, c = cfg()) {
   const db = getDatabase();
