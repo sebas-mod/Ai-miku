@@ -39,7 +39,7 @@ async function handler(m, { sock }) {
         `┃ ◦ \`{count}\` - Miembros restantes\n` +
         `┃ ◦ \`{owner}\` - Nombre del propietario del grupo\n` +
         `┃ ◦ \`{date}\` - Fecha (DD/MM/YYYY)\n` +
-        `┃ ◦ \`{time}\` - Hora (HH:mm WIB)\n` +
+        `┃ ◦ \`{time}\` - Hora (HH:mm)\n` +
         `┃ ◦ \`{day}\` - Día (lunes, martes, etc.)\n` +
         `┃ ◦ \`{bot}\` - Nombre del bot\n` +
         `┃ ◦ \`{prefix}\` - Prefix bot\n` +
