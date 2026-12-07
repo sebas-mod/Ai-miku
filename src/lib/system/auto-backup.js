@@ -22,7 +22,6 @@ const BACKUP_STATE_FILE = path.join(
 );
 let sockInstance = null;
 let activeCronJob = null;
-const TZ = "America/Argentina/Buenos_Aires";
 
 const EXCLUDE_DIRS = new Set([
   "node_modules",
@@ -140,7 +139,7 @@ function saveBackupState(state) {
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(BACKUP_STATE_FILE, JSON.stringify(state, null, 2), "utf8");
   } catch (e) {
-    logger.error("AutoBackup", `no se pudo guardar el estado: ${e.message}`);
+    logger.error("AutoBackup", `Save state failed: ${e.message}`);
   }
 }
 
@@ -256,7 +255,7 @@ async function sendBackupToOwner(backupInfo) {
 
   const ownerNumber = String(ownerNumbers[0]).replace(/[^0-9]/g, "");
   if (!ownerNumber) {
-    logger.error("AutoBackup", "número de propietario no válido");
+    logger.error("AutoBackup", "Invalid owner number");
     return false;
   }
 
@@ -267,15 +266,15 @@ async function sendBackupToOwner(backupInfo) {
     const state = loadBackupState();
 
     const caption =
-      `🗂️ *AUTO BACKUP*\n\n` +
-      `╭┈┈⬡「 📋 *INFO* 」\n` +
-      `┃ 📅 Hora: ${timeHelper.formatDateTime("DD/MM/YYYY HH:mm:ss")}\n` +
-      `┃ 📦 Tamaño: ${sizeInMB} MB\n` +
+      `🗂️ *ᴀᴜᴛᴏ ʙᴀᴄᴋᴜᴘ*\n\n` +
+      `╭┈┈⬡「 📋 *ɪɴꜰᴏ* 」\n` +
+      `┃ 📅 Hora: ${timeHelper.formatDateTime("DD MMMM YYYY HH:mm:ss")} WIB\n` +
+      `┃ 📦 Size: ${sizeInMB} MB\n` +
       `┃ 📁 Archivos: ${backupInfo.fileCount}\n` +
-      `┃ ⏱️ Intervalo: ${formatInterval(state.intervalMs)}\n` +
+      `┃ ⏱️ Interval: ${formatInterval(state.intervalMs)}\n` +
       `┃ #️⃣ Copia n.º ${state.backupCount + 1}\n` +
       `╰┈┈┈┈┈┈┈┈⬡\n\n` +
-      `> Sistema de copias automáticas de ${config.bot?.name || "Ai Miku"}`;
+      `> ${config.bot?.name || "Ai Miku"} Auto Backup System`;
 
     await sockInstance.sendMessage(ownerJid, {
       document: { url: backupInfo.path },
@@ -292,21 +291,21 @@ async function sendBackupToOwner(backupInfo) {
       await fs.promises.unlink(backupInfo.path);
     } catch {}
 
-    logger.success("AutoBackup", `copia enviada al propietario (${sizeInMB} MB)`);
+    logger.success("AutoBackup", `Backup sent to owner (${sizeInMB} MB)`);
     return true;
   } catch (error) {
-    logger.error("AutoBackup", `falló el envío: ${error.message}`);
+    logger.error("AutoBackup", `Send failed: ${error.message}`);
     return false;
   }
 }
 
 async function doBackup() {
   try {
-    logger.info("AutoBackup", "creando la copia de seguridad...");
+    logger.info("AutoBackup", "Starting backup...");
     const backupInfo = await createBackup();
     await sendBackupToOwner(backupInfo);
   } catch (error) {
-    logger.error("AutoBackup", `falló la copia de seguridad: ${error.message}`);
+    logger.error("AutoBackup", `Backup failed: ${error.message}`);
   }
 }
 
@@ -315,17 +314,17 @@ function startAutoBackup(sock) {
   const state = loadBackupState();
 
   if (!state.enabled) {
-    logger.info("AutoBackup", "la copia automática está desactivada");
+    logger.info("AutoBackup", "Auto backup is disabled");
     return;
   }
 
   stopAutoBackup();
 
   const cronExp = intervalToCron(state.intervalMs);
-  activeCronJob = new CronJob(cronExp, doBackup, null, true, TZ);
+  activeCronJob = new CronJob(cronExp, doBackup, null, true, "Asia/Jakarta");
   logger.info(
     "AutoBackup",
-    `iniciada con intervalo: ${formatInterval(state.intervalMs)} (cron: ${cronExp})`,
+    `Started with interval: ${formatInterval(state.intervalMs)} (cron: ${cronExp})`,
   );
 }
 
@@ -333,7 +332,7 @@ function stopAutoBackup() {
   if (activeCronJob) {
     activeCronJob.stop();
     activeCronJob = null;
-    logger.info("AutoBackup", "detenida");
+    logger.info("AutoBackup", "Stopped");
   }
 }
 
