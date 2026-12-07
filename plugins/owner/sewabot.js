@@ -15,7 +15,7 @@ const pluginConfig = {
   alias: ['alquilerbot'],
   category: "owner",
   description: "Activa y gestiona el sistema de alquiler del bot",
-  usage: ".sewabot <on/off/leave/status>",
+  usage: ".sewabot <activar/desactivar/leave/status>",
   example: ".sewabot on",
   isOwner: true,
   isPremium: false,
@@ -60,7 +60,7 @@ async function handler(m, { sock }) {
         `5. Alquiler vencido → el bot sale del grupo automáticamente`,
     );
   }
-  if (args === "off") {
+  if (args === "off" || args === "desactivar") {
     db.db.data.sewa.enabled = false;
     db.db.write();
     await m.react("✅");
@@ -68,7 +68,7 @@ async function handler(m, { sock }) {
       `✅ Sistema de alquiler desactivado\n\nEl bot no saldrá de ningún grupo.`,
     );
   }
-  if (args === "on") {
+  if (args === "on" || args === "activar") {
     const pending = pendingConfirmations.get(m.sender);
     if (
       pending &&
