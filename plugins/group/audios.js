@@ -22,9 +22,9 @@ function getAudios() {
 }
 
 export async function before(m, { conn }) {
-  if (!m || m.fromMe || !m.originalText || m.originalText.length > 500) return;
+  if (!m || m.fromMe || !m.body || m.body.length > 500) return;
   const prefixes = [config?.prefix || "."];
-  const texto = m.originalText.trim();
+  const texto = m.body.trim();
 
   if (prefixes.some((p) => texto.startsWith(p))) return;
   try {
