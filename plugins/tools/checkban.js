@@ -68,7 +68,7 @@ const pluginConfig = {
           const formatList = (arr) => arr.length ? arr.map((v, i) => `  ${i + 1}. ${v}`).join('\n') : '  No disponible'
 
           const checkedAt = detail.checked_at
-              ? new Date(detail.checked_at).toLocaleString('es-ES', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'medium' })
+              ? new Date(detail.checked_at).toLocaleString('es-ES', { timeZone: 'America/Argentina/Buenos_Aires', dateStyle: 'medium', timeStyle: 'medium' })
               : 'No disponible'
 
           const teks = `
