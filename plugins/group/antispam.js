@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ["antispamgc"],
     category: "group",
     description: "Configura la protección del grupo contra el spam abusivo de mensajes",
-    usage: ".antispam <on/off/action/delay>",
+    usage: ".antispam <activar/desactivar/action/delay>",
     example: ".antispam on\n.antispam warning\n.antispam 2",
     isOwner: false,
     isPremium: false,
@@ -69,8 +69,8 @@ async function handler(m, { sock, db }) {
         )
     }
 
-    if (action === "on" || action === "off") {
-        const isEnable = action === "on"
+    if (action === "on" || action === "activar" || action === "off" || action === "desactivar") {
+        const isEnable = action === "on" || action === "activar"
         if (groupData.antispam === isEnable) {
             return m.reply(`✅ La función antispam ya estaba ${isEnable ? "activada" : "desactivada"} en este grupo, no se hizo ningún cambio`)
         }
