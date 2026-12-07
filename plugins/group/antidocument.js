@@ -70,14 +70,14 @@ async function handler(m, { sock }) {
         return
     }
 
-    if ((action === 'activar' || action === 'on')) {
+    if ((action === 'activar' || action === 'on' || action === 'activar')) {
         db.setGroup(m.chat, { antidocument: true })
         m.react('✅')
         await m.reply(`✅ *AntiDocumento activado*`)
         return
     }
 
-    if ((action === 'desactivar' || action === 'off')) {
+    if ((action === 'desactivar' || action === 'off' || action === 'desactivar')) {
         db.setGroup(m.chat, { antidocument: false })
         m.react('❌')
         await m.reply(`❌ *AntiDocumento desactivado*`)
