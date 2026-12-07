@@ -1,6 +1,7 @@
 import moment from "moment-timezone";
+import { fetchThumb } from "../../src/lib/core/media.js";
+import { prepareWAMessageMedia, generateWAMessageFromContent } from "@rexxhayanasi/elaina-baileys";
 import { getDatabase } from "../../src/lib/data/database.js";
-import { sendMikuNativeMenu } from "../../src/lib/core/native-menu.js";
 
 const pluginConfig = {
   name: "menu18",
@@ -137,7 +138,6 @@ function isEnabled(group) { return group?.modohorny === true || group?.nsfw === 
 function videoList(prefix) {
   return [
     "╭━━━〔 *MENU +18* 〕━━━⬣",
-    "┃",
     "┃ 📺 *VIDEOS*",
     `┃ ✨ ${prefix}pornovid`,
     `┃ ✨ ${prefix}pornovid2`,
@@ -145,49 +145,27 @@ function videoList(prefix) {
     `┃ ✨ ${prefix}pornovidlesbi`,
     `┃ ✨ ${prefix}pornovidbisexual`,
     `┃ ✨ ${prefix}pornovidrandom`,
-    "┃",
     "╰━━━━━━━━━━━━━━━━⬣",
   ].join("\n");
 }
-
 function imageList(prefix) {
   return [
     "╭━━━〔 *MENU +18* 〕━━━⬣",
-    "┃",
     "┃ 🖼️ *IMAGENES / GIF*",
-    `┃ ✨ ${prefix}tetas`,
-    `┃ ✨ ${prefix}pechos`,
-    `┃ ✨ ${prefix}trasero`,
-    `┃ ✨ ${prefix}pene`,
-    `┃ ✨ ${prefix}pussy`,
-    `┃ ✨ ${prefix}porno`,
-    `┃ ✨ ${prefix}pack`,
-    `┃ ✨ ${prefix}packchica`,
-    `┃ ✨ ${prefix}packchico`,
-    `┃ ✨ ${prefix}pies`,
-    `┃ ✨ ${prefix}hentai`,
-    `┃ ✨ ${prefix}ecchi`,
-    `┃ ✨ ${prefix}furro`,
-    `┃ ✨ ${prefix}trapito`,
-    `┃ ✨ ${prefix}lesbiana`,
-    `┃ ✨ ${prefix}bragas`,
-    `┃ ✨ ${prefix}anal`,
-    `┃ ✨ ${prefix}yaoi`,
-    `┃ ✨ ${prefix}yuri`,
-    `┃ ✨ ${prefix}porngorandom`,
-    "┃",
+    `┃ ✨ ${prefix}tetas`, `┃ ✨ ${prefix}pechos`, `┃ ✨ ${prefix}trasero`, `┃ ✨ ${prefix}pene`,
+    `┃ ✨ ${prefix}pussy`, `┃ ✨ ${prefix}porno`, `┃ ✨ ${prefix}pack`, `┃ ✨ ${prefix}packchica`,
+    `┃ ✨ ${prefix}packchico`, `┃ ✨ ${prefix}pies`, `┃ ✨ ${prefix}hentai`, `┃ ✨ ${prefix}ecchi`,
+    `┃ ✨ ${prefix}furro`, `┃ ✨ ${prefix}trapito`, `┃ ✨ ${prefix}lesbiana`, `┃ ✨ ${prefix}bragas`,
+    `┃ ✨ ${prefix}anal`, `┃ ✨ ${prefix}yaoi`, `┃ ✨ ${prefix}yuri`, `┃ ✨ ${prefix}porngorandom`,
     "╰━━━━━━━━━━━━━━━━⬣",
   ].join("\n");
 }
-
 function xnxxList(prefix) {
   return [
     "╭━━━〔 *MENU +18* 〕━━━⬣",
-    "┃",
     "┃ 💾 *DESCARGAR DE XNXX*",
     `┃ ✨ ${prefix}xnxxdl <url>`,
     `┃ ✨ ${prefix}xnxxsearch <texto>`,
-    "┃",
     "╰━━━━━━━━━━━━━━━━⬣",
   ].join("\n");
 }
@@ -207,13 +185,18 @@ async function sendUrlMedia(m, sock, url, name, opts = {}) {
   catch { const buf = await fetchBuffer(url); await sock.sendMessage(m.chat, { [opts.type || "video"]: buf, caption: caption(name), ...opts.extra }, { quoted: m }); }
 }
 
-async function sendMenu(m, sock, database, prefix, section = "videos") {
-  const group = m.isGroup ? (database.getGroup(m.chat) || {}) : {};
+async function buildMenu18Message(m, sock, db, prefix, section = "videos") {
+  const group = m.isGroup ? (db.getGroup(m.chat) || {}) : {};
   const custom = group.menu18Image || group.menu18Img || null;
-  let imageUrl = custom;
-  if (!imageUrl) {
-    try { const { getThumbUrl } = await import("../../src/lib/core/media.js"); imageUrl = getThumbUrl("menu18"); } catch {}
-  }
+  let imageBuffer = null;
+  try {
+    if (custom) {
+      const r = await fetch(custom, { signal: AbortSignal.timeout(15000) });
+      if (r.ok) imageBuffer = Buffer.from(await r.arrayBuffer());
+    }
+    if (!imageBuffer) imageBuffer = await fetchThumb("menu18", false);
+  } catch { imageBuffer = null; }
+
   const body = section === "imagenes" ? imageList(prefix) : section === "xnxx" ? xnxxList(prefix) : videoList(prefix);
   const footer = "« Solo para mayores de 18 años. Usalo con responsabilidad. »";
 
@@ -223,35 +206,60 @@ async function sendMenu(m, sock, database, prefix, section = "videos") {
     { title: "💾 Descargar de xnxx", description: "Descargar videos desde un enlace", id: `${prefix}menu18 xnxx` },
   ];
 
+  const buttons = [
+    {
+      name: "single_select",
+      buttonParamsJson: JSON.stringify({
+        title: "MENÚ +18 😈",
+        sections: [{ title: "CONTENIDO +18", rows }],
+      }),
+    },
+  ];
+
+  const header = { hasMediaAttachment: !!imageBuffer, title: "MENÚ +18 😈" };
+  if (imageBuffer) {
+    const media = await prepareWAMessageMedia({ image: imageBuffer }, { upload: sock.waUploadToServer });
+    Object.assign(header, media);
+  }
+
+  const msg = generateWAMessageFromContent(
+    m.chat,
+    {
+      viewOnceMessage: {
+        message: {
+          messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
+          interactiveMessage: {
+            body: { text: `${body}\n\n${footer}` },
+            footer: { text: "Selecciona una categoría" },
+            header,
+            nativeFlowMessage: { buttons, messageParamsJson: "" },
+            contextInfo: { mentionedJid: [m.sender], forwardingScore: 999, isForwarded: true },
+          },
+        },
+      },
+    },
+    { userJid: m.sender, quoted: m }
+  );
+  return msg;
+}
+
+async function sendMenu(m, sock, db, prefix, section = "videos") {
   try {
-    return await sendMikuNativeMenu(sock, m, {
-      buttonId: "menu18_select",
-      buttonText: "📑 MENÚ +18 😈",
-      pickerTitle: "MENÚ +18 😈",
-      sections: [{ title: "CONTENIDO +18", rows }],
-      contentText: `${body}\n\n${footer}`,
-      footerText: "Selecciona una categoría",
-      address: "MENU +18",
-      thumbKey: "menu18",
-      thumbUrl: imageUrl || "",
-    });
+    const msg = await buildMenu18Message(m, sock, db, prefix, section);
+    await sock.relayMessage(m.chat, msg.message, { messageId: msg.key.id });
   } catch {
-    // fallback: send image + text
-    const text = `${body}\n\n${footer}`;
-    if (imageUrl) {
-      try { await sock.sendMessage(m.chat, { image: { url: imageUrl }, caption: text }, { quoted: m }); return; } catch {}
-    }
-    return m.reply(text);
+    // fallback texto
+    const body = section === "imagenes" ? imageList(prefix) : section === "xnxx" ? xnxxList(prefix) : videoList(prefix);
+    return m.reply(`${body}\n\n« Solo para mayores de 18 años. Usalo con responsabilidad. »`);
   }
 }
 
 async function notifyDisabled(m, prefix) {
   return m.reply(
     `🔞 *MENU +18 DESACTIVADO*\n\n` +
-      `Este comando está desactivado en este grupo.\n\n` +
-      `> Para activarlo, un *owner* debe usar:\n` +
-      `> *${prefix}activar menu18*\n\n` +
-      `_Para ver el menú usa:_ *${prefix}menu18*`
+    `☕ Este comando está desactivado en este chat.\n` +
+    `> Un *owner* debe activarlo con:\n` +
+    `> *${prefix}activar menu18*`
   );
 }
 
@@ -314,7 +322,6 @@ async function handler(m, { sock, db, command, args }) {
   const apiMap = {
     tetas: ["https://nekobot.xyz/api/image?type=boobs", "message"], pornpechos: ["https://nekobot.xyz/api/image?type=boobs", "message"],
     trasero: ["https://nekobot.xyz/api/image?type=ass", "message"], pornoass: ["https://nekobot.xyz/api/image?type=ass", "message"],
-    pene: null, pornopene: null,
     pussy: ["https://nekobot.xyz/api/image?type=pussy", "message"], pornopussy: ["https://nekobot.xyz/api/image?type=pussy", "message"],
     hentai: ["https://nekobot.xyz/api/image?type=hentai", "message"], pornohentai: ["https://nekobot.xyz/api/image?type=hentai", "message"],
     pies: ["https://nekobot.xyz/api/image?type=feet", "message"], pornopies: ["https://nekobot.xyz/api/image?type=feet", "message"],
@@ -327,15 +334,14 @@ async function handler(m, { sock, db, command, args }) {
     bragas: ["https://nekobot.xyz/api/image?type=paizuri", "message"], pornobragas: ["https://nekobot.xyz/api/image?type=paizuri", "message"], nsfwpanties: ["https://nekobot.xyz/api/image?type=paizuri", "message"],
     furro: ["https://api.waifu.pics/nsfw/neko", "url"], pornofurro: ["https://api.waifu.pics/nsfw/neko", "url"], nsfwfurry: ["https://api.waifu.pics/nsfw/neko", "url"],
     neko: ["https://api.waifu.pics/nsfw/neko", "url"], pornoneko: ["https://api.waifu.pics/nsfw/neko", "url"], nsfwneko: ["https://api.waifu.pics/nsfw/neko", "url"],
-    blowjob: ["https://api.waifu.pics/nsfw/blowjob", "url"], pornomamada: ["https://api.waifu.pics/nsfw/blowjob", "url"], nsfwblowjob: ["https://api.waifu.pics/nsfw/blowjob", "url"],
   };
-  if (cmd in apiMap) {
+  if (cmd in apiMap || cmd === "pene" || cmd === "pornopene") {
     try { await m.react?.("🔞"); } catch {}
-    const entry = apiMap[cmd];
     if (cmd === "pene" || cmd === "pornopene") {
       try { const json = await fetchJson("https://api.waifu.pics/nsfw/blowjob"); if (json.url) return sendUrlMedia(m, sock, json.url, "nsfw", { type: "image" }); } catch {}
       return m.reply("❌ No pude obtener contenido ahora, intenta de nuevo.");
     }
+    const entry = apiMap[cmd];
     try {
       const json = await fetchJson(entry[0]); const url = json[entry[1]]; if (!url) throw new Error("sin url");
       const isGif = String(url).endsWith(".gif");
