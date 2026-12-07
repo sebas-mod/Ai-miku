@@ -15,7 +15,7 @@ import config from "../../../config.js";
 
 const scheduledTasks = new Map();
 const activeCronJobs = new Map();
-const TZ = "Asia/Jakarta";
+const TZ = "America/Argentina/Buenos_Aires";
 
 function getMsUntilTime(hour, minute = 0) {
   const now = moment.tz(TZ);
@@ -478,7 +478,7 @@ async function startGroupScheduleChecker(sock) {
               } catch {}
 
               const openTemplate = group.scheduleOpenMsg ||
-                `🔓 *ᴀᴜᴛᴏ ᴏᴘᴇɴ*\n\n> Grupo abierto automáticamente según el horario.\n> Hora: {time} WIB`;
+                `🔓 *ᴀᴜᴛᴏ ᴏᴘᴇɴ*\n\n> Grupo abierto automáticamente según el horario.\n> Hora: {time}`;
               const openText = String(openTemplate)
                 .replace(/\{group\}/gi, groupName)
                 .replace(/\{time\}/gi, currentTime)
@@ -533,7 +533,7 @@ async function startGroupScheduleChecker(sock) {
               } catch {}
 
               const closeTemplate = group.scheduleCloseMsg ||
-                `🔒 *ᴀᴜᴛᴏ ᴄʟᴏsᴇ*\n\n> Grupo cerrado automáticamente según el horario.\n> Hora: {time} WIB`;
+                `🔒 *ᴀᴜᴛᴏ ᴄʟᴏsᴇ*\n\n> Grupo cerrado automáticamente según el horario.\n> Hora: {time}`;
               const closeText = String(closeTemplate)
                 .replace(/\{group\}/gi, groupName)
                 .replace(/\{time\}/gi, currentTime)
