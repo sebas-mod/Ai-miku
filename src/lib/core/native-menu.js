@@ -15,6 +15,7 @@ export async function sendMikuNativeMenu(sock, m, {
   buttonId = "pilihan_menu",
   sections = [],
   pickerTitle = "☰ Menu",
+  buttonText = "☰ Menu",
   contentText = "",
   footerText = "",
   address = "MENU Ai Miku",
@@ -48,7 +49,7 @@ export async function sendMikuNativeMenu(sock, m, {
     buttonsMessage: {
       buttons: [{
         buttonId,
-        buttonText: { displayText: "☰ Menu" },
+        buttonText: { displayText: buttonText },
         type: 1,
         nativeFlowInfo: { name: "single_select", paramsJson },
       }],

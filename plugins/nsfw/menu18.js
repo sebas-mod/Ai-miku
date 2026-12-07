@@ -1,5 +1,6 @@
 import moment from "moment-timezone";
 import { getDatabase } from "../../src/lib/data/database.js";
+import { sendMikuNativeMenu } from "../../src/lib/core/native-menu.js";
 
 const pluginConfig = {
   name: "menu18",
@@ -130,59 +131,63 @@ const VIDEOS = {
 };
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+function caption(name) { return `🔞 *${name}*`; }
+function isEnabled(group) { return group?.modohorny === true || group?.nsfw === true || group?.menu18 === true; }
 
-function caption(name) {
-  return `🔞 *${name}*`;
-}
-
-function isEnabled(group) {
-  return group?.modohorny === true || group?.nsfw === true || group?.menu18 === true;
-}
-
-function menuText(prefix, enabled) {
-  const estado = enabled ? "✅ ACTIVADO" : "❌ DESACTIVADO";
+function videoList(prefix) {
   return [
     "╭━━━〔 *MENU +18* 〕━━━⬣",
     "┃",
-    "┃ *Estado:* " + estado,
-    "┃ *Solo owner* puede activar/desactivar.",
+    "┃ 📺 *VIDEOS*",
+    `┃ ✨ ${prefix}pornovid`,
+    `┃ ✨ ${prefix}pornovid2`,
+    `┃ ✨ ${prefix}pornovidgay`,
+    `┃ ✨ ${prefix}pornovidlesbi`,
+    `┃ ✨ ${prefix}pornovidbisexual`,
+    `┃ ✨ ${prefix}pornovidrandom`,
     "┃",
-    "┃┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈",
-    "┃ *VIDEOS*",
-    `┃ ➺ ${prefix}pornovid`,
-    `┃ ➺ ${prefix}pornovid2`,
-    `┃ ➺ ${prefix}pornovidgay`,
-    `┃ ➺ ${prefix}pornovidlesbi`,
-    `┃ ➺ ${prefix}pornovidbisexual`,
-    `┃ ➺ ${prefix}pornovidrandom`,
+    "╰━━━━━━━━━━━━━━━━⬣",
+  ].join("\n");
+}
+
+function imageList(prefix) {
+  return [
+    "╭━━━〔 *MENU +18* 〕━━━⬣",
     "┃",
-    "┃┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈",
-    "┃ *IMAGENES / GIF*",
-    `┃ ➺ ${prefix}tetas`,
-    `┃ ➺ ${prefix}pechos`,
-    `┃ ➺ ${prefix}trasero`,
-    `┃ ➺ ${prefix}pene`,
-    `┃ ➺ ${prefix}pussy`,
-    `┃ ➺ ${prefix}porno`,
-    `┃ ➺ ${prefix}pack`,
-    `┃ ➺ ${prefix}packchica`,
-    `┃ ➺ ${prefix}packchico`,
-    `┃ ➺ ${prefix}pies`,
-    `┃ ➺ ${prefix}hentai`,
-    `┃ ➺ ${prefix}ecchi`,
-    `┃ ➺ ${prefix}furro`,
-    `┃ ➺ ${prefix}trapito`,
-    `┃ ➺ ${prefix}lesbiana`,
-    `┃ ➺ ${prefix}bragas`,
-    `┃ ➺ ${prefix}anal`,
-    `┃ ➺ ${prefix}yaoi`,
-    `┃ ➺ ${prefix}yuri`,
-    `┃ ➺ ${prefix}porngorandom`,
+    "┃ 🖼️ *IMAGENES / GIF*",
+    `┃ ✨ ${prefix}tetas`,
+    `┃ ✨ ${prefix}pechos`,
+    `┃ ✨ ${prefix}trasero`,
+    `┃ ✨ ${prefix}pene`,
+    `┃ ✨ ${prefix}pussy`,
+    `┃ ✨ ${prefix}porno`,
+    `┃ ✨ ${prefix}pack`,
+    `┃ ✨ ${prefix}packchica`,
+    `┃ ✨ ${prefix}packchico`,
+    `┃ ✨ ${prefix}pies`,
+    `┃ ✨ ${prefix}hentai`,
+    `┃ ✨ ${prefix}ecchi`,
+    `┃ ✨ ${prefix}furro`,
+    `┃ ✨ ${prefix}trapito`,
+    `┃ ✨ ${prefix}lesbiana`,
+    `┃ ✨ ${prefix}bragas`,
+    `┃ ✨ ${prefix}anal`,
+    `┃ ✨ ${prefix}yaoi`,
+    `┃ ✨ ${prefix}yuri`,
+    `┃ ✨ ${prefix}porngorandom`,
     "┃",
-    "┃┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈",
-    "┃ *CONTROL (OWNER)*",
-    `┃ ➺ ${prefix}activar menu18`,
-    `┃ ➺ ${prefix}desactivar menu18`,
+    "╰━━━━━━━━━━━━━━━━⬣",
+  ].join("\n");
+}
+
+function xnxxList(prefix) {
+  return [
+    "╭━━━〔 *MENU +18* 〕━━━⬣",
+    "┃",
+    "┃ 💾 *DESCARGAR DE XNXX*",
+    `┃ ✨ ${prefix}xnxxdl <url>`,
+    `┃ ✨ ${prefix}xnxxsearch <texto>`,
+    "┃",
     "╰━━━━━━━━━━━━━━━━⬣",
   ].join("\n");
 }
@@ -192,41 +197,52 @@ async function fetchJson(url, timeout = 15000) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
-
 async function fetchBuffer(url, timeout = 20000) {
   const res = await fetch(url, { signal: AbortSignal.timeout(timeout) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return Buffer.from(await res.arrayBuffer());
 }
-
 async function sendUrlMedia(m, sock, url, name, opts = {}) {
-  try {
-    await sock.sendMessage(m.chat, { [opts.type || "video"]: { url }, caption: caption(name), ...opts.extra }, { quoted: m });
-  } catch {
-    const buf = await fetchBuffer(url);
-    await sock.sendMessage(m.chat, { [opts.type || "video"]: buf, caption: caption(name), ...opts.extra }, { quoted: m });
-  }
+  try { await sock.sendMessage(m.chat, { [opts.type || "video"]: { url }, caption: caption(name), ...opts.extra }, { quoted: m }); }
+  catch { const buf = await fetchBuffer(url); await sock.sendMessage(m.chat, { [opts.type || "video"]: buf, caption: caption(name), ...opts.extra }, { quoted: m }); }
 }
 
-async function sendMenu(m, sock, database, prefix) {
+async function sendMenu(m, sock, database, prefix, section = "videos") {
   const group = m.isGroup ? (database.getGroup(m.chat) || {}) : {};
-  const enabled = isEnabled(group);
-  const text = menuText(prefix, enabled);
   const custom = group.menu18Image || group.menu18Img || null;
+  let imageUrl = custom;
+  if (!imageUrl) {
+    try { const { getThumbUrl } = await import("../../src/lib/core/media.js"); imageUrl = getThumbUrl("menu18"); } catch {}
+  }
+  const body = section === "imagenes" ? imageList(prefix) : section === "xnxx" ? xnxxList(prefix) : videoList(prefix);
+  const footer = "« Solo para mayores de 18 años. Usalo con responsabilidad. »";
+
+  const rows = [
+    { title: "📺 Comandos de videos", description: "Ver lista de comandos de videos +18", id: `${prefix}menu18 videos` },
+    { title: "🖼️ Comandos de imágenes", description: "Ver lista de comandos de imágenes +18", id: `${prefix}menu18 imagenes` },
+    { title: "💾 Descargar de xnxx", description: "Descargar videos desde un enlace", id: `${prefix}menu18 xnxx` },
+  ];
+
   try {
-    let imageUrl = custom;
-    if (!imageUrl) {
-      try {
-        const { getThumbUrl } = await import("../../src/lib/core/media.js");
-        imageUrl = getThumbUrl("menu18");
-      } catch {}
-    }
+    return await sendMikuNativeMenu(sock, m, {
+      buttonId: "menu18_select",
+      buttonText: "📑 MENÚ +18 😈",
+      pickerTitle: "MENÚ +18 😈",
+      sections: [{ title: "CONTENIDO +18", rows }],
+      contentText: `${body}\n\n${footer}`,
+      footerText: "Selecciona una categoría",
+      address: "MENU +18",
+      thumbKey: "menu18",
+      thumbUrl: imageUrl || "",
+    });
+  } catch {
+    // fallback: send image + text
+    const text = `${body}\n\n${footer}`;
     if (imageUrl) {
-      await sock.sendMessage(m.chat, { image: { url: imageUrl }, caption: text }, { quoted: m });
-      return;
+      try { await sock.sendMessage(m.chat, { image: { url: imageUrl }, caption: text }, { quoted: m }); return; } catch {}
     }
-  } catch {}
-  return m.reply(text);
+    return m.reply(text);
+  }
 }
 
 async function notifyDisabled(m, prefix) {
@@ -246,18 +262,13 @@ function checkNsfwAllowed(m, db) {
   }
   const group = db.getGroup(m.chat) || {};
   const enabled = isEnabled(group);
-  if (!enabled) {
-    return { ok: false, disabled: true, msg: "" };
-  }
+  if (!enabled) return { ok: false, disabled: true, msg: "" };
   const horario = group.horarioNsfw;
   if (horario && horario.inicio && horario.fin) {
     const now = moment.tz("America/Guayaquil");
     const cur = now.format("HH:mm");
-    const ini = horario.inicio;
-    const fin = horario.fin;
-    let within = false;
-    if (ini <= fin) within = cur >= ini && cur <= fin;
-    else within = cur >= ini || cur <= fin;
+    const ini = horario.inicio; const fin = horario.fin;
+    let within = ini <= fin ? (cur >= ini && cur <= fin) : (cur >= ini || cur <= fin);
     if (!within) return { ok: false, msg: `⚠️ Los comandos +18 solo funcionan en el horario habilitado: ${ini} a ${fin}` };
   }
   return { ok: true };
@@ -269,9 +280,7 @@ async function handler(m, { sock, db, command, args }) {
   const database = db || getDatabase();
   const arg = (args[0] || "").toLowerCase().trim();
 
-  // menu / toggle command
   if (["menu18", "menu+18"].includes(cmd)) {
-    // owner toggle via same command: .menu18 on/off
     if (["on", "off", "activar", "desactivar", "enable", "disable", "1", "0"].includes(arg)) {
       if (!m.isOwner) return m.reply("❌ Solo el *owner* puede activar o desactivar el menú +18.");
       if (!m.isGroup) return m.reply("❌ Este comando solo funciona en grupos.");
@@ -279,13 +288,13 @@ async function handler(m, { sock, db, command, args }) {
       const next = ["on", "activar", "enable", "1"].includes(arg);
       database.setGroup(m.chat, { ...group, modohorny: next, nsfw: next, menu18: next });
       return m.reply(next
-        ? "✅ *Menú +18 activado* correctamente en este grupo.\n\n> Usa *.menu18* para ver los comandos."
-        : "❌ *Menú +18 desactivado* correctamente en este grupo.");
+        ? "☕ La opción *menu18* se activó para este chat.\n\n🚩 *MENÚ +18 ACTIVADO*\n> Los usuarios ya pueden abrirlo con *.menu18*"
+        : "☕ La opción *menu18* se desactivó para este chat.");
     }
-    return sendMenu(m, sock, database, prefix);
+    const section = ["imagenes", "imagen", "img", "fotos"].includes(arg) ? "imagenes" : ["xnxx", "descargar"].includes(arg) ? "xnxx" : "videos";
+    return sendMenu(m, sock, database, prefix, section);
   }
 
-  // content commands
   const gate = checkNsfwAllowed(m, database);
   if (!gate.ok) {
     if (gate.disabled) return notifyDisabled(m, prefix);
@@ -300,119 +309,50 @@ async function handler(m, { sock, db, command, args }) {
     pornovidbisexual: "pornovidbisexual", nsfwvidbisexual: "pornovidbisexual", videobisexual: "pornovidbisexual",
     pornovidrandom: "pornovidrandom", nsfwvidrandom: "pornovidrandom", videorandom: "pornovidrandom",
   };
-  if (videoMap[cmd]) {
-    const key = videoMap[cmd];
-    try { await m.react?.("🔞"); } catch {}
-    return sendUrlMedia(m, sock, pick(VIDEOS[key]), key);
-  }
+  if (videoMap[cmd]) { try { await m.react?.("🔞"); } catch {} return sendUrlMedia(m, sock, pick(VIDEOS[videoMap[cmd]]), videoMap[cmd]); }
 
   const apiMap = {
-    tetas: ["https://nekobot.xyz/api/image?type=boobs", "message"],
-    pornpechos: ["https://nekobot.xyz/api/image?type=boobs", "message"],
-    trasero: ["https://nekobot.xyz/api/image?type=ass", "message"],
-    pornoass: ["https://nekobot.xyz/api/image?type=ass", "message"],
-    pene: null,
-    pornopene: null,
-    pussy: ["https://nekobot.xyz/api/image?type=pussy", "message"],
-    pornopussy: ["https://nekobot.xyz/api/image?type=pussy", "message"],
-    hentai: ["https://nekobot.xyz/api/image?type=hentai", "message"],
-    pornohentai: ["https://nekobot.xyz/api/image?type=hentai", "message"],
-    pies: ["https://nekobot.xyz/api/image?type=feet", "message"],
-    pornopies: ["https://nekobot.xyz/api/image?type=feet", "message"],
-    anal: ["https://nekobot.xyz/api/image?type=anal", "message"],
-    pornoanal: ["https://nekobot.xyz/api/image?type=anal", "message"],
-    trapito: ["https://api.waifu.pics/nsfw/trap", "url"],
-    pornotrapito: ["https://api.waifu.pics/nsfw/trap", "url"],
-    yaoi: ["https://api.waifu.pics/nsfw/yaoi", "url"],
-    pornoyaoi: ["https://api.waifu.pics/nsfw/yaoi", "url"],
-    ecchi: ["https://api.waifu.pics/nsfw/waifu", "url"],
-    pornoecchi: ["https://api.waifu.pics/nsfw/waifu", "url"],
-    lesbiana: ["https://api.waifu.pics/nsfw/waifu", "url"],
-    pornolesbiana: ["https://api.waifu.pics/nsfw/waifu", "url"],
-    yuri: ["https://api.waifu.pics/nsfw/waifu", "url"],
-    pornoyuri: ["https://api.waifu.pics/nsfw/waifu", "url"],
-    nsfwyuri: ["https://api.waifu.pics/nsfw/waifu", "url"],
-    bragas: ["https://nekobot.xyz/api/image?type=paizuri", "message"],
-    pornobragas: ["https://nekobot.xyz/api/image?type=paizuri", "message"],
-    nsfwpanties: ["https://nekobot.xyz/api/image?type=paizuri", "message"],
-    furro: ["https://api.waifu.pics/nsfw/neko", "url"],
-    pornofurro: ["https://api.waifu.pics/nsfw/neko", "url"],
-    nsfwfurry: ["https://api.waifu.pics/nsfw/neko", "url"],
-    neko: ["https://api.waifu.pics/nsfw/neko", "url"],
-    pornoneko: ["https://api.waifu.pics/nsfw/neko", "url"],
-    nsfwneko: ["https://api.waifu.pics/nsfw/neko", "url"],
-    blowjob: ["https://api.waifu.pics/nsfw/blowjob", "url"],
-    pornomamada: ["https://api.waifu.pics/nsfw/blowjob", "url"],
-    nsfwblowjob: ["https://api.waifu.pics/nsfw/blowjob", "url"],
+    tetas: ["https://nekobot.xyz/api/image?type=boobs", "message"], pornpechos: ["https://nekobot.xyz/api/image?type=boobs", "message"],
+    trasero: ["https://nekobot.xyz/api/image?type=ass", "message"], pornoass: ["https://nekobot.xyz/api/image?type=ass", "message"],
+    pene: null, pornopene: null,
+    pussy: ["https://nekobot.xyz/api/image?type=pussy", "message"], pornopussy: ["https://nekobot.xyz/api/image?type=pussy", "message"],
+    hentai: ["https://nekobot.xyz/api/image?type=hentai", "message"], pornohentai: ["https://nekobot.xyz/api/image?type=hentai", "message"],
+    pies: ["https://nekobot.xyz/api/image?type=feet", "message"], pornopies: ["https://nekobot.xyz/api/image?type=feet", "message"],
+    anal: ["https://nekobot.xyz/api/image?type=anal", "message"], pornoanal: ["https://nekobot.xyz/api/image?type=anal", "message"],
+    trapito: ["https://api.waifu.pics/nsfw/trap", "url"], pornotrapito: ["https://api.waifu.pics/nsfw/trap", "url"],
+    yaoi: ["https://api.waifu.pics/nsfw/yaoi", "url"], pornoyaoi: ["https://api.waifu.pics/nsfw/yaoi", "url"],
+    ecchi: ["https://api.waifu.pics/nsfw/waifu", "url"], pornoecchi: ["https://api.waifu.pics/nsfw/waifu", "url"],
+    lesbiana: ["https://api.waifu.pics/nsfw/waifu", "url"], pornolesbiana: ["https://api.waifu.pics/nsfw/waifu", "url"],
+    yuri: ["https://api.waifu.pics/nsfw/waifu", "url"], pornoyuri: ["https://api.waifu.pics/nsfw/waifu", "url"], nsfwyuri: ["https://api.waifu.pics/nsfw/waifu", "url"],
+    bragas: ["https://nekobot.xyz/api/image?type=paizuri", "message"], pornobragas: ["https://nekobot.xyz/api/image?type=paizuri", "message"], nsfwpanties: ["https://nekobot.xyz/api/image?type=paizuri", "message"],
+    furro: ["https://api.waifu.pics/nsfw/neko", "url"], pornofurro: ["https://api.waifu.pics/nsfw/neko", "url"], nsfwfurry: ["https://api.waifu.pics/nsfw/neko", "url"],
+    neko: ["https://api.waifu.pics/nsfw/neko", "url"], pornoneko: ["https://api.waifu.pics/nsfw/neko", "url"], nsfwneko: ["https://api.waifu.pics/nsfw/neko", "url"],
+    blowjob: ["https://api.waifu.pics/nsfw/blowjob", "url"], pornomamada: ["https://api.waifu.pics/nsfw/blowjob", "url"], nsfwblowjob: ["https://api.waifu.pics/nsfw/blowjob", "url"],
   };
-
   if (cmd in apiMap) {
     try { await m.react?.("🔞"); } catch {}
     const entry = apiMap[cmd];
     if (cmd === "pene" || cmd === "pornopene") {
-      try {
-        const json = await fetchJson("https://api.waifu.pics/nsfw/blowjob");
-        const url = json.url;
-        if (url) return sendUrlMedia(m, sock, url, "nsfw", { type: "image" });
-      } catch {}
+      try { const json = await fetchJson("https://api.waifu.pics/nsfw/blowjob"); if (json.url) return sendUrlMedia(m, sock, json.url, "nsfw", { type: "image" }); } catch {}
       return m.reply("❌ No pude obtener contenido ahora, intenta de nuevo.");
     }
     try {
-      const json = await fetchJson(entry[0]);
-      const url = json[entry[1]];
-      if (!url) throw new Error("sin url");
+      const json = await fetchJson(entry[0]); const url = json[entry[1]]; if (!url) throw new Error("sin url");
       const isGif = String(url).endsWith(".gif");
       return sendUrlMedia(m, sock, url, cmd, { type: isGif ? "video" : "image", extra: isGif ? { gifPlayback: true } : {} });
-    } catch (e) {
-      return m.reply(`❌ No pude obtener contenido ahora. Intenta de nuevo.\n_${e.message}_`);
-    }
+    } catch (e) { return m.reply(`❌ No pude obtener contenido ahora. Intenta de nuevo.\n_${e.message}_`); }
   }
 
   const listMap = {
-    pack: [
-      "https://i.imgur.com/XbW7FO2.jpg","https://i.imgur.com/ciuzM98.jpg","https://i.imgur.com/uHsrrrx.jpg","https://i.imgur.com/PVi8YDi.jpg",
-      "https://i.imgur.com/FLC3ZXE.jpg","https://i.imgur.com/54m52tX.jpg","https://i.imgur.com/OsxYPgQ.jpg","https://i.imgur.com/vpw6Xnr.jpg",
-      "https://i.imgur.com/aAyPrZx.jpg","https://i.imgur.com/Gh3ORCd.jpg","https://i.imgur.com/rjGhygM.jpg","https://i.imgur.com/zdHVFEI.jpg",
-      "https://i.imgur.com/kAplnSG.jpg","https://i.imgur.com/15UiO8o.jpg","https://i.imgur.com/qjjyr6G.jpg","https://i.imgur.com/bQZRhBU.jpg",
-      "https://i.imgur.com/0MhmmF4.jpg","https://i.imgur.com/2MX4wvq.jpg","https://i.imgur.com/HYL5ggu.jpg","https://i.imgur.com/7ZjOD2a.jpg",
-      "https://i.imgur.com/zbEUy3m.jpg","https://i.imgur.com/tZ6vlg6.jpg","https://i.imgur.com/jdPns8O.jpg","https://i.imgur.com/VyjBQHT.jpg",
-      "https://i.imgur.com/ozAGqBD.jpg","https://i.imgur.com/DsSj9S1.jpg","https://i.imgur.com/KYHpjNc.jpg",
-    ],
-    packchica: [
-      "https://i.imgur.com/mwLJaxU.jpg","https://i.imgur.com/9ptmlPl.jpg","https://i.imgur.com/38tVliz.jpg","https://i.imgur.com/2NqCKE3.jpg",
-      "https://i.imgur.com/pveviMG.jpg","https://i.imgur.com/d71dnkv.jpg","https://i.imgur.com/cr7Ypj1.jpg","https://i.imgur.com/jAxzCj4.jpg",
-      "https://i.imgur.com/xokuFLf.jpg","https://i.imgur.com/Hi4zLaf.jpg","https://i.imgur.com/OlaQtwW.jpg","https://i.imgur.com/Dm4GLuF.jpg",
-      "https://i.imgur.com/k6Y2E9b.jpg","https://i.imgur.com/1rk7jdu.jpg","https://i.imgur.com/TFmEVPc.jpg","https://i.imgur.com/0XefLlJ.jpg",
-      "https://i.imgur.com/bwa9LYZ.jpg","https://i.imgur.com/WgrpTmg.jpg","https://i.imgur.com/Z5f5YAw.jpg","https://i.imgur.com/xEuBtPO.jpg",
-      "https://i.imgur.com/NA0fHxn.jpg","https://i.imgur.com/InueCKQ.jpg","https://i.imgur.com/3syOcHe.jpg","https://i.imgur.com/N1dgels.jpg",
-      "https://i.imgur.com/IxKAJaV.jpg","https://i.imgur.com/8VrxL1d.jpg","https://i.imgur.com/8B4Y0bG.jpg","https://i.imgur.com/wgkGOjF.jpg",
-      "https://i.imgur.com/765Wi6q.jpg","https://i.imgur.com/5joeWnm.jpg","https://i.imgur.com/71fjmmM.jpg","https://i.imgur.com/cAuKeyZ.jpg",
-      "https://i.imgur.com/SDZ2Hs5.jpg","https://i.imgur.com/skkEyqI.jpg","https://i.imgur.com/6dXFsBW.jpg","https://i.imgur.com/6CeG9ZX.jpg",
-    ],
-    packchico: [
-      "https://i.imgur.com/TK0qLAu.jpg","https://i.imgur.com/q8lKT40.jpg","https://i.imgur.com/OwWdL9u.jpg","https://i.imgur.com/Er7WiQo.jpg",
-      "https://i.imgur.com/u4y0q4P.jpg","https://i.imgur.com/y8y4PPr.jpg","https://i.imgur.com/qgfLlRY.jpg","https://i.imgur.com/irgyUTD.jpg",
-      "https://i.imgur.com/uXrqfBl.jpg","https://i.imgur.com/lgXjetf.jpg","https://i.imgur.com/81QLh8s.jpg","https://i.imgur.com/R3AlYe1.jpg",
-      "https://i.imgur.com/a2Myr3F.jpg","https://i.imgur.com/Wp9cgGw.jpg","https://i.imgur.com/ggKUnxt.jpg","https://i.imgur.com/eCJNWBl.jpg",
-      "https://i.imgur.com/6lcrBQB.jpg","https://i.imgur.com/eSSbXJ1.jpg","https://i.imgur.com/tNyvzyO.jpg",
-    ],
+    pack: ["https://i.imgur.com/XbW7FO2.jpg","https://i.imgur.com/ciuzM98.jpg","https://i.imgur.com/uHsrrrx.jpg","https://i.imgur.com/PVi8YDi.jpg","https://i.imgur.com/FLC3ZXE.jpg","https://i.imgur.com/54m52tX.jpg","https://i.imgur.com/OsxYPgQ.jpg","https://i.imgur.com/vpw6Xnr.jpg","https://i.imgur.com/aAyPrZx.jpg","https://i.imgur.com/Gh3ORCd.jpg","https://i.imgur.com/rjGhygM.jpg","https://i.imgur.com/zdHVFEI.jpg","https://i.imgur.com/kAplnSG.jpg","https://i.imgur.com/15UiO8o.jpg","https://i.imgur.com/qjjyr6G.jpg","https://i.imgur.com/bQZRhBU.jpg","https://i.imgur.com/0MhmmF4.jpg","https://i.imgur.com/2MX4wvq.jpg","https://i.imgur.com/HYL5ggu.jpg","https://i.imgur.com/7ZjOD2a.jpg","https://i.imgur.com/zbEUy3m.jpg","https://i.imgur.com/tZ6vlg6.jpg","https://i.imgur.com/jdPns8O.jpg","https://i.imgur.com/VyjBQHT.jpg","https://i.imgur.com/ozAGqBD.jpg","https://i.imgur.com/DsSj9S1.jpg","https://i.imgur.com/KYHpjNc.jpg"],
+    packchica: ["https://i.imgur.com/mwLJaxU.jpg","https://i.imgur.com/9ptmlPl.jpg","https://i.imgur.com/38tVliz.jpg","https://i.imgur.com/2NqCKE3.jpg","https://i.imgur.com/pveviMG.jpg","https://i.imgur.com/d71dnkv.jpg","https://i.imgur.com/cr7Ypj1.jpg","https://i.imgur.com/jAxzCj4.jpg","https://i.imgur.com/xokuFLf.jpg","https://i.imgur.com/Hi4zLaf.jpg","https://i.imgur.com/OlaQtwW.jpg","https://i.imgur.com/Dm4GLuF.jpg","https://i.imgur.com/k6Y2E9b.jpg","https://i.imgur.com/1rk7jdu.jpg","https://i.imgur.com/TFmEVPc.jpg","https://i.imgur.com/0XefLlJ.jpg","https://i.imgur.com/bwa9LYZ.jpg","https://i.imgur.com/WgrpTmg.jpg","https://i.imgur.com/Z5f5YAw.jpg","https://i.imgur.com/xEuBtPO.jpg","https://i.imgur.com/NA0fHxn.jpg","https://i.imgur.com/InueCKQ.jpg","https://i.imgur.com/3syOcHe.jpg","https://i.imgur.com/N1dgels.jpg","https://i.imgur.com/IxKAJaV.jpg","https://i.imgur.com/8VrxL1d.jpg","https://i.imgur.com/8B4Y0bG.jpg","https://i.imgur.com/wgkGOjF.jpg","https://i.imgur.com/765Wi6q.jpg","https://i.imgur.com/5joeWnm.jpg","https://i.imgur.com/71fjmmM.jpg","https://i.imgur.com/cAuKeyZ.jpg","https://i.imgur.com/SDZ2Hs5.jpg","https://i.imgur.com/skkEyqI.jpg","https://i.imgur.com/6dXFsBW.jpg","https://i.imgur.com/6CeG9ZX.jpg"],
+    packchico: ["https://i.imgur.com/TK0qLAu.jpg","https://i.imgur.com/q8lKT40.jpg","https://i.imgur.com/OwWdL9u.jpg","https://i.imgur.com/Er7WiQo.jpg","https://i.imgur.com/u4y0q4P.jpg","https://i.imgur.com/y8y4PPr.jpg","https://i.imgur.com/qgfLlRY.jpg","https://i.imgur.com/irgyUTD.jpg","https://i.imgur.com/uXrqfBl.jpg","https://i.imgur.com/lgXjetf.jpg","https://i.imgur.com/81QLh8s.jpg","https://i.imgur.com/R3AlYe1.jpg","https://i.imgur.com/a2Myr3F.jpg","https://i.imgur.com/Wp9cgGw.jpg","https://i.imgur.com/ggKUnxt.jpg","https://i.imgur.com/eCJNWBl.jpg","https://i.imgur.com/6lcrBQB.jpg","https://i.imgur.com/eSSbXJ1.jpg","https://i.imgur.com/tNyvzyO.jpg"],
   };
   const listAlias = { pack: "pack", pornopack: "pack", nsfwpack: "pack", packchica: "packchica", pornopackchica: "packchica", nsfwpackgirl: "packchica", packchico: "packchico", pornopackchico: "packchico", nsfwpackmen: "packchico" };
-  if (listAlias[cmd]) {
-    try { await m.react?.("🔞"); } catch {}
-    return sendUrlMedia(m, sock, pick(listMap[listAlias[cmd]]), listAlias[cmd], { type: "image" });
-  }
+  if (listAlias[cmd]) { try { await m.react?.("🔞"); } catch {} return sendUrlMedia(m, sock, pick(listMap[listAlias[cmd]]), listAlias[cmd], { type: "image" }); }
+  if (["porngorandom", "pornrandom", "pornoaleatorio"].includes(cmd)) { try { await m.react?.("🔞"); } catch {} return sendUrlMedia(m, sock, pick([...listMap.pack, ...listMap.packchica]), "porno random", { type: "image" }); }
 
-  if (["porngorandom", "pornrandom", "pornoaleatorio"].includes(cmd)) {
-    try { await m.react?.("🔞"); } catch {}
-    const all = [...listMap.pack, ...listMap.packchica];
-    return sendUrlMedia(m, sock, pick(all), "porno random", { type: "image" });
-  }
-
-  return sendMenu(m, sock, database, prefix);
+  return sendMenu(m, sock, database, prefix, "videos");
 }
 
-export default {
-  config: pluginConfig,
-  handler,
-};
+export default { config: pluginConfig, handler };

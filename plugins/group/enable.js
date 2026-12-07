@@ -112,6 +112,16 @@ async function handler(m, { sock, command }) {
       next.menu18 = value;
     }
     db.setGroup(m.chat, next);
+    if (feature.key === "menu18") {
+      if (value) {
+        return m.reply(
+          `☕ La opción *menu18* se activó para este chat.\n\n` +
+          `🚩 *MENÚ +18 ACTIVADO*\n` +
+          `> Los usuarios ya pueden abrirlo con *.menu18*`
+        );
+      }
+      return m.reply(`☕ La opción *menu18* se desactivó para este chat.`);
+    }
     return m.reply(`✅ *${feature.label}* ${value ? "activado" : "desactivado"} correctamente para este grupo.`);
   }
 
