@@ -117,12 +117,54 @@ function formatCommandList(commands, prefix) {
   return commands.map((cmd) => `${prefix}${cmd}`);
 }
 
+function headerBlock({ botName, pushName, time, subtitle }) {
+  return [
+    "⋆.ೃ࿔*:･⋆✴︎˚｡⋆",
+    `╭ ✦ : *${botName}* ﹒‹𝟹`,
+    `│ 🧼 ᐧ Hola, ${pushName || "Usuario"} ´ˎ˗`,
+    `│ : 🌸 ⬡ ${subtitle} ㇌`,
+    `╰ ✦ • ⺌ ${time} WITA .❀`,
+  ].join("\n");
+}
+
+function profileSystemBlock({
+  pushName,
+  statusEmoji,
+  role,
+  remaining,
+  botName,
+  ownerName,
+  version,
+  total,
+  time,
+  uptimeText,
+}) {
+  const lines = [
+    "︵‿୨♡୧‿︵︵‿୨♡୧‿︵",
+    "✿﹕ PERFIL",
+    `│ 🍥 ˚.⁺︶ Usuario : ${pushName || "Usuario"}`,
+    `│ 🍥 ˚.⁺︶ Rango : ${statusEmoji} ${role}`,
+    `│ 🍥 ˚.⁺︶ Límite : ${remaining}`,
+    "︵‿୨♡୧‿︵︵‿୨♡୧‿︵",
+    "",
+    "✿﹕ SISTEMA",
+    `│ 🌸 ᐧ Bot : *${botName}*`,
+    `│ 🌸 ᐧ Dueño : ${ownerName}`,
+    `│ 🌸 ᐧ Versión : v${version}`,
+    `│ 🌸 ᐧ Funciones : ${total}`,
+  ];
+  if (time) lines.push(`│ 🌸 ᐧ Hora : ${time} WITA`);
+  if (uptimeText) lines.push(`│ 🌸 ᐧ Activo desde : ${uptimeText}`);
+  lines.push("╰ ✦ • ⺌ Disfruta de las funciones .❀");
+  return lines.join("\n");
+}
+
 function categoryBlock(category, commands, prefix) {
   const emoji = CATEGORY_EMOJIS[category.toLowerCase()] || "📋";
   const title = `${category.toUpperCase()} (${commands.length})`;
   const rows = formatCommandList(commands, prefix);
-  let text = `✦「 ${emoji} ${title} 」\n`;
-  for (const row of rows) text += `   ✧ ${row}\n`;
+  let text = `︵‿୨♡୧‿︵︵‿୨♡୧‿︵\n✿﹕ ${emoji} ${title}\n`;
+  for (const row of rows) text += `│ 🍥 ˚.⁺︶ ${row}\n`;
   return text.trimEnd();
 }
 
@@ -184,18 +226,29 @@ async function handler(m, { sock, config: botConfig, db }) {
   const ownerNameFallback = botConfig.owner?.name || botConfig.bot?.developer || "Arthazy";
   const statusEmojiFallback = m.isOwner ? "👑" : m.isPremium ? "💎" : "🆓";
   const remainingFallback = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
-  let text = `ꜱᴏʏ ᴀɪ ᴍɪᴋᴜ, ᴛᴜ ᴀꜱɪꜱᴛᴇɴᴛᴇ ᴀᴜᴛᴏᴍᴀᴛɪᴢᴀᴅᴀ ᴇɴ ᴡʜᴀᴛꜱᴀᴘᴘ. ᴇꜱᴛᴏʏ ᴀqᴜí ᴘᴀʀᴀ ᴀʏᴜᴅᴀʀᴛᴇ ᴄᴏɴ ᴄᴏᴍᴀɴᴅᴏꜱ, ʜᴇʀʀᴀᴍɪᴇɴᴛᴀꜱ ʏ ᴛᴏᴅᴀꜱ ʟᴀꜱ ꜰᴜɴᴄɪᴏɴᴇꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇꜱ ᴇɴ ᴇꜱᴛᴇ ʙᴏᴛ.\n\n`;
-  text += `—–·「 PERFIL 」·–—\n`;
-  text += `   ✧ Usuario : ${m.pushName || "User"}\n`;
-  text += `   ✧ Estado  : ${statusEmojiFallback} ${role}\n`;
-  text += `   ✧ Límite  : ${remainingFallback}\n\n`;
-  text += `—–·「 SISTEMA 」·–—\n`;
-  text += `   ✧ Nombre-Bot     : ${botName}\n`;
-  text += `   ✧ Dueño          : ${ownerNameFallback}\n`;
-  text += `   ✧ Versión        : v${version}\n`;
-  text += `   ✧ Total-Funciones : ${totalCommands}\n\n`;
+  const nowText = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Makassar" }));
+  const timeText = `${String(nowText.getHours()).padStart(2, "0")}.${String(nowText.getMinutes()).padStart(2, "0")}`;
+
+  let text = headerBlock({
+    botName,
+    pushName: m.pushName,
+    time: timeText,
+    subtitle: requestedCategory ? `Categoría ${requestedCategory}` : "Menú completo del bot",
+  });
+  text += "\n\n";
+  text += profileSystemBlock({
+    pushName: m.pushName,
+    statusEmoji: statusEmojiFallback,
+    role,
+    remaining: remainingFallback,
+    botName,
+    ownerName: ownerNameFallback,
+    version,
+    total: totalCommands,
+  });
+  text += "\n\n";
   text += sections.join("\n\n");
-  text += `\n\n Disfruta de las funciones del bot`;
+  text += "\n\n⊹˚.⋆ ₊꒷ᘏᘏ︶ଓ︶꒷꒦⊹˚ᗢ₊꒷︶ଓ︶꒷";
 
   // El estilo del All Menu sigue el mismo patrón: un mensaje con la lista larga
   // y un botón ancho "☰ Menú" para abrir la selección de categorías.
@@ -243,22 +296,19 @@ async function handler(m, { sock, config: botConfig, db }) {
     const ownerName8 = botConfig.owner?.name || botConfig.bot?.developer || "Arthazy";
     const statusEmoji8 = m.isOwner ? "👑" : m.isPremium ? "💎" : "🆓";
     const remaining8 = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
-    const profileSystem8 = [
-      "—–·「 PERFIL 」·–—",
-      `   ✧ Usuario : ${m.pushName || "Usuario"}`,
-      `   ✧ Estado  : ${statusEmoji8} ${role}`,
-      `   ✧ Límite  : ${remaining8}`,
-      "",
-      "—–·「 SISTEMA 」·–—",
-      `   ✧ Nombre-Bot     : ${botName}`,
-      `   ✧ Dueño          : ${ownerName8}`,
-      `   ✧ Versión        : v${version}`,
-      `   ✧ Total-Funciones : ${totalCommands}`,
-      `   ✧ Hora           : ${time8} WITA`,
-      `   ✧ Activo desde   : ${uptimeText8}`,
-      "",
-    ].join("\n");
-    const longList8 = `${profileSystem8}\n${sections.join("\n\n")}\n\n Disfruta de las funciones del bot`;
+    const profileSystem8 = profileSystemBlock({
+      pushName: m.pushName,
+      statusEmoji: statusEmoji8,
+      role,
+      remaining: remaining8,
+      botName,
+      ownerName: ownerName8,
+      version,
+      total: totalCommands,
+      time: time8,
+      uptimeText: uptimeText8,
+    });
+    const longList8 = `${profileSystem8}\n\n${sections.join("\n\n")}\n\n⊹˚.⋆ ₊꒷ᘏᘏ︶ଓ︶꒷꒦⊹˚ᗢ₊꒷︶ଓ︶꒷\n✿ Abre el menú para elegir categoría ♡`;
     const saluranId8 = botConfig.saluran?.id || "120363393471527483@newsletter";
     const saluranName8 = botConfig.saluran?.name || botName;
 
@@ -280,7 +330,12 @@ async function handler(m, { sock, config: botConfig, db }) {
             address: `⏱ ${uptimeText8} · ◷ ${time8} WITA · ⌁ ${ping8}ms`,
             ...(thumbnail8 ? { jpegThumbnail: thumbnail8 } : {}),
           },
-          contentText: `ꜱᴏʏ ᴀɪ ᴍɪᴋᴜ, ᴛᴜ ᴀꜱɪꜱᴛᴇɴᴛᴇ ᴀᴜᴛᴏᴍᴀᴛɪᴢᴀᴅᴀ ᴇɴ ᴡʜᴀᴛꜱᴀᴘᴘ. ᴇꜱᴛᴏʏ ᴀqᴜí ᴘᴀʀᴀ ᴀʏᴜᴅᴀʀᴛᴇ ᴄᴏɴ ᴄᴏᴍᴀɴᴅᴏꜱ, ʜᴇʀʀᴀᴍɪᴇɴᴛᴀꜱ ʏ ᴛᴏᴅᴀꜱ ʟᴀꜱ ꜰᴜɴᴄɪᴏɴᴇꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇꜱ ᴇɴ ᴇꜱᴛᴇ ʙᴏᴛ.`,
+          contentText: [
+            "⋆.ೃ࿔*:･⋆✴︎˚｡⋆",
+            `╭ ✦ : *${botName}* ﹒‹𝟹`,
+            "│ : 🌸 ⬡ Tu asistente en WhatsApp ㇌",
+            "╰ ✦ • ⺌ Menú completo ♡",
+          ].join("\n"),
           footerText: longList8,
           contextInfo: {
             mentionedJid: [m.sender],
