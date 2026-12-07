@@ -153,7 +153,7 @@ async function sendAutoJpm(cfg) {
         await sock.sendMessage(groupId, { text: message.text, contextInfo });
       }
     } catch (error) {
-      logger.error("AutoJPM", `Failed ${groupId}: ${error.message}`);
+      logger.error("AutoJPM", `falló el envío a ${groupId}: ${error.message}`);
     }
     await delay(jedaJpm);
   }
