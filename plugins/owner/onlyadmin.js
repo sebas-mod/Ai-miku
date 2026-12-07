@@ -12,7 +12,7 @@ const pluginConfig = {
     alias: ['selfadmin', 'publicadmin', 'adminonly'],
     category: 'owner',
     description: 'Solo los admins del grupo pueden usar los comandos del bot',
-    usage: '.onlyadmin on/off',
+    usage: '.onlyadmin activar/desactivar',
     example: '.onlyadmin on',
     isOwner: true,
     cooldown: 5,
@@ -80,7 +80,7 @@ async function handler(m) {
         )
     }
 
-    if (args === 'on') {
+    if (args === 'on' || args === 'activar') {
         if (current) return m.reply('⚠️ OnlyAdmin ya está activo.')
         db.setting('onlyAdmin', true)
         db.setting('selfAdmin', false)
@@ -97,14 +97,14 @@ async function handler(m) {
         )
     }
 
-    if (args === 'off') {
+    if (args === 'off' || args === 'desactivar') {
         if (!current) return m.reply('⚠️ OnlyAdmin ya está desactivado.')
         db.setting('onlyAdmin', false)
         await m.react('❌')
         return m.reply('❌ *ONLYADMIN DESACTIVADO*\n\n > El bot puede ser usado por cualquiera')
     }
 
-    return m.reply('❌ Argumento no válido. Usa: `on` o `off`')
+    return m.reply('❌ Argumento no válido. Usa: `activar` o `desactivar`')
 }
 
 export { pluginConfig as config, handler }
