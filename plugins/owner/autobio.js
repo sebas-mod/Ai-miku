@@ -14,7 +14,7 @@ const pluginConfig = {
   alias: ["autostatus"],
   category: "owner",
   description: "Configura la actualización automática de la bio de WhatsApp del bot",
-  usage: ".autobio on/off\n.autobio <texto>",
+  usage: ".autobio activar/desactivar\n.autobio <texto>",
   example: ".autobio on\n.autobio Bot by Owner | 🕒 {clock} | ⏳ {runtime}",
   isOwner: true,
   isPremium: false,
@@ -39,7 +39,7 @@ async function handler(m, { sock, db }) {
       `> Intervalo: *${intervalMs / 1000} segundos*\n` +
       `> Texto de la bio: ${text}\n\n` +
       `*USO:*\n` +
-      `- *${m.prefix}autobio on/off* — Activa/desactiva la función\n` +
+      `- *${m.prefix}autobio activar/desactivar* — Activa/desactiva la función\n` +
       `- *${m.prefix}autobio ganti_setiap <tiempo>* — Ajusta el intervalo. Ejemplo: \`.autobio ganti_setiap 30 segundos\` o \`1 hora\`\n` +
       `- *${m.prefix}autobio <texto>* — Ajusta el texto de la biografía\n\n` +
       `*PLACEHOLDERS DISPONIBLES:*\n` +
@@ -52,7 +52,7 @@ async function handler(m, { sock, db }) {
 
   const option = arg.toLowerCase();
 
-  if (option === "on") {
+  if (option === "on" || option === "activar") {
     db.setting("autobio_status", true);
     await m.react("✅");
     try {
@@ -62,7 +62,7 @@ async function handler(m, { sock, db }) {
     return m.reply(`✅ *AUTO BIO ACTIVADO*\n\nLa bio del bot de WhatsApp ahora se actualizará automáticamente cada minuto.`);
   }
 
-  if (option === "off") {
+  if (option === "off" || option === "desactivar") {
     db.setting("autobio_status", false);
     await m.react("❌");
     return m.reply(`❌ *AUTO-BIO DESACTIVADO*\n\nLa bio del bot de WhatsApp ya no se actualizará.`);
