@@ -8,7 +8,7 @@
  */
 /**
  * @file src/lib/stickerCommand.js
- * @description Global sticker-to-command mapping system
+ * @description Sistema global de comandos asociados a stickers
  */
 
 import fs from 'fs'
@@ -19,10 +19,10 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const STICKER_CMD_FILE = path.join(__dirname, '../../database/stickerCommands.json')
 
-// In-memory cache
+// Caché en memoria
 let stickerCommands = {}
 
-// Load from file
+// Cargar desde el archivo
 function loadStickerCommands() {
     try {
         if (fs.existsSync(STICKER_CMD_FILE)) {
@@ -35,7 +35,7 @@ function loadStickerCommands() {
     return stickerCommands
 }
 
-// Save to file
+// Guardar en el archivo
 function saveStickerCommands() {
     try {
         const dir = path.dirname(STICKER_CMD_FILE)
@@ -44,34 +44,34 @@ function saveStickerCommands() {
         }
         fs.writeFileSync(STICKER_CMD_FILE, JSON.stringify(stickerCommands, null, 2))
     } catch (e) {
-        console.error('Error saving sticker commands:', e)
+        console.error('Error al guardar los comandos de stickers:', e)
     }
 }
 
 /**
- * Generate unique hash for sticker
- * Uses fileSha256 or mediaKey as identifier
+ * Genera un hash único para el sticker
+ * Usa fileSha256 o mediaKey como identificador
  */
 function getStickerHash(m) {
     if (!m) return null
 
-    // Check if message is sticker
+    // Comprobar si el mensaje es un sticker
     const stickerMsg = m.message?.stickerMessage ||
                        m.quoted?.message?.stickerMessage ||
                        m.message?.documentWithCaptionMessage?.message?.stickerMessage
 
     if (!stickerMsg) return null
 
-    // Use fileSha256 as primary identifier
+    // Usar fileSha256 como identificador principal
     if (stickerMsg.fileSha256) {
-        // Convert buffer to base64 string for storage
+        // Convertir el buffer a base64 para guardarlo
         const sha = Buffer.isBuffer(stickerMsg.fileSha256)
             ? stickerMsg.fileSha256.toString('base64')
             : stickerMsg.fileSha256
         return sha
     }
 
-    // Fallback to mediaKey
+    // Alternativa: mediaKey
     if (stickerMsg.mediaKey) {
         const key = Buffer.isBuffer(stickerMsg.mediaKey)
             ? stickerMsg.mediaKey.toString('base64')
@@ -83,7 +83,7 @@ function getStickerHash(m) {
 }
 
 /**
- * Get sticker hash from quoted message
+ * Obtiene el hash del sticker citado
  */
 function getQuotedStickerHash(m) {
     if (!m.quoted) return null
@@ -109,7 +109,7 @@ function getQuotedStickerHash(m) {
 }
 
 /**
- * Add sticker command mapping (global)
+ * Añade un comando asociado a un sticker (global)
  */
 function addStickerCommand(stickerHash, command, addedBy) {
     if (!stickerHash || !command) return false
@@ -117,7 +117,7 @@ function addStickerCommand(stickerHash, command, addedBy) {
     loadStickerCommands()
 
     stickerCommands[stickerHash] = {
-        command: command.toLowerCase().replace(/^\./, ''), // Remove leading dot
+        command: command.toLowerCase().replace(/^\./, ''), // quitar el punto inicial
         addedBy: addedBy,
         addedAt: Date.now()
     }
@@ -127,7 +127,7 @@ function addStickerCommand(stickerHash, command, addedBy) {
 }
 
 /**
- * Delete sticker command
+ * Elimina un comando de sticker
  */
 function deleteStickerCommand(stickerHash) {
     if (!stickerHash) return false
@@ -144,7 +144,7 @@ function deleteStickerCommand(stickerHash) {
 }
 
 /**
- * Get command for sticker
+ * Obtiene el comando de un sticker
  */
 function getStickerCommand(stickerHash) {
     if (!stickerHash) return null
@@ -152,7 +152,7 @@ function getStickerCommand(stickerHash) {
 }
 
 /**
- * List all sticker commands
+ * Lista todos los comandos de stickers
  */
 function listStickerCommands() {
     return Object.entries(stickerCommands).map(([hash, data]) => ({
@@ -165,7 +165,7 @@ function listStickerCommands() {
 }
 
 /**
- * Find sticker command by command name
+ * Busca un comando de sticker por su nombre
  */
 function findByCommand(commandName) {
     const cmd = commandName.toLowerCase().replace(/^\./, '')
@@ -180,7 +180,7 @@ function findByCommand(commandName) {
 }
 
 /**
- * Check if message is a registered sticker command
+ * Comprueba si el mensaje es un sticker con comando registrado
  */
 function checkStickerCommand(m) {
     const hash = getStickerHash(m)
@@ -192,7 +192,7 @@ function checkStickerCommand(m) {
     return cmdData.command
 }
 
-// Initialize
+// Inicializar
 loadStickerCommands()
 
 export { getStickerHash, getQuotedStickerHash, addStickerCommand, deleteStickerCommand, getStickerCommand, listStickerCommands, findByCommand, checkStickerCommand, loadStickerCommands }
