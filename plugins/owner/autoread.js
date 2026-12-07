@@ -15,7 +15,7 @@ const pluginConfig = {
   alias: ["readchat", "autobaca", "autoleer"],
   category: "owner",
   description: "Marca como leídos los mensajes entrantes automáticamente",
-  usage: ".autoread on/off",
+  usage: ".autoread activar/desactivar",
   example: ".autoread on",
   isOwner: true,
   isPremium: false,
@@ -42,7 +42,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "on") {
+  if (option === "on" || option === "activar") {
     db.setting("autoRead", true);
     const ctx = saluranCtx();
     return m.reply(
@@ -52,7 +52,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "off") {
+  if (option === "off" || option === "desactivar") {
     db.setting("autoRead", false);
     return m.reply(
       `📖 *Lectura automática inactiva*\n\n` +
