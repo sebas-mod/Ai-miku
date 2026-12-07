@@ -38,7 +38,7 @@ async function handler(m) {
     const badge = { READY: "🟢", BUILDING: "🟡", ERROR: "🔴", CANCELED: "⚪" };
     const rows = list.map((d, i) => {
       const icon = badge[d.state] || "🔵";
-      const time = d.created ? new Date(d.created).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "short", timeStyle: "short" }) : "-";
+      const time = d.created ? new Date(d.created).toLocaleString("id-ID", { timeZone: "America/Argentina/Buenos_Aires", dateStyle: "short", timeStyle: "short" }) : "-";
       return `│ ${i + 1}. ${icon} *${d.name}* [\`${d.state}\`]\n│    🕒 ${time} — https://${d.url}`;
     });
 
