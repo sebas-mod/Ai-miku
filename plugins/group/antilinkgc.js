@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['algc', 'antilinkgrup', 'antienlacegrupo'],
     category: 'group',
     description: 'Anti enlaces de WhatsApp (grupos, canales, wa.me)',
-    usage: '.antilinkgc <on/off/metode> [kick/remove]',
+    usage: '.antilinkgc <activar/desactivar/metode> [kick/remove]',
     example: '.antilinkgc on',
     isOwner: false,
     isPremium: false,
@@ -53,12 +53,12 @@ function handler(m, { sock }) {
         )
     }
 
-    if ((option === 'activar' || option === 'on')) {
+    if ((option === 'activar' || option === 'on' || option === 'activar')) {
         db.setGroup(m.chat, { antilinkgc: 'on' })
         return m.reply(`✅ ¡*ANTILINK WA* activado!\n\n> Los enlaces de WA se eliminarán automáticamente.`)
     }
 
-    if ((option === 'desactivar' || option === 'off')) {
+    if ((option === 'desactivar' || option === 'off' || option === 'desactivar')) {
         db.setGroup(m.chat, { antilinkgc: 'off' })
         return m.reply(`❌ ¡*ANTILINK WA* desactivado!`)
     }
