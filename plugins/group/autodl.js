@@ -40,7 +40,8 @@ function handler(m, { sock }) {
             `> YouTube (manda el audio)\n` +
             `> TikTok (video o fotos)\n` +
             `> MediaFire (manda el archivo)\n` +
-            `> Facebook, Twitter/X, Threads, Reddit\n\n` +
+            `> Facebook, Twitter/X, Threads, Reddit\n` +
+            `> Sticker de audio: sticker/foto + audio = sticker con sonido\n\n` +
             `*Uso:*\n` +
             `> \`${m.prefix}autodl on\` - Activar\n` +
             `> \`${m.prefix}autodl off\` - Desactivar`
@@ -53,7 +54,8 @@ function handler(m, { sock }) {
         return m.reply(
             `✅ *AUTO-DESCARGA ACTIVADA*\n\n` +
             `> ¡Envía un enlace de redes sociales y el bot lo descargará automáticamente!\n` +
-            `> Soporta: YouTube, TikTok, MediaFire, FB, Twitter/X`
+            `> Soporta: YouTube, TikTok, MediaFire, FB, Twitter/X\n` +
+            `> También junta el último sticker/foto con el audio (sticker con sonido)`
         )
     }
 

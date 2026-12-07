@@ -72,10 +72,10 @@ async function autoStickerHandler(m, sock) {
         if (m.isCommand) return false
         if (m.fromMe === true) return false
 
-        // Audio sticker automático (.autoaudiosticker on): guarda el último sticker/foto/video
+        // Audio sticker automático (va con .autodl on): guarda el último sticker/foto/video
         // y lo combina solo cuando llega un audio.
         try {
-            const { autoAudioStickerHandler } = await import('./autoaudiosticker.js')
+            const { autoAudioStickerHandler } = await import('../../src/lib/features/auto-audio-sticker.js')
             await autoAudioStickerHandler(m, sock)
         } catch { }
 
