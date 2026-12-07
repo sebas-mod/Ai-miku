@@ -11,7 +11,7 @@ const pluginConfig = {
     alias: ['spam-close', 'spamcerrar'],
     category: 'group',
     description: 'Cierra el grupo automáticamente cuando un miembro manda 5 mensajes seguidos',
-    usage: '.spamclose on/off',
+    usage: '.spamclose activar/desactivar',
     example: '.spamclose on',
     isOwner: false,
     isPremium: false,
@@ -36,11 +36,11 @@ async function handler(m, { db }) {
             `│ Disparador: *5 mensajes seguidos*\n` +
             `│ Sticker : *detectado*\n` +
             `╰─╮\n` +
-            `   ↳ Usa: *.spamclose on/off*`
+            `   ↳ Usa: *.spamclose activar/desactivar*`
         );
     }
 
-    const enabled = (mode === 'activar' || mode === 'on');
+    const enabled = (mode === 'activar' || mode === 'on' || mode === 'activar');
     db.setGroup(m.chat, {
         spamclose: {
             ...(group.spamclose || {}),
