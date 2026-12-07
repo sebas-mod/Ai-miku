@@ -1,15 +1,13 @@
-let removeBackground;
+let removeBackground = null;
 try {
   ({ removeBackground } = await import("@imgly/background-removal-node"));
-} catch {
-  removeBackground = null;
-}
+} catch {}
 
 const pluginConfig = {
   name: "sinfondo",
   alias: ["sinfondoimg", "rgb"],
   category: "tools",
-  description: "Quita el fondo de una imagen (local, sin API key)",
+  description: "Quita el fondo de una imagen",
   usage: ".sinfondo (responde a una imagen o envia una con el comando)",
   example: ".sinfondo",
   cooldown: 10,
@@ -39,11 +37,57 @@ async function downloadFromMsg(m, sock) {
   return null;
 }
 
-async function handler(m, { sock, usedPrefix = ".", command = "sinfondo" }) {
-  if (!removeBackground) {
-    return m.reply("❌ Falta la dependencia `@imgly/background-removal-node`.\nInstala con: `npm install @imgly/background-removal-node`");
-  }
+async function uploadTempBuffer(buffer, filename = "image.jpg", mime = "image/jpeg") {
+  try {
+    const fd = new FormData();
+    fd.append("file", new Blob([buffer], { type: mime }), filename);
+    const r = await fetch("https://cdn.zass.in/upload", { method: "POST", body: fd });
+    const j = await r.json().catch(() => null);
+    if (j?.url) return j.url;
+  } catch {}
+  try {
+    const fd = new FormData();
+    fd.append("reqtype", "fileupload");
+    fd.append("fileToUpload", new Blob([buffer], { type: mime }), filename);
+    const r = await fetch("https://catbox.moe/user/api.php", { method: "POST", body: fd });
+    const t = (await r.text()).trim();
+    if (/^https?:\/\//i.test(t)) return t;
+  } catch {}
+  throw new Error("No se pudo subir la imagen temporalmente.");
+}
 
+async function removeBgFallback(buffer, mime) {
+  const url = await uploadTempBuffer(buffer, "input.jpg", mime || "image/jpeg");
+  const endpoints = [
+    `https://api.nexray.eu.cc/tools/removebg?url=${encodeURIComponent(url)}`,
+    `https://apiii-xrina.vercel.app/ai-image/removebg?url=${encodeURIComponent(url)}`,
+  ];
+  for (const ep of endpoints) {
+    try {
+      const r = await fetch(ep);
+      if (!r.ok) continue;
+      const ct = r.headers.get("content-type") || "";
+      if (ct.includes("image/")) return Buffer.from(await r.arrayBuffer());
+      const j = await r.json().catch(() => null);
+      const imgUrl = j?.result?.url || j?.result || j?.data?.url || j?.url;
+      if (typeof imgUrl === "string" && /^https?:\/\//i.test(imgUrl)) {
+        const ir = await fetch(imgUrl);
+        if (ir.ok) return Buffer.from(await ir.arrayBuffer());
+      }
+    } catch {}
+  }
+  throw new Error("El servidor de eliminacion de fondo esta ocupado.");
+}
+
+async function removeBgLocal(buffer, mime) {
+  if (!removeBackground) throw new Error("LOCAL_NO_DISPONIBLE");
+  const blob = await removeBackground(new Blob([buffer], { type: mime || "image/jpeg" }), {
+    output: { format: "image/png" },
+  });
+  return Buffer.from(await blob.arrayBuffer());
+}
+
+async function handler(m, { sock, usedPrefix = ".", command = "sinfondo" }) {
   const q = m.quoted || m;
   const mime = q.mimetype || q.msg?.mimetype || q.message?.[q.type]?.mimetype || "";
   if (!/image\/(jpe?g|png|webp)/.test(mime)) {
@@ -59,30 +103,35 @@ async function handler(m, { sock, usedPrefix = ".", command = "sinfondo" }) {
 
     const media = await downloadFromMsg(m, sock);
     if (!media?.buffer?.length) throw new Error("No se pudo descargar la imagen");
-    if (media.buffer.length > MAX_BYTES) {
-      return m.reply("❌ La imagen es muy pesada (maximo 10 MB).");
-    }
+    if (media.buffer.length > MAX_BYTES) return m.reply("❌ La imagen es muy pesada (maximo 10 MB).");
 
-    const blob = await removeBackground(new Blob([media.buffer], { type: media.mime || mime }), {
-      output: { format: "image/png" },
-    });
-    const result = Buffer.from(await blob.arrayBuffer());
+    let result = null;
+    let localError = null;
+    try {
+      result = await removeBgLocal(media.buffer, media.mime || mime);
+    } catch (e) {
+      localError = e;
+      result = null;
+    }
+    if (!result) {
+      try {
+        result = await removeBgFallback(media.buffer, media.mime || mime);
+      } catch (e) {
+        if (localError && localError.message === "LOCAL_NO_DISPONIBLE") throw e;
+        throw e;
+      }
+    }
 
     await sock.sendMessage(
       m.chat,
-      {
-        document: result,
-        mimetype: "image/png",
-        fileName: "sin-fondo.png",
-        caption: "✨ Aqui tienes tu imagen sin fondo.",
-      },
+      { document: result, mimetype: "image/png", fileName: "sin-fondo.png", caption: "✨ Aqui tienes tu imagen sin fondo." },
       { quoted: m }
     );
     await m.react?.("✅").catch(() => {});
   } catch (e) {
     console.error(`[sinfondo] ${e?.message || e}`);
     await m.react?.("❌").catch(() => {});
-    await m.reply("❌ No pude quitar el fondo de esa imagen. Prueba con otra o intenta mas tarde.");
+    await m.reply(`❌ No pude quitar el fondo de esa imagen.\n_${e?.message || "error desconocido"}_`);
   } finally {
     busy = false;
   }
