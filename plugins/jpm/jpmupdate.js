@@ -44,7 +44,7 @@ const pluginConfig = {
       const groups = await jpmGroups(sock)
       if (!groups.length) return reply('❌ No hay grupos a los que acudir.')
 
-      const tanggal = new Date().toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'long', year: 'numeric' })
+      const tanggal = new Date().toLocaleDateString('id-ID', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: 'long', year: 'numeric' })
       const botName = global.namebot || 'Ai Miku'
       const pesan = `🚀 *¡ACTUALIZACIÓN! | ${version}*\n\n📅 *Fecha:* ${tanggal}\n\n*CAMBIOS:*\n${changelog.replace(/\\n/g, '\n')}\n\n*NOTA RECIENTE:*\n> 💡 Escribe *${prefix}menu* para ver estas funciones.\n> 📢 _Gracias por usar ${botName}_`
 
