@@ -11,7 +11,7 @@ const pluginConfig = {
     alias: ['notifclose', 'notifclosegrupo'],
     category: 'group',
     description: 'Activa o desactiva el aviso cuando se cierra el grupo',
-    usage: '.notifclosegroup on/off',
+    usage: '.notifclosegroup activar/desactivar',
     example: '.notifclosegroup on',
     isOwner: false,
     isPremium: false,
@@ -30,18 +30,18 @@ function handler(m, { sock, db }) {
     const args = m.args[0]?.toLowerCase()
     const group = db.getGroup(m.chat) || {}
 
-    if (!['on', 'off'].includes(args)) {
+    if (!['on', 'off', 'activar', 'desactivar'].includes(args)) {
         const status = group.notifCloseGroup === true ? '✅ Activo' : '❌ Inactivo'
         return m.reply(`🔒 *NOTIF. CIERRE DE GRUPO*\n\n> Estado: ${status}\n\n*Uso:*\n\`${m.prefix}notifclosegroup on\` - Activar\n\`${m.prefix}notifclosegroup off\` - Desactivar`)
     }
 
-    if ((args === 'activar' || args === 'on')) {
+    if ((args === 'activar' || args === 'on' || args === 'activar')) {
         group.notifCloseGroup = true
         db.setGroup(m.chat, group)
         return m.reply(`✅ *NOTIF CIERRE DE GRUPO ACTIVADO*`)
     }
 
-    if ((args === 'desactivar' || args === 'off')) {
+    if ((args === 'desactivar' || args === 'off' || args === 'desactivar')) {
         group.notifCloseGroup = false
         db.setGroup(m.chat, group)
         return m.reply(`❌ *NOTIF CIERRE DE GRUPO DESACTIVADO*`)
