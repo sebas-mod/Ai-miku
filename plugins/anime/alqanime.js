@@ -325,7 +325,7 @@ const pluginConfig = {
   	const jid = m.chat;
   	const data = loadData();
 
-  	if (action === 'on') {
+  	if (action === 'on' || action === 'activar') {
   		data.groups[jid] = true;
   		saveData(data);
 
@@ -348,7 +348,7 @@ const pluginConfig = {
   		return reply(text);
   	}
 
-  	if (action === 'off') {
+  	if (action === 'off' || action === 'desactivar') {
   		data.groups[jid] = false;
   		saveData(data);
 
