@@ -35,7 +35,7 @@ async function handler(m, { sock }) {
   const sub2 = args[1]?.toLowerCase();
   const groupData = db.getGroup(m.chat) || {};
   const currentStatus = groupData.notifLabelChange === true;
-  if (sub === "on" && sub2 === "all") {
+  if (sub === "on" || sub === "activar" && sub2 === "all") {
     if (!m.isOwner) {
       return m.reply(`❌ ¡Solo el propietario puede usar esta función!`);
     }
@@ -58,7 +58,7 @@ async function handler(m, { sock }) {
       return m.reply(te(m.prefix, m.command, m.pushName));
     }
   }
-  if (sub === "off" && sub2 === "all") {
+  if (sub === "off" || sub === "desactivar" && sub2 === "all") {
     if (!m.isOwner) {
       return m.reply(`❌ ¡Solo el propietario puede usar esta función!`);
     }
@@ -81,7 +81,7 @@ async function handler(m, { sock }) {
       return m.reply(te(m.prefix, m.command, m.pushName));
     }
   }
-  if (sub === "on") {
+  if (sub === "on" || sub === "activar") {
     if (currentStatus) {
       return m.reply(
         `⚠️ *NOTIF ETIQUETA YA ACTIVA*\n\n` +
@@ -98,7 +98,7 @@ async function handler(m, { sock }) {
         `_Ejemplo: Un administrador añadió la etiqueta "VIP" a un miembro_`,
     );
   }
-  if (sub === "off") {
+  if (sub === "off" || sub === "desactivar") {
     if (!currentStatus) {
       return m.reply(
         `⚠️ *NOTIF ETIQUETA YA INACTIVA*\n\n` +
