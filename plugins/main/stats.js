@@ -80,7 +80,7 @@ async function handler(m, { sock, db, uptime, config: botConfig }) {
         heap: `${formatBytes(memUsed.heapUsed)} / ${formatBytes(memUsed.heapTotal)}`,
       },
       updated: new Date().toLocaleTimeString("es-ES", {
-        timeZone: "Asia/Jakarta",
+        timeZone: "America/Argentina/Buenos_Aires",
       }),
     };
 
