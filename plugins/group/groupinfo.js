@@ -29,7 +29,7 @@ const pluginConfig = {
 }
 
 function featureStatus(val) {
-    if (val === true || val === 'on') return '✅'
+    if (val === true || val === 'on' || val === 'activar') return '✅'
     return '❌'
 }
 
@@ -87,7 +87,8 @@ async function handler(m, { sock, db }) {
         text += `AutoAI: ${featureStatus(group.autoai)}\n`
         text += `AutoDL: ${featureStatus(group.autodl)}\n`
         text += `AutoSticker: ${featureStatus(group.autosticker)}\n`
-        text += `AutoMedia: ${featureStatus(group.automedia)}\n\n`
+        text += `AutoMedia: ${featureStatus(group.automedia)}\n`
+        text += `Audios: ${featureStatus(group.audios)}\n\n`
 
         text += `🛡️ *PROTECCIÓN*\n`
         text += `AntiLink: ${featureStatus(group.antilink)}\n`
