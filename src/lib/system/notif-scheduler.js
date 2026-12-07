@@ -10,23 +10,23 @@ import { getDatabase } from '../data/database.js'
 import { logger } from '../core/logger.js'
 import { CronJob } from 'cron'
 
-const TZ = 'Asia/Jakarta'
+const TZ = 'America/Argentina/Buenos_Aires'
 
 let sock = null
 const notifCronJobs = new Map()
 let refreshJob = null
 
 const MAKAN_MESSAGES = [
-    '🍽️ *¡Hora de comer {label}!*\n\n⏰ *{jam} WIB*\n\nNo te saltes la comida, tu cuerpo necesita energía para seguir rindiendo 💪\n{menu}\n\n📌 _Configurado por @{sender}_',
+    '🍽️ *¡Hora de comer {label}!*\n\n⏰ *{jam}*\n\nNo te saltes la comida, tu cuerpo necesita energía para seguir rindiendo 💪\n{menu}\n\n📌 _Configurado por @{sender}_',
     '🥗 *¡Ey @{sender}, ya son las {jam}!*\n\nEs hora de llenar el estómago 🍛\n¡Come algo nutritivo para mantenerte en forma!\n{menu}',
-    '🍜 *Recordatorio de comida {label}*\n\n⏰ *{jam} WIB*\n\nEl estómago vacío te pone de mal humor 😤\nCome algo antes de seguir con tus cosas\n{menu}\n\n📌 _Configurado por @{sender}_',
+    '🍜 *Recordatorio de comida {label}*\n\n⏰ *{jam}*\n\nEl estómago vacío te pone de mal humor 😤\nCome algo antes de seguir con tus cosas\n{menu}\n\n📌 _Configurado por @{sender}_',
     '🍜 *¡A COMER, @{sender}!*\n\n¿Qué tal? {menu}',
 ]
 
 const TIDUR_MESSAGES = [
-    '🌙 *¡Hora de descansar!*\n\n⏰ *{jam} WIB*\n\nSuelta el celu y cierra los ojos 😴\n¡Dormir bien deja la cabeza fresca para mañana!\n_Buenas noches_ 🌟\n\n📌 _Configurado por @{sender}_',
+    '🌙 *¡Hora de descansar!*\n\n⏰ *{jam}*\n\nSuelta el celu y cierra los ojos 😴\n¡Dormir bien deja la cabeza fresca para mañana!\n_Buenas noches_ 🌟\n\n📌 _Configurado por @{sender}_',
     '💤 *¡Ya son las {jam}, @{sender}!*\n\nDescansa, no te quedes trasnochando 🛏️\nLa salud es la mejor inversión\n_Dulces sueños_ ✨',
-    '😴 *Recordatorio de sueño*\n\n⏰ *{jam} WIB*\n\nLa pantalla es enemiga del buen descanso 📵\n¡Silencia las notificaciones y a la cama!\n_Buenas noches_ 🌜\n\n📌 _Configurado por @{sender}_',
+    '😴 *Recordatorio de sueño*\n\n⏰ *{jam}*\n\nLa pantalla es enemiga del buen descanso 📵\n¡Silencia las notificaciones y a la cama!\n_Buenas noches_ 🌜\n\n📌 _Configurado por @{sender}_',
     '*¡A DORMIR, @{sender}!*\n\n⏰ Ya son las *{jam}*',
 ]
 
@@ -93,7 +93,7 @@ function buildCronJobs() {
         }
     }
 
-    logger.info('NotifScheduler', `${notifCronJobs.size} notification CronJobs active (${TZ})`)
+    logger.info('NotifScheduler', `${notifCronJobs.size} cronjobs de notificaciones activos (${TZ})`)
 }
 
 async function processEntry(entry, jam, type, key, db, dateStr) {
@@ -129,11 +129,11 @@ async function processEntry(entry, jam, type, key, db, dateStr) {
         db.setting(settingKey, allData)
 
         cleanOldSentKeys(lastSent)
-        logger.info('NotifScheduler', `Sent ${type} notification to ${entry.chatJid} (${jam})`)
+        logger.info('NotifScheduler', `notificación de ${tipoTexto(type)} enviada a ${entry.chatJid} (${jam})`)
 
         await new Promise(r => setTimeout(r, 300))
     } catch (err) {
-        logger.error('NotifScheduler', `Failed to send ${type} to ${entry.chatJid}: ${err.message}`)
+        logger.error('NotifScheduler', `no se pudo enviar la notificación de ${tipoTexto(type)} a ${entry.chatJid}: ${err.message}`)
     }
 }
 
@@ -234,7 +234,7 @@ function initNotifScheduler(socketInstance) {
     }, null, true, TZ)
 
     buildCronJobs()
-    logger.info('NotifScheduler', 'Meal & sleep notification scheduler started (CronJob, precise per-time)')
+    logger.info('NotifScheduler', 'planificador de recordatorios de comida y sueño iniciado (CronJob, hora exacta)')
 }
 
 function stopNotifScheduler() {
@@ -243,7 +243,7 @@ function stopNotifScheduler() {
         refreshJob.stop()
         refreshJob = null
     }
-    logger.info('NotifScheduler', 'Notification scheduler stopped')
+    logger.info('NotifScheduler', 'planificador de notificaciones detenido')
 }
 
 export {
