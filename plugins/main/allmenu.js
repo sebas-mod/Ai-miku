@@ -43,6 +43,7 @@ const CATEGORY_EMOJIS = {
   roleplay: "🎭",
   vercel: "▲",
   audio: "🎧",
+  audios: "🎵",
   maker: "🎨",
   channel: "📢",
   clan: "🏰",
@@ -81,7 +82,7 @@ const CATEGORY_ORDER = [
     "rich", "fun", "group", "economy", "canvas",
   "random", "convert", "info", "menfess", "user", "premium", "store",
   "ephoto", "jpm", "vps", "linode", "tts",
-  "anime", "berita", "owner",
+  "anime", "berita", "audios", "owner",
 ];
 
 function getModeFilter(m, botMode) {
