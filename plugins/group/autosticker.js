@@ -72,6 +72,13 @@ async function autoStickerHandler(m, sock) {
         if (m.isCommand) return false
         if (m.fromMe === true) return false
 
+        // Audio sticker automático (.autoaudiosticker on): guarda el último sticker/foto/video
+        // y lo combina solo cuando llega un audio.
+        try {
+            const { autoAudioStickerHandler } = await import('./autoaudiosticker.js')
+            await autoAudioStickerHandler(m, sock)
+        } catch { }
+
         const db = getDatabase()
         const groupData = db.getGroup(m.chat) || {}
 
