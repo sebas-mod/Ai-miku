@@ -27,6 +27,7 @@ const pluginConfig = {
 const FEATURES = [
   { key: "welcome", label: "Bienvenida", desc: "Mensaje de bienvenida para nuevos miembros", field: "welcome" },
   { key: "goodbye", label: "Despedida", desc: "Mensaje de despedida al salir", field: "goodbye" },
+  { key: "modohorny", label: "Modo +18", desc: "Activar/desactivar comandos NSFW (solo owner)", field: "modohorny", ownerOnly: true },
   { key: "antilink", label: "Antilink WA", desc: "Eliminar enlaces de WhatsApp", field: "antilinkgc" },
   { key: "antilinkall", label: "Antilink All", desc: "Eliminar cualquier enlace", field: "antilinkall" },
   { key: "antibot", label: "Antibot", desc: "Detectar y expulsar bots", field: "antibot" },
@@ -72,6 +73,11 @@ const ALIASES = {
   mutebot: "mutegc",
   silenciar: "mutegc",
   juegos: "game",
+  nsfw: "modohorny",
+  modo18: "modohorny",
+  horny: "modohorny",
+  menu18: "modohorny",
+  modonsfw: "modohorny",
 };
 
 function statusOf(chat, field) {
@@ -92,6 +98,9 @@ async function handler(m, { sock, command }) {
   const feature = FEATURES.find((f) => f.key === normalized);
 
   if ((isEnable || isDisable) && feature) {
+    if (feature.ownerOnly && !m.isOwner) {
+      return m.reply(`❌ Solo el *owner* puede ${isEnable ? "activar" : "desactivar"} *${feature.label}*.`);
+    }
     const value = isEnable;
     const next = { ...chat };
     const stringOnOff = new Set(["antilinkgc","antilinkall","antiremove","antijudol","antiphising","anticustom","antiswgc","antitagsw"]);
@@ -102,6 +111,10 @@ async function handler(m, { sock, command }) {
     } else {
       next[feature.field] = value;
     }
+    if (feature.key === "modohorny") {
+      next.nsfw = value;
+      next.modohorny = value;
+    }
     db.setGroup(m.chat, next);
     return m.reply(`✅ *${feature.label}* ${value ? "activado" : "desactivado"} correctamente para este grupo.`);
   }
@@ -111,7 +124,7 @@ async function handler(m, { sock, command }) {
     return m.reply(`⚠️ Opción no encontrada: *${arg}*\n\nOpciones disponibles:\n${opts}`);
   }
 
-  const rows = FEATURES.map((f) => {
+  const rows = FEATURES.filter((f) => !f.ownerOnly || m.isOwner).map((f) => {
     const on = statusOf(chat, f.field);
     return {
       header: `${on ? "✅" : "❌"} ${f.label}`,
@@ -133,7 +146,7 @@ async function handler(m, { sock, command }) {
     `● *Avisos:*\n` +
     `✅ ⇢ Función activada\n` +
     `❌ ⇢ Función desactivada\n\n` +
-    FEATURES.map((f) => `${statusOf(chat, f.field) ? "✅" : "❌"} *${f.label}* — ${f.desc}\n• \`${prefix}activar ${f.key}\` / \`${prefix}desactivar ${f.key}\``).join("\n\n");
+    FEATURES.filter((f) => !f.ownerOnly || m.isOwner).map((f) => `${statusOf(chat, f.field) ? "✅" : "❌"} *${f.label}* — ${f.desc}\n• \`${prefix}activar ${f.key}\` / \`${prefix}desactivar ${f.key}\``).join("\n\n");
 
   try {
     return await sendMikuNativeMenu(sock, m, {

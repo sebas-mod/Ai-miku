@@ -19,15 +19,21 @@ export default {
     ppKosong: "https://cdn.zass.in/Mek743AGot.jpeg",
 
     // Imagen del menú (cada una por separado, allmenu no usa small)
-    menu: "https://c.termai.cc/i126/Orm.jpg",
-    allmenu: "https://c.termai.cc/i180/C21.jpg",
+    menu: "https://cdn.zass.in/y50dNa561Y.jpeg",
+    allmenu: "https://cdn.zass.in/wxTmahkArh.jpeg",
 
     // Imagen de bienvenida al grupo
-    welcome: "https://cdn.zass.in/P0bAQ7HRMv.jpg",
-    goodbye: "https://cdn.zass.in/17Ly3jWUph.jpeg",
+    welcome: "https://cdn.zass.in/fnumCJM3tj.jpeg",
+    goodbye: "https://cdn.zass.in/DgPvPqEIdA.jpeg",
 
     // Imagen de registro
     daftar: "https://cdn.zass.in/P3Q2YXg8u3.jpeg",
+
+    // Imagen del menú +18
+    menu18: "https://cdn.zass.in/d0taDZnDVh.jpeg",
+
+    // Imagen de ajustes del grupo
+    groupsettings: "https://cdn.zass.in/XgxqUgVZ2e.jpeg",
   },
 
   // Fondo del canvas = archivo jpg local (sin URL). Solo reemplaza el jpg por uno con el mismo nombre y tamaño.
