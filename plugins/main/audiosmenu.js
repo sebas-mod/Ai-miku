@@ -55,7 +55,14 @@ ${listaGlobal} ${listaLocal.length > 0 ? `\n\n---\n\n\`<LISTA LOCAL/>\`\n\n${lis
     };
   }
 
-  await conn.sendMessage(m.chat, { text: str, contextInfo }, { quoted: m });
+  const imgPath = path.resolve("./src/assets/thumbs/audiosmenu.jpg");
+  let imgBuffer = null;
+  try { imgBuffer = fs.readFileSync(imgPath); } catch (e) { console.error("[❌] No se pudo leer la imagen del menú de audios:", e); }
+  if (imgBuffer) {
+    await conn.sendMessage(m.chat, { image: imgBuffer, caption: str, contextInfo }, { quoted: m });
+  } else {
+    await conn.sendMessage(m.chat, { text: str, contextInfo }, { quoted: m });
+  }
 };
 handler.help = ["menu2", "audios"];
 handler.tags = ["main"];
