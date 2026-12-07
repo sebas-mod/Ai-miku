@@ -172,7 +172,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   const user = (await db.getUser(m.sender)) || {};
 
   const now = new Date(
-    new Date().toLocaleString("en-US", { timeZone: "Asia/Makassar" })
+    new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" })
   );
   const pad = (n) => String(n).padStart(2, "0");
   const timeStr = `${pad(now.getHours())}.${pad(now.getMinutes())}`;
@@ -187,7 +187,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     `╭ ✦ : *${botName}* ﹒‹𝟹`,
     `│ 🧼 ᐧ Hola, ${m.pushName || "Usuario"} ´ˎ˗`,
     "│ : 🌸 ⬡ Tu asistente en WhatsApp ㇌",
-    `╰ ✦ • ⺌ ${timeStr} WITA .❀`,
+    `╰ ✦ • ⺌ ${timeStr} .❀`,
     "",
     "︵‿୨♡୧‿︵︵‿୨♡୧‿︵",
     "✿﹕ PERFIL",
