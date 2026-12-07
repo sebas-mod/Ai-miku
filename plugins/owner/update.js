@@ -1,63 +1,62 @@
-import { execSync } from 'node:child_process'
+import { execSync } from "node:child_process";
 
 const pluginConfig = {
-	name: 'update',
-	alias: ['actualizar', 'gitpull'],
-	category: 'owner',
-	description: 'Actualiza el bot desde el repositorio (git pull).',
-	usage: '.update',
-	example: '.update',
-	isOwner: true,
-	isPremium: false,
-	isGroup: false,
-	isPrivate: false,
-	cooldown: 5,
-	energi: 0,
-	isEnabled: true
+  name: "update",
+  alias: ["actualizar", "gitpull"],
+  category: "owner",
+  description: "Actualiza el bot desde el repositorio (git pull)",
+  usage: ".update",
+  example: ".update",
+  isOwner: true,
+  cooldown: 5,
+  energi: 0,
+  isEnabled: true,
+};
+
+function run(cmd) {
+  return execSync(cmd, { encoding: "utf-8", timeout: 120000, stdio: ["ignore", "pipe", "pipe"] });
 }
 
-const handler = async (m, { conn, text }) => {
-	try {
-		const stdout = execSync('git pull' + (m.fromMe && text ? ' ' + text : ''))
-		let messager = stdout.toString()
-		if (messager.includes('Already up to date.')) messager = '✅ YA ESTÁ ACTUALIZADO A LA VERSIÓN RECIENTE.'
-		if (messager.includes('Updating')) messager = '✅ ' + stdout.toString() + '\n\n> Reinicia el bot para aplicar cambios: .restart'
-		conn.reply(m.chat, messager, m)
-	} catch {
-		try {
-			const status = execSync('git status --porcelain')
-			if (status.length > 0) {
-				const conflictedFiles = status
-					.toString()
-					.split('\n')
-					.filter((line) => line.trim() !== '')
-					.map((line) => {
-						if (
-							line.includes('.npm/') ||
-							line.includes('.cache/') ||
-							line.includes('tmp/') ||
-							line.includes('GataBotSession/') ||
-							line.includes('npm-debug.log')
-						) {
-							return null
-						}
-						return '*→ ' + line.slice(3) + '*'
-					})
-					.filter(Boolean)
-				if (conflictedFiles.length > 0) {
-					const errorMessage = '⚠️ Se han encontrado cambios locales en los archivos del bot que entran en conflicto con las nuevas actualizaciones del repositorio. Para actualizar, reinstala el bot o realiza las actualizaciones manualmente.\n\n*ARCHIVOS EN CONFLICTO:*\n\n' + conflictedFiles.join('\n')
-					await conn.reply(m.chat, errorMessage, m)
-				}
-			}
-		} catch (error) {
-			console.error(error)
-			await m.reply('❌ Ocurrió un error al actualizar.')
-		}
-	}
+async function handler(m) {
+  await m.react?.("🔄").catch(() => {});
+  try {
+    const out = run("git pull");
+    const msg = String(out || "").trim();
+
+    if (msg.includes("Already up to date")) {
+      return m.reply("✅ Ya está actualizado a la versión más reciente.");
+    }
+    if (msg) {
+      return m.reply(`✅ *Actualización completada*\n\n${msg}\n\n> Reinicia el bot para aplicar cambios: \`.restart\``);
+    }
+    return m.reply("✅ Actualización completada.\n\n> Reinicia el bot para aplicar cambios: `.restart`");
+  } catch (e) {
+    const errText = String(e?.stderr || e?.message || e || "").trim();
+
+    try {
+      const status = run("git status --porcelain").trim();
+      if (status) {
+        const ignored = [".npm/", ".cache/", "tmp/", "node_modules/", "npm-debug.log"];
+        const conflicted = status
+          .split("\n")
+          .map((l) => l.trimEnd())
+          .filter((l) => l && !ignored.some((p) => l.includes(p)))
+          .map((l) => `• ${l.slice(3).trim() || l}`);
+
+        if (conflicted.length > 0) {
+          return m.reply(
+            "⚠️ *No se pudo actualizar por cambios locales/conflictos.*\n\n" +
+              "*Archivos en conflicto/cambiados:*\n" +
+              conflicted.join("\n") +
+              "\n\n> Resuelve los cambios manualmente o restaura esos archivos y vuelve a intentar."
+          );
+        }
+      }
+    } catch {}
+
+    const detail = errText ? `\n\nDetalle:\n${errText.slice(0, 800)}` : "";
+    return m.reply("❌ Ocurrió un error al actualizar." + detail);
+  }
 }
 
-handler.command = /^(update|actualizar|gitpull)$/i
-handler.rowner = true
-
-export { pluginConfig as config, handler }
-export default handler
+export { pluginConfig as config, handler };
