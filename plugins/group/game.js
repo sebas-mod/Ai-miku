@@ -41,7 +41,7 @@ async function handler(m, { sock }) {
   const db = getDatabase();
   const group = db.getGroup(m.chat) || db.setGroup(m.chat);
 
-  const isEnable = args === "on";
+  const isEnable = args === "on" || args === "activar";
 
   if (group.game === isEnable) {
     return m.reply(`🎮 La función de juegos ya está *${isEnable ? "ACTIVA" : "INACTIVA"}* en este grupo.`);
