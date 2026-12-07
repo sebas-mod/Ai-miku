@@ -37,7 +37,7 @@ async function handler(m, { sock }) {
     try {
         const stats = fs.statSync(dbPath)
         const data = fs.readFileSync(dbPath)
-        const now = moment().tz('Asia/Jakarta')
+        const now = moment().tz('America/Argentina/Buenos_Aires')
         const timestamp = now.format('YYYY-MM-DD_HH-mm-ss')
         const fileName = `db_backup_${timestamp}.json`
         await sock.sendMessage(m.chat, {
