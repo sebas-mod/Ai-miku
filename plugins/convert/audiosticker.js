@@ -1,9 +1,11 @@
-import {
+import * as baileys from '@rexxhayanasi/elaina-baileys'
+
+const {
 	prepareWAMessageMedia,
 	proto,
 	downloadMediaMessage,
 	downloadContentFromMessage
-} from '@whiskeysockets/baileys'
+} = baileys
 
 import { randomBytes } from 'node:crypto'
 import { execFile } from 'node:child_process'
@@ -11,6 +13,8 @@ import { promisify } from 'node:util'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
+
+import config from '../../config.js'
 
 const execFileAsync = promisify(execFile)
 const DURACION_MAXIMA = 25
@@ -119,7 +123,7 @@ function modificarProto(p) {
 async function asegurarModificado() {
 	modificarProto(proto)
 
-	for (const paquete of ['kage-baileys', '@whiskeysockets/baileys', 'baileys']) {
+	for (const paquete of ['@rexxhayanasi/elaina-baileys', 'baileys']) {
 		try {
 			const modulo = await import(paquete)
 
@@ -345,7 +349,7 @@ async function descargarBuffer(nodo, info, cliente) {
 
 function crearExif(packname, author) {
 	const json = {
-		'sticker-pack-id': 'com.alya.ai.audiosticker',
+		'sticker-pack-id': 'com.aimiku.assistant.audiosticker',
 		'sticker-pack-name': String(packname ?? ''),
 		'sticker-pack-publisher': String(author ?? ''),
 		emojis: ['🔊']
@@ -998,7 +1002,7 @@ const handler = async (m, extra = {}) => {
 			global.packname ||
 			global.stickpack ||
 			global.namaBot ||
-			'Alya AI'
+			'Ai Miku'
 
 		const author =
 			autorPersonalizado ||
@@ -1232,4 +1236,32 @@ handler.help = ['audiosticker [paquete|autor]']
 handler.desc = 'Crea stickers estáticos o GIF animados con sonido de hasta 25 segundos mediante un sistema de sesiones.'
 handler.limit = true
 
+const pluginConfig = {
+	name: 'audiosticker',
+	alias: ['stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio'],
+	category: 'convert',
+	description: 'Crea stickers estáticos o GIF animados con sonido de hasta 25 segundos mediante un sistema de sesiones.',
+	usage: '.audiosticker [pack|author]',
+	example: '.saudio',
+	isOwner: false,
+	isPremium: false,
+	isGroup: false,
+	isPrivate: false,
+	cooldown: 5,
+	energi: 1,
+	isEnabled: true
+}
+
+async function handleAudioStickerBefore(m, sock) {
+	return handler.before(m, {
+		sock,
+		conn: sock,
+		text: m?.text || m?.body || '',
+		reply: (texto) => sock?.sendMessage?.(m.chat, { text: texto }, { quoted: m }),
+		usedPrefix: '.',
+		command: 'audiosticker'
+	})
+}
+
+export { pluginConfig as config, handler, handleAudioStickerBefore }
 export default handler
