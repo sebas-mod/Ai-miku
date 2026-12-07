@@ -110,7 +110,7 @@ async function handler(m, { sock, usedPrefix = ".", command = "sinfondo", args =
     if (!result) result = await removeBgFallback(media.buffer, media.mime || mime);
 
     const asImg = (args[0] || "").toLowerCase() === "img";
-    const now = new Date().toLocaleString("es-EC", { timeZone: "America/Guayaquil", hour12: true });
+    const now = new Date().toLocaleString("es-EC", { timeZone: "America/Argentina/Buenos_Aires", hour12: true });
     const caption = [
       "╭━━━〔 ✨ *SIN FONDO* 〕━━━⬣",
       "┃",
