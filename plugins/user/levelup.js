@@ -20,7 +20,7 @@ const pluginConfig = {
   alias: ["lvlup", "naiklevel", "levelnotif", "nivelup"],
   category: "user",
   description: "Comprueba la subida de nivel manualmente y ajusta el aviso de subida",
-  usage: ".levelup [on/off]",
+  usage: ".levelup [activar/desactivar]",
   example: ".levelup",
   isOwner: false,
   isPremium: false,
@@ -41,7 +41,7 @@ async function handler(m) {
 
   if (!user.settings) user.settings = {};
 
-  if (sub === "on" || sub === "enable") {
+  if (sub === "on" || sub === "activar" || sub === "enable") {
     user.settings.levelupNotif = true;
     await db.save();
     return m.reply(
@@ -52,7 +52,7 @@ async function handler(m) {
     );
   }
 
-  if (sub === "off" || sub === "disable") {
+  if (sub === "off" || sub === "desactivar" || sub === "disable") {
     user.settings.levelupNotif = false;
     await db.save();
     return m.reply(
@@ -104,7 +104,7 @@ async function handler(m) {
     `│ ✦ Actualmente estás en *Nv.${actualLevel}* (*${rank.title}*).\n` +
     `│ 🔋 *Progres:* [${bar}]\n` +
     `│ ✨ *Te faltan:* *${expToNextLevel(totalExp).toLocaleString("es-ES")} EXP* para llegar a *Nv.${actualLevel + 1}*!\n` +
-    `│ 🔔 *Notificación automática:* ${notifState} (\`${p}levelup on/off\`)\n` +
+    `│ 🔔 *Notificación automática:* ${notifState} (\`${p}levelup activar/desactivar\`)\n` +
     `├─── ❖ 『 💡 *CONSEJOS PARA SUBIR DE NIVEL RÁPIDO* 』 ❖\n` +
     `│ ◦ Usa \`${p}boostexp\` cada 30 minutos\n` +
     `│ ◦ Completa tus tareas diarias con \`${p}daily\`\n` +
