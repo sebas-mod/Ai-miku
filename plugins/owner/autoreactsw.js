@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['autoreaksi', 'reactsw', 'autoreactstory'],
     category: 'owner',
     description: 'Reacciona automáticamente a todos los estados de WhatsApp',
-    usage: '.autoreactsw on/off [emoji]',
+    usage: '.autoreactsw activar/desactivar [emoji]',
     example: '.autoreactsw on 🔥',
     isOwner: true,
     isPremium: false,
@@ -44,7 +44,7 @@ async function handler(m) {
         )
     }
 
-    if (action === 'on') {
+    if (action === 'on' || action === 'activar') {
         db.setting('autoReactSW', { enabled: true, emoji })
         db.save()
         await m.react('✅')
@@ -55,7 +55,7 @@ async function handler(m) {
         )
     }
 
-    if (action === 'off') {
+    if (action === 'off' || action === 'desactivar') {
         db.setting('autoReactSW', { enabled: false, emoji: current.emoji })
         db.save()
         await m.react('✅')
