@@ -4,8 +4,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 const pluginConfig = {
   name: "menu18",
   alias: [
-    "menu+18","menunsfw","menuhorny","menuporno","menuadulto","hornymenu","menuhot",
-    "modohorny","modo18","nsfwmode","modonsfw","horarionsfw","horariohorny","horario18",
+    "menu+18","menu18",
     "pornovid","nsfwvid","videoxxx",
     "pornovid2","nsfwvid2","videoxxx2",
     "pornovidlesbi","nsfwvidlesbi","videolesbi",
@@ -34,7 +33,7 @@ const pluginConfig = {
     "pornoneko","nsfwneko"
   ],
   category: "nsfw",
-  description: "Muestra el menu de contenido +18 y ejecuta comandos NSFW (solo owner puede activar)",
+  description: "Muestra el menú +18 (solo owner puede activar/desactivar)",
   usage: ".menu18",
   example: ".menu18",
   cooldown: 5,
@@ -133,47 +132,57 @@ const VIDEOS = {
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 function caption(name) {
-  return `🔞 *${name}*\n\n_Usa estos comandos con responsabilidad._`;
+  return `🔞 *${name}*`;
 }
 
-function menuText(prefix) {
+function isEnabled(group) {
+  return group?.modohorny === true || group?.nsfw === true || group?.menu18 === true;
+}
+
+function menuText(prefix, enabled) {
+  const estado = enabled ? "✅ ACTIVADO" : "❌ DESACTIVADO";
   return [
     "╭━━━〔 *MENU +18* 〕━━━⬣",
     "┃",
-    "┃ ⚠️ *Solo para adultos (+18)*",
-    "┃ El owner debe activarlo en el grupo.",
+    "┃ *Estado:* " + estado,
+    "┃ *Solo owner* puede activar/desactivar.",
     "┃",
-    "┃ *Videos:*",
-    `┃ • ${prefix}pornovid`,
-    `┃ • ${prefix}pornovid2`,
-    `┃ • ${prefix}pornovidgay`,
-    `┃ • ${prefix}pornovidlesbi`,
-    `┃ • ${prefix}pornovidbisexual`,
-    `┃ • ${prefix}pornovidrandom`,
+    "┃┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈",
+    "┃ *VIDEOS*",
+    `┃ ➺ ${prefix}pornovid`,
+    `┃ ➺ ${prefix}pornovid2`,
+    `┃ ➺ ${prefix}pornovidgay`,
+    `┃ ➺ ${prefix}pornovidlesbi`,
+    `┃ ➺ ${prefix}pornovidbisexual`,
+    `┃ ➺ ${prefix}pornovidrandom`,
     "┃",
-    "┃ *Imagenes/GIF (API):*",
-    `┃ • ${prefix}tetas`,
-    `┃ • ${prefix}trasero`,
-    `┃ • ${prefix}pene`,
-    `┃ • ${prefix}porno`,
-    `┃ • ${prefix}porngorandom`,
-    `┃ • ${prefix}pies`,
-    `┃ • ${prefix}ecchi`,
-    `┃ • ${prefix}furro`,
-    `┃ • ${prefix}hentai`,
-    `┃ • ${prefix}trapito`,
-    `┃ • ${prefix}lesbiana`,
-    `┃ • ${prefix}bragas`,
-    `┃ • ${prefix}pussy`,
-    `┃ • ${prefix}pechos`,
-    `┃ • ${prefix}yaoi`,
-    `┃ • ${prefix}yuri`,
-    `┃ • ${prefix}pack`,
-    `┃ • ${prefix}packchica`,
-    `┃ • ${prefix}packchico`,
+    "┃┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈",
+    "┃ *IMAGENES / GIF*",
+    `┃ ➺ ${prefix}tetas`,
+    `┃ ➺ ${prefix}pechos`,
+    `┃ ➺ ${prefix}trasero`,
+    `┃ ➺ ${prefix}pene`,
+    `┃ ➺ ${prefix}pussy`,
+    `┃ ➺ ${prefix}porno`,
+    `┃ ➺ ${prefix}pack`,
+    `┃ ➺ ${prefix}packchica`,
+    `┃ ➺ ${prefix}packchico`,
+    `┃ ➺ ${prefix}pies`,
+    `┃ ➺ ${prefix}hentai`,
+    `┃ ➺ ${prefix}ecchi`,
+    `┃ ➺ ${prefix}furro`,
+    `┃ ➺ ${prefix}trapito`,
+    `┃ ➺ ${prefix}lesbiana`,
+    `┃ ➺ ${prefix}bragas`,
+    `┃ ➺ ${prefix}anal`,
+    `┃ ➺ ${prefix}yaoi`,
+    `┃ ➺ ${prefix}yuri`,
+    `┃ ➺ ${prefix}porngorandom`,
     "┃",
-    "┃ *Control (solo owner):*",
-    `┃ • ${prefix}modohorny on/off`,
+    "┃┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈",
+    "┃ *CONTROL (OWNER)*",
+    `┃ ➺ ${prefix}activar menu18`,
+    `┃ ➺ ${prefix}desactivar menu18`,
     "╰━━━━━━━━━━━━━━━━⬣",
   ].join("\n");
 }
@@ -199,17 +208,48 @@ async function sendUrlMedia(m, sock, url, name, opts = {}) {
   }
 }
 
+async function sendMenu(m, sock, database, prefix) {
+  const group = m.isGroup ? (database.getGroup(m.chat) || {}) : {};
+  const enabled = isEnabled(group);
+  const text = menuText(prefix, enabled);
+  const custom = group.menu18Image || group.menu18Img || null;
+  try {
+    let imageUrl = custom;
+    if (!imageUrl) {
+      try {
+        const { getThumbUrl } = await import("../../src/lib/core/media.js");
+        imageUrl = getThumbUrl("menu18");
+      } catch {}
+    }
+    if (imageUrl) {
+      await sock.sendMessage(m.chat, { image: { url: imageUrl }, caption: text }, { quoted: m });
+      return;
+    }
+  } catch {}
+  return m.reply(text);
+}
+
+async function notifyDisabled(m, prefix) {
+  return m.reply(
+    `🔞 *MENU +18 DESACTIVADO*\n\n` +
+      `Este comando está desactivado en este grupo.\n\n` +
+      `> Para activarlo, un *owner* debe usar:\n` +
+      `> *${prefix}activar menu18*\n\n` +
+      `_Para ver el menú usa:_ *${prefix}menu18*`
+  );
+}
+
 function checkNsfwAllowed(m, db) {
   if (!m.isGroup) {
-    if (!m.isOwner) return { ok: false, msg: "🔞 Los comandos +18 solo están disponibles en grupos donde el owner los active." };
+    if (!m.isOwner) return { ok: false, msg: "🔞 Los comandos +18 solo están disponibles en grupos." };
     return { ok: true };
   }
   const group = db.getGroup(m.chat) || {};
-  const enabled = group.modohorny === true || group.nsfw === true;
-  const horario = group.horarioNsfw;
+  const enabled = isEnabled(group);
   if (!enabled) {
-    return { ok: false, msg: "🔞 *Modo +18 desactivado.*\n\nUn owner debe activarlo con:\n*.modohorny on*" };
+    return { ok: false, disabled: true, msg: "" };
   }
+  const horario = group.horarioNsfw;
   if (horario && horario.inicio && horario.fin) {
     const now = moment.tz("America/Guayaquil");
     const cur = now.format("HH:mm");
@@ -218,7 +258,7 @@ function checkNsfwAllowed(m, db) {
     let within = false;
     if (ini <= fin) within = cur >= ini && cur <= fin;
     else within = cur >= ini || cur <= fin;
-    if (!within) return { ok: false, msg: `⚠️ Este comando +18 solo funciona en el horario habilitado: ${ini} a ${fin}` };
+    if (!within) return { ok: false, msg: `⚠️ Los comandos +18 solo funcionan en el horario habilitado: ${ini} a ${fin}` };
   }
   return { ok: true };
 }
@@ -227,67 +267,30 @@ async function handler(m, { sock, db, command, args }) {
   const cmd = (command || "").toLowerCase();
   const prefix = m.prefix || ".";
   const database = db || getDatabase();
+  const arg = (args[0] || "").toLowerCase().trim();
 
-  // menu
-  if (["menu18", "menu+18", "menunsfw", "menuhorny", "menuporno", "menuadulto", "hornymenu", "menuhot"].includes(cmd)) {
-    const group = m.isGroup ? (database.getGroup(m.chat) || {}) : {};
-    const enabled = group.modohorny === true || group.nsfw === true;
-    const head = enabled ? "✅ *Modo +18:* activado" : "❌ *Modo +18:* desactivado (solo owner puede activarlo)";
-    const text = `${menuText(prefix)}\n\n${head}`;
-    const custom = group.menu18Image || group.menu18Img || null;
-    try {
-      let imageUrl = custom;
-      if (!imageUrl) {
-        try {
-          const { getThumbUrl } = await import("../../src/lib/core/media.js");
-          imageUrl = getThumbUrl("menu18");
-        } catch {}
-      }
-      if (imageUrl) {
-        await sock.sendMessage(m.chat, { image: { url: imageUrl }, caption: text }, { quoted: m });
-        return;
-      }
-    } catch {}
-    return m.reply(text);
-  }
-
-  // toggle (owner only)
-  if (["modohorny", "modo18", "nsfwmode", "modonsfw"].includes(cmd)) {
-    if (!m.isOwner) return m.reply("❌ Solo el *owner* puede activar o desactivar el modo +18.");
-    if (!m.isGroup) return m.reply("❌ Este comando solo funciona en grupos.");
-    const arg = (args[0] || "").toLowerCase();
-    const group = database.getGroup(m.chat) || {};
-    const current = group.modohorny === true || group.nsfw === true;
-    let next;
-    if (["on", "1", "activar", "encender", "abrir", "enable"].includes(arg)) next = true;
-    else if (["off", "0", "desactivar", "apagar", "cerrar", "disable"].includes(arg)) next = false;
-    else next = !current;
-    database.setGroup(m.chat, { ...group, modohorny: next, nsfw: next });
-    return m.reply(next
-      ? "🔞 *Modo +18 activado* en este grupo.\nUsa *.menu18* para ver los comandos."
-      : "✅ *Modo +18 desactivado* en este grupo.");
-  }
-
-  // horario nsfw (owner only)
-  if (["horarionsfw", "horariohorny", "horario18"].includes(cmd)) {
-    if (!m.isOwner) return m.reply("❌ Solo el *owner* puede configurar el horario +18.");
-    if (!m.isGroup) return m.reply("❌ Este comando solo funciona en grupos.");
-    const group = database.getGroup(m.chat) || {};
-    const ini = args[0];
-    const fin = args[1];
-    if (!ini || !fin) {
-      database.setGroup(m.chat, { ...group, horarioNsfw: null });
-      return m.reply("✅ Horario +18 eliminado. Los comandos +18 funcionarán sin restricción de hora (si el modo está activo).\n\nUso: *.horarionsfw 22:00 06:00*");
+  // menu / toggle command
+  if (["menu18", "menu+18"].includes(cmd)) {
+    // owner toggle via same command: .menu18 on/off
+    if (["on", "off", "activar", "desactivar", "enable", "disable", "1", "0"].includes(arg)) {
+      if (!m.isOwner) return m.reply("❌ Solo el *owner* puede activar o desactivar el menú +18.");
+      if (!m.isGroup) return m.reply("❌ Este comando solo funciona en grupos.");
+      const group = database.getGroup(m.chat) || {};
+      const next = ["on", "activar", "enable", "1"].includes(arg);
+      database.setGroup(m.chat, { ...group, modohorny: next, nsfw: next, menu18: next });
+      return m.reply(next
+        ? "✅ *Menú +18 activado* correctamente en este grupo.\n\n> Usa *.menu18* para ver los comandos."
+        : "❌ *Menú +18 desactivado* correctamente en este grupo.");
     }
-    const re = /^\d{1,2}:\d{2}$/;
-    if (!re.test(ini) || !re.test(fin)) return m.reply("⚠️ Formato inválido. Usa: *.horarionsfw 22:00 06:00*");
-    database.setGroup(m.chat, { ...group, horarioNsfw: { inicio: ini, fin } });
-    return m.reply(`✅ Horario +18 configurado: *${ini}* a *${fin}* (America/Guayaquil).`);
+    return sendMenu(m, sock, database, prefix);
   }
 
   // content commands
   const gate = checkNsfwAllowed(m, database);
-  if (!gate.ok) return m.reply(gate.msg);
+  if (!gate.ok) {
+    if (gate.disabled) return notifyDisabled(m, prefix);
+    return m.reply(gate.msg);
+  }
 
   const videoMap = {
     pornovid: "pornovid", nsfwvid: "pornovid", videoxxx: "pornovid",
@@ -299,17 +302,16 @@ async function handler(m, { sock, db, command, args }) {
   };
   if (videoMap[cmd]) {
     const key = videoMap[cmd];
-    try{await m.react?.("🔞")}catch{}
+    try { await m.react?.("🔞"); } catch {}
     return sendUrlMedia(m, sock, pick(VIDEOS[key]), key);
   }
 
-  // image/api commands (nekobot + waifu.pics + purrbot style public endpoints)
   const apiMap = {
     tetas: ["https://nekobot.xyz/api/image?type=boobs", "message"],
     pornpechos: ["https://nekobot.xyz/api/image?type=boobs", "message"],
     trasero: ["https://nekobot.xyz/api/image?type=ass", "message"],
     pornoass: ["https://nekobot.xyz/api/image?type=ass", "message"],
-    pene: null, // handled below
+    pene: null,
     pornopene: null,
     pussy: ["https://nekobot.xyz/api/image?type=pussy", "message"],
     pornopussy: ["https://nekobot.xyz/api/image?type=pussy", "message"],
@@ -345,7 +347,7 @@ async function handler(m, { sock, db, command, args }) {
   };
 
   if (cmd in apiMap) {
-    try{await m.react?.("🔞")}catch{}
+    try { await m.react?.("🔞"); } catch {}
     const entry = apiMap[cmd];
     if (cmd === "pene" || cmd === "pornopene") {
       try {
@@ -366,7 +368,6 @@ async function handler(m, { sock, db, command, args }) {
     }
   }
 
-  // local list based images
   const listMap = {
     pack: [
       "https://i.imgur.com/XbW7FO2.jpg","https://i.imgur.com/ciuzM98.jpg","https://i.imgur.com/uHsrrrx.jpg","https://i.imgur.com/PVi8YDi.jpg",
@@ -398,19 +399,17 @@ async function handler(m, { sock, db, command, args }) {
   };
   const listAlias = { pack: "pack", pornopack: "pack", nsfwpack: "pack", packchica: "packchica", pornopackchica: "packchica", nsfwpackgirl: "packchica", packchico: "packchico", pornopackchico: "packchico", nsfwpackmen: "packchico" };
   if (listAlias[cmd]) {
-    try{await m.react?.("🔞")}catch{}
+    try { await m.react?.("🔞"); } catch {}
     return sendUrlMedia(m, sock, pick(listMap[listAlias[cmd]]), listAlias[cmd], { type: "image" });
   }
 
-  // porngorandom from packs combined
   if (["porngorandom", "pornrandom", "pornoaleatorio"].includes(cmd)) {
-    try{await m.react?.("🔞")}catch{}
+    try { await m.react?.("🔞"); } catch {}
     const all = [...listMap.pack, ...listMap.packchica];
     return sendUrlMedia(m, sock, pick(all), "porno random", { type: "image" });
   }
 
-  // default: show menu hint
-  return m.reply(`Usa *${prefix}menu18* para ver los comandos +18 disponibles.`);
+  return sendMenu(m, sock, database, prefix);
 }
 
 export default {

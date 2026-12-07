@@ -27,7 +27,7 @@ const pluginConfig = {
 const FEATURES = [
   { key: "welcome", label: "Bienvenida", desc: "Mensaje de bienvenida para nuevos miembros", field: "welcome" },
   { key: "goodbye", label: "Despedida", desc: "Mensaje de despedida al salir", field: "goodbye" },
-  { key: "modohorny", label: "Modo +18", desc: "Activar/desactivar comandos NSFW (solo owner)", field: "modohorny", ownerOnly: true },
+  { key: "menu18", label: "Menu +18", desc: "Activar/desactivar comandos +18 (solo owner)", field: "menu18", ownerOnly: true },
   { key: "antilink", label: "Antilink WA", desc: "Eliminar enlaces de WhatsApp", field: "antilinkgc" },
   { key: "antilinkall", label: "Antilink All", desc: "Eliminar cualquier enlace", field: "antilinkall" },
   { key: "antibot", label: "Antibot", desc: "Detectar y expulsar bots", field: "antibot" },
@@ -73,11 +73,6 @@ const ALIASES = {
   mutebot: "mutegc",
   silenciar: "mutegc",
   juegos: "game",
-  nsfw: "modohorny",
-  modo18: "modohorny",
-  horny: "modohorny",
-  menu18: "modohorny",
-  modonsfw: "modohorny",
 };
 
 function statusOf(chat, field) {
@@ -111,9 +106,10 @@ async function handler(m, { sock, command }) {
     } else {
       next[feature.field] = value;
     }
-    if (feature.key === "modohorny") {
+    if (feature.key === "menu18") {
       next.nsfw = value;
       next.modohorny = value;
+      next.menu18 = value;
     }
     db.setGroup(m.chat, next);
     return m.reply(`✅ *${feature.label}* ${value ? "activado" : "desactivado"} correctamente para este grupo.`);
