@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['toxic', 'antitoxik', 'antitoxico'],
     category: 'group',
     description: 'Configura el antitóxico en el grupo',
-    usage: '.antitoxic <on/off/warn/metode>',
+    usage: '.antitoxic <activar/desactivar/warn/metode>',
     example: '.antitoxic on',
     isOwner: false,
     isPremium: false,
@@ -136,7 +136,7 @@ async function handler(m, { sock }) {
         txt += `> Avisos máx.: *${maxWarn}*\n`
         txt += `> Método: *${method}*\n\n`
         txt += `*Comandos:*\n`
-        txt += `> \`.antitoxic on/off\`\n`
+        txt += `> \`.antitoxic activar/desactivar\`\n`
         txt += `> \`.antitoxic warn <1-10>\`\n`
         txt += `> \`.antitoxic metode kick/delete\`\n`
         txt += `> \`.addtoxic <palabra>\`\n`
@@ -147,14 +147,14 @@ async function handler(m, { sock }) {
         return
     }
 
-    if (subCommand === 'on') {
+    if (subCommand === 'on' || subCommand === 'activar') {
         db.setGroup(m.chat, { antitoxic: true })
         m.react('✅')
         await m.reply(`✅ *Antitóxico activado*`)
         return
     }
 
-    if (subCommand === 'off') {
+    if (subCommand === 'off' || subCommand === 'desactivar') {
         db.setGroup(m.chat, { antitoxic: false })
         m.react('❌')
         await m.reply(`❌ *Antitóxico desactivado*`)
