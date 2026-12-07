@@ -30,7 +30,7 @@ const pluginConfig = {
     isEnabled: true
 }
 
-  const WIB = 7 * 36e5
+  const OFFSET = -3 * 36e5
   const MIN_MS = 10_000
   const MAX_MS = 365 * 864e5
   const MAX_PER_USER = 20
@@ -52,8 +52,8 @@ const pluginConfig = {
       const h = Number(mm[1])
       const min = Number(mm[2])
       if (h > 23 || min > 59) return null
-      const wib = new Date(now + WIB)
-      let t = Date.UTC(wib.getUTCFullYear(), wib.getUTCMonth(), wib.getUTCDate() + dayOffset, h, min) - WIB
+      const wib = new Date(now + OFFSET)
+      let t = Date.UTC(wib.getUTCFullYear(), wib.getUTCMonth(), wib.getUTCDate() + dayOffset, h, min) - OFFSET
       if (dayOffset === 0 && t <= now) t += 864e5
       return t
   }
