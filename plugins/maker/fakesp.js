@@ -54,7 +54,7 @@ const config = MikuRuntime.config;
       const now = new Date()
       ctx.font = '14px "Times New Roman"'
       ctx.fillText(now.toLocaleDateString('id-ID'), canvas.width / 2, 400)
-      ctx.fillText('Pukul: 08.00 WIB', canvas.width / 2, 440)
+      ctx.fillText('Pukul: 08.00', canvas.width / 2, 440)
       ctx.fillText('Tempat: Ruang Rapat Utama', canvas.width / 2, 480)
 
       return canvas.toBuffer('image/png')
