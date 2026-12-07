@@ -31,7 +31,7 @@ const pluginConfig = {
 
   const ALIAS = { github: 'github', gh: 'github', vercel: 'vercel', do: 'digitalocean', digitalocean: 'digitalocean', vps: 'digitalocean', panel: 'panel' }
   const CMD = { github: 'settoken', vercel: 'setvercel', digitalocean: 'setdo', panel: 'setpanel' }
-  const when = (t) => (t ? new Date(t).toLocaleString('es-ES', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' }) : '-')
+  const when = (t) => (t ? new Date(t).toLocaleString('es-ES', { timeZone: 'America/Argentina/Buenos_Aires', dateStyle: 'medium', timeStyle: 'short' }) : '-')
 
   async function handler(m, { text, prefix, reply, sender }) {
       const [sub, which] = String(text || '').trim().toLowerCase().split(/\s+/)
