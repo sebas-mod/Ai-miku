@@ -12,7 +12,7 @@ const pluginConfig = {
     alias: ['voicecommand', 'vncmd', 'cmdnota'],
     category: 'owner',
     description: 'Activa comandos por nota de voz',
-    usage: '.cmdvn <on/off>',
+    usage: '.cmdvn <activar/desactivar>',
     example: '.cmdvn on',
     isOwner: true,
     isPremium: false,
@@ -42,7 +42,7 @@ function handler(m) {
         )
     }
 
-    if (subCmd === 'on') {
+    if (subCmd === 'on' || subCmd === 'activar') {
         db.setting('cmdVn', true)
         return m.reply(
             `✅ *COMANDO POR NOTA DE VOZ ACTIVO*\n\n` +
@@ -52,7 +52,7 @@ function handler(m) {
         )
     }
 
-    if (subCmd === 'off') {
+    if (subCmd === 'off' || subCmd === 'desactivar') {
         db.setting('cmdVn', false)
         return m.reply(`❌ CMD VN *desactivado*. Command via text normal.`)
     }
