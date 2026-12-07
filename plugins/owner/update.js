@@ -1,10 +1,10 @@
-import { execSync } from "node:child_process";
+import { execSync, spawn } from "node:child_process";
 
 const pluginConfig = {
   name: "update",
   alias: ["actualizar", "gitpull"],
   category: "owner",
-  description: "Actualiza el bot desde el repositorio (git pull)",
+  description: "Actualiza el bot desde el repositorio y reinicia",
   usage: ".update",
   example: ".update",
   isOwner: true,
@@ -17,6 +17,25 @@ function run(cmd) {
   return execSync(cmd, { encoding: "utf-8", timeout: 120000, stdio: ["ignore", "pipe", "pipe"] });
 }
 
+function scheduleRestart() {
+  setTimeout(() => {
+    const cwd = process.cwd();
+    const isWindows = process.platform === "win32";
+    const command = isWindows ? "cmd.exe" : "node";
+    const args = isWindows ? ["/c", "start", "/b", "node", "index.js"] : ["index.js"];
+
+    const child = spawn(command, args, {
+      cwd,
+      detached: true,
+      stdio: "ignore",
+      shell: isWindows,
+      env: { ...process.env, RESTARTED: "true", RESTART_TIME: Date.now().toString() },
+    });
+    child.unref();
+    setTimeout(() => process.exit(0), 500);
+  }, 2000);
+}
+
 async function handler(m) {
   await m.react?.("🔄").catch(() => {});
   try {
@@ -26,10 +45,16 @@ async function handler(m) {
     if (msg.includes("Already up to date")) {
       return m.reply("✅ Ya está actualizado a la versión más reciente.");
     }
+
     if (msg) {
-      return m.reply(`✅ *Actualización completada*\n\n${msg}\n\n> Reinicia el bot para aplicar cambios: \`.restart\``);
+      await m.reply(`✅ *Actualización completada*\n\n${msg}\n\n> Reiniciando...`);
+      scheduleRestart();
+      return;
     }
-    return m.reply("✅ Actualización completada.\n\n> Reinicia el bot para aplicar cambios: `.restart`");
+
+    await m.reply("✅ Actualización completada.\n\n> Reiniciando...");
+    scheduleRestart();
+    return;
   } catch (e) {
     const errText = String(e?.stderr || e?.message || e || "").trim();
 
