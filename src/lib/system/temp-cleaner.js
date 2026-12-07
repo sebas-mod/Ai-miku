@@ -34,12 +34,12 @@ function startTempCleaner() {
             } catch {}
         }
         if (totalCleaned > 0) {
-            logger.system('temp', `eliminados ${totalCleaned} archivo(s) temporales`)
+            logger.system('temp', `cleaned ${totalCleaned} file(s)`)
         }
     }, CLEAN_INTERVAL)
 
     if (cleanerTimer.unref) cleanerTimer.unref()
-    logger.success('temp', `limpieza automática cada ${CLEAN_INTERVAL / 60000}m`)
+    logger.success('temp', `auto-clean every ${CLEAN_INTERVAL / 60000}m`)
 }
 
 function stopTempCleaner() {
