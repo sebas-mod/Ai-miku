@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['antijudi', 'nojudi', 'antislot'],
     category: 'group',
     description: 'Detecta contenido de apuestas en el grupo',
-    usage: '.antijudol <on/off/metode> [kick/remove]',
+    usage: '.antijudol <activar/desactivar/metode> [kick/remove]',
     example: '.antijudol on',
     isOwner: false,
     isPremium: false,
@@ -46,12 +46,12 @@ function handler(m) {
         )
     }
 
-    if ((option === 'activar' || option === 'on')) {
+    if ((option === 'activar' || option === 'on' || option === 'activar')) {
         db.setGroup(m.chat, { antijudol: 'on' })
         return m.reply('✅ *AntiJudol activado*')
     }
 
-    if ((option === 'desactivar' || option === 'off')) {
+    if ((option === 'desactivar' || option === 'off' || option === 'desactivar')) {
         db.setGroup(m.chat, { antijudol: 'off' })
         return m.reply('❌ *AntiJudol desactivado*')
     }
@@ -79,7 +79,7 @@ function handler(m) {
         return m.reply('✅ *AntiJudol en modo BORRAR activado*')
     }
 
-    return m.reply('❌ ¡Opción no válida! Usa: `on`, `off`, `metode kick` o `metode remove`')
+    return m.reply('❌ ¡Opción no válida! Usa: `activar`, `desactivar`, `metode kick` o `metode remove`')
 }
 
 export { pluginConfig as config, handler }
