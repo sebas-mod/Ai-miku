@@ -10,7 +10,8 @@ try {
   console.error("[❌] Error cargando src/audios.json:", e);
 }
 
-let handler = async (m, { conn }) => {
+let handler = async (m, { sock }) => {
+  const conn = sock;
   const _arg = (m.text || m.body || "").trim().toLowerCase().split(/\s+/)[0];
   if (_arg === "activar" || _arg === "desactivar") {
     if (!m.isGroup) return m.reply("Este comando solo funciona en grupos.");
@@ -77,6 +78,5 @@ const pluginConfig = {
 
 handler.help = ["menu2", "audios", "audios activar", "audios desactivar"];
 handler.tags = ["audios"];
-handler.command = /^(menu2|audios|menú2|memu2|menuaudio|menuaudios|memuaudios|memuaudio|audios|audio)(\s+(activar|desactivar))?$/i;
-handler.register = true;
-export default handler;
+handler.config = pluginConfig;
+export { pluginConfig as config, handler };
