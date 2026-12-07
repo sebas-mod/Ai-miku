@@ -26,6 +26,7 @@
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@hapi/boom": "^10.0.1",
+    "@imgly/background-removal-node": "^1.4.5",
     "@napi-rs/canvas": "^0.1.88",
     "@rexxhayanasi/elaina-baileys": "^1.4.7",
     "adm-zip": "^0.5.16",
