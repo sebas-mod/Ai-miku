@@ -13,7 +13,7 @@ const pluginConfig = {
     alias: ['gball', 'globalgoodbye', 'leaveall', 'despedidaall'],
     category: 'owner',
     description: 'Activa o desactiva la despedida en todos los grupos',
-    usage: '.goodbyeall <on/off>',
+    usage: '.goodbyeall <activar/desactivar>',
     example: '.goodbyeall on',
     isOwner: true,
     isPremium: false,
@@ -29,7 +29,7 @@ async function handler(m, { sock }) {
     const args = m.args || []
     const action = args[0]?.toLowerCase()
 
-    if (!action || !['on', 'off'].includes(action)) {
+    if (!action || !['on', 'off', 'activar', 'desactivar'].includes(action)) {
         return m.reply(
             `👋 *DESPEDIDA GLOBAL*\n\n` +
             `> Activa/desactiva la despedida en TODOS los grupos a la vez\n\n` +
@@ -45,7 +45,7 @@ async function handler(m, { sock }) {
     try {
         const groups = await sock.groupFetchAllParticipating()
         const groupIds = Object.keys(groups)
-        const status = action === 'on'
+        const status = action === 'on' || action === 'activar'
         let count = 0
 
         for (const groupId of groupIds) {
