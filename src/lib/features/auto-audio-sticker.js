@@ -8,25 +8,34 @@
  */
 import { getDatabase } from "../data/database.js";
 
-// Último sticker / foto / video visto en cada grupo (se descarga solo cuando llega un audio)
+// Último sticker / foto / video visto en cada grupo (se combina solo cuando llega un audio)
 const visuales = new Map();
 const TTL_MS = 10 * 60 * 1000;
+const CLAVES_ENVOLTORIO = new Set([
+  "ephemeralMessage",
+  "viewOnceMessage",
+  "viewOnceMessageV2",
+  "viewOnceMessageV2Extension",
+  "documentWithCaptionMessage",
+  "editedMessage",
+]);
 
 function tipoDelMensaje(m) {
   const msg = m?.message;
   if (!msg) return null;
 
-  const clave = Object.keys(msg)[0];
+  let clave = Object.keys(msg)[0];
   if (!clave) return null;
 
-  const contenido = msg[clave];
+  let contenido = msg[clave];
 
-  if (
-    clave === "viewOnceMessage" ||
-    clave === "viewOnceMessageV2" ||
-    clave === "viewOnceMessageV2Extension"
-  ) {
-    return Object.keys(contenido?.message || {})[0] || null;
+  for (let i = 0; i < 5 && CLAVES_ENVOLTORIO.has(clave); i++) {
+    const siguiente = contenido?.message;
+    const siguienteClave = siguiente ? Object.keys(siguiente)[0] : null;
+    if (!siguienteClave) break;
+
+    clave = siguienteClave;
+    contenido = siguiente[clave];
   }
 
   if (
@@ -82,26 +91,57 @@ async function autoAudioStickerHandler(m, sock) {
     const modulo = await import("../../../plugins/convert/audiosticker.js").catch(
       () => null,
     );
-    if (!modulo?.handler) return false;
+    if (typeof modulo?.handler !== "function") return false;
 
     const visual = guardado.nodo;
-    const citadoOriginal = visual.quoted;
-    visual.quoted = m;
 
     try {
-      m.react?.("⏳");
+      // 1) Prepara el sticker/foto en una sesión silenciosa (misma clave que el audio)
+      visual.sender = m.sender;
+      visual.quoted = null;
+
       await modulo.handler(visual, {
         sock,
         conn: sock,
         text: "",
+        reply: async () => {},
         usedPrefix: ".",
         command: "audiosticker",
       });
-    } finally {
-      visual.quoted = citadoOriginal;
-    }
 
-    return true;
+      const clave = `${m.chat}:${m.sender}`;
+      if (!globalThis.__audioStickerSessions?.has(clave)) {
+        await sock
+          ?.sendMessage?.(
+            m.chat,
+            {
+              text: "❌ No pude preparar el sticker o la foto para combinar con el audio (revisá que el video no pase de 25 segundos).",
+            },
+            { quoted: m },
+          )
+          .catch(() => {});
+        return false;
+      }
+
+      // 2) Entrega el audio a esa sesión: el plugin arma y manda el sticker con sonido
+      if (typeof modulo.handleAudioStickerBefore === "function") {
+        const hecho = await modulo.handleAudioStickerBefore(m, sock);
+        return Boolean(hecho);
+      }
+
+      return false;
+    } catch (error) {
+      const detalle = error?.message || String(error);
+      console.error("[AUTO AUDIO STICKER]", detalle);
+      await sock
+        ?.sendMessage?.(
+          m.chat,
+          { text: `❌ No pude hacer el sticker con sonido: ${detalle}` },
+          { quoted: m },
+        )
+        .catch(() => {});
+      return false;
+    }
   } catch {
     return false;
   }
