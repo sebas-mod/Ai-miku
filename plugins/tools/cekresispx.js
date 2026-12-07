@@ -43,14 +43,14 @@ const pluginConfig = {
   function fmtTime(sec) {
       if (!sec) return '-'
       return new Date(sec * 1000).toLocaleString('id-ID', {
-          timeZone: 'Asia/Jakarta',
+          timeZone: 'America/Argentina/Buenos_Aires',
           year: 'numeric',
           month: 'short',
           day: '2-digit',
           hour: '2-digit',
           minute: '2-digit',
           hour12: false
-      }) + ' WIB'
+      })
   }
 
   const headers = () => ({
