@@ -91,7 +91,14 @@ async function autoAudioStickerHandler(m, sock) {
     const modulo = await import("../../../plugins/convert/audiosticker.js").catch(
       () => null,
     );
-    if (typeof modulo?.handler !== "function") return false;
+    // El plugin puede exportar el handler como default o como named; soportamos ambos.
+    const pluginHandler =
+      typeof modulo?.default === "function"
+        ? modulo.default
+        : typeof modulo?.handler === "function"
+          ? modulo.handler
+          : null;
+    if (typeof pluginHandler !== "function") return false;
 
     const visual = guardado.nodo;
 
@@ -100,7 +107,7 @@ async function autoAudioStickerHandler(m, sock) {
       visual.sender = m.sender;
       visual.quoted = null;
 
-      await modulo.handler(visual, {
+      await pluginHandler(visual, {
         sock,
         conn: sock,
         text: "",
@@ -124,8 +131,15 @@ async function autoAudioStickerHandler(m, sock) {
       }
 
       // 2) Entrega el audio a esa sesión: el plugin arma y manda el sticker con sonido
-      if (typeof modulo.handleAudioStickerBefore === "function") {
-        const hecho = await modulo.handleAudioStickerBefore(m, sock);
+      const beforeHook =
+        typeof pluginHandler.before === "function"
+          ? pluginHandler.before.bind(pluginHandler)
+          : typeof modulo?.handleAudioStickerBefore === "function"
+            ? modulo.handleAudioStickerBefore
+            : null;
+
+      if (beforeHook) {
+        const hecho = await beforeHook(m, { sock, conn: sock, reply: async () => {} });
         return Boolean(hecho);
       }
 
