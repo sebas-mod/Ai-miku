@@ -97,7 +97,7 @@ const te = MikuRuntime.te;
 
       try {
           const saldo = Number(nominal.replace(/[^0-9]/g, '')).toLocaleString('id-ID')
-          const hour = new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false })
+          const hour = new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', hour12: false })
           const h = Number(hour)
           let waktu = 'noche'
           if (h >= 4 && h < 11) waktu = 'día'
