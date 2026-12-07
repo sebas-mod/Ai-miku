@@ -12,49 +12,49 @@ import path from "path";
 import { theme, chalk, logger } from "./logger.js";
 /**
  * @typedef {Object} PluginConfig
- * @property {string} name - Nama command (tanpa prefix)
- * @property {string[]} alias - Array alias untuk command
- * @property {string} category - Kategori plugin (owner, main, utility, fun, dll)
- * @property {string} description - Deskripsi singkat command
- * @property {string} usage - Cara penggunaan command
+ * @property {string} name - Nombre del comando (sin prefijo)
+ * @property {string[]} alias - Alias del comando
+ * @property {string} category - Categoría del plugin (owner, main, utility, fun, etc.)
+ * @property {string} description - Descripción corta del comando
+ * @property {string} usage - Cómo se usa el comando
  * @property {string} example - Ejemplo de uso del comando
- * @property {boolean} isOwner - Apakah command khusus owner
- * @property {boolean} isPremium - Apakah command khusus premium user
- * @property {boolean} isGroup - Apakah command hanya untuk group
- * @property {boolean} isPrivate - Apakah command hanya untuk private chat
- * @property {boolean} isAdmin - Apakah command memerlukan admin group
- * @property {boolean} isBotAdmin - Apakah bot harus jadi admin
- * @property {number} cooldown - Cooldown dalam detik
- * @property {number} limit - Jumlah limit yang digunakan per eksekusi
- * @property {boolean} isEnabled - Apakah plugin aktif
+ * @property {boolean} isOwner - Si el comando es solo para el dueño
+ * @property {boolean} isPremium - Si el comando es solo para usuarios premium
+ * @property {boolean} isGroup - Si el comando es solo para grupos
+ * @property {boolean} isPrivate - Si el comando es solo para chat privado
+ * @property {boolean} isAdmin - Si el comando requiere ser admin del grupo
+ * @property {boolean} isBotAdmin - Si el bot debe ser admin
+ * @property {number} cooldown - Tiempo de espera en segundos
+ * @property {number} limit - Energía que consume cada ejecución
+ * @property {boolean} isEnabled - Si el plugin está activo
  */
 
 /**
  * @typedef {Object} Plugin
- * @property {PluginConfig} config - Konfigurasi plugin
- * @property {PluginHandler} handler - Fungsi handler plugin
+ * @property {PluginConfig} config - Configuración del plugin
+ * @property {PluginHandler} handler - Función manejadora del plugin
  */
 
 /**
  * @callback PluginHandler
- * @param {Object} m - Serialized message object
- * @param {Object} params - Parameter tambahan
- * @param {Object} params.sock - Socket connection Baileys
- * @param {Object} params.store - Data store
- * @param {Object} params.config - Bot configuration
- * @param {Object} params.plugins - All loaded plugins
+ * @param {Object} m - Objeto del mensaje serializado
+ * @param {Object} params - Parámetros adicionales
+ * @param {Object} params.sock - Conexión Baileys
+ * @param {Object} params.store - Datos del store
+ * @param {Object} params.config - Configuración del bot
+ * @param {Object} params.plugins - Todos los plugins cargados
  * @returns {Promise<void>}
  */
 
 /**
  * @typedef {Object} PluginStore
- * @property {Map<string, Plugin>} commands - Map command name ke plugin
- * @property {Map<string, string>} aliases - Map alias ke command name
- * @property {Map<string, Plugin[]>} categories - Map category ke array plugins
+ * @property {Map<string, Plugin>} commands - Mapa de nombre de comando a plugin
+ * @property {Map<string, string>} aliases - Mapa de alias a nombre de comando
+ * @property {Map<string, Plugin[]>} categories - Mapa de categoría a lista de plugins
  */
 
 /**
- * Collection untuk menyimpan semua plugins
+ * Colección que guarda todos los plugins
  * @type {PluginStore}
  */
 const pluginStore = {
@@ -64,14 +64,14 @@ const pluginStore = {
 };
 
 /**
- * Default config untuk plugin
+ * Configuración por defecto de un plugin
  * @type {PluginConfig}
  */
 const defaultConfig = {
   name: "",
   alias: [],
   category: "uncategorized",
-  description: "No description",
+  description: "Sin descripción",
   usage: "",
   example: "",
   isOwner: false,
@@ -147,16 +147,16 @@ const removePluginFromStore = (plugin) => {
 };
 
 /**
- * Memuat satu plugin dari file
- * @param {string} filePath - Path ke file plugin
- * @returns {Plugin|null} Objeto plugin o null si falla
+ * Carga un plugin desde un archivo
+ * @param {string} filePath - Ruta del archivo del plugin
+ * @returns {Plugin|null} El plugin o null si falla
  * @example
  * const plugin = await loadPlugin('./plugins/main/ping.js');
  */
 import { pathToFileURL } from "url";
 
 /**
- * Adapter plugin format lama (style "handler.command = [...]").
+ * Adaptador para plugins del formato viejo (estilo "handler.command = [...]").
  *
  *   let handler = async (m, { conn, text, args, usedPrefix, command }) => { ... }
  *   handler.command = ['rstc']
@@ -165,11 +165,11 @@ import { pathToFileURL } from "url";
  *   handler.owner = true
  *   export default handler
  *
- * Flag yang didukung: owner/rowner, premium, group, private, admin, botAdmin,
- * limit (true | angka -> energi), cooldown, disabled, description/desc.
- * Konteks lama (conn, usedPrefix, participants, groupMetadata, isOwner, isAdmin, isBotAdmin, ...)
- * dan gaya m.reply(text, chat, { mentions }) ikut disediakan.
- * Mengembalikan { config, handler } atau null kalau bukan format lama.
+ * Opciones soportadas: owner/rowner, premium, group, private, admin, botAdmin,
+ * limit (true | número -> energía), cooldown, disabled, description/desc.
+ * También se entregan las variables antiguas (conn, usedPrefix, participants, groupMetadata, isOwner, isAdmin, isBotAdmin, ...)
+ * y el estilo m.reply(text, chat, { mentions }).
+ * Devuelve { config, handler } o null si no es el formato viejo.
  */
 function adaptLegacyPlugin(legacy, filePath) {
   if (typeof legacy !== "function" || legacy.command == null) return null;
@@ -224,7 +224,7 @@ function adaptLegacyPlugin(legacy, filePath) {
 
   const handler = async (m, ctx = {}) => {
     const sock = ctx.sock;
-    // m.reply gaya lama: reply(text, chat, { mentions }) -> gaya baru: reply(text, { mentions })
+    // m.reply estilo viejo: reply(text, chat, { mentions }) -> estilo nuevo: reply(text, { mentions })
     const shim = new Proxy(m, {
       get(target, prop, receiver) {
         if (prop === "reply") {
@@ -237,7 +237,7 @@ function adaptLegacyPlugin(legacy, filePath) {
         return typeof v === "function" ? v.bind(target) : v;
       },
     });
-    // conn gaya lama: conn.reply(jid, text, quoted, options)
+    // conn estilo viejo: conn.reply(jid, text, quoted, options)
     const conn = new Proxy(sock, {
       get(target, prop) {
         if (prop === "reply" && typeof target.reply !== "function") {
@@ -308,16 +308,16 @@ async function loadPlugin(filePath, bustCache = false) {
   } catch (error) {
     const fileName = path.basename(filePath);
     if (process.env.DEBUG_PLUGINS === "true" || true) {
-      logger.error("plugin", `failed ${fileName} - ${error.message}`);
+      logger.error("plugin", `no se pudo cargar ${fileName} - ${error.message}`);
     }
     return null;
   }
 }
 
 /**
- * Mendaftarkan plugin ke store
- * @param {Plugin} plugin - Plugin untuk didaftarkan
- * @returns {boolean} True si tuvo éxito
+ * Registra un plugin en el store
+ * @param {Plugin} plugin - Plugin a registrar
+ * @returns {boolean} True si salió bien
  */
 function registerPlugin(plugin) {
   if (!plugin || !plugin.config || !plugin.config.name) {
@@ -384,7 +384,7 @@ function printPluginTable(plugins) {
 
   console.log("");
   console.log(
-    `  ${theme.pill("plugins", "primary")} ${theme.rainbow(String(plugins.length))} ${theme.dim("total")} ${theme.border("│")} ${chalk.whiteBright(`${catCount} kategori`)}`,
+    `  ${theme.pill("plugins", "primary")} ${theme.rainbow(String(plugins.length))} ${theme.dim("en total")} ${theme.border("│")} ${chalk.whiteBright(`${catCount} categorías`)}`,
   );
   console.log(`  ${theme.borderFx("─".repeat(58))}`);
 
@@ -397,7 +397,7 @@ function printPluginTable(plugins) {
 
   if (rest.length > 0) {
     console.log(
-      `  ${theme.dim(`+${rest.length} lainnya`.padEnd(14))}${theme.pill(String(restTotal), "system")}`,
+      `  ${theme.dim(`+${rest.length} más`.padEnd(14))}${theme.pill(String(restTotal), "system")}`,
     );
   }
 
@@ -405,12 +405,12 @@ function printPluginTable(plugins) {
 }
 
 /**
- * Memuat semua plugins dari directory
- * @param {string} pluginsDir - Path ke directory plugins
+ * Carga todos los plugins de una carpeta
+ * @param {string} pluginsDir - Ruta de la carpeta de plugins
  * @returns {number} Cantidad de plugins cargados con éxito
  * @example
  * const count = loadPlugins('./plugins');
- * console.log(`Loaded ${count} plugins`);
+ * console.log(`Cargados ${count} plugins`);
  */
 async function loadPlugins(pluginsDir) {
   pluginStore.commands.clear();
@@ -421,7 +421,7 @@ async function loadPlugins(pluginsDir) {
   const loadedPlugins = [];
 
   if (!fs.existsSync(pluginsDir)) {
-    logger.warn("plugin", `directory not found: ${pluginsDir}`);
+    logger.warn("plugin", `carpeta no encontrada: ${pluginsDir}`);
     return 0;
   }
 
@@ -471,14 +471,14 @@ async function loadPlugins(pluginsDir) {
     }
   }
 
-  // Detailed plugin/category table hidden to keep terminal startup output compact.
+  // La tabla detallada de plugins/categorías queda oculta para que el arranque sea más limpio.
   return loadedCount;
 }
 
 /**
- * Mendapatkan plugin berdasarkan nama atau alias
- * @param {string} name - Nama command atau alias
- * @returns {Plugin|null} Objeto plugin o null si no se encuentra
+ * Devuelve un plugin por nombre o alias
+ * @param {string} name - Nombre del comando o alias
+ * @returns {Plugin|null} El plugin o null si no existe
  * @example
  * const plugin = getPlugin('menu');
  * if (plugin) {
@@ -503,9 +503,9 @@ function getPlugin(name) {
 }
 
 /**
- * Mendapatkan semua plugins dalam kategori tertentu
- * @param {string} category - Nama kategori
- * @returns {Plugin[]} Array plugins dalam kategori
+ * Devuelve todos los plugins de una categoría
+ * @param {string} category - Nombre de la categoría
+ * @returns {Plugin[]} Plugins de esa categoría
  * @example
  * const ownerPlugins = getPluginsByCategory('owner');
  */
@@ -515,32 +515,31 @@ function getPluginsByCategory(category) {
 }
 
 /**
- * Mendapatkan semua kategori yang ada
- * @returns {string[]} Array nama kategori
- * @returns {string[]} Array nama kategori
+ * Devuelve todas las categorías existentes
+ * @returns {string[]} Nombres de las categorías
  */
 function getCategories() {
   return Array.from(pluginStore.categories.keys());
 }
 
 /**
- * Mendapatkan semua plugins
- * @returns {Plugin[]} Array semua plugins
+ * Devuelve todos los plugins
+ * @returns {Plugin[]} Todos los plugins
  */
 function getAllPlugins() {
   return Array.from(pluginStore.commands.values());
 }
 
 /**
- * Mendapatkan total jumlah plugins
- * @returns {number} Total plugins
+ * Devuelve la cantidad total de plugins
+ * @returns {number} Total de plugins
  */
 function getPluginCount() {
   return pluginStore.commands.size;
 }
 
 /**
- * Mendapatkan semua nama command dan alias as array (Cached)
+ * Devuelve todos los nombres de comandos y alias (en caché)
  * @returns {string[]}
  */
 function getAllCommandNames() {
@@ -548,8 +547,8 @@ function getAllCommandNames() {
 }
 
 /**
- * Mendapatkan daftar command per kategori untuk menu
- * @returns {Object<string, string[]>} Object dengan key kategori dan value array command names
+ * Devuelve los comandos por categoría para el menú
+ * @returns {Object<string, string[]>} Objeto con la categoría como clave y los comandos como valor
  */
 function getCommandsByCategory() {
   const result = {};
@@ -569,9 +568,9 @@ function getCommandsByCategory() {
 }
 
 /**
- * Mendapatkan info plugin untuk help
- * @param {string} name - Nama command
- * @returns {Object|null} Info plugin atau null
+ * Devuelve la info de un plugin para la ayuda
+ * @param {string} name - Nombre del comando
+ * @returns {Object|null} Info del plugin o null
  */
 function getPluginInfo(name) {
   const plugin = getPlugin(name);
@@ -593,9 +592,9 @@ function getPluginInfo(name) {
 }
 
 /**
- * Reload single plugin
- * @param {string} name - Nama command untuk reload
- * @returns {boolean} True si tuvo éxito
+ * Recarga un solo plugin
+ * @param {string} name - Nombre del comando a recargar
+ * @returns {boolean} True si salió bien
  */
 function reloadPlugin(name) {
   const plugin = getPlugin(name);
@@ -619,7 +618,7 @@ function reloadPlugin(name) {
 
   const newPlugin = loadPlugin(plugin.filePath);
   if (newPlugin && registerPlugin(newPlugin)) {
-    logger.success("plugin", `reloaded: ${name}`);
+    logger.success("plugin", `recargado: ${name}`);
     return true;
   }
 
@@ -627,9 +626,9 @@ function reloadPlugin(name) {
 }
 
 /**
- * Disable plugin
- * @param {string} name - Nama command untuk disable
- * @returns {boolean} True si tuvo éxito
+ * Desactiva un plugin
+ * @param {string} name - Nombre del comando a desactivar
+ * @returns {boolean} True si salió bien
  */
 function disablePlugin(name) {
   const plugin = getPlugin(name);
@@ -640,9 +639,9 @@ function disablePlugin(name) {
 }
 
 /**
- * Enable plugin
- * @param {string} name - Nama command untuk enable
- * @returns {boolean} True si tuvo éxito
+ * Activa un plugin
+ * @param {string} name - Nombre del comando a activar
+ * @returns {boolean} True si salió bien
  */
 function enablePlugin(name) {
   const plugin = getPlugin(name);
@@ -653,9 +652,9 @@ function enablePlugin(name) {
 }
 
 /**
- * Cek apakah plugin aktif
- * @param {string} name - Nama command
- * @returns {boolean} True jika plugin aktif
+ * Comprueba si un plugin está activo
+ * @param {string} name - Nombre del comando
+ * @returns {boolean} True si está activo
  */
 function isPluginEnabled(name) {
   const plugin = getPlugin(name);
@@ -681,13 +680,13 @@ async function hotReloadPlugin(filePath) {
     }
 
     if (registerPlugin(plugin)) {
-      logger.success("plugin", `hot reloaded: ${primaryName}`);
+      logger.success("plugin", `recargado en caliente: ${primaryName}`);
       return { success: true, name: primaryName };
     }
 
     return { success: false, error: "No se pudo registrar el plugin" };
   } catch (error) {
-    logger.error("plugin", `hot reload error: ${error.message}`);
+    logger.error("plugin", `error de recarga en caliente: ${error.message}`);
     return { success: false, error: error.message };
   }
 }
@@ -719,14 +718,14 @@ function unloadPlugin(name) {
 
     if (plugin.filePath) {
       try {
-        // require.cache removed
+        // caché de require eliminada
       } catch {}
     }
 
-    logger.warn("plugin", `unloaded: ${primaryName}`);
+    logger.warn("plugin", `descargado: ${primaryName}`);
     return { success: true, name: primaryName };
   } catch (error) {
-    logger.error("plugin", `unload error: ${error.message}`);
+    logger.error("plugin", `error al descargar: ${error.message}`);
     return { success: false, error: error.message };
   }
 }
