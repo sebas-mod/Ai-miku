@@ -13,7 +13,7 @@ const pluginConfig = {
   alias: ["antiaddcustom", "customanti"],
   category: "group",
   description: "Crea AntiCustom con una sesión de preguntas paso a paso",
-  usage: ".anticustom <on/off/list/add/del/metode/cancel>",
+  usage: ".anticustom <activar/desactivar/list/add/del/metode/cancel>",
   example: ".anticustom",
   isOwner: false,
   isPremium: false,
@@ -234,13 +234,13 @@ async function handler(m, { sock }) {
     return;
   }
 
-  if (sub === "on") {
+  if (sub === "on" || sub === "activar") {
     db.setGroup(m.chat, { anticustom: "on" });
     await m.reply("✅ *AntiCustom activado*");
     return;
   }
 
-  if (sub === "off") {
+  if (sub === "off" || sub === "desactivar") {
     db.setGroup(m.chat, { anticustom: "off" });
     await m.reply("❌ *AntiCustom desactivado*");
     return;
