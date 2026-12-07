@@ -152,7 +152,7 @@ const MikuEngine = (() => {
     return n ? `${n}@s.whatsapp.net` : jid
   }
   const getOwners = () => (config.owner?.numbers || []).map(String)
-  const formatWib = (ts = Date.now()) => new Date(ts).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })
+  const formatWib = (ts = Date.now()) => new Date(ts).toLocaleString('id-ID', { timeZone: 'America/Argentina/Buenos_Aires' })
   const wibDay = (t = Date.now()) => new Date(t + 7 * 3600000).toISOString().slice(0, 10)
   const durasi = (ms) => {
     const s = Math.max(0, Math.ceil(Number(ms || 0) / 1000))
