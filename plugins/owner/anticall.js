@@ -15,7 +15,7 @@ const pluginConfig = {
   alias: ["antitelpon", "antitelp", "rejectcall", "antillamada"],
   category: "owner",
   description: "Rechaza automáticamente las llamadas entrantes",
-  usage: ".anticall on/off",
+  usage: ".anticall activar/desactivar",
   example: ".anticall on",
   isOwner: true,
   isPremium: false,
@@ -42,7 +42,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "on") {
+  if (option === "on" || option === "activar") {
     db.setting("antiCall", true);
     const ctx = saluranCtx();
     return m.reply(
@@ -52,7 +52,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "off") {
+  if (option === "off" || option === "desactivar") {
     db.setting("antiCall", false);
     return m.reply(
       `📞 *Anti llamadas inactivo*\n\n` +
