@@ -57,7 +57,7 @@ async function handler(m, { sock }) {
             `💤 *BOT AFK ACTIVO*\n\n` +
             `╭┈┈⬡「 📋 *INFO* 」\n` +
             `┃ 📝 MOTIVO: \`${reason}\`\n` +
-            `┃ ⏰ DESDE: \`${moment().tz('Asia/Jakarta').format('HH:mm:ss')}\`\n` +
+            `┃ ⏰ DESDE: \`${moment().tz('America/Argentina/Buenos_Aires').format('HH:mm:ss')}\`\n` +
             `╰┈┈⬡\n\n` +
             `╭┈┈⬡「 🔒 *ACCESO* 」\n` +
             `┃ ✅ Owner bot\n` +
