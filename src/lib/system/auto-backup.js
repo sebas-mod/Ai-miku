@@ -139,7 +139,7 @@ function saveBackupState(state) {
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(BACKUP_STATE_FILE, JSON.stringify(state, null, 2), "utf8");
   } catch (e) {
-    logger.error("AutoBackup", `Save state failed: ${e.message}`);
+    logger.error("AutoBackup", `no se pudo guardar el estado: ${e.message}`);
   }
 }
 
@@ -255,7 +255,7 @@ async function sendBackupToOwner(backupInfo) {
 
   const ownerNumber = String(ownerNumbers[0]).replace(/[^0-9]/g, "");
   if (!ownerNumber) {
-    logger.error("AutoBackup", "Invalid owner number");
+    logger.error("AutoBackup", "número de propietario no válido");
     return false;
   }
 
@@ -266,15 +266,15 @@ async function sendBackupToOwner(backupInfo) {
     const state = loadBackupState();
 
     const caption =
-      `🗂️ *ᴀᴜᴛᴏ ʙᴀᴄᴋᴜᴘ*\n\n` +
-      `╭┈┈⬡「 📋 *ɪɴꜰᴏ* 」\n` +
+      `🗂️ *AUTO BACKUP*\n\n` +
+      `╭┈┈⬡「 📋 *INFO* 」\n` +
       `┃ 📅 Hora: ${timeHelper.formatDateTime("DD MMMM YYYY HH:mm:ss")} WIB\n` +
-      `┃ 📦 Size: ${sizeInMB} MB\n` +
+      `┃ 📦 Tamaño: ${sizeInMB} MB\n` +
       `┃ 📁 Archivos: ${backupInfo.fileCount}\n` +
-      `┃ ⏱️ Interval: ${formatInterval(state.intervalMs)}\n` +
+      `┃ ⏱️ Intervalo: ${formatInterval(state.intervalMs)}\n` +
       `┃ #️⃣ Copia n.º ${state.backupCount + 1}\n` +
       `╰┈┈┈┈┈┈┈┈⬡\n\n` +
-      `> ${config.bot?.name || "Ai Miku"} Auto Backup System`;
+      `> Sistema de copias automáticas de ${config.bot?.name || "Ai Miku"}`;
 
     await sockInstance.sendMessage(ownerJid, {
       document: { url: backupInfo.path },
@@ -291,21 +291,21 @@ async function sendBackupToOwner(backupInfo) {
       await fs.promises.unlink(backupInfo.path);
     } catch {}
 
-    logger.success("AutoBackup", `Backup sent to owner (${sizeInMB} MB)`);
+    logger.success("AutoBackup", `copia enviada al propietario (${sizeInMB} MB)`);
     return true;
   } catch (error) {
-    logger.error("AutoBackup", `Send failed: ${error.message}`);
+    logger.error("AutoBackup", `falló el envío: ${error.message}`);
     return false;
   }
 }
 
 async function doBackup() {
   try {
-    logger.info("AutoBackup", "Starting backup...");
+    logger.info("AutoBackup", "creando la copia de seguridad...");
     const backupInfo = await createBackup();
     await sendBackupToOwner(backupInfo);
   } catch (error) {
-    logger.error("AutoBackup", `Backup failed: ${error.message}`);
+    logger.error("AutoBackup", `falló la copia de seguridad: ${error.message}`);
   }
 }
 
@@ -314,7 +314,7 @@ function startAutoBackup(sock) {
   const state = loadBackupState();
 
   if (!state.enabled) {
-    logger.info("AutoBackup", "Auto backup is disabled");
+    logger.info("AutoBackup", "la copia automática está desactivada");
     return;
   }
 
@@ -324,7 +324,7 @@ function startAutoBackup(sock) {
   activeCronJob = new CronJob(cronExp, doBackup, null, true, "Asia/Jakarta");
   logger.info(
     "AutoBackup",
-    `Started with interval: ${formatInterval(state.intervalMs)} (cron: ${cronExp})`,
+    `iniciada con intervalo: ${formatInterval(state.intervalMs)} (cron: ${cronExp})`,
   );
 }
 
@@ -332,7 +332,7 @@ function stopAutoBackup() {
   if (activeCronJob) {
     activeCronJob.stop();
     activeCronJob = null;
-    logger.info("AutoBackup", "Stopped");
+    logger.info("AutoBackup", "detenida");
   }
 }
 
