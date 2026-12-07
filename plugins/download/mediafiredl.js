@@ -68,9 +68,7 @@ async function handler(m, { sock }) {
 
   const match = texto.match(MF_REGEX);
   if (!match) {
-    return m.reply(
-      `❌ Ese link no parece de MediaFire.\n> Ejemplo: \`${prefix}mediafiredl https://www.mediafire.com/file/xxxx/archivo.zip/file\``
-    );
+    return m.reply(`❌ Ese link no parece de MediaFire.\n> Ejemplo: \`${prefix}mediafiredl https://www.mediafire.com/file/xxxx/archivo.zip/file\``);
   }
 
   await m.react("🕕").catch(() => {});
@@ -167,9 +165,7 @@ async function handler(m, { sock }) {
           `> 💡 Es muy grande o MediaFire no lo permitió, así que te dejo el link directo.`
       );
     } else {
-      await m.reply(
-        `✅ Listo, ahí tenés *${nombre}* ♡\n> 💡 *${prefix}mediafiredl* + link para otro archivo`
-      ).catch(() => {});
+      await m.reply(`✅ Listo, ahí tenés *${nombre}* ♡\n> 💡 *${prefix}mediafiredl* + link para otro archivo`).catch(() => {});
     }
 
     await m.react("✅").catch(() => {});
