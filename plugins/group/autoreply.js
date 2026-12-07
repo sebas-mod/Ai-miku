@@ -48,13 +48,13 @@ async function handler(m, { sock }) {
 
         const subAction = args[1]?.toLowerCase()
 
-        if (subAction === 'on') {
+        if (subAction === 'on' || subAction === 'activar') {
             db.setting('autoreplyPrivate', true)
             m.react('✅')
             return m.reply(`✅ *AUTORESPUESTA PRIVADO ACTIVADO*\n\n> El bot responderá solo en los chats privados`)
         }
 
-        if (subAction === 'off') {
+        if (subAction === 'off' || subAction === 'desactivar') {
             db.setting('autoreplyPrivate', false)
             m.react('❌')
             return m.reply(`❌ *AUTORESPUESTA PRIVADO DESACTIVADO*\n\n> El bot no responderá solo en los chats privados`)
@@ -171,7 +171,7 @@ async function handler(m, { sock }) {
             `📱 *SISTEM AUTOREPLY*\n\n` +
             `Respuesta automática privada: *${privateAutoreply ? '✅ ACTIVO' : '❌ INACTIVO'}*\n\n` +
             `*COMANDOS DISPONIBLES:*\n` +
-            `• *${m.prefix}autoreply private on/off* — Toggle private\n` +
+            `• *${m.prefix}autoreply private activar/desactivar* — Toggle private\n` +
             `• *${m.prefix}autoreply global add/del/list* — Global triggers\n\n` +
             `_Nota: para configurar las respuestas automáticas del grupo, usa este comando dentro del grupo._`
         )
@@ -208,7 +208,7 @@ async function handler(m, { sock }) {
             text += `• *${m.prefix}autoreply global add <disparador>|<respuesta>*\n`
             text += `• *${m.prefix}autoreply global del <disparador>*\n`
             text += `• *${m.prefix}autoreply global list* — Disparadores globales activos\n`
-            text += `• *${m.prefix}autoreply private on/off* — Activar o desactivar la respuesta del bot en privado\n\n`
+            text += `• *${m.prefix}autoreply private activar/desactivar* — Activar o desactivar la respuesta del bot en privado\n\n`
         }
 
         text += `*CÓMO AÑADIR IMÁGENES:*\n`
@@ -220,13 +220,13 @@ async function handler(m, { sock }) {
         return m.reply(text)
     }
 
-    if ((action === 'activar' || action === 'on')) {
+    if ((action === 'activar' || action === 'on' || action === 'activar')) {
         db.setGroup(m.chat, { ...groupData, autoreply: true })
         m.react('✅')
         return m.reply(`✅ *AUTORESPUESTA ACTIVADO*\n\n> El bot responderá solo en este grupo`)
     }
 
-    if ((action === 'desactivar' || action === 'off')) {
+    if ((action === 'desactivar' || action === 'off' || action === 'desactivar')) {
         db.setGroup(m.chat, { ...groupData, autoreply: false })
         m.react('❌')
         return m.reply(`❌ *AUTORESPUESTA DESACTIVADO*\n\n> El bot no responderá solo en este grupo`)
@@ -418,7 +418,7 @@ async function handler(m, { sock }) {
         return m.reply(`🗑️ *AUTOREPLY RESTABLECIDO*\n\n> ¡Se eliminaron todas las respuestas automáticas personalizadas!`)
     }
 
-    return m.reply(`❌ *ACCIÓN NO VÁLIDA*\n\n> Usa: \`on\`, \`off\`, \`private on/off\`, \`add\`, \`del\`, \`list\`, \`reset\``)
+    return m.reply(`❌ *ACCIÓN NO VÁLIDA*\n\n> Usa: \`on\`, \`off\`, \`private activar/desactivar\`, \`add\`, \`del\`, \`list\`, \`reset\``)
 }
 
 export { pluginConfig as config, handler }
