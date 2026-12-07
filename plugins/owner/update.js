@@ -21,7 +21,7 @@ const handler = async (m, { conn, text }) => {
 		const stdout = execSync('git pull' + (m.fromMe && text ? ' ' + text : ''))
 		let messager = stdout.toString()
 		if (messager.includes('Already up to date.')) messager = '✅ YA ESTÁ ACTUALIZADO A LA VERSIÓN RECIENTE.'
-		if (messager.includes('Updating')) messager = '✅ ' + stdout.toString()
+		if (messager.includes('Updating')) messager = '✅ ' + stdout.toString() + '\n\n> Reinicia el bot para aplicar cambios: .restart'
 		conn.reply(m.chat, messager, m)
 	} catch {
 		try {
