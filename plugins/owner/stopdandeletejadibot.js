@@ -11,7 +11,7 @@ import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'stopdandeletejadibot',
     alias: ['deletejadibot', 'removejadibot', 'hapusjadibot', 'stopdandeleteserbot'],
-    category: 'owner',
+    category: 'jadibot',
     description: 'Detiene y borra permanentemente la sesión de jadibot de un usuario',
     usage: '.stopdandeletejadibot @user',
     example: '.stopdandeletejadibot @628xxx',

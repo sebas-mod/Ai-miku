@@ -10,7 +10,7 @@ import { getAllJadibotSessions, getActiveJadibots } from '../../src/lib/features
 const pluginConfig = {
     name: 'listjadibot',
     alias: ['jadibotlist', 'alljadibot', 'listabots'],
-    category: 'owner',
+    category: 'jadibot',
     description: 'Muestra todas las sesiones de jadibot guardadas',
     usage: '.listjadibot',
     example: '.listjadibot',
