@@ -45,7 +45,7 @@ async function handler(m, { sock }) {
         )
     }
 
-    if (arg === 'on' || arg === '1' || arg === 'aktif') {
+    if (arg === 'on' || arg === 'activar' || arg === '1' || arg === 'aktif') {
         if (current) {
             return m.reply(`🎬 *AUTOMEDIA*\n\n> ¡Ya estaba activado!`)
         }
@@ -54,7 +54,7 @@ async function handler(m, { sock }) {
         return m.reply(`🎬 *AUTOMEDIA*\n\n> ✅ ¡Activado correctamente!\n> Los stickers se convertirán solos en imagen/vídeo`)
     }
 
-    if (arg === 'off' || arg === '0' || arg === 'nonaktif') {
+    if (arg === 'off' || arg === 'desactivar' || arg === '0' || arg === 'nonaktif') {
         if (!current) {
             return m.reply(`🎬 *AUTOMEDIA*\n\n> ¡Ya estaba desactivado!`)
         }
@@ -63,7 +63,7 @@ async function handler(m, { sock }) {
         return m.reply(`🎬 *AUTOMEDIA*\n\n> ❌ ¡Desactivado correctamente!`)
     }
 
-    return m.reply(`❌ Usa: \`${m.prefix}automedia on/off\``)
+    return m.reply(`❌ Usa: \`${m.prefix}automedia activar/desactivar\``)
 }
 
 async function autoMediaHandler(m, sock) {
