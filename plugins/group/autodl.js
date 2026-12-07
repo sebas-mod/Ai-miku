@@ -12,7 +12,7 @@ const pluginConfig = {
     alias: ['autodescargar'],
     category: 'group',
     description: 'Activa o desactiva la descarga automática de enlaces de redes sociales',
-    usage: '.autodl on/off',
+    usage: '.autodl activar/desactivar',
     example: '.autodl on',
     isOwner: false,
     isPremium: false,
@@ -48,7 +48,7 @@ function handler(m, { sock }) {
         )
     }
 
-    if ((args === 'activar' || args === 'on')) {
+    if ((args === 'activar' || args === 'on' || args === 'activar')) {
         db.setGroup(m.chat, { ...groupData, autodl: true })
         m.react('✅')
         return m.reply(
@@ -59,7 +59,7 @@ function handler(m, { sock }) {
         )
     }
 
-    if ((args === 'desactivar' || args === 'off')) {
+    if ((args === 'desactivar' || args === 'off' || args === 'desactivar')) {
         db.setGroup(m.chat, { ...groupData, autodl: false })
         m.react('❌')
         return m.reply(`❌ *AUTO-DESCARGA DESACTIVADA*`)
