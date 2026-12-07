@@ -35,7 +35,7 @@ async function handler(m, { sock, db }) {
 
         await m.reply(
             `📢 *ANTITAGSW AJUSTES*\n\n` +
-            `> Estado: *${status === 'on' ? '✅ Activo' : '❌ Inactivo'}*\n\n` +
+            `> Estado: *${status === 'on' || status === 'activar' ? '✅ Activo' : '❌ Inactivo'}*\n\n` +
             `> Esta función elimina los mensajes de etiqueta de estado\n` +
             `> (groupStatusMentionMessage)\n\n` +
             `\`\`\`━━━ OPCIONES ━━━\`\`\`\n` +
@@ -45,7 +45,7 @@ async function handler(m, { sock, db }) {
         return
     }
 
-    if ((action === 'activar' || action === 'on')) {
+    if ((action === 'activar' || action === 'on' || action === 'activar')) {
         db.setGroup(groupId, { ...group, antitagsw: 'on' })
         await m.reply(
             `✅ *ANTITAGSW ACTIVADO*\n\n` +
@@ -55,7 +55,7 @@ async function handler(m, { sock, db }) {
         return
     }
 
-    if ((action === 'desactivar' || action === 'off')) {
+    if ((action === 'desactivar' || action === 'off' || action === 'desactivar')) {
         db.setGroup(groupId, { ...group, antitagsw: 'off' })
         await m.reply(
             `❌ *ANTITAGSW DESACTIVADO*\n\n` +
