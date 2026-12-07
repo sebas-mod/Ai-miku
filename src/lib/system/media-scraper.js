@@ -2939,7 +2939,7 @@ export const premku = {
   hasKey: () => !!_pkKey(),
   rp: (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID'),
   cut: (s, n) => { s = String(s ?? ''); return s.length > n ? s.slice(0, n - 1) + '…' : s },
-  when: (t = Date.now()) => new Date(t).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' }),
+  when: (t = Date.now()) => new Date(t).toLocaleString('id-ID', { timeZone: 'America/Argentina/Buenos_Aires', dateStyle: 'medium', timeStyle: 'short' }),
   quick: (text, id) => ({ type: 'reply', text, id }),
   copy: (text, code) => ({ type: 'copy', text, code: String(code) }),
   icon: (s) => _PK_STATUS_ICON[String(s || '').toLowerCase()] || '🔹',
