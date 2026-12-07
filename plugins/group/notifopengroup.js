@@ -11,7 +11,7 @@ const pluginConfig = {
     alias: ['notifopen', 'notifopengrupo'],
     category: 'group',
     description: 'Activa o desactiva el aviso cuando se abre el grupo',
-    usage: '.notifopengroup on/off',
+    usage: '.notifopengroup activar/desactivar',
     example: '.notifopengroup on',
     isOwner: false,
     isPremium: false,
@@ -30,18 +30,18 @@ function handler(m, { sock, db }) {
     const args = m.args[0]?.toLowerCase()
     const group = db.getGroup(m.chat) || {}
 
-    if (!['on', 'off'].includes(args)) {
+    if (!['on', 'off', 'activar', 'desactivar'].includes(args)) {
         const status = group.notifOpenGroup === true ? '✅ Activo' : '❌ Inactivo'
         return m.reply(`🔓 *NOTIF. APERTURA DE GRUPO*\n\n> Estado: ${status}\n\n*Uso:*\n\`${m.prefix}notifopengroup on\` - Activar\n\`${m.prefix}notifopengroup off\` - Desactivar`)
     }
 
-    if ((args === 'activar' || args === 'on')) {
+    if ((args === 'activar' || args === 'on' || args === 'activar')) {
         group.notifOpenGroup = true
         db.setGroup(m.chat, group)
         return m.reply(`✅ *NOTIF APERTURA DE GRUPO ACTIVADO*`)
     }
 
-    if ((args === 'desactivar' || args === 'off')) {
+    if ((args === 'desactivar' || args === 'off' || args === 'desactivar')) {
         group.notifOpenGroup = false
         db.setGroup(m.chat, group)
         return m.reply(`❌ *NOTIF APERTURA DE GRUPO DESACTIVADO*`)
