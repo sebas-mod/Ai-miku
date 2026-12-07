@@ -12,7 +12,7 @@ const pluginConfig = {
     alias: ['modolento', 'setslowmode', 'slowmodo'],
     category: 'group',
     description: 'Slowmode del grupo — limita la velocidad de los mensajes',
-    usage: '.slowmode <on/off/onlycommand> [segundos]',
+    usage: '.slowmode <activar/desactivar/onlycommand> [segundos]',
     example: '.slowmode on 30',
     isOwner: false,
     isPremium: false,
@@ -70,7 +70,7 @@ async function handler(m, { sock }) {
         )
     }
 
-    if (subCmd === 'off') {
+    if (subCmd === 'off' || subCmd === 'desactivar') {
         db.setGroup(m.chat, { ...groupData, slowmode: { enabled: false } })
         return m.reply(`✅ Slowmode *desactivado*`)
     }
@@ -82,7 +82,7 @@ async function handler(m, { sock }) {
     if (subCmd === 'onlycommand' || subCmd === 'oc') {
         mode = 'onlycommand'
         delayArg = args[1]
-    } else if (subCmd === 'on' || subCmd === 'set') {
+    } else if (subCmd === 'on' || subCmd === 'activar' || subCmd === 'set') {
         delayArg = args[1]
     } else if (PRESETS[subCmd]) {
         delay = PRESETS[subCmd]
