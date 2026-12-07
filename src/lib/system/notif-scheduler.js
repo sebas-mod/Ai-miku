@@ -30,6 +30,10 @@ const TIDUR_MESSAGES = [
     '*¡A DORMIR, @{sender}!*\n\n⏰ Ya son las *{jam}*',
 ]
 
+function tipoTexto(type) {
+    return type === 'makan' ? 'comida' : 'sueño'
+}
+
 function getRandomMessage(templates, jam, menu, label, senderJid) {
     const idx = Math.floor(Math.random() * templates.length)
     const senderMention = senderJid ? senderJid.split('@')[0] : ''
@@ -93,7 +97,7 @@ function buildCronJobs() {
         }
     }
 
-    logger.info('NotifScheduler', `${notifCronJobs.size} notification CronJobs active (${TZ})`)
+    logger.info('NotifScheduler', `${notifCronJobs.size} cronjobs de notificaciones activos (${TZ})`)
 }
 
 async function processEntry(entry, jam, type, key, db, dateStr) {
@@ -129,11 +133,11 @@ async function processEntry(entry, jam, type, key, db, dateStr) {
         db.setting(settingKey, allData)
 
         cleanOldSentKeys(lastSent)
-        logger.info('NotifScheduler', `Sent ${type} notification to ${entry.chatJid} (${jam})`)
+        logger.info('NotifScheduler', `notificación de ${tipoTexto(type)} enviada a ${entry.chatJid} (${jam})`)
 
         await new Promise(r => setTimeout(r, 300))
     } catch (err) {
-        logger.error('NotifScheduler', `Failed to send ${type} to ${entry.chatJid}: ${err.message}`)
+        logger.error('NotifScheduler', `no se pudo enviar la notificación de ${tipoTexto(type)} a ${entry.chatJid}: ${err.message}`)
     }
 }
 
@@ -234,7 +238,7 @@ function initNotifScheduler(socketInstance) {
     }, null, true, TZ)
 
     buildCronJobs()
-    logger.info('NotifScheduler', 'Meal & sleep notification scheduler started (CronJob, precise per-time)')
+    logger.info('NotifScheduler', 'planificador de recordatorios de comida y sueño iniciado (CronJob, hora exacta)')
 }
 
 function stopNotifScheduler() {
@@ -243,7 +247,7 @@ function stopNotifScheduler() {
         refreshJob.stop()
         refreshJob = null
     }
-    logger.info('NotifScheduler', 'Notification scheduler stopped')
+    logger.info('NotifScheduler', 'planificador de notificaciones detenido')
 }
 
 export {
