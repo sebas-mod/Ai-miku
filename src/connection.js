@@ -112,12 +112,12 @@ function logIncomingMessages(messages, type) {
       ? "\x1b[1;43;30m 📢 SALURAN \x1b[0m"
       : "\x1b[1;46;30m 👤 PRIBADI \x1b[0m";
     const bdr = isGroup ? colors.c.magenta : isChannel ? colors.c.yellow : colors.c.cyan;
-    const timeNow = new Date().toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta" });
+    const timeNow = new Date().toLocaleTimeString("id-ID", { timeZone: "America/Argentina/Buenos_Aires" });
     process.stdout.write(
       `\n${bdr("╭━━━〔")} \x1b[1;97m💬 MENSAJE ENTRANTE\x1b[0m ${badge} ${bdr("〕━━━╮")}\n` +
       `${bdr("┃")} ${colors.c.cyan.bold("📍 Chat     :")} ${colors.c.white(chat)}\n` +
       `${bdr("┃")} ${colors.c.green.bold("👤 Pengirim :")} ${colors.c.yellow.bold(displayName)}\n` +
-      `${bdr("┃")} ${colors.c.magenta.bold("🕒 Hora     :")} ${colors.c.white(timeNow + " WIB")}\n` +
+      `${bdr("┃")} ${colors.c.magenta.bold("🕒 Hora     :")} ${colors.c.white(timeNow)}\n` +
       `${bdr("┃")} ${colors.c.yellow.bold("💌 Isi      :")} ${colors.c.white.bold(preview)}\n` +
       `${bdr("╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯")}\n`,
     );
