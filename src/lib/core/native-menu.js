@@ -21,6 +21,8 @@ export async function sendMikuNativeMenu(sock, m, {
   address = "MENU Ai Miku",
   thumbKey = "listmenu",
   thumbUrl = "",
+  thumbWidth = 300,
+  thumbHeight = 170,
 } = {}) {
   const botName = config.bot?.name || "Ai Miku";
   let thumbnail = null;
@@ -28,10 +30,15 @@ export async function sendMikuNativeMenu(sock, m, {
     try {
       const res = await fetch(thumbUrl);
       const raw = Buffer.from(await res.arrayBuffer());
-      thumbnail = await sharp(raw).rotate().resize(300, 300, { fit: "cover" }).jpeg({ quality: 80 }).toBuffer();
+      thumbnail = await sharp(raw)
+        .rotate()
+        .resize(thumbWidth, thumbHeight, { fit: "cover" })
+        .jpeg({ quality: 80 })
+        .toBuffer();
     } catch {}
   }
-  if (!thumbnail) thumbnail = await getJpegThumb(thumbKey);
+  // Mismo tamaño que el menú completo (.allmenu): 300x170, así la imagen no sale recortada.
+  if (!thumbnail) thumbnail = await getJpegThumb(thumbKey, { width: thumbWidth, height: thumbHeight });
 
   const paramsJson = JSON.stringify({ title: pickerTitle, sections });
   const contextInfo = {
