@@ -11,7 +11,7 @@ import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'stopalljadibot',
     alias: ['stopsemuajadibot', 'killalljadibots', 'stopallserbot'],
-    category: 'jadibot',
+    category: 'owner',
     description: 'Detiene todos los jadibot activos',
     usage: '.stopalljadibot',
     example: '.stopalljadibot',
@@ -44,7 +44,7 @@ async function handler(m, { sock }) {
             text: `🛑 *TODOS LOS JADIBOTS DETENIDOS*\n\n` +
                 `> 📊 Total: *${stopped.length}* jadibot\n` +
                 `> 💾 Sesión: *guardada*\n\n` +
-                `Detenidos: ${names}\n\n` +
+                `Dihentikan: ${names}\n\n` +
                 `> Todas las sesiones se guardaron y pueden reactivarse.`,
             mentions: stopped.map(id => id + '@s.whatsapp.net')
         }, { quoted: m })
