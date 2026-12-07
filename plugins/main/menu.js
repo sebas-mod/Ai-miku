@@ -181,24 +181,36 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   const statusEmoji = m.isOwner ? "👑" : m.isPremium ? "💎" : "🆓";
   const remaining = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
 
-  const bodyText =
-    `ꜱᴏʏ ᴀɪ ᴍɪᴋᴜ, ᴛᴜ ᴀꜱɪꜱᴛᴇɴᴛᴇ ᴀᴜᴛᴏᴍᴀᴛɪᴢᴀᴅᴀ ᴇɴ ᴡʜᴀᴛꜱᴀᴘᴘ. ᴇꜱᴛᴏʏ ᴀqᴜí ᴘᴀʀᴀ ᴀʏᴜᴅᴀʀᴛᴇ ᴄᴏɴ ᴄᴏᴍᴀɴᴅᴏꜱ, ʜᴇʀʀᴀᴍɪᴇɴᴛᴀꜱ ʏ ᴛᴏᴅᴀꜱ ʟᴀꜱ ꜰᴜɴᴄɪᴏɴᴇꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇꜱ ᴇɴ ᴇꜱᴛᴇ ʙᴏᴛ.`;
+  const bodyText = [
+    "⋆.ೃ࿔*:･⋆✴︎˚｡⋆",
+    `╭ ✦ : *${botName}* ﹒‹𝟹`,
+    `│ 🧼 ᐧ Hola, ${m.pushName || "Usuario"} ´ˎ˗`,
+    "│ : 🌸 ⬡ Tu asistente en WhatsApp ㇌",
+    `╰ ✦ • ⺌ ${timeStr} WITA .❀`,
+    "",
+    "︵‿୨♡୧‿︵︵‿୨♡୧‿︵",
+    "✿﹕ PERFIL",
+    `│ 🍥 ˚.⁺︶ Usuario : ${m.pushName || "Usuario"}`,
+    `│ 🍥 ˚.⁺︶ Rango : ${statusEmoji} ${role}`,
+    `│ 🍥 ˚.⁺︶ Límite : ${remaining}`,
+    "︵‿୨♡୧‿︵︵‿୨♡୧‿︵",
+    "",
+    "✿﹕ SISTEMA",
+    `│ 🌸 ᐧ Bot : *${botName}*`,
+    `│ 🌸 ᐧ Dueño : ${ownerName}`,
+    `│ 🌸 ᐧ Versión : v${botConfig.bot?.version || "1.0"}`,
+    `│ 🌸 ᐧ Funciones : ${totalCmds}`,
+    `│ 🌸 ᐧ Activo desde : ${uptimeFormatted}`,
+    `╰ ✦ • ⺌ Gracias por usarme .❀`,
+    "",
+    "⊹˚.⋆ ₊꒷ᘏᘏ︶ଓ︶꒷꒦⊹˚ᗢ₊꒷︶ଓ︶꒷",
+    "✿ Abre el menú de abajo ♡",
+  ].join("\n");
 
   const footerText = [
-    "—–·「 PERFIL 」·–—",
-    `   ✧ Usuario : ${m.pushName || "Usuario"}`,
-    `   ✧ Estado  : ${statusEmoji} ${role}`,
-    `   ✧ Límite  : ${remaining}`,
-    "",
-    "—–·「 SISTEMA 」·–—",
-    `   ✧ Nombre-Bot     : ${botName}`,
-    `   ✧ Dueño          : ${ownerName}`,
-    `   ✧ Versión        : v${botConfig.bot?.version || "1.0"}`,
-    `   ✧ Total-Funciones : ${totalCmds}`,
-    `   ✧ Hora           : ${timeStr} WITA`,
-    `   ✧ Activo desde   : ${uptimeFormatted}`,
-    "",
-    " Disfruta de las funciones del bot",
+    "୨・┈﹕✦﹕﹕✦﹕┈・୧",
+    "꒷︶︶꒷꒦꒷︶︶꒷꒦꒷︶︶꒦",
+    `✿ Si algo falla, repórtalo al dueño ♡`,
   ].join("\n");
 
   const categoryRows = menuSorted.map(({ cat, emoji, cmds }) => ({
