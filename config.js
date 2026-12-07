@@ -42,9 +42,9 @@ const config = {
   },
 
   bot: {
-    name: "𝕬𝖎-𝖒𝖎𝖐𝖚 𝖇𝖞 𝕾𝖊𝖇𝖆𝖘𝕸𝕯🌸", // Nombre del bot
+    name: "𝘼𝙄 𝙈𝙄𝙆𝙐 𝘽𝙔 𝙎𝙀𝘽𝘼𝙎-𝙈𝘿👑", // Nombre del bot
     version: "1.0", // Versión del bot
-    developer: "SebasMD", // Nombre del desarrollador
+    developer: "𝙎𝙀𝘽𝘼𝙎-𝙈𝘿👑", // Nombre del desarrollador
   },
 
   info: {
