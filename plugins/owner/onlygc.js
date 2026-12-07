@@ -13,7 +13,7 @@ const pluginConfig = {
   alias: ["onlygroup", "grouponly", "onlygrupo"],
   category: "owner",
   description: "Activa o desactiva el modo solo grupos",
-  usage: ".onlygc on/off",
+  usage: ".onlygc activar/desactivar",
   example: ".onlygc on",
   isOwner: true,
   isPremium: false,
@@ -40,7 +40,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "on") {
+  if (option === "on" || option === "activar") {
     db.setting("onlyGc", true);
     db.setting("onlyPc", false);
     await m.react("✅");
@@ -51,7 +51,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "off") {
+  if (option === "off" || option === "desactivar") {
     db.setting("onlyGc", false);
     await m.react("❌");
     return m.reply(
