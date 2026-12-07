@@ -32,14 +32,14 @@ let handler = async (m, { sock }) => {
   const listaGlobal = globalAudios.map((v) => `* 🔊  _${v}_`).join("\n");
   const listaLocal = localAudios.map((v) => `* 🔊  _${v}_`).join("\n");
 
-  let str = `\`Hola ${taguser} 💖彡\`
+  let str = `Bienvenido a menú audios ${taguser}
 
 \`<MENU DE AUDIOS/>\`
 > Escribe las palabras/frases tal como estan, no hace falta poner ningun prefijo (#, ., *, etc) 
 
 ${listaGlobal} ${listaLocal.length > 0 ? `\n\n---\n\n\`<LISTA LOCAL/>\`\n\n${listaLocal}` : ""}
 
-*🅛🅞🅛🅘🅑🅞🅣-🅜🅓*`.trim();
+Ai-miku by SebasMD`.trim();
 
   const contextInfo = {
     mentionedJid: await conn.parseMention(str),
