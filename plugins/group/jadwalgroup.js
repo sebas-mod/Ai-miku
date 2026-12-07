@@ -52,16 +52,16 @@ async function handler(m, { sock }) {
     const action = args[0]?.toLowerCase() || rawArgs.split(/\s+/)[0]?.toLowerCase();
     const group = db.getGroup(m.chat) || {};
 
-    const defaultOpenMsg = `🔓 *HORARIO APERTURA*\n\n> El grupo se abre automáticamente según el horario.\n> Hora: {time} WIB`;
-    const defaultCloseMsg = `🔒 *HORARIO CIERRE*\n\n> El grupo se cierra automáticamente según el horario.\n> Hora: {time} WIB`;
+    const defaultOpenMsg = `🔓 *HORARIO APERTURA*\n\n> El grupo se abre automáticamente según el horario.\n> Hora: {time}`;
+    const defaultCloseMsg = `🔒 *HORARIO CIERRE*\n\n> El grupo se cierra automáticamente según el horario.\n> Hora: {time}`;
 
     const renderMessage = (template, time) => {
         const meta = m.groupMetadata || {};
         const subject = meta.subject || group.subject || 'Grupo';
         const count = meta.participants?.length ?? group.memberCount ?? '-';
         const now = new Date();
-        const date = now.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' });
-        const day = now.toLocaleDateString('id-ID', { weekday: 'long', timeZone: 'Asia/Jakarta' });
+        const date = now.toLocaleDateString('id-ID', { timeZone: 'America/Argentina/Buenos_Aires' });
+        const day = now.toLocaleDateString('id-ID', { weekday: 'long', timeZone: 'America/Argentina/Buenos_Aires' });
         return String(template)
             .replace(/\{group\}/gi, subject)
             .replace(/\{time\}/gi, time || '')
@@ -192,7 +192,7 @@ async function handler(m, { sock }) {
         `✅ *HORARIO GUARDADO*\n\n` +
         `╭┈┈⬡「 ⏰ *CONFIGURACIÓN* 」\n` +
         `┃ ㊗ ${emoji} ACCIÓN: *${actionText}*\n` +
-        `┃ ㊗ ⏱️ HORA: *${formattedTime} WIB*\n` +
+        `┃ ㊗ ⏱️ HORA: *${formattedTime}*\n` +
         `┃ ㊗ 📡 ESTADO: *🟢 Activado*\n` +
         `╰┈┈⬡\n\n` +
         `💬 *Mensaje:*\n\n` +
