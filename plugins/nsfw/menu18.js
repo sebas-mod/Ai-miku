@@ -273,7 +273,7 @@ function checkNsfwAllowed(m, db) {
   if (!enabled) return { ok: false, disabled: true, msg: "" };
   const horario = group.horarioNsfw;
   if (horario && horario.inicio && horario.fin) {
-    const now = moment.tz("America/Guayaquil");
+    const now = moment.tz("America/Argentina/Buenos_Aires");
     const cur = now.format("HH:mm");
     const ini = horario.inicio; const fin = horario.fin;
     let within = ini <= fin ? (cur >= ini && cur <= fin) : (cur >= ini || cur <= fin);
