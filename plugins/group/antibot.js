@@ -202,14 +202,14 @@ function handler(m, { sock }) {
     );
   }
 
-  if (args === "on") {
+  if (args === "on" || args === "activar") {
     db.setGroup(m.chat, { ...groupData, antibot: true });
     db.save();
     m.react("✅");
     return m.reply(`✅ *AntiBot activado*`);
   }
 
-  if (args === "off") {
+  if (args === "off" || args === "desactivar") {
     db.setGroup(m.chat, { ...groupData, antibot: false });
     db.save();
     m.react("❌");
