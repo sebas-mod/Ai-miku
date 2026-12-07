@@ -88,7 +88,7 @@ async function handler(m, { conn, sock, text, usedPrefix, command, reply }) {
                   bio = rawStatus?.status || rawStatus?.text || bio
                   if (rawStatus?.setAt) {
                       bioSetAt = new Date(rawStatus.setAt).toLocaleString('es-ES', {
-                          timeZone: 'Asia/Jakarta',
+                          timeZone: 'America/Argentina/Buenos_Aires',
                           dateStyle: 'full',
                           timeStyle: 'medium'
                       })
