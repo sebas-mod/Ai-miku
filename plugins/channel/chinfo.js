@@ -34,7 +34,7 @@ const pluginConfig = {
 
           const md = await metadata(sock, ref)
           const date = md.created
-              ? new Date(md.created * 1000).toLocaleDateString('es-ES', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric' })
+              ? new Date(md.created * 1000).toLocaleDateString('es-ES', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'long', year: 'numeric' })
               : '-'
           const desc = md.desc ? (md.desc.length > 300 ? `${md.desc.slice(0, 299)}…` : md.desc) : ''
 
