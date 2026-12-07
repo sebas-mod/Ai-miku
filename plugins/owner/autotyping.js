@@ -15,7 +15,7 @@ const pluginConfig = {
   alias: ["typing", "autoketik", "autoescribir"],
   category: "owner",
   description: "Muestra el indicador de escritura al recibir mensajes",
-  usage: ".autotyping on/off",
+  usage: ".autotyping activar/desactivar",
   example: ".autotyping on",
   isOwner: true,
   isPremium: false,
@@ -42,7 +42,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "on") {
+  if (option === "on" || option === "activar") {
     db.setting("autoTyping", true);
     const ctx = saluranCtx();
     return m.reply(
@@ -52,7 +52,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (option === "off") {
+  if (option === "off" || option === "desactivar") {
     db.setting("autoTyping", false);
     return m.reply(
       `⌨️ *Escritura automática inactiva*\n\n` +
