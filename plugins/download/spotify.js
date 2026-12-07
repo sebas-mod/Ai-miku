@@ -30,6 +30,7 @@ const pluginConfig = {
 };
 
 const SPOTIFY_SEARCH = "https://api-yosoyyo-api-ofc.onrender.com/api/spotifysearch";
+const SPOTIFY_DL = "https://api-yosoyyo-api-ofc.onrender.com/api/spotifydl";
 const SPOTIFY_KEY = "sebasapi2024";
 const SPOTIFY_TRACK_REGEX = /open\.spotify\.com\/(?:intl-[a-z-]+\/)?track\/([a-zA-Z0-9]{22})/;
 
@@ -89,12 +90,51 @@ async function infoDeLink(url) {
   };
 }
 
+/** Pide el link de descarga a la API de Spotify (puede venir vacío). */
+async function linkDeDescargaSpotify(url) {
+  if (!url) return null;
+  try {
+    const { data } = await axios.get(SPOTIFY_DL, {
+      params: { url, apiKey: SPOTIFY_KEY },
+      timeout: 60000,
+      headers: HEADERS,
+    });
+    const dl =
+      data?.result?.dl ||
+      data?.result?.download ||
+      data?.result?.url ||
+      data?.result?.downloadUrl ||
+      null;
+    return typeof dl === "string" && /^https?:\/\//i.test(dl) ? dl : null;
+  } catch (err) {
+    console.error("[SPOTIFY dl]", err.message);
+    return null;
+  }
+}
+
 function ficha(info) {
   const lineas = ["╭─── ❖ 『 🎵 *SPOTIFY* 』 ❖", "│", `│ 🎶 *${info.title}*`];
   if (info.artist) lineas.push(`│ 👤 ${info.artist}`);
   if (info.duration) lineas.push(`│ ⏱ ${info.duration}`);
   lineas.push("│", "│ ✨ Buscando el audio ♡", "╰──────────────────❖");
   return lineas.join("\n");
+}
+
+async function enviarAudio(sock, m, url, titulo) {
+  const buffer = await fetchAudioBuffer(url);
+  if (buffer) {
+    await sock.sendMessage(
+      m.chat,
+      { audio: buffer, mimetype: "audio/mpeg", fileName: `${titulo}.mp3`, ptt: false },
+      { quoted: m }
+    );
+  } else {
+    await sock.sendMessage(
+      m.chat,
+      { audio: { url }, mimetype: "audio/mpeg", fileName: `${titulo}.mp3`, ptt: false },
+      { quoted: m }
+    );
+  }
 }
 
 async function handler(m, { sock }) {
@@ -126,11 +166,7 @@ async function handler(m, { sock }) {
     const texto = ficha(info);
     try {
       if (info.cover) {
-        await sock.sendMessage(
-          m.chat,
-          { image: { url: info.cover }, caption: texto },
-          { quoted: m }
-        );
+        await sock.sendMessage(m.chat, { image: { url: info.cover }, caption: texto }, { quoted: m });
       } else {
         await m.reply(texto);
       }
@@ -138,34 +174,26 @@ async function handler(m, { sock }) {
       await m.reply(texto).catch(() => {});
     }
 
-    const busqueda = [info.title, info.artist].filter(Boolean).join(" ");
-    const yt = await searchYouTube(busqueda);
-    const result = await downloadYouTube(yt.id, "mp3");
-    const titulo = `${info.title}${info.artist ? ` - ${info.artist}` : ""}`;
+    // 1) Intentar el link directo de Spotify
+    let url = await linkDeDescargaSpotify(info.url);
+    let origen = "spotify";
 
-    const buffer = await fetchAudioBuffer(result.url);
-    if (buffer) {
-      await sock.sendMessage(
-        m.chat,
-        {
-          audio: buffer,
-          mimetype: "audio/mpeg",
-          fileName: `${titulo}.mp3`,
-          ptt: false,
-        },
-        { quoted: m }
-      );
-    } else {
-      await sock.sendMessage(
-        m.chat,
-        { audio: { url: result.url }, mimetype: "audio/mpeg", fileName: `${titulo}.mp3`, ptt: false },
-        { quoted: m }
-      );
+    // 2) Si la API no entrega link, se baja el audio desde YouTube
+    if (!url) {
+      const busqueda = [info.title, info.artist].filter(Boolean).join(" ");
+      const yt = await searchYouTube(busqueda);
+      const result = await downloadYouTube(yt.id, "mp3");
+      url = result.url;
+      origen = "youtube";
     }
+
+    const titulo = `${info.title}${info.artist ? ` - ${info.artist}` : ""}`;
+    await enviarAudio(sock, m, url, titulo);
 
     await m.reply(
       `✅ *${titulo}*\n` +
         (info.url ? `> 🔗 ${info.url}\n` : "") +
+        (origen === "youtube" ? `> 🎧 Audio conseguido desde YouTube\n` : "") +
         `> 💡 Escribí *${prefix}spotify* + nombre para buscar otra ♡`
     ).catch(() => {});
 
