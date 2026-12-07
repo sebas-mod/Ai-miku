@@ -37,12 +37,12 @@ function handler(m, { sock }) {
             `╭┈┈⬡「 📋 *INFO* 」\n` +
             `┃ ◦ Estado: *${status}*\n` +
             `╰┈┈⬡\n\n` +
-            `> Usa: \`${m.prefix}autoforward on/off\`\n\n` +
+            `> Usa: \`${m.prefix}autoforward activar/desactivar\`\n\n` +
             `_Esta función reenviará todos los mensajes a este grupo_`
         )
     }
 
-    if ((option === 'activar' || option === 'on')) {
+    if ((option === 'activar' || option === 'on' || option === 'activar')) {
         db.setGroup(groupId, { ...group, autoforward: true })
         m.react('✅')
         return m.reply(
@@ -54,7 +54,7 @@ function handler(m, { sock }) {
         )
     }
 
-    if ((option === 'desactivar' || option === 'off')) {
+    if ((option === 'desactivar' || option === 'off' || option === 'desactivar')) {
         db.setGroup(groupId, { ...group, autoforward: false })
         m.react('❌')
         return m.reply(
