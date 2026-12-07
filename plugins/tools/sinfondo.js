@@ -109,7 +109,7 @@ async function handler(m, { sock, usedPrefix = ".", command = "sinfondo", args =
     try { result = await removeBgLocal(media.buffer, media.mime || mime); } catch { result = null; }
     if (!result) result = await removeBgFallback(media.buffer, media.mime || mime);
 
-    const asDoc = (args[0] || "").toLowerCase() === "doc";
+    const asImg = (args[0] || "").toLowerCase() === "img";
     const now = new Date().toLocaleString("es-EC", { timeZone: "America/Guayaquil", hour12: true });
     const caption = [
       "╭━━━〔 ✨ *SIN FONDO* 〕━━━⬣",
@@ -121,17 +121,18 @@ async function handler(m, { sock, usedPrefix = ".", command = "sinfondo", args =
       "┃",
       "╰━━━━━━━━━━━━━━━━⬣",
       "",
-      `> _Usa *${usedPrefix + command} doc* para enviarlo como documento._`,
+      `> _Usa *${usedPrefix + command} img* para enviarlo como imagen._`,
     ].join("\n");
 
-    if (asDoc) {
+    // Por defecto documento para conservar calidad/PNG transparente (sin compresion de WhatsApp)
+    if (asImg) {
+      await sock.sendMessage(m.chat, { image: result, caption, ...global.fake }, { quoted: m });
+    } else {
       await sock.sendMessage(
         m.chat,
         { document: result, mimetype: "image/png", fileName: "sin-fondo.png", caption },
         { quoted: m }
       );
-    } else {
-      await sock.sendMessage(m.chat, { image: result, caption }, { quoted: m });
     }
     await m.react?.("✅").catch(() => {});
   } catch (e) {
