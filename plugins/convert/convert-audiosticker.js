@@ -498,6 +498,7 @@ async function convertirVideoWebp(buffer) {
 			'-y',
 			'-i', rutaEntrada,
 			'-t', String(DURACION_MAXIMA),
+			'-r', String(fps),
 			'-vf', `fps=${fps},scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1`,
 			'-c:v', 'libwebp',
 			'-lossless', '0',
@@ -722,8 +723,13 @@ async function enviarStickerConAudio(cliente, chat, bufferSticker, animado, mens
 		}
 	)
 
-	preparado.stickerMessage.isAnimated = Boolean(animado)
-	preparado.stickerMessage.audioMessage = mensajeAudio
+	if (preparado?.stickerMessage) {
+		Object.assign(preparado.stickerMessage, {
+			isAnimated: Boolean(animado)
+		})
+		preparado.stickerMessage.isAnimated = Boolean(animado)
+		preparado.stickerMessage.audioMessage = mensajeAudio
+	}
 
 	const carga = {
 		__proto__: preparado,
