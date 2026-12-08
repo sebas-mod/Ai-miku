@@ -3,6 +3,7 @@
  * Uso: .rpgayuda
  */
 import { prefijoDe } from "../../src/lib/rpg/comun.js";
+import { marcaDeTiempo } from "../../src/lib/rpg/ui.js";
 
 const pluginConfig = {
   name: "rpgayuda",
@@ -103,18 +104,23 @@ const GRUPOS = [
 
 async function handler(m, ctx) {
   const p = prefijoDe(m, ctx);
+  const { hora, fecha, animo } = marcaDeTiempo();
   const bloques = GRUPOS.map(
-    (g) =>
-      `├─── ❖ 『 ${g.titulo} 』 ❖\n` +
-      g.filas.map(([cmd, desc]) => `│ ◦ *${p}${cmd}*\n│    ↳ ${desc}`).join("\n")
+    (g, i) =>
+      `${String(i + 1).padStart(2, "0")} › 『 ${g.titulo} 』 ❖\n` +
+      g.filas.map(([cmd, desc]) => `│ ◦ *${p}${cmd}*\n│    ↳ ${desc}`).join("\n") +
+      "\n・┈┈┈┈┈┈┈┈┈┈┈・"
   ).join("\n");
 
   return m.reply(
-    `╭─── ❖ 『 📖 *COMANDOS DEL RPG* 』 ❖\n` +
+    `⌁⌁⌁⌁⌁⌁⌁ ⌁ ⌁⌁⌁⌁⌁⌁⌁\n` +
+      `╭ ✦ : *COMANDOS DEL RPG* ﹒‹𝟹\n` +
+      `│ 🕘 ${hora} · 📅 ${fecha} · ${animo} · ✅ Online\n` +
       `│ ✦ Todos los comandos del mundo RPG.\n` +
-      `${bloques}\n` +
-      `╰──────────────────────────❖\n` +
-      `_✦ Ai Miku • Mundo RPG_`
+      `╰ ✦ • ⺌ Usa *${p}rpg* para volver al menú .❀\n` +
+      `\n${bloques}\n` +
+      `╰ ✦ • ⺌ Ai Miku • v2 .❀\n` +
+      `_✦ Ai Miku • Mundo RPG ✦ · 🕘 ${hora}_`
   );
 }
 

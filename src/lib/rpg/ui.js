@@ -141,7 +141,20 @@ html,body{background:transparent;color:#fdf4ff;font-family:-apple-system,BlinkMa
 .pie{margin-top:11px;font-size:9.5px;color:rgba(255,255,255,.4);text-align:center;letter-spacing:.4px}
 `;
 
+/** Hora, fecha, saludo y momento del día para las cabeceras. */
+export function marcaDeTiempo() {
+  const d = new Date();
+  const hora = d.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false });
+  const fecha = d.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" });
+  const h = d.getHours();
+  const saludo =
+    h < 6 ? "Buenas noches 🌙" : h < 12 ? "Buenos días ☀️" : h < 20 ? "Buenas tardes 🌤️" : "Buenas noches 🌙";
+  const animo = h < 6 ? "🌙 Madrugada" : h < 12 ? "🌅 Mañana" : h < 20 ? "☀️ Tarde" : "🌙 Noche";
+  return { hora, fecha, saludo, animo };
+}
+
 function tarjeta({ emoji = "🎮", marca = "Mundo RPG", titulo, sub, cuerpo }) {
+  const { hora } = marcaDeTiempo();
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${CSS}</style></head>
 <body><div class="app">
   <div class="top">
@@ -153,7 +166,7 @@ function tarjeta({ emoji = "🎮", marca = "Mundo RPG", titulo, sub, cuerpo }) {
     </div>
   </div>
   ${cuerpo}
-  <div class="pie">Ai Miku ✦ Sistema RPG</div>
+  <div class="pie">✦ Ai Miku • Sistema RPG ✦ · 🕘 ${hora}</div>
 </div></body></html>`;
 }
 

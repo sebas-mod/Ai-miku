@@ -8,6 +8,7 @@ import {
   generateWAMessageFromContent,
 } from "@rexxhayanasi/elaina-baileys";
 import { estadoRpg, getPersonaje, datosNivel } from "../../src/lib/rpg/store.js";
+import { marcaDeTiempo } from "../../src/lib/rpg/ui.js";
 
 const pluginConfig = {
   name: "rpg",
@@ -43,6 +44,18 @@ async function handler(m, ctx) {
     imagen = null;
   }
 
+  const { hora, fecha, saludo, animo } = marcaDeTiempo();
+
+  const frases = [
+    "El oro no se gana solo, aventurero 🌸",
+    "Cada nivel cuenta una historia ✦",
+    "La suerte favorece a los valientes 🍀",
+    "Tu leyenda empieza con un paso 👣",
+    "Hoy puede ser el día de tu gran golpe 🕶️",
+    "Los ricos también empezaron de cero 💰",
+  ];
+  const frase = frases[Math.floor(Math.random() * frases.length)];
+
   const estadoPersonaje = pj
     ? `│ 🍥 ˚.⁺︶ Personaje : ${pj.nombre} (Nv.${nivel})`
     : "│ 🍥 ˚.⁺︶ Personaje : sin crear todavía";
@@ -50,28 +63,32 @@ async function handler(m, ctx) {
   const cuerpo = [
     "⋆.ೃ࿔*:･⋆✴︎˚｡⋆",
     `╭ ✦ : *MUNDO RPG* ﹒‹𝟹`,
-    `│ 🧼 ᐧ ¡Bienvenido, ${persona}! ´ˎ˗`,
+    `│ 🕘 ${hora} · 📅 ${fecha} · ${animo} · ✅ Online`,
+    `│ 🧼 ᐧ ¡${saludo}, ${persona}! ´ˎ˗`,
     "│ : 🌸 Aventuras por turnos dentro de WhatsApp ㇌",
     "╰ ✦ • ⺌ Tu historia empieza aquí .❀",
     "",
-    "︵‿୨♡୧‿︵︵‿୨♡୧‿︵",
-    "✿﹕ TU PERSONAJE",
+    "⌁⌁⌁⌁⌁⌁⌁ ⌁ ⌁⌁⌁⌁⌁⌁⌁",
+    "✿﹕ 01 › 🌸 TU PERSONAJE",
     estadoPersonaje,
     `│ 🍥 ˚.⁺︶ Estado del RPG : ${activo ? "✅ Activado" : "⛔ Desactivado"}`,
-    "︵‿୨♡୧‿︵︵‿୨♡୧‿︵",
-    "",
-    "✿﹕ ¿CÓMO FUNCIONA?",
-    "│ 🌸 1. Crea tu personaje con *" + prefix + "rpgregistro Nombre Edad*",
-    "│ 🌸 2. Trabaja con *" + prefix + "rpgtrabajar* para ganar oro y EXP",
-    "│ 🌸 3. Guarda tu oro con *" + prefix + "rpgbanco depositar 500*",
-    "│ 🌸 4. Arriesga en *" + prefix + "rpgcrimen* (puedes ganar o perder)",
-    "│ 🌸 5. Regala oro con *" + prefix + "rpgtransferir @usuario 200*",
-    "│ 🌸 6. Mira todo con *" + prefix + "rpgperfil*",
-    "│ 🌸 Subes de nivel juntando EXP: más vida, más maná y mejores pagos",
-    "╰ ✦ • ⺌ Clases: 🛡️ Guerrero, 🔮 Mago, 🏹 Arquero, 💚 Sanador .❀",
-    "",
-    "⊹˚.⋆ ₊꒷ᘏᘏ︶ଓ︶꒷꒦⊹˚ᗢ₊꒷︶ଓ︶꒷",
-    "✿ Abre el menú de abajo ♡",
+    "╌╌╌╌╌╌ ↟ ╌╌╌╌╌╌",
+    "✿﹕ 02 › 🚀 ¿CÓMO FUNCIONA?",
+    "│ 01 › Crea tu personaje con *" + prefix + "rpgregistro Nombre Edad*",
+    "│ 02 › Trabaja con *" + prefix + "rpgtrabajar* para ganar oro y EXP",
+    "│ 03 › Guarda tu oro con *" + prefix + "rpgbanco depositar 500*",
+    "│ 04 › Arriesga en *" + prefix + "rpgcrimen* (puedes ganar o perder)",
+    "│ 05 › Regala oro con *" + prefix + "rpgtransferir @usuario 200*",
+    "│ 06 › Mira todo con *" + prefix + "rpgperfil*",
+    "│ ✦ Subes de nivel juntando EXP: más vida, más maná y mejores pagos",
+    "︶︶︶︶︶ ✦ ︶︶︶︶︶",
+    "✿﹕ 03 › 🎭 CLASES",
+    "│ 🛡️ Guerrero · 🔮 Mago · 🏹 Arquero · 💚 Sanador",
+    "│ ✦ Cada clase tiene su estilo de juego",
+    "・┈┈┈┈┈┈┈┈┈┈┈・",
+    "✿﹕ 04 › 🎁 ABRE EL MENÚ DE ABAJO ♡",
+    `│ ✦ ${frase}`,
+    "╰ ✦ • ⺌ Ai Miku • v2 .❀",
   ].join("\n");
 
   const filasPersonaje = [
@@ -114,16 +131,16 @@ async function handler(m, ctx) {
   ];
 
   const secciones = [
-    { title: "TU PERSONAJE", rows: filasPersonaje },
-    { title: "ACCIONES RPG", rows: filasAcciones },
-    { title: "AVENTURA", rows: filasAventura },
-    { title: "MUNDO", rows: filasMundo },
-    { title: "MÁS ACCIONES", rows: filasExtra },
+    { title: "👤 TU PERSONAJE", rows: filasPersonaje },
+    { title: "⚔️ ACCIONES RPG", rows: filasAcciones },
+    { title: "⛏️ AVENTURA", rows: filasAventura },
+    { title: "🌍 MUNDO", rows: filasMundo },
+    { title: "🎒 MÁS ACCIONES", rows: filasExtra },
   ];
 
   if (esAdmin) {
     secciones.push({
-      title: "SOLO ADMINISTRADORES",
+      title: "🛡️ SOLO ADMINISTRADORES",
       rows: [
         { title: "✅ Activar RPG", description: "Permitir el RPG en este chat", id: `${prefix}rpgon` },
         { title: "⛔ Desactivar RPG", description: "Bloquear el RPG en este chat", id: `${prefix}rpgoff` },
