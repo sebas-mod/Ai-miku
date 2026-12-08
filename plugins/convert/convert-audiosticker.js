@@ -8,7 +8,7 @@ const {
 } = baileys
 
 import { randomBytes } from 'node:crypto'
-import { execFile } from 'node:child_process'
+import { execFile, execSync } from 'node:child_process'
 import { promisify } from 'node:util'
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -18,6 +18,19 @@ import config from '../../config.js'
 
 const execFileAsync = promisify(execFile)
 const DURACION_MAXIMA = 25
+
+// Resolver el binario de ffmpeg: preferir el del sistema; si no existe, usar ffmpeg-static
+let FFMPEG_BIN = 'ffmpeg'
+try {
+	execSync('ffmpeg -version', { stdio: 'ignore' })
+} catch {
+	try {
+		const mod = await import('ffmpeg-static')
+		FFMPEG_BIN = mod?.default || mod
+	} catch {
+		FFMPEG_BIN = 'ffmpeg'
+	}
+}
 const SEGUNDOS_SESION = 60
 
 if (!globalThis.__audioStickerSessions) {
@@ -494,7 +507,7 @@ async function convertirVideoWebp(buffer) {
 	const rutaSalida = path.join(os.tmpdir(), `as_out_${idTemporal}.webp`)
 
 	const intentarCodificacion = async (fps, calidad) => {
-		await execFileAsync('ffmpeg', [
+		await execFileAsync(FFMPEG_BIN, [
 			'-y',
 			'-i', rutaEntrada,
 			'-t', String(DURACION_MAXIMA),
@@ -565,7 +578,7 @@ async function convertirImagenWebp(buffer) {
 		try {
 			await fs.writeFile(rutaEntrada, buffer)
 
-			await execFileAsync('ffmpeg', [
+			await execFileAsync(FFMPEG_BIN, [
 				'-y',
 				'-i', rutaEntrada,
 				'-vf', 'scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1',
@@ -636,7 +649,7 @@ async function convertirAOggOpus(buffer, extension = 'mp3') {
 	try {
 		await fs.writeFile(rutaEntrada, buffer)
 
-		const { stderr } = await execFileAsync('ffmpeg', [
+		const { stderr } = await execFileAsync(FFMPEG_BIN, [
 			'-y',
 			'-i', rutaEntrada,
 			'-vn',
