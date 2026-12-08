@@ -229,12 +229,32 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     ...categoryRows,
   ];
 
-  // apartado dedicado: todos los menús del bot viven en .menus
+  // menús propios del bot que no son categorías
   const menuExtraRows = [
     {
-      title: "☰ Todos los menús",
-      description: "Abre el apartado con todos los menús del bot",
-      id: `${prefix}menus`,
+      title: "Menú de audios",
+      description: "Audios automáticos y lista de este grupo",
+      id: `${prefix}menuaudios`,
+    },
+    {
+      title: "Menú multimedia",
+      description: "Funciones de multimedia: IQC, VOS y VOSV2",
+      id: `${prefix}menumedia`,
+    },
+    {
+      title: "Menús de grupo",
+      description: "Todos los menús de grupo con cada función",
+      id: `${prefix}listmenu`,
+    },
+    {
+      title: "Menú de juegos",
+      description: "Juegos y ranking de Rich",
+      id: `${prefix}richmenu`,
+    },
+    {
+      title: "Menú +18",
+      description: "Contenido adulto (solo el dueño puede activarlo)",
+      id: `${prefix}menu18`,
     },
   ];
 
