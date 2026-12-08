@@ -517,7 +517,12 @@ async function reaccion(m, emoji) {
 async function handler(m, { sock }) {
   const cliente = sock || m.conn || m.client;
   const q = m.quoted ? m.quoted : m;
-  const mime = (q.msg || q).mimetype || q.mimetype || '';
+  // Detección robusta de imagen (directa o citada): quoted no trae .mimetype en el serializado.
+  const mime = q.mimetype
+    || q.message?.imageMessage?.mimetype
+    || m.message?.imageMessage?.mimetype
+    || (q.isImage || q.type === 'imageMessage' || m.isImage || m.type === 'imageMessage' ? 'image/jpeg' : '')
+    || '';
   const prefijo = m.prefix || '.';
 
   const ayuda =
