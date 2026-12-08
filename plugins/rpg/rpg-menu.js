@@ -86,9 +86,19 @@ async function handler(m, ctx) {
     { title: "💸 Transferir", description: "Enviar oro a otro jugador", id: `${prefix}rpgtransferir` },
   ];
 
+  const filasExtra = [
+    { title: "🎁 Cofre diario", description: "Recompensa cada 24 horas", id: `${prefix}rpgdiario` },
+    { title: "🏪 Tienda", description: "Armas, armaduras y pociones", id: `${prefix}rpgtie` },
+    { title: "🎒 Mochila", description: "Tus objetos y equipo", id: `${prefix}rpginventario` },
+    { title: "📜 Misiones", description: "Encargos con buenas recompensas", id: `${prefix}rpgmision` },
+    { title: "🏆 Ranking RPG", description: "Los jugadores más ricos", id: `${prefix}rpgtop` },
+    { title: "📖 Todos los comandos", description: "Lista completa del RPG", id: `${prefix}rpgayuda` },
+  ];
+
   const secciones = [
     { title: "TU PERSONAJE", rows: filasPersonaje },
     { title: "ACCIONES RPG", rows: filasAcciones },
+    { title: "MÁS ACCIONES", rows: filasExtra },
   ];
 
   if (esAdmin) {

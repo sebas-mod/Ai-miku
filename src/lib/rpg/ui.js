@@ -82,6 +82,8 @@ html,body{background:transparent;color:#fdf4ff;font-family:-apple-system,BlinkMa
   radial-gradient(1.6px 1.6px at 84% 72%,rgba(255,255,255,.3),transparent);
   animation:titilar 3.4s ease-in-out infinite alternate}
 @keyframes titilar{0%{opacity:.4}100%{opacity:1}}
+.icono{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:44px;animation:flotar 2.2s ease-in-out infinite alternate;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+@keyframes flotar{0%{transform:translateX(-50%) translateY(2px) scale(.96)}100%{transform:translateX(-50%) translateY(-8px) scale(1.05)}}
 .pie{margin-top:11px;font-size:9.5px;color:rgba(255,255,255,.4);text-align:center;letter-spacing:.4px}
 `;
 
@@ -313,6 +315,53 @@ export async function enviarHtml(sock, m, html, titulo = "Mundo RPG") {
     } catch {}
     return false;
   }
+}
+
+export function htmlEscena({
+  emoji = "🎲",
+  titulo = "Acción RPG",
+  sub = "",
+  arte = "estrellas",
+  texto = "",
+  etiquetas = [],
+  datos = [],
+}) {
+  let escenografia = '<div class="estrellas"></div>';
+  if (arte === "monedas") {
+    escenografia =
+      '<div class="estrellas"></div><div class="suelo"></div>' +
+      [12, 32, 52, 72, 88]
+        .map((x, i) => `<div class="moneda" style="left:${x}%;animation-delay:${(i * 0.4).toFixed(2)}s">🪙</div>`)
+        .join("");
+  } else if (arte === "banco") {
+    escenografia =
+      '<div class="estrellas"></div><div class="carretera"></div><div class="suelo"></div>' +
+      [0, 1, 2].map((i) => `<div class="camion" style="animation-delay:${(i * 1.4).toFixed(1)}s">🚚</div>`).join("");
+  } else if (arte === "peligro") {
+    escenografia = '<div class="destello"></div><div class="sirena">🚨</div><div class="suelo"></div>';
+  } else if (arte === "bosque") {
+    escenografia = '<div class="estrellas"></div><div class="suelo"></div>';
+  } else if (arte === "nada") {
+    escenografia = '<div class="suelo"></div>';
+  }
+
+  const pills = etiquetas
+    .map((e) => `<span class="pill ${e.tipo || ""}">${esc(e.texto)}</span>`)
+    .join(" ");
+
+  const rejilla = datos.length
+    ? `<div class="grid">${datos
+        .map((d) => `<div class="dato"><span>${esc(d[0])}</span><b>${esc(d[1])}</b></div>`)
+        .join("")}</div>`
+    : "";
+
+  const cuerpo = `
+    <div class="escena">${escenografia}<div class="icono">${emoji}</div></div>
+    ${texto ? `<div class="texto" style="margin-top:2px">${texto}</div>` : ""}
+    ${pills ? `<div class="texto">${pills}</div>` : ""}
+    ${rejilla}`;
+
+  return tarjeta({ emoji, titulo, sub, cuerpo });
 }
 
 export { esc };
