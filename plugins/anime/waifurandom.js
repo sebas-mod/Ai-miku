@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
   name: "waifurandom",
-  alias: ["waifu2", "randwaifu", "waifur"],
+  alias: ["waifualatoria", "waifuazar", "waifualazar"],
   category: "anime",
   description: "Envía una imagen aleatoria de waifu",
   usage: ".waifurandom",
