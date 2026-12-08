@@ -12,7 +12,7 @@ import axios from "axios";
 
   const pluginConfig = {
     name: "hotanime",
-    alias: ["animehot", "hotanim"],
+    alias: ["animeemision", "animepopulares", "animecaliente"],
     category: "anime",
     description: "Muestra anime en emisión / populares (hot)",
     usage: ".hotanime",
