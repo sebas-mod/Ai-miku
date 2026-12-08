@@ -559,10 +559,23 @@ async function handler(m, { sock }) {
   }
 
   const partes = texto.split('|').map((v) => v.trim());
-  const nombre = partes[0] || m.pushName || 'Usuario';
-  const descripcion = partes[1] || '';
-  const frase = partes[2] || '';
-  const fondo = partes[3] || '';
+
+  // Si el usuario pone una URL de imagen en cualquier campo, se toma como fondo
+  // (así no importa en qué posición la escriba).
+  let fondo = '';
+  const partesSinUrl = [];
+  for (const p of partes) {
+    if (/^https?:\/\//i.test(p)) fondo = p;
+    else partesSinUrl.push(p);
+  }
+  // Rellenar los campos restantes manteniendo el orden
+  const [nombreRaw = '', descripcion = '', frase = ''] = partesSinUrl;
+  const nombre = nombreRaw || m.pushName || 'Usuario';
+  // Si no se indicó fondo por URL ni por otro medio, respetar el 4º campo original
+  if (!fondo && partes.length >= 4) fondo = partes[3] || '';
+
+  // Atajo: si el texto completo es solo una URL, usarla como fondo
+  if (!fondo && /^https?:\/\//i.test(texto)) fondo = texto;
 
   await reaccion(m, '🕒');
 
