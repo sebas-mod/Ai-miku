@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
   name: "nsfwrandom",
-  alias: ["nsfw", "randomnsfw", "nsfwr"],
+  alias: ["aleatorio18", "imagen18", "nsfwaleatorio"],
   category: "nsfw",
   description: "Envía una imagen aleatoria +18",
   usage: ".nsfwrandom",
