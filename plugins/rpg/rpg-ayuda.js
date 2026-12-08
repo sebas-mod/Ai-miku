@@ -109,11 +109,11 @@ async function handler(m, ctx) {
     (g, i) =>
       `${String(i + 1).padStart(2, "0")} › 『 ${g.titulo} 』 ❖\n` +
       g.filas.map(([cmd, desc]) => `│ ◦ *${p}${cmd}*\n│    ↳ ${desc}`).join("\n") +
-      "\n・┈┈┈┈┈┈┈┈┈┈┈・"
+      "\n· · · · · · ✦ · · · · · ·"
   ).join("\n");
 
   return m.reply(
-    `⌁⌁⌁⌁⌁⌁⌁ ⌁ ⌁⌁⌁⌁⌁⌁⌁\n` +
+    `✦ ────────────── ✦\n` +
       `╭ ✦ : *COMANDOS DEL RPG* ﹒‹𝟹\n` +
       `│ 🕘 ${hora} · 📅 ${fecha} · ${animo} · ✅ Online\n` +
       `│ ✦ Todos los comandos del mundo RPG.\n` +
