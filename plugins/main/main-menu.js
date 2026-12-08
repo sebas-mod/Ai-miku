@@ -222,7 +222,6 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
 
   const menuRows = [
     { title: "All Menu", description: `Ver las ${totalCmds} funciones del bot`, id: `${prefix}allmenu` },
-    { title: "+18Menu😈", description: "Ver el menú +18 (solo owner puede activar)", id: `${prefix}menu18` },
     { title: "Perfil", description: "Ver la información de tu cuenta", id: `${prefix}profile` },
     { title: "Reglas", description: "Leer la guía y las reglas del bot", id: `${prefix}rules` },
     { title: "Dueño del bot", description: "Contactar al desarrollador del bot", id: `${prefix}owner` },
@@ -251,11 +250,6 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
       description: "Juegos y ranking de Rich",
       id: `${prefix}richmenu`,
     },
-    {
-      title: "Menú +18",
-      description: "Contenido adulto (solo el dueño puede activarlo)",
-      id: `${prefix}menu18`,
-    },
   ];
 
   const buttons = [
@@ -283,19 +277,10 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
             rows: [
               { title: "Contactar al dueño", description: "Hablar directamente con el desarrollador", id: `${prefix}owner` },
               { title: "Donar", description: "Apoyar el desarrollo del bot", id: `${prefix}donasi` },
-              { title: "+18Menu😈", description: "Ver el menú +18 (solo owner puede activar)", id: `${prefix}menu18` },
             ],
           },
         ],
         icon: "REVIEW",
-      }),
-    },
-    { name: "" },
-    {
-      name: "quick_reply",
-      buttonParamsJson: JSON.stringify({
-        display_text: "+18Menu😈",
-        id: `${prefix}menu18`,
       }),
     },
   ];
