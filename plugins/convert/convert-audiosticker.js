@@ -748,6 +748,7 @@ const pluginConfig = {
 }
 
 async function handler(m, { conn, sock }) {
+	console.log('[AUDIOSTICKER] handler ejecutado, m.text:', m?.text)
 	const client = conn || sock || global.mainSock
 	const prefijo = m.prefix || '.'
 	const textoCompleto = String(m.text || '').trim()
