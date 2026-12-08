@@ -2595,6 +2595,10 @@ async function handler(m, { sock }) {
       messageContextInfo: {
         deviceListMetadata: {},
         deviceListMetadataVersion: 2,
+        botMetadata: {
+          pluginMetadata: {},
+          richResponseSourcesMetadata: { sources: [] }
+        },
         },
       botForwardedMessage: {
         message: {
@@ -2612,6 +2616,8 @@ async function handler(m, { sock }) {
             contextInfo: {
               forwardingScore: 1,
               isForwarded: true,
+              forwardedAiBotMessageInfo: { botJid: "0@bot", botName: "Ai Miku" },
+              forwardOrigin: 4,
             }
           }
         }
