@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "ytmp3",
-  alias: ["ytm3", "musikyt", "youtubeaudio", "ytaudio"],
+  alias: ["bajaraudio", "descargaraudio", "audioyoutube"],
   category: "download",
   description: "Descarga el audio (MP3) de un link de YouTube",
   usage: ".ytmp3 <link de YouTube>",
