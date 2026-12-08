@@ -44,6 +44,10 @@
 
 El proyecto cuenta con más de **800 plugins** organizados por categorías, menús interactivos, escenas animadas en HTML y una experiencia cuidada de principio a fin.
 
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=14&duration=3000&pause=1000&color=9C27B0&center=true&vCenter=true&width=600&lines=%F0%9F%93%A6+800%2B+plugins+modulares+listos+para+usar;%F0%9F%94%A7+Arquitectura+limpia+y+escalable" alt="Arch" />
+</div>
+
 ---
 
 ## Características
@@ -57,6 +61,10 @@ El proyecto cuenta con más de **800 plugins** organizados por categorías, men�
 | 📋 **Menús interactivos** | Navegación por secciones, menú principal, submenús por categoría y ayuda detallada. |
 | 🔧 **Herramientas** | Conversión de medios, compresión, blur, extracción de audio, conversión a video. |
 | 🌐 **HTML animado** | Escenas y tarjetas renderizadas con HTML y CSS para una experiencia visual rica. |
+
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=14&duration=2500&pause=800&color=00C853&center=true&vCenter=true&width=600&lines=%E2%9C%85+Plugins+modulares+y+en+espa%C3%B1ol;%E2%9C%85+Stickers+con+audio+y+exif+personalizado;%E2%9C%85+RPG+con+escenas+animadas+en+HTML;%E2%9C%85+Makers+de+Instagram+y+TikTok;%E2%9C%85+Minijuegos+interactivos;%E2%9C%85+Men%C3%BAs+din%C3%A1micos+y+coloridos" alt="Features" />
+</div>
 
 ---
 
@@ -75,6 +83,8 @@ El proyecto cuenta con más de **800 plugins** organizados por categorías, men�
 [![GitHub](https://img.shields.io/badge/GitHub-sebas--mod-181717?style=flat-square&logo=github)](https://github.com/sebas-mod)
 [![Followers](https://img.shields.io/github/followers/sebas-mod?style=flat-square&logo=github&label=Seguidores)](https://github.com/sebas-mod)
 
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=14&duration=3000&pause=1000&color=FFD700&center=true&vCenter=true&width=400&lines=%F0%9F%91%8B+%C2%A1Hola!+Soy+el+creador+de+Ai+Miku+Bot;%F0%9F%92%BB+Desarrollador+apasionado+por+la+automatizaci%C3%B3n" alt="Creator" />
+
 </div>
 
 ---
@@ -91,11 +101,19 @@ El proyecto cuenta con más de **800 plugins** organizados por categorías, men�
 
 **v1.0.0** — Primera release estable. Listo para producción y comunidades.
 
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=800&color=00C853&center=true&vCenter=true&width=500&lines=%F0%9F%9F%A2+v1.0.0+%E2%80%94+Primera+release+estable;%E2%9C%A8+Listo+para+producci%C3%B3n+y+comunidades" alt="Version" />
+</div>
+
 ---
 
 ## Comandos
 
 ### Sistema RPG
+
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2000&pause=600&color=FF69B4&center=true&vCenter=true&width=600&lines=%F0%9F%97%A1%EF%B8%8F+Explora+%C2%B7+Lucha+%C2%B7+Sube+de+nivel+%C2%B7+Conquista" alt="RPG" />
+</div>
 
 | Comando | Descripción |
 |:--------|:------------|
@@ -112,6 +130,10 @@ El proyecto cuenta con más de **800 plugins** organizados por categorías, men�
 
 ### Makers (creación de imágenes)
 
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2000&pause=600&color=00C853&center=true&vCenter=true&width=600&lines=%F0%9F%8E%A8+Dise%C3%B1a+%C2%B7+Personaliza+%C2%B7+Comparte" alt="Maker" />
+</div>
+
 | Comando | Descripción |
 |:--------|:------------|
 | `.igpreview <texto>` | Tarjeta estilo publicación de Instagram (responde a una foto) |
@@ -121,6 +143,10 @@ El proyecto cuenta con más de **800 plugins** organizados por categorías, men�
 | `.audiosticker` | Crea sticker con sonido (estático o animado, hasta 25s) |
 
 ### Minijuegos
+
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2000&pause=600&color=FFD700&center=true&vCenter=true&width=600&lines=%F0%9F%8E%AE+Compite+%C2%B7+Gana+%C2%B7+Divi%C3%A9rtete" alt="Game" />
+</div>
 
 | Comando | Descripción |
 |:--------|:------------|
@@ -135,6 +161,10 @@ El proyecto cuenta con más de **800 plugins** organizados por categorías, men�
 
 ### Menús
 
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2000&pause=600&color=9C27B0&center=true&vCenter=true&width=600&lines=%F0%9F%93%8B+Navega+%C2%B7+Explora+%C2%B7+Descubre" alt="Menu" />
+</div>
+
 | Comando | Descripción |
 |:--------|:------------|
 | `.menu` | Menú principal con todas las secciones |
@@ -147,6 +177,10 @@ El proyecto cuenta con más de **800 plugins** organizados por categorías, men�
 
 ### Herramientas
 
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2000&pause=600&color=2196F3&center=true&vCenter=true&width=600&lines=%F0%9F%94%A7+Convierte+%C2%B7+Comprime+%C2%B7+Edita" alt="Tools" />
+</div>
+
 | Comando | Descripción |
 |:--------|:------------|
 | `.toimg` | Convierte sticker a imagen |
@@ -156,6 +190,10 @@ El proyecto cuenta con más de **800 plugins** organizados por categorías, men�
 | `.tovideo` | Convierte a video |
 
 > 💡 Usa `.help <comando>` para ver la ayuda detallada de cualquier comando.
+
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=800&color=FF69B4&center=true&vCenter=true&width=500&lines=%F0%9F%92%A1+Prueba+.help+para+ver+todas+las+opciones" alt="Help" />
+</div>
 
 ---
 
@@ -187,6 +225,10 @@ npm start
 
 > ⚠️ El bot requiere **ffmpeg** en el PATH del sistema para la creación de stickers con audio.
 
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=800&color=FFD700&center=true&vCenter=true&width=500&lines=%E2%9A%A1+Listo+en+minutos+%C2%B7+Sin+configuraci%C3%B3n+compleja" alt="Install" />
+</div>
+
 ---
 
 ## Estructura del proyecto
@@ -209,6 +251,10 @@ Ai-miku/
 ├── index.js          # Punto de entrada
 └── package.json
 ```
+
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=800&color=2196F3&center=true&vCenter=true&width=500&lines=%F0%9F%93%81+Organizado+%C2%B7+Modular+%C2%B7+F%C3%A1cil+de+extender" alt="Struct" />
+</div>
 
 ---
 
@@ -236,6 +282,10 @@ Las contribuciones son bienvenidas. Para contribuir:
 
 > Por favor, mantén el estilo de código existente y asegúrate de que los plugins sigan el formato nativo (`pluginConfig` + `export`).
 
+<div align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=800&color=00C853&center=true&vCenter=true&width=500&lines=%F0%9F%A4%9D+%C2%A1Tu+aporte+hace+crecer+el+proyecto!" alt="Contrib" />
+</div>
+
 ---
 
 ## Licencia
@@ -246,8 +296,14 @@ Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo [LICEN
 
 <div align="center">
 
-**Ai Miku Bot** © 2026 · Creado por [Sebas-MD](https://github.com/sebas-mod)
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=4000&pause=1000&color=FF69B4&center=true&vCenter=true&width=600&lines=Hecho+con+%E2%9D%A4%EF%B8%8F+por+Sebas-MD;Ai+Miku+Bot+%C2%A9+2026;%F0%9F%8E%B5+%C2%A1Gracias+por+visitar!" alt="Footer" />
 
-⭐ Si te gustó el proyecto, dale una estrella en GitHub ⭐
+<br>
+
+**⭐ Si te gustó el proyecto, dale una estrella en GitHub ⭐**
+
+<br>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=3000&pause=1000&color=FFD700&center=true&vCenter=true&width=500&lines=%E2%AD%90+Stars+%C2%B7+%F0%9F%8D%B4+Forks+%C2%B7+%F0%9F%92%AC+Issues+%C2%B7+%F0%9F%93%A5+PRs" alt="Footer2" />
 
 </div>
