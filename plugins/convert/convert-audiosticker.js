@@ -511,7 +511,6 @@ async function convertirVideoWebp(buffer) {
 			'-y',
 			'-i', rutaEntrada,
 			'-t', String(DURACION_MAXIMA),
-			'-r', String(fps),
 			'-vf', `fps=${fps},scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1`,
 			'-c:v', 'libwebp',
 			'-lossless', '0',
@@ -520,7 +519,6 @@ async function convertirVideoWebp(buffer) {
 			'-loop', '0',
 			'-preset', 'picture',
 			'-an',
-			'-vsync', '0',
 			rutaSalida
 		])
 
