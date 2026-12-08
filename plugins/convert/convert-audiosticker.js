@@ -580,6 +580,7 @@ function iniciarSesionSticker({ m, client, send, stickerBuffer, isAnimated, pack
 	sesiones.set(clave, { stickerBuffer, isAnimated, packname, author, expiresAt: Date.now() + SEGUNDOS_SESION * 1000, processing: false, timer })
 	return send(
 		`✦ *SESIÓN DE AUDIO STICKER ACTIVADA* ✦\n` +
+		`> _VERSIÓN 2 - código actualizado_\n` +
 		`> _La imagen del sticker se ha guardado temporalmente en la sesión._\n\n` +
 		`╭─「 *DETALLES DE LA SESIÓN* 」\n` +
 		`│ ◦ *Paquete* : *${packname}*\n` +
