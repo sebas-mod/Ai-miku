@@ -407,7 +407,6 @@ class Database {
       regAge: pick("regAge", null),
       regGender: pick("regGender", null),
       serialNumber: pick("serialNumber", null),
-      rpg: { ...(existing.rpg || {}), ...(data.rpg || {}) },
       inventory: { ...(existing.inventory || {}), ...(data.inventory || {}) },
       access: data.access !== undefined ? data.access : existing.access || [],
     };
@@ -545,7 +544,6 @@ class Database {
       antitoxic: data.antitoxic ?? existing.antitoxic ?? false,
       mute: data.mute ?? existing.mute ?? false,
       game: data.game ?? existing.game ?? true,
-      rpg: data.rpg ?? existing.rpg ?? true,
       warnings: data.warnings ?? existing.warnings ?? [],
       welcomeMsg: data.welcomeMsg ?? existing.welcomeMsg,
       goodbyeMsg: data.goodbyeMsg ?? existing.goodbyeMsg,

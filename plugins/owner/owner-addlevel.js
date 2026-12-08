@@ -60,7 +60,6 @@ async function handler(m, { sock }) {
     await m.react('🕕')
 
     const user = db.getUser(targetJid) || db.setUser(targetJid, {})
-    if (!user.rpg) user.rpg = {}
 
     const expToAdd = levels * 10000
 

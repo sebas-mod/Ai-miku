@@ -49,6 +49,7 @@ const CATEGORY_EMOJIS = {
   tools: "🛠️",
   fun: "🎮",
   game: "🎯",
+  rpg: "🎭",
   download: "📥",
   downloader: "📥",
   search: "🔍",
@@ -85,6 +86,7 @@ function getSortedCategories(m, botMode) {
     "tools",
     "fun",
     "game",
+    "rpg",
     "rich",
     "download",
     "search",
@@ -244,6 +246,11 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
       title: "Menús de grupo",
       description: "Todos los menús de grupo con cada función",
       id: `${prefix}listmenu`,
+    },
+    {
+      title: "Menú RPG 🎭",
+      description: "Tu personaje, trabajos, banco y crímenes",
+      id: `${prefix}rpg`,
     },
     {
       title: "Menú +18 🔞",

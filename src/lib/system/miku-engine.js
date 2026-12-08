@@ -197,7 +197,7 @@ const MikuEngine = (() => {
       tiketcoin: 0, botol: 0, kaleng: 0, kardus: 0,
       health: 100, maxhealth: 100, stamina: 100, mana: 50, energy: 100,
       gold: 0, bank: 0, horse: 0, horseexp: 0, cat: 0, catexp: 0, fox: 0, foxexp: 0, dog: 0, dogexp: 0,
-      bait: 0, fertilizer: 0, rpg: { hp: 100, maxHp: 100, mana: 50, maxMana: 50, stamina: 100, level: 1, exp: 0 },
+      bait: 0, fertilizer: 0,
       inventory: {}, cooldowns: {}
     }
   }
@@ -217,7 +217,6 @@ const MikuEngine = (() => {
     }
     const u = users[key]
     if (u.registered === undefined) u.registered = false
-    u.rpg ||= { hp: u.health ?? 100, maxHp: u.maxhealth ?? 100, mana: u.mana ?? 50, maxMana: 50, stamina: u.stamina ?? 100, level: u.level ?? 1, exp: u.exp ?? 0 }
     u.inventory ||= {}
     u.cooldowns ||= {}
     if (u.koin && !u.money) u.money = u.koin
@@ -663,7 +662,6 @@ const MikuEngine = (() => {
     updateExp(jid, delta) {
       const u = ensureUser({ sender: jid })
       u.exp = Math.max(0, (Number(u.exp) || 0) + (Number(delta) || 0))
-      if (u.rpg) u.rpg.exp = u.exp
       saveDB()
       return u.exp
     },
@@ -697,10 +695,6 @@ const MikuEngine = (() => {
     u.exp = Math.max(0, (Number(u.exp) || 0) + (Number(expDelta) || 0))
     const newLvl = Math.max(oldLvl, Math.floor(u.exp / 2500) + 1)
     u.level = newLvl
-    if (u.rpg) {
-      u.rpg.level = newLvl
-      u.rpg.exp = u.exp
-    }
     saveDB()
     if (newLvl > oldLvl) {
       await sock.sendMessage(m.chat, {

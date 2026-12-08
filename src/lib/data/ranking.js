@@ -22,9 +22,9 @@ export function collectRankingUsers(db = getDatabase()) {
     const id = jidDigits(jid);
     if (!id || id.length > 15) return;
 
-    const exp = Math.max(Number(u.exp) || 0, Number(u.rpg?.exp) || 0, Number(r.exp) || 0);
+    const exp = Math.max(Number(u.exp) || 0, Number(r.exp) || 0);
     const koin = Math.max(Number(u.koin) || 0, Number(r.money) || 0);
-    const bank = Math.max(Number(u.rpg?.bank) || 0, Number(r.bank) || 0);
+    const bank = Number(r.bank) || 0;
     const energi = Math.max(0, Number(u.energi) || 0);
     const name = u.regName || u.name || r.name || "";
 

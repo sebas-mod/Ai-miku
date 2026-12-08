@@ -17,6 +17,7 @@ import {
   getLevelBar,
 } from "../../src/lib/data/level.js";
 import { getDevice } from "@rexxhayanasi/elaina-baileys";
+import { getPersonaje, datosNivel } from "../../src/lib/rpg/store.js";
 
 const pluginConfig = {
   name: "profile",
@@ -102,23 +103,18 @@ async function handler(m, { sock }) {
         ? "🌟 Verified Adventurer"
         : "🌱 Unverified Guest";
 
-  const koin = Math.max(Number(user.koin) || 0, Number(rpgGlobal.money) || 0);
-  const bank = Math.max(Number(user.rpg?.bank) || 0, Number(rpgGlobal.bank) || 0);
-  const gold = Number(rpgGlobal.gold || user.rpg?.gold || 0);
-  const diamond = Number(rpgGlobal.diamond || user.inventory?.diamond || 0);
+  const personaje = getPersonaje(resolvedJid);
+  const nivelRpg = personaje ? datosNivel(personaje).nivel : 0;
 
-  const hp = Number(user.rpg?.health ?? rpgGlobal.health ?? 100);
-  const maxHp = Number(
-    user.rpg?.maxHealth ?? rpgGlobal.maxHealth ?? 100 + (userLevel - 1) * 15
-  );
-  const mp = Number(user.rpg?.mana ?? rpgGlobal.mana ?? 100);
-  const maxMp = Number(
-    user.rpg?.maxMana ?? rpgGlobal.maxMana ?? 100 + (userLevel - 1) * 10
-  );
-  const sta = Number(user.rpg?.stamina ?? rpgGlobal.stamina ?? 100);
-  const maxSta = Number(
-    user.rpg?.maxStamina ?? rpgGlobal.maxStamina ?? 100 + (userLevel - 1) * 10
-  );
+  const koin = Number(user.koin) || 0;
+  const bank = Number(personaje?.banco) || 0;
+  const gold = Number(personaje?.oro) || 0;
+  const diamond = Number(user.inventory?.diamond) || 0;
+
+  const hp = Number(personaje?.hp ?? 0);
+  const maxHp = Number(personaje?.hpMax ?? 0);
+  const mp = Number(personaje?.mana ?? 0);
+  const maxMp = Number(personaje?.manaMax ?? 0);
 
   const energiDisplay =
     isOwnerUser || isPremiumUser || user.energi === -1
@@ -167,12 +163,16 @@ async function handler(m, { sock }) {
     `├─── ❖ 『 💰 *RIQUEZA Y ENERGÍA* 』 ❖\n` +
     `│ 💵 *Monedas en cartera:* Rp ${fmt(koin)}\n` +
     `│ 🏦 *Saldo bancario:* Rp ${fmt(bank)}\n` +
-    `│ 🪙 *Oro y diamantes:* ${fmt(gold)} Oro • ${fmt(diamond)} Diamante\n` +
+    `│ 🪙 *Oro RPG y diamantes:* ${fmt(gold)} Oro • ${fmt(diamond)} Diamante\n` +
     `│ ⚡ *Acceso de energía:* ${energiDisplay}\n` +
-    `├─── ❖ 『 ⚔️ *ATRIBUTOS DEL AVENTURERO* 』 ❖\n` +
-    `│ ❤️ *HP:* [${statBar(hp, maxHp)}] ${hp}/${maxHp}\n` +
-    `│ 💙 *MP:* [${statBar(mp, maxMp)}] ${mp}/${maxMp}\n` +
-    `│ ⚡ *STA:* [${statBar(sta, maxSta)}] ${sta}/${maxSta}\n` +
+    `├─── ❖ 『 ⚔️ *ATRIBUTOS RPG* 』 ❖\n` +
+    (personaje
+      ? `│ 👤 *Personaje:* ${personaje.nombre} (${personaje.clase})\n` +
+        `│ ⭐ *Nivel RPG:* ${nivelRpg}\n` +
+        `│ ❤️ *HP:* [${statBar(hp, maxHp)}] ${hp}/${maxHp}\n` +
+        `│ 💙 *MP:* [${statBar(mp, maxMp)}] ${mp}/${maxMp}\n`
+      : `│ ⚠️ *Sin personaje RPG*\n` +
+        `│ ◦ Crea el tuyo con *${m.prefix || "."}rpgregistro Nombre Clase*\n`) +
     `├─── ❖ 『 📱 *INFO WHATSAPP* 』 ❖\n` +
     `│ 📞 *Número:* +${phone}\n` +
     `│ 💬 *Bio:* ${bioStatus}\n` +

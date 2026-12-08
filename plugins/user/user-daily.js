@@ -47,7 +47,6 @@ async function handler(m, { sock }) {
   const expReward = Math.floor(Math.random() * 5000) + 1000;
   const potionReward = Math.floor(Math.random() * 3) + 1;
 
-  if (!user.rpg) user.rpg = {};
   db.updateExp(m.sender, expReward);
 
   if (!user.inventory) user.inventory = {};

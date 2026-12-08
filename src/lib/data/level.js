@@ -81,20 +81,12 @@ async function checkAndNotifyLevelUp(sock, m, db, user, oldExp, newExp) {
   const newLevel = calculateLevel(newExp);
 
   if (newLevel > oldLevel) {
-    if (!user.rpg) user.rpg = {};
     const diff = newLevel - oldLevel;
     const rankInfo = getRankInfo(newLevel);
     const koinBonus = diff * (rankInfo.bonusKoin || 2500);
     const energiBonus = diff * (rankInfo.bonusEnergi || 2);
 
     user.level = newLevel;
-    user.rpg.level = newLevel;
-    user.rpg.maxHealth = 100 + (newLevel - 1) * 15;
-    user.rpg.maxMana = 100 + (newLevel - 1) * 10;
-    user.rpg.maxStamina = 100 + (newLevel - 1) * 10;
-    user.rpg.health = user.rpg.maxHealth;
-    user.rpg.mana = user.rpg.maxMana;
-    user.rpg.stamina = user.rpg.maxStamina;
     user.koin = (Number(user.koin) || 0) + koinBonus;
     if (user.energi !== -1) {
       user.energi = (Number(user.energi) || 0) + energiBonus;
@@ -116,7 +108,7 @@ async function checkAndNotifyLevelUp(sock, m, db, user, oldExp, newExp) {
       `├─── ❖ 『 🎁 *PREMIO POR SUBIR DE NIVEL* 』 ❖\n` +
       `│ 💰 *Monedas extra:* +Rp ${koinBonus.toLocaleString("es-ES")}\n` +
       `│ ⚡ *Energía extra:* +${energiBonus} de energía\n` +
-      `│ ❤️ *HP/MP/STA máx.:* ¡Restaurados al completo!\n` +
+      `│ ❤️ *Vida y maná:* ¡Restaurados al completo!\n` +
       `╰──────────────────────────❖\n` +
       `_💡 Escribe *${m.prefix || "."}claimlevel* cada 5 niveles para reclamar un cofre extra._`;
 
@@ -153,14 +145,13 @@ async function checkAndNotifyLevelUp(sock, m, db, user, oldExp, newExp) {
 
 async function addExpWithLevelCheck(sock, m, db, user, expAmount) {
   if (!user) return { leveledUp: false, notified: false, oldLevel: 1, newLevel: 1 };
-  if (!user.rpg) user.rpg = {};
 
   const oldExp = user.exp || 0;
   const newExp = db.updateExp(m.sender, expAmount);
   user.exp = newExp;
 
   const result = await checkAndNotifyLevelUp(sock, m, db, user, oldExp, newExp);
-  db.setUser(m.sender, { rpg: user.rpg, level: calculateLevel(newExp) });
+  db.setUser(m.sender, { level: calculateLevel(newExp) });
   return result;
 }
 

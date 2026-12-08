@@ -283,7 +283,6 @@ class mikuGames {
         if (totalLimit > 0) db.updateEnergi(m.sender, totalLimit);
 
         if (totalExp > 0) {
-          if (!user.rpg) user.rpg = {};
           await addExpWithLevelCheck(sock, m, db, user, totalExp);
         }
         db.save();
