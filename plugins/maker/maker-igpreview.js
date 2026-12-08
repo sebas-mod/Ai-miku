@@ -527,22 +527,37 @@ async function handler(m, { sock }) {
 
   const ayuda =
     `*📸 TARJETA ESTILO INSTAGRAM*\n\n` +
-    `Responde a una imagen (o envíala con el comando en el pie) y escribe:\n` +
+    `Crea una tarjeta con estilo de publicación de Instagram.\n\n` +
+    `📌 *Cómo usarlo:*\n` +
+    `1️⃣ Envía o responde a una imagen.\n` +
+    `2️⃣ Escribe el comando con los datos separados por |\n\n` +
     `\`${prefijo}igpreview nombre | descripción | frase | fondo\`\n\n` +
+    `✦ *Campos (separados por |):*\n` +
+    `• *nombre* (opcional) ➔ tu nombre o el de la tarjeta\n` +
+    `• *descripción* (opcional) ➔ subtítulo bajo el nombre\n` +
+    `• *frase* (opcional) ➔ texto grande sobre la foto\n` +
+    `• *fondo* (opcional) ➔ difuminado, color hex (#1e293b) o enlace de imagen\n\n` +
     `✦ *Opciones de fondo:*\n` +
     `• Vacío ➔ cuadrícula de fotos por defecto\n` +
-    `• Enlace de imagen ➔ \`https://...\`\n` +
+    `• \`difuminado\` ➔ desenfoque de la foto principal\n` +
     `• Color hex ➔ \`#1e293b\`\n` +
-    `• \`difuminado\` ➔ desenfoque de la foto principal\n\n` +
+    `• Enlace ➔ \`https://...\`\n\n` +
     `*Ejemplo:*\n` +
     `\`${prefijo}igpreview Sebas | Creador de Ai Miku | vive y deja vivir | difuminado\`\n\n` +
-    `_Solo el nombre es opcional: si lo dejas vacío se usa tu nombre de perfil._`;
+    `_Si no pones nombre, se usa tu nombre de perfil._\n` +
+    `_Escribe \`${prefijo}igpreview ayuda\` para ver este mensaje._`;
 
   if (!/image/.test(mime)) {
     return m.reply(ayuda);
   }
 
   const texto = String(m.text || '').trim();
+
+  // Comando de ayuda explícito
+  if (/^(ayuda|help|\?)$/i.test(texto)) {
+    return m.reply(ayuda);
+  }
+
   const partes = texto.split('|').map((v) => v.trim());
   const nombre = partes[0] || m.pushName || 'Usuario';
   const descripcion = partes[1] || '';
