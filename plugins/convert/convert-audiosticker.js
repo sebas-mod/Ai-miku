@@ -15,7 +15,6 @@ import { promisify } from 'node:util'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
-import ffmpegPath from 'ffmpeg-static'
 
 const {
 	prepareWAMessageMedia,
@@ -26,21 +25,7 @@ const {
 
 const execFileAsync = promisify(execFile)
 
-let ffmpegBinPromise = null
-function getFfmpegBin() {
-	if (!ffmpegBinPromise) {
-		ffmpegBinPromise = (async () => {
-			for (const bin of [ffmpegPath, 'ffmpeg'].filter(Boolean)) {
-				try {
-					await execFileAsync(bin, ['-version'], { timeout: 10000 })
-					return bin
-				} catch {}
-			}
-			throw new Error('FFmpeg no está disponible en el servidor.')
-		})()
-	}
-	return ffmpegBinPromise
-}
+const FFMPEG_BIN = 'ffmpeg'
 
 const DURACION_MAXIMA = 25
 const SEGUNDOS_SESION = 60
@@ -428,7 +413,7 @@ async function convertirVideoWebp(buffer) {
 	const idTemporal = randomBytes(6).toString('hex')
 	const rutaEntrada = path.join(os.tmpdir(), `as_vid_${idTemporal}.mp4`)
 	const rutaSalida = path.join(os.tmpdir(), `as_out_${idTemporal}.webp`)
-	const ffmpegBin = await getFfmpegBin()
+	const ffmpegBin = FFMPEG_BIN
 	const intentarCodificacion = async (fps, calidad) => {
 		await execFileAsync(ffmpegBin, [
 			'-y', '-i', rutaEntrada,
@@ -466,7 +451,7 @@ async function convertirImagenWebp(buffer) {
 		return await sharp(buffer, { animated: true }).rotate().resize(512, 512, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 82 }).toBuffer()
 	} catch {
 		const idTemporal = randomBytes(6).toString('hex')
-		const ffmpegBin = await getFfmpegBin()
+		const ffmpegBin = FFMPEG_BIN
 		const rutaEntrada = path.join(os.tmpdir(), `as_img_${idTemporal}.jpg`)
 		const rutaSalida = path.join(os.tmpdir(), `as_img_out_${idTemporal}.webp`)
 		try {
@@ -510,7 +495,7 @@ function generarFormaDeOnda(bufferBase, longitud = 64) {
 
 async function convertirAOggOpus(buffer, extension = 'mp3') {
 	const idTemporal = randomBytes(6).toString('hex')
-	const ffmpegBin = await getFfmpegBin()
+	const ffmpegBin = FFMPEG_BIN
 	const rutaEntrada = path.join(os.tmpdir(), `ptt_in_${idTemporal}.${extension}`)
 	const rutaSalida = path.join(os.tmpdir(), `ptt_out_${idTemporal}.ogg`)
 	try {
