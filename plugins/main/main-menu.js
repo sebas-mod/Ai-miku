@@ -245,6 +245,11 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
       description: "Todos los menús de grupo con cada función",
       id: `${prefix}listmenu`,
     },
+    {
+      title: "Menú +18 🔞",
+      description: "Contenido adulto (solo el dueño puede activarlo)",
+      id: `${prefix}menu18`,
+    },
   ];
 
   const buttons = [
