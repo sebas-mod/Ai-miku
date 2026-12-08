@@ -1,4 +1,21 @@
+/**
+———–·「 Information 」·–———
+✧ bot name: Ai Miku
+✧ creator/dev: arthazy
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+/**
+ * ✦ Ai Miku — Audio Sticker (sticker con sonido)
+ * ✦ Ubicación : plugins/convert/convert-audiosticker.js
+ */
 import * as baileys from '@rexxhayanasi/elaina-baileys'
+import { randomBytes } from 'node:crypto'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import os from 'node:os'
+import ffmpegPath from 'ffmpeg-static'
 
 const {
 	prepareWAMessageMedia,
@@ -7,42 +24,34 @@ const {
 	downloadContentFromMessage
 } = baileys
 
-import { randomBytes } from 'node:crypto'
-import { execFile, execSync } from 'node:child_process'
-import { promisify } from 'node:util'
-import fs from 'node:fs/promises'
-import path from 'node:path'
-import os from 'node:os'
-
-import config from '../../config.js'
-
 const execFileAsync = promisify(execFile)
 
-function codificarVarint(numero) {
-	const bytes = []
-	let n = numero >>> 0
-	while (n > 0x7f) {
-		bytes.push((n & 0x7f) | 0x80)
-		n >>>= 7
+let ffmpegBinPromise = null
+function getFfmpegBin() {
+	if (!ffmpegBinPromise) {
+		ffmpegBinPromise = (async () => {
+			for (const bin of [ffmpegPath, 'ffmpeg'].filter(Boolean)) {
+				try {
+					await execFileAsync(bin, ['-version'], { timeout: 10000 })
+					return bin
+				} catch {}
+			}
+			throw new Error('FFmpeg no está disponible en el servidor.')
+		})()
 	}
-	bytes.push(n & 0x7f)
-	return Buffer.from(bytes)
+	return ffmpegBinPromise
 }
-const DURACION_MAXIMA = 25
 
-// Resolver el binario de ffmpeg: preferir el del sistema; si no existe, usar ffmpeg-static
-let FFMPEG_BIN = 'ffmpeg'
-try {
-	execSync('ffmpeg -version', { stdio: 'ignore' })
-} catch {
-	try {
-		const mod = await import('ffmpeg-static')
-		FFMPEG_BIN = mod?.default || mod
-	} catch {
-		FFMPEG_BIN = 'ffmpeg'
-	}
-}
+const DURACION_MAXIMA = 25
 const SEGUNDOS_SESION = 60
+
+const NOMBRE_COMANDO = 'audiosticker'
+const ALIAS_COMANDO = ['stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio', 'stikersonido']
+
+const REGEX_COMANDO = new RegExp(
+	`^[^\\p{L}\\p{N}\\s]?(${[NOMBRE_COMANDO, ...ALIAS_COMANDO].join('|')})\\b`,
+	'iu'
+)
 
 if (!globalThis.__audioStickerSessions) {
 	globalThis.__audioStickerSessions = new Map()
@@ -93,6 +102,17 @@ function modificarProto(p) {
 
 	const codificarMensajeAnterior = M.encode
 
+	function codificarVarint(numero) {
+		const bytes = []
+		let n = numero >>> 0
+		while (n > 0x7f) {
+			bytes.push((n & 0x7f) | 0x80)
+			n >>>= 7
+		}
+		bytes.push(n & 0x7f)
+		return Buffer.from(bytes)
+	}
+
 	M.encode = function (mensaje, writer) {
 		const audioSticker = mensaje?.audioStickerMessage
 
@@ -110,19 +130,14 @@ function modificarProto(p) {
 
 		if (audioSticker) {
 			mensaje.audioStickerMessage = audioSticker
-			// FutureProofMessage no existe en este proto: se codifica manualmente
-			// FutureProofMessage = { message: Message } -> field 1 (length-delimited)
-			// Luego se envuelve como Message field 134 (1074)
 			const innerMsg = audioSticker.message || audioSticker
 			const innerBytes = codificarMensajeAnterior.call(this, innerMsg)
 			const innerFinished = (typeof innerBytes.finish === 'function') ? innerBytes.finish() : innerBytes
-			// FutureProofMessage bytes: field 1 = innerFinished
 			const fpBytes = Buffer.concat([
 				Buffer.from([0x0a]),
 				codificarVarint(innerFinished.length),
 				innerFinished
 			])
-			// Message field 134 = fpBytes
 			w.uint32(1074)
 			w.bytes(fpBytes)
 		}
@@ -161,14 +176,12 @@ function modificarProto(p) {
 async function asegurarModificado() {
 	modificarProto(proto)
 
-	for (const paquete of ['@rexxhayanasi/elaina-baileys', 'baileys']) {
-		try {
-			const modulo = await import(paquete)
+	try {
+		const modulo = await import('@rexxhayanasi/elaina-baileys')
 
-			if (modulo?.proto) modificarProto(modulo.proto)
-			if (modulo?.default?.proto) modificarProto(modulo.default.proto)
-		} catch {}
-	}
+		if (modulo?.proto) modificarProto(modulo.proto)
+		if (modulo?.default?.proto) modificarProto(modulo.default.proto)
+	} catch {}
 }
 
 function obtenerClaveSesion(m) {
@@ -206,13 +219,7 @@ function desenvolverMensaje(raw) {
 
 function detectarMedia(nodo) {
 	if (!nodo) {
-		return {
-			kind: null,
-			mime: '',
-			seconds: 0,
-			mediaObj: null,
-			dlType: null
-		}
+		return { kind: null, mime: '', seconds: 0, mediaObj: null, dlType: null }
 	}
 
 	const contenedor = desenvolverMensaje(nodo.message || nodo.fakeObj?.message || {})
@@ -246,58 +253,24 @@ function detectarMedia(nodo) {
 
 	if (/video/i.test(mime) || /videoMessage/i.test(tipo)) {
 		const dlType = /documentMessage/i.test(tipo) ? 'document' : 'video'
-
-		return {
-			kind: 'video',
-			mime: mime || 'video/mp4',
-			seconds: segundos,
-			mediaObj,
-			dlType
-		}
+		return { kind: 'video', mime: mime || 'video/mp4', seconds: segundos, mediaObj, dlType }
 	}
 
 	if (/webp/i.test(mime) || /stickerMessage/i.test(tipo)) {
-		return {
-			kind: 'webp',
-			mime: 'image/webp',
-			seconds: segundos,
-			isAnimated: Boolean(mediaObj?.isAnimated),
-			mediaObj,
-			dlType: 'sticker'
-		}
+		return { kind: 'webp', mime: 'image/webp', seconds: segundos, isAnimated: Boolean(mediaObj?.isAnimated), mediaObj, dlType: 'sticker' }
 	}
 
 	if (/image/i.test(mime) || /imageMessage/i.test(tipo)) {
 		const dlType = /documentMessage/i.test(tipo) ? 'document' : 'image'
-
-		return {
-			kind: 'image',
-			mime: mime || 'image/jpeg',
-			seconds: 0,
-			mediaObj,
-			dlType
-		}
+		return { kind: 'image', mime: mime || 'image/jpeg', seconds: 0, mediaObj, dlType }
 	}
 
 	if (/audio|ogg|opus|mpeg|mp3|wav|m4a|aac/i.test(mime) || /audioMessage/i.test(tipo)) {
 		const dlType = /documentMessage/i.test(tipo) ? 'document' : 'audio'
-
-		return {
-			kind: 'audio',
-			mime: mime || 'audio/mpeg',
-			seconds: segundos,
-			mediaObj,
-			dlType
-		}
+		return { kind: 'audio', mime: mime || 'audio/mpeg', seconds: segundos, mediaObj, dlType }
 	}
 
-	return {
-		kind: null,
-		mime: '',
-		seconds: 0,
-		mediaObj: null,
-		dlType: null
-	}
+	return { kind: null, mime: '', seconds: 0, mediaObj: null, dlType: null }
 }
 
 async function descargarBuffer(nodo, info, cliente) {
@@ -311,35 +284,24 @@ async function descargarBuffer(nodo, info, cliente) {
 		try {
 			const flujo = await downloadContentFromMessage(info.mediaObj, info.dlType)
 			const fragmentos = []
-
-			for await (const fragmento of flujo) {
-				fragmentos.push(fragmento)
-			}
-
+			for await (const fragmento of flujo) fragmentos.push(fragmento)
 			const buffer = Buffer.concat(fragmentos)
-
 			if (buffer.length) return buffer
 		} catch {}
 	}
 
 	if (nodo.fakeObj?.message || nodo.message) {
 		try {
-			const objetoMensaje = nodo.fakeObj?.message ? nodo.fakeObj : nodo
-
+			const objetoMensaje = nodo.fakeObj?.message ? nodo.fakeObj : { key: nodo.key, message: nodo.message }
 			const buffer = await downloadMediaMessage(
 				objetoMensaje,
 				'buffer',
 				{},
 				{
-					logger: {
-						info: () => {},
-						error: () => {},
-						warn: () => {}
-					},
+					logger: { info: () => {}, error: () => {}, warn: () => {} },
 					reuploadRequest: cliente?.updateMediaMessage
 				}
 			)
-
 			if (buffer?.length) return buffer
 		} catch {}
 	}
@@ -347,29 +309,18 @@ async function descargarBuffer(nodo, info, cliente) {
 	if (info?.mediaObj && info?.dlType) {
 		try {
 			const sintetico = {
-				key: nodo.key || {
-					remoteJid: nodo.chat || 'status@broadcast',
-					id: '0'
-				},
-				message: {
-					[`${info.dlType}Message`]: info.mediaObj
-				}
+				key: nodo.key || { remoteJid: nodo.chat || 'status@broadcast', id: '0' },
+				message: { [`${info.dlType}Message`]: info.mediaObj }
 			}
-
 			const buffer = await downloadMediaMessage(
 				sintetico,
 				'buffer',
 				{},
 				{
-					logger: {
-						info: () => {},
-						error: () => {},
-						warn: () => {}
-					},
+					logger: { info: () => {}, error: () => {}, warn: () => {} },
 					reuploadRequest: cliente?.updateMediaMessage
 				}
 			)
-
 			if (buffer?.length) return buffer
 		} catch {}
 	}
@@ -377,7 +328,6 @@ async function descargarBuffer(nodo, info, cliente) {
 	if (typeof nodo.download === 'function') {
 		try {
 			const buffer = await nodo.download()
-
 			if (buffer?.length) return buffer
 		} catch {}
 	}
@@ -392,149 +342,96 @@ function crearExif(packname, author) {
 		'sticker-pack-publisher': String(author ?? ''),
 		emojis: ['🔊']
 	}
-
 	const atributoExif = Buffer.from([
 		0x49, 0x49, 0x2a, 0x00, 0x08, 0x00, 0x00, 0x00,
 		0x01, 0x00, 0x41, 0x57, 0x07, 0x00, 0x00, 0x00,
 		0x00, 0x00, 0x16, 0x00, 0x00, 0x00
 	])
-
 	const bufferJson = Buffer.from(JSON.stringify(json), 'utf-8')
 	const exif = Buffer.concat([atributoExif, bufferJson])
-
 	exif.writeUIntLE(bufferJson.length, 14, 4)
-
 	return exif
 }
 
 function insertarExifWebp(webpBuffer, datosExif) {
-	if (
-		!Buffer.isBuffer(webpBuffer) ||
-		webpBuffer.length < 16 ||
-		webpBuffer.toString('ascii', 0, 4) !== 'RIFF' ||
-		webpBuffer.toString('ascii', 8, 12) !== 'WEBP'
-	) {
+	if (!Buffer.isBuffer(webpBuffer) || webpBuffer.length < 16 || webpBuffer.toString('ascii', 0, 4) !== 'RIFF' || webpBuffer.toString('ascii', 8, 12) !== 'WEBP') {
 		return webpBuffer
 	}
-
 	const fragmentos = []
 	let offset = 12
 	let tieneVp8x = false
 	let esAnimado = false
-
 	while (offset + 8 <= webpBuffer.length) {
 		const id = webpBuffer.toString('ascii', offset, offset + 4)
 		const size = webpBuffer.readUInt32LE(offset + 4)
 		const acolchado = size + (size % 2)
 		const final = Math.min(webpBuffer.length, offset + 8 + acolchado)
 		const fragmento = Buffer.from(webpBuffer.subarray(offset, final))
-
 		if (id === 'VP8X') tieneVp8x = true
 		if (id === 'ANIM' || id === 'ANMF') esAnimado = true
-
-		if (id !== 'EXIF') {
-			fragmentos.push({
-				id,
-				fragmento
-			})
-		}
-
+		if (id !== 'EXIF') fragmentos.push({ id, fragmento })
 		offset = final
 	}
-
 	if (!tieneVp8x) {
 		const vp8x = Buffer.alloc(18)
-
 		vp8x.write('VP8X', 0, 4, 'ascii')
 		vp8x.writeUInt32LE(10, 4)
 		vp8x[8] = 0x18
 		vp8x.writeUIntLE(511, 12, 3)
 		vp8x.writeUIntLE(511, 15, 3)
-
-		fragmentos.unshift({
-			id: 'VP8X',
-			fragmento: vp8x
-		})
+		fragmentos.unshift({ id: 'VP8X', fragmento: vp8x })
 	} else {
 		const entradaVp8x = fragmentos.find(f => f.id === 'VP8X')
-
 		if (entradaVp8x && entradaVp8x.fragmento.length >= 18) {
 			entradaVp8x.fragmento[8] |= 0x08
-
-			if (esAnimado) {
-				entradaVp8x.fragmento[8] |= 0x02
-			}
+			if (esAnimado) entradaVp8x.fragmento[8] |= 0x02
 		}
 	}
-
-	const byteRelleno = datosExif.length % 2 === 1
-		? Buffer.from([0x00])
-		: Buffer.alloc(0)
-
+	const byteRelleno = datosExif.length % 2 === 1 ? Buffer.from([0x00]) : Buffer.alloc(0)
 	const encabezadoExif = Buffer.alloc(8)
-
 	encabezadoExif.write('EXIF', 0, 4, 'ascii')
 	encabezadoExif.writeUInt32LE(datosExif.length, 4)
-
-	fragmentos.push({
-		id: 'EXIF',
-		fragmento: Buffer.concat([encabezadoExif, datosExif, byteRelleno])
-	})
-
+	fragmentos.push({ id: 'EXIF', fragmento: Buffer.concat([encabezadoExif, datosExif, byteRelleno]) })
 	const cuerpo = Buffer.concat(fragmentos.map(f => f.fragmento))
 	const encabezado = Buffer.alloc(12)
-
 	encabezado.write('RIFF', 0, 4, 'ascii')
 	encabezado.writeUInt32LE(cuerpo.length + 4, 4)
 	encabezado.write('WEBP', 8, 4, 'ascii')
-
 	return Buffer.concat([encabezado, cuerpo])
 }
 
 async function agregarExif(bufferWebp, packname, author) {
 	const datosExif = crearExif(packname, author)
-
+	if (esWebpAnimado(bufferWebp) || (Buffer.isBuffer(bufferWebp) && bufferWebp.includes('ANMF'))) {
+		return insertarExifWebp(bufferWebp, datosExif)
+	}
 	try {
 		const moduloWebp = await import('node-webpmux')
 		const WebpImage = moduloWebp.default?.Image || moduloWebp.Image || moduloWebp.default
-
 		if (WebpImage) {
 			const imagen = new WebpImage()
-
 			await imagen.load(bufferWebp)
-
 			imagen.exif = datosExif
-
 			return await imagen.save(null)
 		}
 	} catch {}
-
 	return insertarExifWebp(bufferWebp, datosExif)
 }
 
 function esWebpAnimado(buffer) {
 	if (!Buffer.isBuffer(buffer) || buffer.length < 22) return false
-
-	if (
-		buffer.toString('ascii', 12, 16) === 'VP8X' &&
-		(buffer[20] & 0x02) !== 0
-	) {
-		return true
-	}
-
+	if (buffer.toString('ascii', 12, 16) === 'VP8X' && (buffer[20] & 0x02) !== 0) return true
 	return buffer.includes(Buffer.from('ANIM'))
 }
 
 async function convertirVideoWebp(buffer) {
 	const idTemporal = randomBytes(6).toString('hex')
-
 	const rutaEntrada = path.join(os.tmpdir(), `as_vid_${idTemporal}.mp4`)
 	const rutaSalida = path.join(os.tmpdir(), `as_out_${idTemporal}.webp`)
-
+	const ffmpegBin = await getFfmpegBin()
 	const intentarCodificacion = async (fps, calidad) => {
-		await execFileAsync(FFMPEG_BIN, [
-			'-y',
-			'-i', rutaEntrada,
+		await execFileAsync(ffmpegBin, [
+			'-y', '-i', rutaEntrada,
 			'-t', String(DURACION_MAXIMA),
 			'-vf', `fps=${fps},scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1`,
 			'-c:v', 'libwebp',
@@ -546,28 +443,16 @@ async function convertirVideoWebp(buffer) {
 			'-an',
 			rutaSalida
 		])
-
 		return await fs.readFile(rutaSalida)
 	}
-
 	try {
 		await fs.writeFile(rutaEntrada, buffer)
-
-		const perfiles = [
-			[10, 50],
-			[8, 36],
-			[6, 24],
-			[5, 16]
-		]
-
+		const perfiles = [[10, 50], [8, 36], [6, 24], [5, 16]]
 		let webp = null
-
 		for (const [fps, calidad] of perfiles) {
 			webp = await intentarCodificacion(fps, calidad)
-
-			if (webp.length <= 880 * 1024) break
+			if (webp.length <= 480 * 1024) break
 		}
-
 		return webp
 	} finally {
 		await fs.unlink(rutaEntrada).catch(() => {})
@@ -578,40 +463,19 @@ async function convertirVideoWebp(buffer) {
 async function convertirImagenWebp(buffer) {
 	try {
 		const sharp = (await import('sharp')).default
-
-		return await sharp(buffer, { animated: true })
-			.rotate()
-			.resize(512, 512, {
-				fit: 'contain',
-				background: {
-					r: 0,
-					g: 0,
-					b: 0,
-					alpha: 0
-				}
-			})
-			.webp({ quality: 82 })
-			.toBuffer()
+		return await sharp(buffer, { animated: true }).rotate().resize(512, 512, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 82 }).toBuffer()
 	} catch {
 		const idTemporal = randomBytes(6).toString('hex')
-
+		const ffmpegBin = await getFfmpegBin()
 		const rutaEntrada = path.join(os.tmpdir(), `as_img_${idTemporal}.jpg`)
 		const rutaSalida = path.join(os.tmpdir(), `as_img_out_${idTemporal}.webp`)
-
 		try {
 			await fs.writeFile(rutaEntrada, buffer)
-
-			await execFileAsync(FFMPEG_BIN, [
-				'-y',
-				'-i', rutaEntrada,
+			await execFileAsync(ffmpegBin, [
+				'-y', '-i', rutaEntrada,
 				'-vf', 'scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1',
-				'-c:v', 'libwebp',
-				'-lossless', '0',
-				'-q:v', '80',
-				'-an',
-				rutaSalida
+				'-c:v', 'libwebp', '-lossless', '0', '-q:v', '80', '-an', rutaSalida
 			])
-
 			return await fs.readFile(rutaSalida)
 		} finally {
 			await fs.unlink(rutaEntrada).catch(() => {})
@@ -622,87 +486,45 @@ async function convertirImagenWebp(buffer) {
 
 async function crearStickerConExif(buffer, tipo, packname, author) {
 	let webpOriginal = buffer
-
-	if (tipo === 'video') {
-		webpOriginal = await convertirVideoWebp(buffer)
-	} else if (tipo === 'image') {
-		webpOriginal = await convertirImagenWebp(buffer)
-	}
-
+	if (tipo === 'video') webpOriginal = await convertirVideoWebp(buffer)
+	else if (tipo === 'image') webpOriginal = await convertirImagenWebp(buffer)
 	return await agregarExif(webpOriginal, packname, author)
 }
 
 function obtenerDuracionFfmpeg(textoError) {
-	const coincidencias = [
-		...String(textoError || '').matchAll(/time=(\d+):(\d+):(\d+(?:\.\d+)?)/g)
-	]
-
+	const coincidencias = [...String(textoError || '').matchAll(/time=(\d+):(\d+):(\d+(?:\.\d+)?)/g)]
 	if (!coincidencias.length) return 0
-
 	const ultima = coincidencias[coincidencias.length - 1]
-
-	const segundos =
-		Number(ultima[1]) * 3600 +
-		Number(ultima[2]) * 60 +
-		Number(ultima[3])
-
+	const segundos = Number(ultima[1]) * 3600 + Number(ultima[2]) * 60 + Number(ultima[3])
 	return Number.isFinite(segundos) ? segundos : 0
 }
 
 function generarFormaDeOnda(bufferBase, longitud = 64) {
 	const forma = Buffer.alloc(longitud)
-
 	for (let i = 0; i < longitud; i++) {
-		const byte = bufferBase && bufferBase.length
-			? bufferBase[(i * 19 + 7) % bufferBase.length]
-			: i * 11
-
+		const byte = bufferBase && bufferBase.length ? bufferBase[(i * 19 + 7) % bufferBase.length] : i * 11
 		forma[i] = 18 + (byte % 76)
 	}
-
 	return forma
 }
 
 async function convertirAOggOpus(buffer, extension = 'mp3') {
 	const idTemporal = randomBytes(6).toString('hex')
-
+	const ffmpegBin = await getFfmpegBin()
 	const rutaEntrada = path.join(os.tmpdir(), `ptt_in_${idTemporal}.${extension}`)
 	const rutaSalida = path.join(os.tmpdir(), `ptt_out_${idTemporal}.ogg`)
-
 	try {
 		await fs.writeFile(rutaEntrada, buffer)
-
-		const { stderr } = await execFileAsync(FFMPEG_BIN, [
-			'-y',
-			'-i', rutaEntrada,
-			'-vn',
-			'-map', '0:a:0',
-			'-t', String(DURACION_MAXIMA),
-			'-af', 'aresample=48000:async=1:first_pts=0',
-			'-c:a', 'libopus',
-			'-b:a', '48k',
-			'-vbr', 'on',
-			'-compression_level', '10',
-			'-ac', '1',
-			'-ar', '48000',
-			'-application', 'audio',
-			'-avoid_negative_ts', 'make_zero',
-			'-f', 'ogg',
-			rutaSalida
+		const { stderr } = await execFileAsync(ffmpegBin, [
+			'-y', '-i', rutaEntrada, '-vn', '-map', '0:a:0', '-t', String(DURACION_MAXIMA),
+			'-af', 'aresample=48000:async=1:first_pts=0', '-c:a', 'libopus', '-b:a', '48k',
+			'-vbr', 'on', '-compression_level', '10', '-ac', '1', '-ar', '48000',
+			'-application', 'audio', '-avoid_negative_ts', 'make_zero', '-f', 'ogg', rutaSalida
 		])
-
 		const bufferOgg = await fs.readFile(rutaSalida)
-
-		if (!bufferOgg || bufferOgg.length < 200) {
-			throw new Error('El archivo de audio está vacío o es demasiado corto.')
-		}
-
+		if (!bufferOgg || bufferOgg.length < 200) throw new Error('El archivo de audio está vacío o es demasiado corto.')
 		const duracionReal = obtenerDuracionFfmpeg(stderr)
-
-		return {
-			oggBuffer: bufferOgg,
-			realSeconds: duracionReal
-		}
+		return { oggBuffer: bufferOgg, realSeconds: duracionReal }
 	} finally {
 		await fs.unlink(rutaEntrada).catch(() => {})
 		await fs.unlink(rutaSalida).catch(() => {})
@@ -711,121 +533,58 @@ async function convertirAOggOpus(buffer, extension = 'mp3') {
 
 async function crearMensajeAudio(cliente, buffer, extension, segundosAlternativos = 0) {
 	const { oggBuffer, realSeconds } = await convertirAOggOpus(buffer, extension)
-
 	const { audioMessage } = await prepareWAMessageMedia(
-		{
-			audio: oggBuffer,
-			mimetype: 'audio/ogg; codecs=opus',
-			ptt: true
-		},
-		{
-			upload: cliente.waUploadToServer
-		}
+		{ audio: oggBuffer, mimetype: 'audio/ogg; codecs=opus', ptt: true },
+		{ upload: cliente.waUploadToServer }
 	)
-
-	const segundosElegidos =
-		realSeconds > 0
-			? realSeconds
-			: segundosAlternativos > 0
-				? segundosAlternativos
-				: 5
-
-	const segundosFinales = Math.max(
-		1,
-		Math.min(DURACION_MAXIMA, Math.round(segundosElegidos))
-	)
-
+	const segundosElegidos = realSeconds > 0 ? realSeconds : (segundosAlternativos > 0 ? segundosAlternativos : 5)
+	const segundosFinales = Math.max(1, Math.min(DURACION_MAXIMA, Math.round(segundosElegidos)))
 	audioMessage.seconds = segundosFinales
 	audioMessage.ptt = true
 	audioMessage.mimetype = 'audio/ogg; codecs=opus'
-
-	if (!audioMessage.waveform || !audioMessage.waveform.length) {
-		audioMessage.waveform = generarFormaDeOnda(oggBuffer)
-	}
-
+	if (!audioMessage.waveform || !audioMessage.waveform.length) audioMessage.waveform = generarFormaDeOnda(oggBuffer)
 	return audioMessage
 }
 
 async function enviarStickerConAudio(cliente, chat, bufferSticker, animado, mensajeAudio) {
 	await asegurarModificado()
-
 	const preparado = await prepareWAMessageMedia(
-		{
-			sticker: bufferSticker,
-			isAnimated: animado
-		},
-		{
-			upload: cliente.waUploadToServer
-		}
+		{ sticker: bufferSticker, isAnimated: animado },
+		{ upload: cliente.waUploadToServer }
 	)
-
-	if (preparado?.stickerMessage) {
-		Object.assign(preparado.stickerMessage, {
-			isAnimated: Boolean(animado)
-		})
-		preparado.stickerMessage.isAnimated = Boolean(animado)
-		preparado.stickerMessage.audioMessage = mensajeAudio
-	}
-
+	preparado.stickerMessage.isAnimated = Boolean(animado)
+	preparado.stickerMessage.audioMessage = mensajeAudio
 	const carga = {
 		__proto__: preparado,
-		stickerMessage: preparado?.stickerMessage,
-		audioStickerMessage: {
-			message: preparado
-		},
-		messageContextInfo: {
-			messageSecret: randomBytes(32)
-		}
+		stickerMessage: preparado.stickerMessage,
+		audioStickerMessage: { message: preparado },
+		messageContextInfo: { messageSecret: randomBytes(32) }
 	}
-
 	await cliente.relayMessage(chat, carga, {})
 }
 
-function iniciarSesionSticker({
-	m,
-	client,
-	send,
-	stickerBuffer,
-	isAnimated,
-	packname,
-	author,
-	usedPrefix,
-	command
-}) {
+function crearUtilidades(client, m) {
+	const send = texto => client.sendMessage(m.chat, { text: texto }, { quoted: m })
+	const react = async emoji => {
+		if (client?.sendMessage) {
+			await client.sendMessage(m.chat, { react: { text: emoji, key: m.key } }).catch(() => {})
+		}
+	}
+	return { send, react }
+}
+
+function iniciarSesionSticker({ m, client, send, stickerBuffer, isAnimated, packname, author, usedPrefix, command }) {
 	const clave = obtenerClaveSesion(m)
-
 	eliminarSesion(clave)
-
 	const timer = setTimeout(() => {
 		if (sesiones.has(clave)) {
 			sesiones.delete(clave)
-
 			if (client?.sendMessage) {
-				client.sendMessage(
-					m.chat,
-					{
-						text:
-							`⏰ *SESIÓN DE AUDIO STICKER FINALIZADA*\n` +
-							`> _El tiempo de espera de ${SEGUNDOS_SESION} segundos ha terminado. Envía nuevamente la foto si deseas crear otro Audio Sticker._`
-					},
-					{
-						quoted: m
-					}
-				).catch(() => {})
+				client.sendMessage(m.chat, { text: `⏰ *SESIÓN DE AUDIO STICKER FINALIZADA*\n> _El tiempo de espera de ${SEGUNDOS_SESION} segundos ha terminado._` }, { quoted: m }).catch(() => {})
 			}
 		}
 	}, SEGUNDOS_SESION * 1000)
-
-	sesiones.set(clave, {
-		stickerBuffer,
-		isAnimated,
-		packname,
-		author,
-		expiresAt: Date.now() + SEGUNDOS_SESION * 1000,
-		processing: false,
-		timer
-	})
-
+	sesiones.set(clave, { stickerBuffer, isAnimated, packname, author, expiresAt: Date.now() + SEGUNDOS_SESION * 1000, processing: false, timer })
 	return send(
 		`✦ *SESIÓN DE AUDIO STICKER ACTIVADA* ✦\n` +
 		`> _La imagen del sticker se ha guardado temporalmente en la sesión._\n\n` +
@@ -846,164 +605,76 @@ function iniciarSesionSticker({
 
 async function consumirSesionConAudio(m, client, send, react, session, audioNode, audioInfo) {
 	const clave = obtenerClaveSesion(m)
-
 	session.processing = true
-
 	await react('⏳')
-
 	try {
 		const audioBuffer = await descargarBuffer(audioNode, audioInfo, client)
-
-		if (!audioBuffer || !audioBuffer.length) {
-			throw new Error('No se pudo descargar el archivo de audio o video.')
-		}
-
-		const extension =
-			audioInfo.kind === 'video'
-				? 'mp4'
-				: /ogg|opus/i.test(audioInfo.mime)
-					? 'ogg'
-					: /mp4|m4a|aac/i.test(audioInfo.mime)
-						? 'm4a'
-						: 'mp3'
-
-		const mensajeAudio = await crearMensajeAudio(
-			client,
-			audioBuffer,
-			extension,
-			audioInfo.seconds
-		)
-
-		await enviarStickerConAudio(
-			client,
-			m.chat,
-			session.stickerBuffer,
-			session.isAnimated,
-			mensajeAudio
-		)
-
+		if (!audioBuffer || !audioBuffer.length) throw new Error('No se pudo descargar el archivo de audio o video.')
+		const extension = audioInfo.kind === 'video' ? 'mp4' : (/ogg|opus/i.test(audioInfo.mime) ? 'ogg' : (/mp4|m4a|aac/i.test(audioInfo.mime) ? 'm4a' : 'mp3'))
+		const mensajeAudio = await crearMensajeAudio(client, audioBuffer, extension, audioInfo.seconds)
+		await enviarStickerConAudio(client, m.chat, session.stickerBuffer, session.isAnimated, mensajeAudio)
 		eliminarSesion(clave)
-
 		await react('✅')
 	} catch (error) {
 		session.processing = false
-
 		console.error('[ERROR SESIÓN AUDIO STICKER]', error)
-
 		await react('❌')
-
-		await send(
-			`❌ No se pudo combinar el audio con el sticker: ${error?.message || String(error)}`
-		)
+		await send(`❌ No se pudo combinar el audio con el sticker: ${error?.message || String(error)}`)
 	}
 }
 
-const handler = async (m, extra = {}) => {
-	const {
-		sock,
-		conn,
-		text,
-		reply,
-		usedPrefix = '.',
-		command = 'audiosticker'
-	} = extra
+async function procesarMensajeEntrante(m, client) {
+	if (!m?.message || m.fromMe) return
+	const clave = obtenerClaveSesion(m)
+	const sesion = sesiones.get(clave)
+	if (!sesion || sesion.processing) return
+	if (Date.now() > sesion.expiresAt) { eliminarSesion(clave); return }
+	const textoMensaje = String(m.text || '').trim()
+	if (REGEX_COMANDO.test(textoMensaje)) return
+	const infoPropia = detectarMedia(m)
+	const citado = m.quoted
+	const infoCitada = detectarMedia(citado)
+	const esAudioDirecto = infoPropia.kind === 'audio'
+	const esRespuestaAudio = !textoMensaje && infoCitada.kind === 'audio'
+	if (!esAudioDirecto && !esRespuestaAudio) return
+	const { send, react } = crearUtilidades(client, m)
+	const nodoAudio = esAudioDirecto ? m : citado
+	const infoAudio = esAudioDirecto ? infoPropia : infoCitada
+	await consumirSesionConAudio(m, client, send, react, sesion, nodoAudio, infoAudio)
+}
 
-	const client = sock || conn || m.conn || global.conn || global.sock
-
-	const send = reply || (
-		texto => client.sendMessage(
-			m.chat,
-			{ text: texto },
-			{ quoted: m }
-		)
-	)
-
-	const react = async emoji => {
-		if (client?.sendMessage) {
-			await client.sendMessage(
-				m.chat,
-				{
-					react: {
-						text: emoji,
-						key: m.key
-					}
-				}
-			).catch(() => {})
-		}
-	}
-
+async function ejecutarComando({ m, client, text, usedPrefix, command }) {
+	const { send, react } = crearUtilidades(client, m)
 	const clave = obtenerClaveSesion(m)
 	const sesionActiva = sesiones.get(clave)
 	const textoIngresado = String(text || '').trim()
 
 	if (/^(cancelar|cancel|batal|stop)$/i.test(textoIngresado)) {
-		if (!sesionActiva) {
-			return send('⚠️ No hay ninguna sesión de Audio Sticker activa.')
-		}
-
+		if (!sesionActiva) return send('⚠️ No hay ninguna sesión de Audio Sticker activa.')
 		eliminarSesion(clave)
-
 		await react('✅')
-
 		return send('✅ La sesión de Audio Sticker se ha cancelado correctamente.')
 	}
 
 	const infoPropia = detectarMedia(m)
 	const citado = m.quoted
 	const infoCitada = detectarMedia(citado)
-
-	const tieneVisualPropio =
-		infoPropia.kind === 'video' ||
-		infoPropia.kind === 'image' ||
-		infoPropia.kind === 'webp'
-
-	const tieneVisualCitado =
-		infoCitada.kind === 'video' ||
-		infoCitada.kind === 'image' ||
-		infoCitada.kind === 'webp'
-
+	const tieneVisualPropio = infoPropia.kind === 'video' || infoPropia.kind === 'image' || infoPropia.kind === 'webp'
+	const tieneVisualCitado = infoCitada.kind === 'video' || infoCitada.kind === 'image' || infoCitada.kind === 'webp'
 	const tieneAudioPropio = infoPropia.kind === 'audio'
 	const tieneAudioCitado = infoCitada.kind === 'audio'
 
-	if (
-		sesionActiva &&
-		!sesionActiva.processing &&
-		(tieneAudioPropio || tieneAudioCitado) &&
-		!tieneVisualPropio
-	) {
+	if (sesionActiva && !sesionActiva.processing && (tieneAudioPropio || tieneAudioCitado) && !tieneVisualPropio) {
 		const nodoAudio = tieneAudioPropio ? m : citado
 		const infoAudio = tieneAudioPropio ? infoPropia : infoCitada
-
-		return await consumirSesionConAudio(
-			m,
-			client,
-			send,
-			react,
-			sesionActiva,
-			nodoAudio,
-			infoAudio
-		)
+		return await consumirSesionConAudio(m, client, send, react, sesionActiva, nodoAudio, infoAudio)
 	}
 
-	if (
-		!tieneVisualPropio &&
-		!tieneVisualCitado &&
-		!tieneAudioPropio &&
-		!tieneAudioCitado
-	) {
+	if (!tieneVisualPropio && !tieneVisualCitado && !tieneAudioPropio && !tieneAudioCitado) {
 		if (sesionActiva) {
-			const segundosRestantes = Math.max(
-				1,
-				Math.ceil((sesionActiva.expiresAt - Date.now()) / 1000)
-			)
-
-			return send(
-				`⏳ *SESIÓN ACTIVA (${segundosRestantes} SEGUNDOS)*\n\n` +
-				`Envía un *Audio MP3 / Nota de voz* o responde a un audio con \`${usedPrefix}${command}\`.\n` +
-				`Escribe \`${usedPrefix}${command} cancelar\` para cancelar la sesión.`
-			)
+			const segundosRestantes = Math.max(1, Math.ceil((sesionActiva.expiresAt - Date.now()) / 1000))
+			return send(`⏳ *SESIÓN ACTIVA (${segundosRestantes} SEGUNDOS)*\n\nEnvía un *Audio MP3 / Nota de voz* o responde a un audio con \`${usedPrefix}${command}\`.\nEscribe \`${usedPrefix}${command} cancelar\` para cancelar la sesión.`)
 		}
-
 		return send(
 			`✦ *GENERADOR DE AUDIO STICKER* ✦\n` +
 			`> _Crea stickers de imágenes o GIF animados que reproducen sonido al tocarlos._\n\n` +
@@ -1020,272 +691,68 @@ const handler = async (m, extra = {}) => {
 		)
 	}
 
-	if (
-		!tieneVisualPropio &&
-		!tieneVisualCitado &&
-		(tieneAudioPropio || tieneAudioCitado)
-	) {
-		return send(
-			`⚠️ *NO SE HA SELECCIONADO UNA FOTO O STICKER*\n\n` +
-			`Primero envía o responde a una *Foto / Sticker* con el comando \`${usedPrefix}${command}\`. Después tendrás *${SEGUNDOS_SESION} segundos* para enviar el audio.`
-		)
+	if (!tieneVisualPropio && !tieneVisualCitado && (tieneAudioPropio || tieneAudioCitado)) {
+		return send(`⚠️ *NO SE HA SELECCIONADO UNA FOTO O STICKER*\n\nPrimero envía o responde a una *Foto / Sticker* con el comando \`${usedPrefix}${command}\`. Después tendrás *${SEGUNDOS_SESION} segundos* para enviar el audio.`)
 	}
 
 	await react('⏳')
-
 	try {
 		await asegurarModificado()
-
-		const [paquetePersonalizado, autorPersonalizado] = textoIngresado.includes('|')
-			? textoIngresado.split('|').map(s => s.trim())
-			: [textoIngresado, '']
-
-		const packname =
-			paquetePersonalizado ||
-			global.packname ||
-			global.stickpack ||
-			global.namaBot ||
-			'Ai Miku'
-
-		const author =
-			autorPersonalizado ||
-			global.author ||
-			global.stickauth ||
-			global.namaOwner ||
-			m.pushName ||
-			'Sticker'
-
+		const [paquetePersonalizado, autorPersonalizado] = textoIngresado.includes('|') ? textoIngresado.split('|').map(s => s.trim()) : [textoIngresado, '']
+		const packname = paquetePersonalizado || global.packname || global.stickpack || global.namaBot || 'Ai Miku'
+		const author = autorPersonalizado || global.author || global.stickauth || global.namaOwner || m.pushName || 'Sticker'
 		const nodoVisual = tieneVisualPropio ? m : citado
 		const infoVisual = tieneVisualPropio ? infoPropia : infoCitada
-
 		const esVideo = infoVisual.kind === 'video'
 		const duracionVideo = infoVisual.seconds || 0
-
 		if (esVideo && duracionVideo > DURACION_MAXIMA) {
 			await react('❌')
-
-			return send(
-				`⚠️ La duración máxima del video para crear un Audio Sticker es de *${DURACION_MAXIMA} segundos*.`
-			)
+			return send(`⚠️ La duración máxima del video para crear un Audio Sticker es de *${DURACION_MAXIMA} segundos*.`)
 		}
-
-		const datosVisuales = await descargarBuffer(
-			nodoVisual,
-			infoVisual,
-			client
-		)
-
-		if (!datosVisuales || !datosVisuales.length) {
-			throw new Error('No se pudo descargar el archivo de imagen o video.')
-		}
-
-		const stickerBuffer = await crearStickerConExif(
-			datosVisuales,
-			infoVisual.kind,
-			packname,
-			author
-		)
-
-		const esAnimado =
-			esVideo || esWebpAnimado(stickerBuffer)
+		const datosVisuales = await descargarBuffer(nodoVisual, infoVisual, client)
+		if (!datosVisuales || !datosVisuales.length) throw new Error('No se pudo descargar el archivo de imagen o video.')
+		const stickerBuffer = await crearStickerConExif(datosVisuales, infoVisual.kind, packname, author)
+		const esAnimado = esVideo || esWebpAnimado(stickerBuffer)
 
 		if (tieneVisualPropio && tieneAudioCitado) {
-			const audioBuffer = await descargarBuffer(
-				citado,
-				infoCitada,
-				client
-			)
-
-			if (!audioBuffer || !audioBuffer.length) {
-				throw new Error('No se pudo descargar el audio citado.')
-			}
-
-			const extension =
-				/ogg|opus/i.test(infoCitada.mime)
-					? 'ogg'
-					: /mp4|m4a|aac/i.test(infoCitada.mime)
-						? 'm4a'
-						: 'mp3'
-
-			const mensajeAudio = await crearMensajeAudio(
-				client,
-				audioBuffer,
-				extension,
-				infoCitada.seconds
-			)
-
-			await enviarStickerConAudio(
-				client,
-				m.chat,
-				stickerBuffer,
-				esAnimado,
-				mensajeAudio
-			)
-
+			const audioBuffer = await descargarBuffer(citado, infoCitada, client)
+			if (!audioBuffer || !audioBuffer.length) throw new Error('No se pudo descargar el audio citado.')
+			const extension = /ogg|opus/i.test(infoCitada.mime) ? 'ogg' : (/mp4|m4a|aac/i.test(infoCitada.mime) ? 'm4a' : 'mp3')
+			const mensajeAudio = await crearMensajeAudio(client, audioBuffer, extension, infoCitada.seconds)
+			await enviarStickerConAudio(client, m.chat, stickerBuffer, esAnimado, mensajeAudio)
 			eliminarSesion(clave)
-
 			await react('✅')
-
 			return
 		}
 
 		if (esVideo) {
 			try {
-				const mensajeAudio = await crearMensajeAudio(
-					client,
-					datosVisuales,
-					'mp4',
-					duracionVideo
-				)
-
-				await enviarStickerConAudio(
-					client,
-					m.chat,
-					stickerBuffer,
-					true,
-					mensajeAudio
-				)
-
+				const mensajeAudio = await crearMensajeAudio(client, datosVisuales, 'mp4', duracionVideo)
+				await enviarStickerConAudio(client, m.chat, stickerBuffer, true, mensajeAudio)
 				eliminarSesion(clave)
-
 				await react('✅')
-
 				return
 			} catch {
 				await react('⏳')
-
-				return await iniciarSesionSticker({
-					m,
-					client,
-					send,
-					stickerBuffer,
-					isAnimated: true,
-					packname,
-					author,
-					usedPrefix,
-					command
-				})
+				return await iniciarSesionSticker({ m, client, send, stickerBuffer, isAnimated: true, packname, author, usedPrefix, command })
 			}
 		}
 
-		return await iniciarSesionSticker({
-			m,
-			client,
-			send,
-			stickerBuffer,
-			isAnimated: esAnimado,
-			packname,
-			author,
-			usedPrefix,
-			command
-		})
+		return await iniciarSesionSticker({ m, client, send, stickerBuffer, isAnimated: esAnimado, packname, author, usedPrefix, command })
 	} catch (error) {
 		console.error('[ERROR AUDIO STICKER]', error)
-
 		await react('❌')
-
-		await send(
-			`❌ No se pudo procesar el archivo: ${error?.message || String(error)}`
-		)
+		await send(`❌ No se pudo procesar el archivo: ${error?.message || String(error)}`)
 	}
 }
-
-handler.before = async (m, extra = {}) => {
-	if (!m || m.fromMe) return false
-
-	const clave = obtenerClaveSesion(m)
-	const sesion = sesiones.get(clave)
-
-	if (!sesion || sesion.processing) return false
-
-	if (Date.now() > sesion.expiresAt) {
-		eliminarSesion(clave)
-		return false
-	}
-
-	const textoMensaje = String(m.text || m.body || '').trim()
-
-	if (/^[./!#]?(audiosticker|stikeraudio|stickeraudio|figurinhasom|saudio)\b/i.test(textoMensaje)) {
-		return false
-	}
-
-	const infoPropia = detectarMedia(m)
-	const citado = m.quoted
-	const infoCitada = detectarMedia(citado)
-
-	const esAudioDirecto = infoPropia.kind === 'audio'
-	const esRespuestaAudio = !textoMensaje && infoCitada.kind === 'audio'
-
-	if (!esAudioDirecto && !esRespuestaAudio) {
-		return false
-	}
-
-	const {
-		sock,
-		conn,
-		reply
-	} = extra
-
-	const client = sock || conn || m.conn || global.conn || global.sock
-
-	const send = reply || (
-		texto => client.sendMessage(
-			m.chat,
-			{ text: texto },
-			{ quoted: m }
-		)
-	)
-
-	const react = async emoji => {
-		if (client?.sendMessage) {
-			await client.sendMessage(
-				m.chat,
-				{
-					react: {
-						text: emoji,
-						key: m.key
-					}
-				}
-			).catch(() => {})
-		}
-	}
-
-	const nodoAudio = esAudioDirecto ? m : citado
-	const infoAudio = esAudioDirecto ? infoPropia : infoCitada
-
-	await consumirSesionConAudio(
-		m,
-		client,
-		send,
-		react,
-		sesion,
-		nodoAudio,
-		infoAudio
-	)
-
-	return true
-}
-
-handler.command = [
-	'audiosticker',
-	'stikeraudio',
-	'stickeraudio',
-	'figurinhasom',
-	'saudio'
-]
-
-handler.tags = ['tools']
-handler.help = ['audiosticker [paquete|autor]']
-handler.desc = 'Crea stickers estáticos o GIF animados con sonido de hasta 25 segundos mediante un sistema de sesiones.'
-handler.limit = true
 
 const pluginConfig = {
 	name: 'audiosticker',
-	alias: ['stikeraudio', 'stikersonido', 'stikersonido2'],
+	alias: ['stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio', 'stikersonido'],
 	category: 'convert',
 	description: 'Crea stickers estáticos o GIF animados con sonido de hasta 25 segundos mediante un sistema de sesiones.',
 	usage: '.audiosticker [pack|author]',
-	example: '.saudio',
+	example: '.audiosticker',
 	isOwner: false,
 	isPremium: false,
 	isGroup: false,
@@ -1295,15 +762,27 @@ const pluginConfig = {
 	isEnabled: true
 }
 
+async function handler(m, { conn, sock }) {
+	const client = conn || sock || global.mainSock
+	const prefijo = m.prefix || '.'
+	const textoCompleto = String(m.text || '').trim()
+	const primerToken = textoCompleto.split(/\s+/)[0] || ''
+	const prefijoDetectado = /^[^\p{L}\p{N}\s]/u.test(primerToken) ? primerToken[0] : ''
+	const usedPrefix = prefijo || prefijoDetectado || '.'
+	const command = primerToken.slice(prefijoDetectado.length).toLowerCase() || 'audiosticker'
+	const text = textoCompleto.slice(primerToken.length).trim()
+	await ejecutarComando({ m, client, text, usedPrefix, command })
+}
+
+handler.before = async (m, { conn, sock }) => {
+	const client = conn || sock || global.mainSock
+	await procesarMensajeEntrante(m, client)
+	return false
+}
+
 async function handleAudioStickerBefore(m, sock) {
-	return handler.before(m, {
-		sock,
-		conn: sock,
-		text: m?.text || m?.body || '',
-		reply: (texto) => sock?.sendMessage?.(m.chat, { text: texto }, { quoted: m }),
-		usedPrefix: '.',
-		command: 'audiosticker'
-	})
+	const client = sock || m?.conn || global.mainSock || global.sock
+	await procesarMensajeEntrante(m, client)
 }
 
 export { pluginConfig as config, handler, handleAudioStickerBefore }
