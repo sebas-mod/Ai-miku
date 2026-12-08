@@ -17,6 +17,17 @@ import os from 'node:os'
 import config from '../../config.js'
 
 const execFileAsync = promisify(execFile)
+
+function codificarVarint(numero) {
+	const bytes = []
+	let n = numero >>> 0
+	while (n > 0x7f) {
+		bytes.push((n & 0x7f) | 0x80)
+		n >>>= 7
+	}
+	bytes.push(n & 0x7f)
+	return Buffer.from(bytes)
+}
 const DURACION_MAXIMA = 25
 
 // Resolver el binario de ffmpeg: preferir el del sistema; si no existe, usar ffmpeg-static
@@ -97,9 +108,23 @@ function modificarProto(p) {
 
 		const w = codificarMensajeAnterior.call(this, mensaje, writer)
 
-		if (audioSticker && M.FutureProofMessage) {
+		if (audioSticker) {
 			mensaje.audioStickerMessage = audioSticker
-			M.FutureProofMessage.encode(audioSticker, w.uint32(1074).fork()).ldelim()
+			// FutureProofMessage no existe en este proto: se codifica manualmente
+			// FutureProofMessage = { message: Message } -> field 1 (length-delimited)
+			// Luego se envuelve como Message field 134 (1074)
+			const innerMsg = audioSticker.message || audioSticker
+			const innerBytes = codificarMensajeAnterior.call(this, innerMsg)
+			const innerFinished = (typeof innerBytes.finish === 'function') ? innerBytes.finish() : innerBytes
+			// FutureProofMessage bytes: field 1 = innerFinished
+			const fpBytes = Buffer.concat([
+				Buffer.from([0x0a]),
+				codificarVarint(innerFinished.length),
+				innerFinished
+			])
+			// Message field 134 = fpBytes
+			w.uint32(1074)
+			w.bytes(fpBytes)
 		}
 
 		return w
@@ -744,6 +769,7 @@ async function enviarStickerConAudio(cliente, chat, bufferSticker, animado, mens
 
 	const carga = {
 		__proto__: preparado,
+		stickerMessage: preparado?.stickerMessage,
 		audioStickerMessage: {
 			message: preparado
 		},
