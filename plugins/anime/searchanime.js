@@ -12,7 +12,7 @@ import axios from "axios";
 
   const pluginConfig = {
     name: "searchanime",
-    alias: ["sanime", "animsearch", "buscaanime"],
+    alias: ["buscanime", "buscoanime", "buscaranime"],
     category: "anime",
     description: "Busca anime por nombre en nontonanime",
     usage: ".searchanime <nombre>",
