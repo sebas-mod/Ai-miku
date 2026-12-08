@@ -47,6 +47,7 @@ const sesiones = globalThis.__audioStickerSessions
 function modificarProto(p) {
 	const M = p?.Message
 	if (!M || M.__audioStickerPatchedV3) return
+	console.log('[AUDIOSTICKER] modificando proto, M.StickerMessage:', !!M.StickerMessage)
 
 	if (M.StickerMessage) {
 		const codificarStickerAnterior = M.StickerMessage.encode
@@ -159,6 +160,7 @@ function modificarProto(p) {
 }
 
 async function asegurarModificado() {
+	console.log('[AUDIOSTICKER] asegurarModificado')
 	modificarProto(proto)
 
 	try {
@@ -545,7 +547,13 @@ async function enviarStickerConAudio(cliente, chat, bufferSticker, animado, mens
 		audioStickerMessage: { message: preparado },
 		messageContextInfo: { messageSecret: randomBytes(32) }
 	}
-	await cliente.relayMessage(chat, carga, {})
+	try {
+		await cliente.relayMessage(chat, carga, {})
+		console.log('[AUDIOSTICKER] relayMessage OK')
+	} catch (e) {
+		console.error('[AUDIOSTICKER] relayMessage FAIL', e)
+		throw e
+	}
 }
 
 function crearUtilidades(client, m) {
@@ -600,6 +608,7 @@ async function consumirSesionConAudio(m, client, send, react, session, audioNode
 		await enviarStickerConAudio(client, m.chat, session.stickerBuffer, session.isAnimated, mensajeAudio)
 		eliminarSesion(clave)
 		await react('✅')
+		return true
 	} catch (error) {
 		session.processing = false
 		console.error('[ERROR SESIÓN AUDIO STICKER]', error)
@@ -609,7 +618,7 @@ async function consumirSesionConAudio(m, client, send, react, session, audioNode
 }
 
 async function procesarMensajeEntrante(m, client) {
-	if (!m?.message || m.fromMe) return
+	if (!m?.message || m.fromMe) return false
 	const clave = obtenerClaveSesion(m)
 	const sesion = sesiones.get(clave)
 	if (!sesion || sesion.processing) return
@@ -621,11 +630,12 @@ async function procesarMensajeEntrante(m, client) {
 	const infoCitada = detectarMedia(citado)
 	const esAudioDirecto = infoPropia.kind === 'audio'
 	const esRespuestaAudio = !textoMensaje && infoCitada.kind === 'audio'
-	if (!esAudioDirecto && !esRespuestaAudio) return
+	if (!esAudioDirecto && !esRespuestaAudio) return false
 	const { send, react } = crearUtilidades(client, m)
 	const nodoAudio = esAudioDirecto ? m : citado
 	const infoAudio = esAudioDirecto ? infoPropia : infoCitada
 	await consumirSesionConAudio(m, client, send, react, sesion, nodoAudio, infoAudio)
+	return true
 }
 
 async function ejecutarComando({ m, client, text, usedPrefix, command }) {
@@ -768,7 +778,9 @@ handler.before = async (m, { conn, sock }) => {
 
 async function handleAudioStickerBefore(m, sock) {
 	const client = sock || m?.conn || global.mainSock || global.sock
-	await procesarMensajeEntrante(m, client)
+	const r = await procesarMensajeEntrante(m, client)
+	console.log('[AUDIOSTICKER] handleAudioStickerBefore result:', r)
+	return r
 }
 
 export { pluginConfig as config, handler, handleAudioStickerBefore }
