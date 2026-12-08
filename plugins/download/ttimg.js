@@ -12,7 +12,7 @@ const sendAlbum = MikuRuntime.sendAlbum;
 
 const pluginConfig = {
     name: "ttimg",
-    alias: ['ttimagen'],
+    alias: ['imagentiktok'],
     category: "download",
     description: "ttimg",
     usage: ".ttimg",

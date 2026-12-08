@@ -17,7 +17,7 @@ const createMikuFeature = (module, exports, require) => {
         const usd = (n) => '$' + (n >= 1 ? n.toLocaleString('en-US', { maximumFractionDigits: 2 }) : n.toPrecision(3))
         const arrow = (c) => c == null ? '' : (c >= 0 ? '▲ +' : '▼ ') + c.toFixed(2) + '%'
         module.exports = {
-          name: 'kripto', alias: ['crypto', 'hargakripto', 'coin'], category: 'search', cmds: ['kripto'], noLimit: false,
+          name: 'kripto', alias: ['crypto', 'preciocripto', 'moneda'], category: 'search', cmds: ['kripto'], noLimit: false,
           desc: 'Precios de criptomonedas en tiempo real (IDR y USD):.kripto,.kripto btc eth',
           run: async ({ text, prefix, reply }) => {
             const want = String(text || '').toLowerCase().split(/[\s,]+/).filter(Boolean).slice(0, 6).map(x => SYM[x] || x.replace(/[^a-z0-9-]/g, ''))

@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "instagramdl",
-  alias: ["igdl", "ig", "instagram", "igdown", "instadl"],
+  alias: ["descargarig", "ig", "instagram"],
   category: "download",
   description: "Descarga fotos, videos y reels de Instagram",
   usage: ".instagramdl <link>",

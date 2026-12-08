@@ -11,7 +11,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'addpremall',
-    alias: ['addpremiumall', 'setpremall', 'agregarpremiumall'],
+    alias: ['agregarpremiumtodos', 'asignarpremiumtodos', 'agregarpremiumall'],
     category: 'owner',
     description: 'Añade a todos los miembros del grupo al premium',
     usage: '.addprem all',

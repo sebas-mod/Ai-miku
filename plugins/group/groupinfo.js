@@ -12,7 +12,7 @@ import * as timeHelper from '../../src/lib/core/time.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'groupinfo',
-    alias: ['infogroup', 'gcinfo', 'infogc', 'gc', 'grupoinfo'],
+    alias: ['infogrupo', 'infogc', 'gc', 'grupoinfo'],
     category: 'group',
     description: 'Muestra la información completa del grupo',
     usage: '.groupinfo',

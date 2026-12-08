@@ -15,7 +15,7 @@ import {
 
 const pluginConfig = {
   name: "spotify",
-  alias: ["sp", "spdl", "spotifydl", "spsearch", "spotifysearch", "musicspotify"],
+  alias: ["sp", "descargarspotify", "buscarspotify", "musicaspotify"],
   category: "download",
   description: "Busca una canción en Spotify y te manda el audio",
   usage: ".spotify <nombre o link>",

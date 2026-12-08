@@ -13,7 +13,7 @@ const config = MikuRuntime.config;
 
   const pluginConfig = {
     name: "ttp",
-    alias: ["stikerteks", "textosticker"],
+    alias: ["stikertexto", "textosticker"],
     category: "sticker",
     description: "Crea un sticker llamativo a partir de texto",
     usage: ".ttp <texto>",

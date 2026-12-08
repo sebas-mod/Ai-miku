@@ -14,7 +14,7 @@ const TQTO_THUMB_URL = 'https://cdn.zass.in/LBvSfeCjtZ.jpeg'
 
 const pluginConfig = {
     name: 'tqto',
-    alias: ['thanksto', 'thanks', 'credits', 'kredit'],
+    alias: ['gracias', 'creditos', 'credito'],
     category: 'main',
     description: 'Muestra la lista de colaboradores y creadores de Ai Miku',
     usage: '.tqto',

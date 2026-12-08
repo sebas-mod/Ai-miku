@@ -10,7 +10,7 @@ import config from '../../config.js'
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'listban',
-    alias: ['listbanned', 'banlist', 'listabloqueos'],
+    alias: ['listabaneados', 'banearlista', 'listabloqueos'],
     category: 'owner',
     description: 'Muestra la lista de usuarios baneados',
     usage: '.listban',

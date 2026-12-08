@@ -10,7 +10,7 @@ import { getActiveGame, clearActiveGame } from "../../src/lib/features/miku-game
 
 const pluginConfig = {
   name: "stopgame",
-  alias: ["gamenyerah", "endgame", "stopjuego"],
+  alias: ["rendirsejuego", "terminarjuego", "stopjuego"],
   category: "game",
   description: "Detiene la partida que está en curso en este chat",
   usage: ".stopgame",

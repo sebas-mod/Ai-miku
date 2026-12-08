@@ -121,7 +121,7 @@ const libs = {
 
 const pluginConfig = {
     name: "google",
-    alias: ["gugel", "searchgoogle"],
+    alias: ["googlear", "buscargoogle"],
     category: "search",
     description: "google <query>",
     usage: ".google <query>",

@@ -14,7 +14,7 @@ const ImageUploadService = MikuRuntime.ImageUploadService;
 
   const pluginConfig = {
     name: "musiccard",
-    alias: ["mcard", "spotifycard", "musicacard"],
+    alias: ["tarjetamusica", "tarjetaspotify"],
     category: "maker",
     description: "Crea una tarjeta de música llamativa con la imagen que envíes.",
     usage: ".musiccard <título>|<nombre artis>",

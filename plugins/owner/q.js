@@ -10,7 +10,7 @@ import util from 'util'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'q',
-    alias: ['quoted', 'inspect'],
+    alias: ['citado', 'inspeccionar'],
     category: 'tools',
     description: 'Obtiene el JSON del mensaje que respondas',
     usage: '.q (responde al mensaje)',

@@ -13,7 +13,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "delplugin",
-  alias: ["delpl", "hapusplugin", "removeplugin", "eliminarplugin"],
+  alias: ["quitarplugin", "borrarplugin", "eliminarplugin"],
   category: "owner",
   description: "Elimina un plugin por su nombre",
   usage: ".delplugin <nombre>",

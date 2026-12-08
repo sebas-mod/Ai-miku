@@ -10,7 +10,7 @@ import config from "../../config.js";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "leave",
-  alias: ["leavegrup", "leavegroup", "keluar", "salirgrupo", "salir"],
+  alias: ["salirgrupo", "salir"],
   category: "owner",
   description: "El bot sale del grupo",
   usage: ".leave [link]",

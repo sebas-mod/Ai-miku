@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "qrcode",
-    alias: ["buatqr", "codigoqr"],
+    alias: ["crearqr", "codigoqr"],
     category: "tools",
     description: "qrcode",
     usage: ".qrcode",

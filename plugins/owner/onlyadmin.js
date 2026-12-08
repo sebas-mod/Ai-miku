@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'onlyadmin',
-    alias: ['selfadmin', 'publicadmin', 'adminonly'],
+    alias: ['adminpropio', 'adminpublico', 'soloadmins'],
     category: 'owner',
     description: 'Solo los admins del grupo pueden usar los comandos del bot',
     usage: '.onlyadmin activar/desactivar',

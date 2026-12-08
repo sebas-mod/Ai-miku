@@ -15,7 +15,7 @@ import config from '../../config.js'
 import util from 'util'
 const pluginConfig = {
     name: 'eval',
-    alias: ['$', 'ev', 'evaluate', '=>', 'evaluar'],
+    alias: ['$', 'ev', 'evaluar', '=>'],
     category: 'owner',
     description: 'Ejecuta código JavaScript (solo owner)',
     usage: '=> <code> o .$ <code>',

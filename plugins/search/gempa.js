@@ -13,7 +13,7 @@ const createMikuFeature = (module, exports, require) => {
         const BASE = 'https://data.bmkg.go.id/DataMKG/TEWS/'
         const LINE = '━━━━━━━━━━━━━━━━━━━━'
         module.exports = {
-          name: 'gempa', alias: ['infogempa', 'bmkg', 'gempaterkini', 'sismo'], category: 'search', cmds: ['gempa'], noLimit: false,
+          name: 'gempa', alias: ['infoterremoto', 'bmkg', 'terremotoreciente', 'sismo'], category: 'search', cmds: ['gempa'], noLimit: false,
           desc: 'Información del terremoto más reciente del BMKG (.gempa, .gempa dirasakan, .gempa m5)',
           run: async ({ sock, m, text, prefix, reply }) => {
             const q = String(text || '').trim().toLowerCase()

@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'setnamegc',
-    alias: ['setnamegrup', 'setgcname', 'setnamegroup', 'setnamagrup', 'nombregrupo'],
+    alias: ['cambiarnombregrupo', 'nombregrupo'],
     category: 'group',
     description: 'Cambia el nombre del grupo',
     usage: '.setnamegc <nombre baru>',

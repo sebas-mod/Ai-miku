@@ -10,7 +10,7 @@ import { startSchedulerByName, getFullSchedulerStatus } from '../../src/lib/syst
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'startschedule',
-    alias: ['startscheduler', 'schedstart', 'resumeschedule', 'starthorario'],
+    alias: ['iniciarprogramador', 'programariniciar', 'reanudarhorario', 'iniciarhorario'],
     category: 'owner',
     description: 'Reinicia un programador concreto o todos',
     usage: '.startschedule <nombre|all>',

@@ -11,7 +11,7 @@ import path from "path";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "enableplugin",
-  alias: ["eplugin", "pluginenable", "onplugin", "activarplugin"],
+  alias: ["plugin", "activarplugin"],
   category: "owner",
   description: "Reactiva un plugin desactivado",
   usage: ".enableplugin <nombre_plugin>",

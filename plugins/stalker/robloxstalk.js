@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "robloxstalk",
-  alias: ["stalkroblox", "rbstalk"],
+  alias: ["stalkearroblox"],
   category: "stalker",
   description: "Consulta el perfil, la bio y el avatar de un usuario de Roblox",
   usage: ".robloxstalk <username>",

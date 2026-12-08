@@ -15,7 +15,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
     name: "afinitasml",
-    alias: ["afinitas", "mlafinitas"],
+    alias: ["afinidad", "mlafinidad"],
     category: "maker",
     description: "Crea una tarjeta de afinidad de ML con tu foto",
     usage: ".afinitasml (responde o envía una foto) [bgNum]",

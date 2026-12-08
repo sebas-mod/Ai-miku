@@ -14,7 +14,7 @@ const config = MikuRuntime.config;
 
   const pluginConfig = {
       name: 'fakeidcard',
-      alias: ['idcardfake', 'faketanda', 'faketanda pengenal'],
+      alias: ['tarjetaidentidadfalsa', 'identidadfalsa'],
       category: "maker",
       description: 'Crea un carnet de identidad falso (solo para contenido/bromas)',
       usage: '.fakeidcard <nombre> | <jabatan>',

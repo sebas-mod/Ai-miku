@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'notifpromote',
-    alias: ['notifascender'],
+    alias: ['notificarascenso'],
     category: 'group',
     description: 'Activa o desactiva el aviso cuando alguien es nombrado admin',
     usage: '.notifpromote activar/desactivar',

@@ -10,7 +10,7 @@ import moment from "moment-timezone";
 import config from "../../config.js";
 const pluginConfig = {
   name: "cekabsen",
-  alias: ["listabsen", "daftarabsen", "lihathadir", "verasistencia"],
+  alias: ["listaasistencia", "registrarasistencia", "verpresente", "verasistencia"],
   category: "group",
   description: "Muestra la lista de quienes ya marcaron asistencia",
   usage: ".cekabsen",

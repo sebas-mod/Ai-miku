@@ -11,7 +11,7 @@ import config from "../../config.js";
 
 const pluginConfig = {
   name: "autobio",
-  alias: ["autostatus"],
+  alias: ["autoestado"],
   category: "owner",
   description: "Configura la actualización automática de la bio de WhatsApp del bot",
   usage: ".autobio activar/desactivar\n.autobio <texto>",

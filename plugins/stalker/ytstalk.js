@@ -10,7 +10,7 @@ import yts from "yt-search";
 
 const pluginConfig = {
   name: "ytstalk",
-  alias: ["stalkyt", "youtubestalk", "buscaryttalk"],
+  alias: ["stalkearyoutube", "buscaryttalk"],
   category: "stalker",
   description: "Consulta la información de un canal de YouTube por nombre o handle",
   usage: ".ytstalk <nombre channel>",

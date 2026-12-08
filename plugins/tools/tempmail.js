@@ -14,7 +14,7 @@ const tempMailRead = MikuRuntime.tempMailRead;
 
 const pluginConfig = {
     name: "tempmail",
-    alias: ["emailsementara", "tmail"],
+    alias: ["correotemporal"],
     category: "tools",
     description: "Comando tools tempmail",
     usage: ".tempmail",

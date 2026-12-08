@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'unmute',
-    alias: ['unbisukan', 'dessilenciar'],
+    alias: ['dessilenciar'],
     category: 'group',
     description: 'Quita el silencio del grupo',
     usage: '.unmute',

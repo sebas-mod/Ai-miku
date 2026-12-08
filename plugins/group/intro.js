@@ -11,7 +11,7 @@ import config from '../../config.js'
 import moment from 'moment-timezone'
 const pluginConfig = {
     name: 'intro',
-    alias: ['perkenalan', 'selamatdatang'],
+    alias: ['presentacion', 'bienvenido'],
     category: 'group',
     description: 'Muestra el mensaje de presentación del grupo',
     usage: '.intro',

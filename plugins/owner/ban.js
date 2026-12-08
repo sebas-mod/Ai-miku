@@ -12,7 +12,7 @@ import { isLid, lidToJid, resolveAnyLidToJid } from '../../src/lib/core/lid.js'
 
 const pluginConfig = {
     name: 'ban',
-    alias: ['addban', 'block', 'bloquear'],
+    alias: ['agregarbanear', 'bloquear'],
     category: 'owner',
     description: 'Bloquea a un usuario para que no use el bot',
     usage: '.ban <número/@tag>',

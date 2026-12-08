@@ -9,7 +9,7 @@
 import { getDatabase } from "../../src/lib/data/database.js";
 const pluginConfig = {
   name: "setwelcome",
-  alias: ["customwelcome", "setbienvenida"],
+  alias: ["bienvenidapersonalizada", "setbienvenida"],
   category: "group",
   description: "Set custom welcome message",
   usage: ".setwelcome <mensaje>",

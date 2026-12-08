@@ -16,11 +16,7 @@ import { renderTop10, getUserAvatar, fmtInt, fmtMoney, fmtCompact } from '../../
 // y 'rank' pasó al plugin user/level.
 const pluginConfig = {
     name: 'leaderboard',
-    alias: [
-        'lb', 'top', 'ranking', 'topglobal',
-        'topmoney', 'topkoin', 'topuang', 'topduit', 'richest', 'sultan',
-        'topexp', 'toplimit', 'topenergi', 'topenergy'
-    , 'clasificacion'],
+    alias: ['tablaniveles', 'top', 'ranking', 'topglobal', 'topdinero', 'topmonedas', 'masrico', 'sultan', 'topexp', 'toplimit', 'topenergia', 'clasificacion'],
     category: 'main',
     description: 'Ranking global del top 10 (dinero, exp, energía) en forma de imagen',
     usage: '.leaderboard [dinero|exp|energia]',

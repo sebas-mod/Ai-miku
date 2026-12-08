@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'setbirthday',
-    alias: ['setbday', 'setultah', 'settgl', 'establecerbirthday'],
+    alias: ['cambiarcumpleanos', 'cambiarfecha', 'establecercumpleanos'],
     category: 'user',
     description: 'Establece la fecha de cumpleaños',
     usage: '.setbirthday <DD-MM>',

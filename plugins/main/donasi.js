@@ -12,7 +12,7 @@ import fs from "fs";
 import fetch from "node-fetch";
 const pluginConfig = {
   name: "donasi",
-  alias: ["donate", "donation", "support", "saweria", "trakteer", "donar"],
+  alias: ["donar", "donacion", "soporte", "saweria", "trakteer"],
   category: "main",
   description: "Información de donaciones para apoyar el bot con QRIS",
   usage: ".donasi",

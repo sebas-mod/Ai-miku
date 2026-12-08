@@ -19,7 +19,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "smeme",
-    alias: ["stikermeme", "memesticker"],
+    alias: ["stikermeme"],
     category: "sticker",
     description: "smeme arriba|abajo",
     usage: ".smeme arriba|abajo",

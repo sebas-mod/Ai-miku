@@ -9,7 +9,7 @@
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'add',
-    alias: ['addmember', 'invite', 'agregar'],
+    alias: ['agregarmiembro', 'invitar', 'agregar'],
     category: 'group',
     description: 'Añade miembros al grupo (admite varios a la vez)',
     usage: '.add <número1> [número2] [número3]... [link_grup]',

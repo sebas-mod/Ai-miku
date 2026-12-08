@@ -14,7 +14,7 @@ import te from "../../src/lib/core/error.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 const pluginConfig = {
   name: "addsewa",
-  alias: ["sewaadd", "tambahsewa", "agregaralquiler"],
+  alias: ["alquileragregar", "agregaralquiler"],
   category: "owner",
   description: "Añade un grupo a la lista de alquiler y entra automáticamente",
   usage: ".addsewa <enlace/id del grupo> <duración>",

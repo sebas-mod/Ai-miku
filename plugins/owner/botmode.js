@@ -11,7 +11,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
     name: 'botmode',
-    alias: ['setmode', 'mode', 'botmodo'],
+    alias: ['cambiarmodo', 'modo', 'modobot'],
     category: 'owner',
     description: 'Configura el modo del bot (md/store/all)',
     usage: '.botmode <mode>',

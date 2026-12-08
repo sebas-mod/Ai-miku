@@ -12,7 +12,7 @@ import config from "../../config.js";
 
 const pluginConfig = {
   name: "selfthisgc",
-  alias: ["selfgc", "selfgroup", "selfthisgroup", "privadothisgc"],
+  alias: ["grupopropio", "propioestegrupo", "privadoestegrupo"],
   category: "group",
   description: "Activa el modo self solo en este grupo",
   usage: ".selfthisgc",

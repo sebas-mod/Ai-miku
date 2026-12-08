@@ -13,7 +13,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
       name: 'bratvid2',
-      alias: ["bvid2"],
+      alias: ["bratvideo2"],
       category: "sticker",
       description: 'Genera un video brat v2',
       usage: '.bratvid2 <texto>',

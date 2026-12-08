@@ -14,15 +14,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "bcgc",
-  alias: [
-    "broadcastgc",
-    "bcgroup",
-    "jedabcgc",
-    "delaybcgc",
-    "setjedabcgc",
-    "stopbcgc",
-    "stopbroadcastgc",
-   "difusiongrupos"],
+  alias: ["broadcastgc", "pausardifusiongrupo", "retrasodifusiongrupo", "cambiarpausadifusiongrupo", "detenerdifusiongrupo", "detenerdifusiongc", "difusiongrupos"],
   category: "owner",
   description:
     "Envía un mensaje a todos los grupos, con todo tipo de multimedia",

@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
     name: "notiflimit",
-    alias: ["notifenergi"],
+    alias: ["notificarenergia"],
     category: "owner",
     description: "Activa o desactiva globalmente el aviso de descuento de límite.",
     usage: ".notiflimit",

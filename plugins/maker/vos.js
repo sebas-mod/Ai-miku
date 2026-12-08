@@ -93,7 +93,7 @@ async function drawMixedText(ctx, text, centerX, y, fontSize, maxWidth) {
 
 const pluginConfig = {
   name: 'vos',
-  alias: ['quotevos'],
+  alias: ['citartu'],
   category: "maker",
   description: 'Crea una tarjeta de texto HD con la foto de perfil de WhatsApp de quien envía.',
   usage: '.vos nombre,palabra palabra',

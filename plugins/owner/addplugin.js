@@ -13,7 +13,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "addplugin",
-  alias: ["addpl", "tambahplugin", "agregarplugin"],
+  alias: ["agregarplugin"],
   category: "owner",
   description: "Añade un plugin nuevo a partir del código que respondas",
   usage: ".addplugin [nombrefile] [folder]",

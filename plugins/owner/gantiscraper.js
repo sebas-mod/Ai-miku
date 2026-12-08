@@ -14,7 +14,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "gantiscraper",
-  alias: ["replacescraper", "updatescraper", "gantiscrape", "cambiarscraper"],
+  alias: ["reemplazarscraper", "actualizarscraper", "cambiarscraper"],
   category: "owner",
   description: "Cambia el código de un scraper existente en src/scraper",
   usage: ".gantiscraper [nombrefile]",

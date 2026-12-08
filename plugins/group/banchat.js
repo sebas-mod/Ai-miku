@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'banchat',
-    alias: ['bangroup', 'bangrup', 'unbanchat', 'unbangroup', 'banearchat'],
+    alias: ['bloqueargrupo', 'desbloquearchat', 'desbaneargrupo', 'bloquearchat'],
     category: 'group',
     description: 'Banea al grupo del uso del bot (solo el dueño puede acceder)',
     usage: '.banchat',

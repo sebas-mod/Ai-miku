@@ -14,7 +14,7 @@ const drawBrat = MikuRuntime.drawBrat;
 
   const pluginConfig = {
     name: "bratgreen",
-    alias: ["bgreen"],
+    alias: ["fondoverde"],
     category: "sticker",
     description: "Crea un sticker brat verde",
     usage: ".bratgreen <texto>",

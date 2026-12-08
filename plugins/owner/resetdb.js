@@ -13,7 +13,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'resetdb',
-    alias: ['cleardb', 'wipedb', 'restablecerdb'],
+    alias: ['limpiarbd', 'borrarbd', 'restablecerdb'],
     category: 'owner',
     description: 'Restablece todos los datos de la base',
     usage: '.resetdb [confirm]',

@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import * as timeHelper from '../../src/lib/core/time.js'
 const pluginConfig = {
   name: "listwarn",
-  alias: ["warnings", "cekwarn", "warnlist", "listawarn"],
+  alias: ["advertencias", "revisaradvertencia", "listaadvertencias", "listawarn"],
   category: "group",
   description: "Ver la lista de advertencias de los miembros",
   usage: ".listwarn o .listwarn @usuario",

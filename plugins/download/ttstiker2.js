@@ -14,7 +14,7 @@ const sendStickerPack = MikuRuntime.sendStickerPack;
 
 const pluginConfig = {
     name: "ttstiker2",
-    alias: ['voztiker2'],
+    alias: ['vozstiker2'],
     category: "download",
     description: "Comando de descarga ttstiker2",
     usage: ".ttstiker2",

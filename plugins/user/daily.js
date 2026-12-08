@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 import { getTimeGreeting } from "../../src/lib/core/formatter.js";
 const pluginConfig = {
   name: "daily",
-  alias: ["claim", "harian", "bonus", "diario"],
+  alias: ["reclamar", "harian", "bono", "diario"],
   category: "user",
   description: "Reclama la recompensa diaria (EXP y poción)",
   usage: ".daily",

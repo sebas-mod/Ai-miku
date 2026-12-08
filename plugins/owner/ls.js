@@ -11,7 +11,7 @@ import path from "path";
 
 const pluginConfig = {
   name: "ls",
-  alias: ["dir", "listfile"],
+  alias: ["dir", "listaarchivos"],
   category: "owner",
   description: "Muestra las carpetas y archivos del directorio del bot (solo dueño)",
   usage: ".ls [ruta] o ls [ruta]",

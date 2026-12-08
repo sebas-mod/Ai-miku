@@ -12,7 +12,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "join",
-  alias: ["joingrup", "joingroup", "gabung", "unirse"],
+  alias: ["unirsegrupo", "unirgrupo", "unir", "unirse"],
   category: "owner",
   description: "El bot entra a un grupo con enlace de invitación; también respondiendo a un mensaje que lo contenga",
   usage: ".join <enlace> / .join (reply mensaje berisi link)",

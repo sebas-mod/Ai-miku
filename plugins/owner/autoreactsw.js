@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
     name: 'autoreactsw',
-    alias: ['autoreaksi', 'reactsw', 'autoreactstory'],
+    alias: ['autoreaccionar', 'reaccionarestado', 'autoreaccionarhistoria'],
     category: 'owner',
     description: 'Reacciona automáticamente a todos los estados de WhatsApp',
     usage: '.autoreactsw activar/desactivar [emoji]',

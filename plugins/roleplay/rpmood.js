@@ -10,7 +10,7 @@ import { getRpStats, saveRpStats } from "../../src/lib/features/miku-roleplay.js
 
 const pluginConfig = {
   name: "rpmood",
-  alias: ["setmood"],
+  alias: ["cambiarhumor"],
   category: "roleplay",
   description: "Configura el estado de ánimo del rol en tu tarjeta de perfil",
   usage: ".rpmood <texto del estado de ánimo>",

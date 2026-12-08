@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'antidocument',
-    alias: ['antidoc', 'nodocument', 'nodoc'],
+    alias: ['antidocumento', 'nodocument', 'nodoc'],
     category: 'group',
     description: 'Configura el antidocumentos en el grupo',
     usage: '.antidocument <activar/desactivar>',

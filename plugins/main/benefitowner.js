@@ -10,7 +10,7 @@ import { getAllPlugins } from '../../src/lib/core/plugins.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'benefitowner',
-    alias: ['ownerbenefits', 'ownerfitur', 'benefitcreador'],
+    alias: ['beneficiosdueño', 'dueñofuncion', 'beneficioscreador'],
     category: 'main',
     description: 'Ver la explicación y la lista de funciones exclusivas del dueño',
     usage: '.benefitowner',

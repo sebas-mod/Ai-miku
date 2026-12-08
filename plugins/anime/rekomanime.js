@@ -11,7 +11,7 @@ const mikuWrapPlugin = MikuRuntime.mikuWrapPlugin;
 
   const pluginConfig = {
       name: 'rekom-anime',
-      alias: ["rekomanime"],
+      alias: ["recomendaranime"],
       category: "anime",
       description: 'Rekomendasi anime random',
       usage: '.rekom-anime',

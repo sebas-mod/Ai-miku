@@ -16,7 +16,7 @@ const mediaContent = MikuRuntime.mediaContent;
 
 const pluginConfig = {
     name: "jpm",
-    alias: ["broadcastgrup"],
+    alias: ["difusiongrupo"],
     category: "jpm",
     description: "Comando jpm jpm",
     usage: ".jpm",

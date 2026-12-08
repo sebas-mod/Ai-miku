@@ -16,7 +16,7 @@ import {
 
 const pluginConfig = {
   name: "lesbiana",
-  alias: ["lesbi", "lesbiana"],
+  alias: ["lesbiana"],
   category: "fun",
   description: "Mide qué tan lesbiana es alguien del grupo",
   usage: ".lesbiana",

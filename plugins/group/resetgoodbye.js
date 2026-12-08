@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'resetgoodbye',
-    alias: ['delgoodbye', 'cleargoodbye', 'resetdespedida'],
+    alias: ['quitardespedida', 'limpiardespedida', 'resetdespedida'],
     category: 'group',
     description: 'Restablece el mensaje de despedida al valor predeterminado',
     usage: '.resetgoodbye',

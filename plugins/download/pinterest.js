@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "pinterest",
-  alias: ["pinterestsearch", "pinimg", "pines", "pinimagenes"],
+  alias: ["buscarpinterest", "imagenpinterest", "pinterestimagenes", "imagenespinterest"],
   category: "download",
   description: "Busca imágenes en Pinterest",
   usage: ".pinterest <búsqueda> | .pinterest <cantidad> <búsqueda>",

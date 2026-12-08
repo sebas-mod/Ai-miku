@@ -10,7 +10,7 @@ import { executeRpAction } from "../../src/lib/features/miku-roleplay.js";
 
 const pluginConfig = {
   name: "blush",
-  alias: ['malu', 'sonrojar'],
+  alias: ['timido', 'sonrojar'],
   category: "roleplay",
   description: "Acción de rol de sonrojarse con animación anime",
   usage: ".blush [@user]",

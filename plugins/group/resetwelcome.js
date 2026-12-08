@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'resetwelcome',
-    alias: ['delwelcome', 'clearwelcome', 'resetbienvenida'],
+    alias: ['quitarbienvenida', 'limpiarbienvenida', 'resetbienvenida'],
     category: 'group',
     description: 'Restablece el mensaje de bienvenida al valor predeterminado',
     usage: '.resetwelcome',

@@ -22,7 +22,7 @@ const isRunning = MikuRuntime.isRunning;
 
   const pluginConfig = {
       name: 'autoanimewinbu',
-      alias: ["aaw"],
+      alias: ["autoanimemensual"],
       category: "anime",
       description: 'Sube automáticamente anime y donghua en emisión desde winbu.net (720p Pixeldrain)',
       usage: '.autoanimewinbu <start|stop|status|cek|list|reset|addgrup|delgrup>',

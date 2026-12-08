@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "npmstalk",
-  alias: ["stalknpm", "npminfo"],
+  alias: ["stalkearnpm", "npminfo"],
   category: "stalker",
   description: "Consulta información de un paquete NPM (versión, autor y descargas semanales)",
   usage: ".npmstalk <nombre-paket>",

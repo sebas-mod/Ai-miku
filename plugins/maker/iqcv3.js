@@ -16,7 +16,7 @@ const config = MikuRuntime.config;
 
   const pluginConfig = {
       name: 'iqcv3',
-      alias: ['buatgambar', 'iqc-v3'],
+      alias: ['crearimagen', 'iqc-v3'],
       category: "maker",
       description: 'Genera una imagen IQC con nombre personalizado',
       usage: '.iqc <nombre> <tiempo>',

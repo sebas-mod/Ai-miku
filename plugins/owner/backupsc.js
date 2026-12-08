@@ -14,7 +14,7 @@ import config from "../../config.js";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "backupsc",
-  alias: ["backupscript", "backupsource", "respaldosc", "copiasc"],
+  alias: ["respaldocodigo", "respaldosesion", "copiarcodigo"],
   category: "owner",
   description: "Copia de seguridad del script del bot en formato zip",
   usage: ".backupsc",

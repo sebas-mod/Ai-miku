@@ -14,7 +14,7 @@ const addExifToWebp = MikuRuntime.addExifToWebp;
 
   const pluginConfig = {
       name: 'swm',
-      alias: ['smarca'],
+      alias: ['marcadeagua'],
       category: "sticker",
       description: 'Cambia el nombre del pack y el autor de un sticker',
       usage: '.swm <packname> o .swm <packname>|<author>',

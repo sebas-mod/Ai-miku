@@ -10,7 +10,7 @@ import { getFullSchedulerStatus, formatTimeRemaining, getMsUntilTime } from '../
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'cekschedule',
-    alias: ['cekscheduler', 'schedulerstatus', 'schedstatus', 'cekhorario'],
+    alias: ['revisarprogramador', 'programadordeestado', 'programarestado', 'cekhorario'],
     category: 'owner',
     description: 'Muestra el estado de todos los programadores del bot',
     usage: '.cekschedule',

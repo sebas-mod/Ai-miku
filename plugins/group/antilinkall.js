@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "antilinkall",
-  alias: ["alall", "antialllink", "antienlacetodo"],
+  alias: ["alall", "antienlacetodos", "antienlacetodo"],
   category: "group",
   description: "Anti todo tipo de enlaces (detecta extensiones de dominio)",
   usage: ".antilinkall <activar/desactivar/metode> [kick/remove]",

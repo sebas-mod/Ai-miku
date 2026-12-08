@@ -10,7 +10,7 @@ import { getActiveGame, setActiveGame, renderHangman } from "../../src/lib/featu
 
 const pluginConfig = {
   name: "hangman",
-  alias: ["gantung"],
+  alias: ["ahorcado"],
   category: "game",
   description: "Adivina la palabra letra a letra antes de quedarte sin vidas",
   usage: ".hangman",

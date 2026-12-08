@@ -16,7 +16,7 @@ const defaultAvatar = MikuRuntime.defaultAvatar;
 
   const pluginConfig = {
     name: "fakedev7",
-    alias: ["fdev7"],
+    alias: ["devfalso7"],
     category: "maker",
     description: "Crea un falso desarrollador (tema Python)",
     usage: ".fakedev7 <nombre> (responde o envía una foto)",

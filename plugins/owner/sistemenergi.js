@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const config = {
   name: "sistemenergi",
-  alias: ["sistemlimit", "energimode", "limitmode"],
+  alias: ["sistemalimite", "energiamodo", "limitemodo"],
   category: "owner",
   description: "Consulta, activa o desactiva el sistema de energía de forma global",
   usage: ".sistemenergi [on / off]",

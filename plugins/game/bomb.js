@@ -10,7 +10,7 @@ import { getActiveGame, setActiveGame, renderBombBoard } from "../../src/lib/fea
 
 const pluginConfig = {
   name: "bomb",
-  alias: ["tebakbom", "mines"],
+  alias: ["adivinarbomba", "mines"],
   category: "game",
   description: "Abre un cofre 3x3 sin pisar las bombas escondidas",
   usage: ".bomb",

@@ -10,7 +10,7 @@ import config from '../../config.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: ['block', 'blokir'],
-    alias: [ 'bloq'],
+    alias: ['bloq'],
     category: 'owner',
     description: 'Bloquea un número de WhatsApp',
     usage: '.block <número/responde/mención>',

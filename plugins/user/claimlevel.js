@@ -11,7 +11,7 @@ import { calculateLevel, getRankInfo } from "../../src/lib/data/level.js";
 
 const pluginConfig = {
   name: "claimlevel",
-  alias: ["rewardlevel", "hadiahlevel", "petilevel", "claimnivel"],
+  alias: ["recompensanivel", "premionivel", "nivelmascota", "claimnivel"],
   category: "user",
   description: "Reclama el cofre de recompensa cada 5 niveles",
   usage: ".claimlevel",

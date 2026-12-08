@@ -10,7 +10,7 @@ import { getAllPlugins } from '../../src/lib/core/plugins.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'benefitpremium',
-    alias: ['premiumbenefits', 'premiumfitur', 'benefitprem'],
+    alias: ['beneficiospremium', 'funcionespremium'],
     category: 'main',
     description: 'Ver la explicación y la lista de funciones exclusivas Premium',
     usage: '.benefitpremium',

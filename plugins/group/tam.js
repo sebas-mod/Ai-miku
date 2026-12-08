@@ -13,7 +13,7 @@ import { saluranCtx } from "../../src/lib/core/context.js";
 
 const pluginConfig = {
   name: "tam",
-  alias: ["topactive", "topmember"],
+  alias: ["topactivos", "topmember"],
   category: "group",
   description: "Muestra los miembros más activos del grupo",
   usage: ".tam <cantidad>",

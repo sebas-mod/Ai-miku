@@ -16,7 +16,7 @@ import { join } from 'node:path'
 
   const pluginConfig = {
     name: "fmeme",
-    alias: ["polisimeme"],
+    alias: ["memepolicia"],
     category: "maker",
     description: "Crea un meme interactivo con texto estilo policía sobre canvas",
     usage: ".fmeme <palabra-palabra>",

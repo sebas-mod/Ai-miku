@@ -14,7 +14,7 @@ const ImageUploadService = MikuRuntime.ImageUploadService;
 
   const pluginConfig = {
     name: "fake-tweet",
-    alias: ["ftweet", "tweetfake"],
+    alias: ["tweetfalso"],
     category: "maker",
     description: "Crea un tuit falso para entretenerte",
     usage: ".fake-tweet | nombre | usuario | texto",

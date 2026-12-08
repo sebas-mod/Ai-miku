@@ -10,7 +10,7 @@ import { executeRpAction } from "../../src/lib/features/miku-roleplay.js";
 
 const pluginConfig = {
   name: "poke",
-  alias: ['colek', 'tocar'],
+  alias: ['cosquillas', 'tocar'],
   category: "roleplay",
   description: "Acción de rol de toque con animación anime",
   usage: ".poke @user",

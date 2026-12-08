@@ -14,7 +14,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
     name: "fakefbkomen",
-    alias: ["fbkomen", "komenfb"],
+    alias: ["comentarfb"],
     category: "maker",
     description: "Crea una imagen de comentario falso de Facebook",
     usage: ".fakefbkomen <nombre>|<comentario> (responde o envía una foto)",

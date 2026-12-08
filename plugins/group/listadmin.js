@@ -10,7 +10,7 @@ import { getMentionJid as getParticipantJid } from '../../src/lib/core/lid.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'listadmin',
-    alias: ['admins', 'adminlist'],
+    alias: ['admins', 'listadmins'],
     category: 'group',
     description: 'Muestra la lista de admins del grupo',
     usage: '.listadmin',

@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "samsat",
-    alias: ["infoplat", "platsamsat"],
+    alias: ["infoplataforma", "placa"],
     category: "tools",
     description: "samsat <matrícula>",
     usage: ".samsat <matrícula>",

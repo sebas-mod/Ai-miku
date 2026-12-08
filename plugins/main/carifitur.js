@@ -17,7 +17,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const pluginConfig = {
   name: "carifitur",
-  alias: ["searchcmd", "findcmd", "cari", "search", "cf", "buscarfitur"],
+  alias: ["buscarcomando", "buscar", "cf", "buscarfuncion"],
   category: "main",
   description: "Busca funciones por palabra clave con información completa",
   usage: ".carifitur <palabra>",

@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'antisticker',
-    alias: ['as', 'nosticker'],
+    alias: ['as', 'sinstiker'],
     category: 'group',
     description: 'Configura el antistickers en el grupo',
     usage: '.antisticker <activar/desactivar>',

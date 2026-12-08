@@ -18,7 +18,7 @@ const fmt = MikuRuntime.fiturFmt;
 
 const pluginConfig = {
     name: "levelcard",
-    alias: ['nivelcard'],
+    alias: ['tarjetanivel'],
     category: "maker",
     description: "Función de tarjeta de nivel (levelcard)",
     usage: ".levelcard",

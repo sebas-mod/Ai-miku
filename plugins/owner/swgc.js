@@ -87,7 +87,7 @@ function buildSyntheticSwGcRawMessage(sock, remoteJid, content, messageId) {
 
 const pluginConfig = {
   name: "swgc",
-  alias: ["statusgrup", "swgroup", "groupstory", "toswgc", "swgrupo"],
+  alias: ["estadogrupo", "grupohistoria", "aestadogrupo"],
   category: "owner",
   description: "Publica un estado/historia en un grupo elegido (borde verde)",
   usage: ".swgc <texto> o responde a un media",

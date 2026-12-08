@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'setdeskgc',
-    alias: ['setdesc', 'setdescgc', 'setdeskripsi', 'setdesk', 'establecerdeskgc'],
+    alias: ['cambiardescripcion', 'cambiardescripciongrupo', 'establecerdescripciongrupo'],
     category: 'group',
     description: 'Cambia la descripción del grupo',
     usage: '.setdeskgc <descripción nueva>',

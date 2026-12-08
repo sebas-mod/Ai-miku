@@ -11,7 +11,7 @@ import path from 'path'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'sampah',
-    alias: ['clearsampah', 'cleartemp', 'deltemp'],
+    alias: ['limpiarbasura', 'limpiartemporal'],
     category: 'owner',
     description: 'Elimina toda la basura de la carpeta temp',
     usage: '.sampah',

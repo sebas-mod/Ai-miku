@@ -14,7 +14,7 @@ const config = MikuRuntime.config;
 
   const pluginConfig = {
       name: 'fakekarcis',
-      alias: ['karcisfake', 'tiketbioskop', 'faketiketfilm'],
+      alias: ['boletofalso', 'boletocine', 'entradacinefalsa'],
       category: "maker",
       description: 'Crea una entrada de cine falsa (solo para contenido/bromas)',
       usage: '.fakekarcis <nombre> | <película> | <hora>',

@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: "alight",
-    alias: ["amlist", "amdrive", "amlink", "ampreset", "amtiktok"],
+    alias: ["listaaudio", "driveaudio", "enlaceaudio", "preajusteaudio", "tiktokaudio"],
     category: "premium",
     description: "Catálogo y descargador de presets XML de Alight Motion",
     usage: ".alight | .amlist | .ampreset <nombre>",

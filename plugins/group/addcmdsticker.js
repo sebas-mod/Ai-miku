@@ -10,7 +10,7 @@ import { getQuotedStickerHash, addStickerCommand, listStickerCommands } from '..
 import { getPlugin } from '../../src/lib/core/plugins.js'
 const pluginConfig = {
     name: 'addcmdsticker',
-    alias: ['addstickercmd', 'setsticker', 'stickeradd'],
+    alias: ['agregarcomandostiker', 'cambiarstiker', 'stikeragregar'],
     category: 'group',
     description: 'Convierte un sticker en un atajo de comando',
     usage: '.addcmdsticker <command> (reply sticker)',

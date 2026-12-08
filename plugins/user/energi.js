@@ -11,7 +11,7 @@ import config from '../../config.js'
 import { getDailyFeatureStatus } from '../../src/lib/data/daily-limit.js'
 const pluginConfig = {
     name: 'energi',
-    alias: ['cekenergi', 'myenergi', 'energy', 'limit', 'ceklimit'],
+    alias: ['revisarenergia', 'mienergia', 'energia', 'limite', 'revisarlimite'],
     category: 'user',
     description: 'Consulta la energía del usuario',
     usage: '.energi [@user]',

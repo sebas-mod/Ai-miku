@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import * as timeHelper from '../../src/lib/core/time.js'
 const pluginConfig = {
     name: 'checksewa',
-    alias: ['ceksewa', 'sisasewa', 'verificarsewa'],
+    alias: ['revisaralquiler', 'restoyalquiler', 'verificarsewa'],
     category: 'group',
     description: 'Consulta cuánto queda de alquiler del bot en este grupo',
     usage: '.checksewa',

@@ -12,7 +12,7 @@ import { exec } from 'child_process'
 
 const pluginConfig = {
     name: "distortion",
-    alias: ['distortiactivar'],
+    alias: ['activardistorsion'],
     category: "audio",
     description: "distortion",
     usage: ".distortion",

@@ -14,7 +14,7 @@ const config = MikuRuntime.config;
 
   const pluginConfig = {
       name: 'faketiket',
-      alias: ['tiketfake', 'faketicket', 'fakepesawat'],
+      alias: ['tiketfake', 'avionfalso'],
       category: "maker",
       description: 'Crea un billete de avión falso (solo para contenido/bromas)',
       usage: '.faketiket <desde> | <destino> | <nombre>',

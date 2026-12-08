@@ -11,7 +11,7 @@ import { getVercelToken, vercelRequest, sanitizeProjectName, missingTokenReply }
 
 const pluginConfig = {
   name: "vdeploy",
-  alias: ["deployvercel", "vercel"],
+  alias: ["desplegarvercel", "vercel"],
   category: "vercel",
   description: "Despliega un archivo HTML o ZIP como sitio web activo en Vercel",
   usage: ".vdeploy <nombre-proyecto> (responde con archivo .html / .zip)",

@@ -14,7 +14,7 @@ const guard = MikuRuntime.guard;
 
 const pluginConfig = {
     name: "cekgempa",
-    alias: ['ceksismo'],
+    alias: ['revisarterremoto'],
     category: "search",
     description: "cekgempa",
     usage: ".cekgempa",

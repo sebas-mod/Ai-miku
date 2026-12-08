@@ -11,7 +11,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const config = {
   name: "capenergi",
-  alias: ["setenergi"],
+  alias: ["cambiarenergia"],
   category: "owner",
   description: "Cambia el coste de energía de varias funciones a la vez",
   usage: ".capenergi <nombre_función1> <nombre_función2> ... <jumlah>",

@@ -2,7 +2,7 @@ import { execSync, spawn } from "node:child_process";
 
 const pluginConfig = {
   name: "update",
-  alias: ["actualizar", "gitpull"],
+  alias: ["actualizar", "actualizarcodigo"],
   category: "owner",
   description: "Actualiza el bot desde el repositorio y reinicia",
   usage: ".update",

@@ -13,7 +13,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "checkban",
-    alias: ["cekbanwa", "verificarban"],
+    alias: ["revisarbanearwa", "verificarban"],
     category: "tools",
     description: "checkban <número>",
     usage: ".checkban <número>",

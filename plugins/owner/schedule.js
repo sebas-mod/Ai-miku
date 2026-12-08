@@ -27,7 +27,7 @@ import {
  */
 const pluginConfig = {
   name: "schedule",
-  alias: ["sched", "jadwal", "timer", "horario"],
+  alias: ["programar", "horario", "temporizador"],
   category: "owner",
   description: "Crea recordatorios o programaciones libres con texto personalizado",
   usage:

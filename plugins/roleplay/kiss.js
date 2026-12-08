@@ -10,7 +10,7 @@ import { executeRpAction } from "../../src/lib/features/miku-roleplay.js";
 
 const pluginConfig = {
   name: "kiss",
-  alias: ['cium', 'besar'],
+  alias: ['beso', 'grande'],
   category: "roleplay",
   description: "Acción de rol de beso con animación anime",
   usage: ".kiss @user",

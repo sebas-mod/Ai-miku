@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'antilinkgc',
-    alias: ['algc', 'antilinkgrup', 'antienlacegrupo'],
+    alias: ['antienlacegrupal', 'antilinkgrup', 'antienlacegrupo'],
     category: 'group',
     description: 'Anti enlaces de WhatsApp (grupos, canales, wa.me)',
     usage: '.antilinkgc <activar/desactivar/metode> [kick/remove]',

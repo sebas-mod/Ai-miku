@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "onlygc",
-  alias: ["onlygroup", "grouponly", "onlygrupo"],
+  alias: ["solosgrupos"],
   category: "owner",
   description: "Activa o desactiva el modo solo grupos",
   usage: ".onlygc activar/desactivar",

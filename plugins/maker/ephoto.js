@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "ephoto",
-    alias: ['efoto'],
+    alias: ['enviarfoto'],
     category: "maker",
     description: "ephoto",
     usage: ".ephoto",

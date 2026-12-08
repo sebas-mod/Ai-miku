@@ -10,7 +10,7 @@ import moment from 'moment-timezone'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'absen',
-    alias: ['hadir', 'present', 'asistencia'],
+    alias: ['presente', 'present', 'asistencia'],
     category: 'group',
     description: 'Marca tu asistencia en la sesión de lista',
     usage: '.absen',

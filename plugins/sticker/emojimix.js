@@ -13,7 +13,7 @@ const config = MikuRuntime.config;
 
 const pluginConfig = {
     name: "emojimix",
-    alias: ["emix", "mezclaemoji"],
+    alias: ["mezclaremoji", "mezclaemoji"],
     category: "sticker",
     description: "emojimix 😀+😍",
     usage: ".emojimix 😀+😍",

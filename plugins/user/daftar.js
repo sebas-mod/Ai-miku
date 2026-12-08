@@ -13,7 +13,7 @@ import { calculateLevel, getRankInfo } from "../../src/lib/data/level.js";
 
 const pluginConfig = {
   name: "daftar",
-  alias: ["reg", "register", "verifikasi", "verify"],
+  alias: ["reg", "registrar", "verificar"],
   category: "user",
   description: "Regístrate como aventurero oficial en Ai Miku",
   usage: ".daftar <nombre>.<edad>",

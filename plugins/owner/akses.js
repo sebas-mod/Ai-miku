@@ -10,14 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 import ms from "ms";
 const pluginConfig = {
   name: "akses",
-  alias: [
-    "addakses",
-    "delakses",
-    "listakses",
-    "addaccess",
-    "delaccess",
-    "listaccess",
-  ],
+  alias: ["agregaracceso", "quitaracceso", "listaaccesos"],
   category: "owner",
   description: "Concede acceso temporal o permanente a comandos",
   usage: ".addakses <cmd> <duration> <user>",

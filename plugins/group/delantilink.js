@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'delantilink',
-    alias: ['delalink', 'delblocklink', 'remantilink', 'delantienlace'],
+    alias: ['quitarenlaceanti', 'quitarenlacebloqueado', 'quitarantienlace'],
     category: 'group',
     description: 'Elimina un enlace de la lista de antilinks',
     usage: '.delantilink <domain/pattern>',

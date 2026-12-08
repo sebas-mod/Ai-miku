@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'cmdvn',
-    alias: ['voicecommand', 'vncmd', 'cmdnota'],
+    alias: ['comandodevoz', 'comandovn', 'notacomando'],
     category: 'owner',
     description: 'Activa comandos por nota de voz',
     usage: '.cmdvn <activar/desactivar>',

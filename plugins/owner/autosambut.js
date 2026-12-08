@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "autosambut",
-  alias: ["sambutowner"],
+  alias: ["saludardueño"],
   category: "group",
   description: "Configura el saludo automático cuando el owner vuelve tras estar inactivo",
   usage: ".autosambut activar/desactivar/delay/add/del/list",

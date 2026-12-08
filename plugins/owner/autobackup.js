@@ -12,7 +12,7 @@ import config from '../../config.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
   name: "autobackup",
-  alias: ["autorespaldo", "ab", "copiaseguridadauto"],
+  alias: ["autorespaldo", "ab", "copiaseguridad"],
   category: "owner",
   description: "Gestiona el sistema de copia de seguridad automática",
   usage: ".autobackup <activar/desactivar/status/now> [interval]",

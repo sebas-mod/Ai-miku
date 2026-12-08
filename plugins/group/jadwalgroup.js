@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'jadwalgroup',
-    alias: ['schedulegroup', 'jdwlgrup', 'autoopenclose', 'horariogroup'],
+    alias: ['programargrupo', 'horariogrupo', 'autoabrircerrar'],
     category: 'group',
     description: 'Programa la apertura y el cierre automáticos del grupo',
     usage: '.jadwalgroup <open/close> <HH:MM> [mensaje]',

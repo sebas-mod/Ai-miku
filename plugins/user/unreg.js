@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "unreg",
-  alias: ["unregister", "hapusdaftar"],
+  alias: ["desregistrar", "borrarregistrar"],
   category: "user",
   description: "Borra el registro de tu cuenta usando tu número de serie (SN)",
   usage: ".unreg <SN>",

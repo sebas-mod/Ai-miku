@@ -11,7 +11,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: "translate",
-    alias: ["tr", "terjemah", "traducir"],
+    alias: ["traducir"],
     category: "tools",
     description: "translate <texto>",
     usage: ".translate <texto>",

@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "setch",
-    alias: ['establecerch'],
+    alias: ['establecercanal'],
     category: "channel",
     description: "setch <enlace del canal> | off",
     usage: ".setch <link canal> | off",

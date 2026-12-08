@@ -11,7 +11,7 @@ import path from "path";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "disableplugin",
-  alias: ["dplugin", "plugindisable", "offplugin", "desactivarplugin"],
+  alias: ["dplugin", "desactivarplugin"],
   category: "owner",
   description: "Desactiva un plugin específico",
   usage: ".disableplugin <nombre_plugin>",

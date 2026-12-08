@@ -14,7 +14,7 @@ const jpmLoop = MikuRuntime.jpmLoop;
 
 const pluginConfig = {
     name: "jpmupdate",
-    alias: ["updatejpm", "broadcastupdate", "shareupdate", "jpmactualizar"],
+    alias: ["actualizarjpm", "difusionactualizar", "compartiractualizacion"],
     category: "jpm",
     description: "Comando jpm jpmupdate",
     usage: ".jpmupdate",

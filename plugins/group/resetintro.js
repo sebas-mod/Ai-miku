@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import { DEFAULT_INTRO } from './intro.js'
 const pluginConfig = {
     name: 'resetintro',
-    alias: ['introdel', 'delintro', 'deleteintro', 'restablecerintro'],
+    alias: ['borrarintro', 'quitarintro', 'restablecerintro'],
     category: 'group',
     description: 'Restablece la presentación del grupo a la de por defecto (solo admin)',
     usage: '.resetintro',

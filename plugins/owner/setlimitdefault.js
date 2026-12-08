@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'setlimitdefault',
-    alias: ['setdefaultlimit', 'limitdefault', 'establecerlimitdefault'],
+    alias: ['cambiarpredeterminadolimite', 'limitepredeterminado', 'establecerlimitedefecto'],
     category: 'owner',
     description: 'Define el límite por defecto para usuarios nuevos',
     usage: '.setlimitdefault <cantidad>',

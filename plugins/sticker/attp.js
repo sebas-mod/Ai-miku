@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 
 const pluginConfig = {
     name: "attp",
-    alias: ["textstiker", "stikeranim", "textoanimado"],
+    alias: ["textostiker", "stikeranim", "textoanimado"],
     category: "sticker",
     description: "attp <texto>",
     usage: ".attp <texto>",

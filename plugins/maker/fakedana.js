@@ -47,7 +47,7 @@ async function generate(angka) {
 }
 const pluginConfig = {
     name: 'fakedana',
-    alias: ['danafake'],
+    alias: ['donacionfalsa'],
     category: "maker",
     description: 'Crea una imagen falsa de DANA',
     usage: '.fakedana <texto>',

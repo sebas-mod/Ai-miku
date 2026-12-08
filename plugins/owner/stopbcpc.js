@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
   name: 'stopbcpc',
-  alias: ['stopbroadcastpc'],
+  alias: ['detenerdifusionprivada'],
   category: 'owner',
   description: 'Detiene la difusión privada en curso',
   usage: '.stopbcpc',

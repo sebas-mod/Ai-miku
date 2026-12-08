@@ -10,7 +10,7 @@ import { getVercelToken, vercelRequest, missingTokenReply } from "../../src/lib/
 
 const pluginConfig = {
   name: "vlist",
-  alias: ["vercellist", "vprojects", "vlista"],
+  alias: ["vercellist", "proyectosvercel", "listavideo"],
   category: "vercel",
   description: "Muestra todos los proyectos web de tu cuenta de Vercel",
   usage: ".vlist",

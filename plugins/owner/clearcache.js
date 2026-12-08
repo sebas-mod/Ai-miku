@@ -16,7 +16,7 @@ import {
 
 const pluginConfig = {
   name: "clearcache",
-  alias: ["autoclearcache", "delcache", "cleandbcache", "limpiarcache"],
+  alias: ["autolimpiarcache", "limpiarcache", "limpiarcachedatos"],
   category: "owner",
   description: "Limpia o configura la autolimpieza de la carpeta database/cache",
   usage: ".clearcache [status|on|off]",

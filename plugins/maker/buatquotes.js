@@ -14,7 +14,7 @@ import { join } from 'node:path';
 
   const pluginConfig = {
       name: 'buatquotes',
-      alias: ['bq', 'quoteanime', 'animequote', 'buatcitas'],
+      alias: ['bq', 'citasanime', 'crearcitas'],
       category: "maker",
       description: 'Crea una imagen de cita con temática anime personalizada.',
       usage: '.buatquotes [id background] | <texto> | [nombre pembuat]',

@@ -53,7 +53,7 @@ function resolvePlaceholders(
 }
 const pluginConfig = {
   name: "welcome",
-  alias: ["wc", "bienvenida"],
+  alias: ["llamadawa", "bienvenida"],
   category: "group",
   description: "Configura el mensaje de bienvenida del grupo",
   usage: ".welcome <activar/desactivar>",

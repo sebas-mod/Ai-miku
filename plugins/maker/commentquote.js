@@ -14,7 +14,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "commentquote",
-    alias: ['commentcita'],
+    alias: ['comentarcita'],
     category: "maker",
     description: "commentquote texto | nombre | país",
     usage: ".commentquote texto | nombre | país",

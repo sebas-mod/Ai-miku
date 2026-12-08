@@ -16,7 +16,7 @@ const config = MikuRuntime.config;
 
   const pluginConfig = {
       name: 'fakepaspor',
-      alias: ['pasporfake', 'fakepassport'],
+      alias: ['pasaportefalso'],
       category: "maker",
       description: 'Crea un pasaporte falso (solo para contenido/bromas)',
       usage: '.fakepaspor <nombre> | <edad> | <negara>',

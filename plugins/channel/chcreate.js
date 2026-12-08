@@ -11,7 +11,7 @@ import { need, normalize, setCurrent, link, ChannelError, explain } from './setc
 
 const pluginConfig = {
     name: "chcreate",
-    alias: ["buatch", "createch", "chcrear"],
+    alias: ["crearcanal", "crearcanal2"],
     category: "channel",
     description: "chcreate <nombre> | <descripción>",
     usage: ".chcreate <nombre> | <deskripsi>",

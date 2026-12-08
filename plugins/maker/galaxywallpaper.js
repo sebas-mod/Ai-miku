@@ -13,7 +13,7 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "galaxywallpaper",
-    alias: ['galaxyfondo'],
+    alias: ['fondogalaxia'],
     category: "maker",
     description: "galaxywallpaper <texto>",
     usage: ".galaxywallpaper <texto>",

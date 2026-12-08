@@ -11,7 +11,7 @@ import { isLid, lidToJid, resolveAnyLidToJid } from '../../src/lib/core/lid.js'
 
 const pluginConfig = {
     name: 'mutemember',
-    alias: ['mutmember', 'silentmember', 'bisukanmember', 'silenciarmember'],
+    alias: ['silenciarmiembro', 'miembrosilencioso', 'silenciarmember'],
     category: 'group',
     description: 'Silencia a un miembro concreto (el bot borra sus mensajes)',
     usage: '.mutemember <@mención/respuesta/número>',

@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "ffstalk",
-  alias: ["stalkff", "cekff", "stalkeoff"],
+  alias: ["stalkearff", "revisarff"],
   category: "stalker",
   description: "Consulta el apodo y la info de la cuenta de Free Fire por UID",
   usage: ".ffstalk <uid>",

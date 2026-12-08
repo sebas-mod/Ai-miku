@@ -11,7 +11,7 @@ import { calculateLevel, getRole } from '../../src/lib/data/level.js'
 
 const pluginConfig = {
     name: 'exp',
-    alias: ['cekexp', 'myexp', 'xp'],
+    alias: ['revisarexp', 'miexp', 'xp'],
     category: 'user',
     description: 'Consulta la EXP del usuario',
     usage: '.exp [@user]',

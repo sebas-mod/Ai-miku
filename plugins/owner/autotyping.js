@@ -12,7 +12,7 @@ import config from "../../config.js";
 
 const pluginConfig = {
   name: "autotyping",
-  alias: ["typing", "autoketik", "autoescribir"],
+  alias: ["escribiendo", "autoetiquetar", "autoescribir"],
   category: "owner",
   description: "Muestra el indicador de escritura al recibir mensajes",
   usage: ".autotyping activar/desactivar",

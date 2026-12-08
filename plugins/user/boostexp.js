@@ -13,7 +13,7 @@ import { renderBoostExp, getUserAvatar } from "../../src/lib/core/rank-canvas.js
 
 const pluginConfig = {
   name: "boostexp",
-  alias: ["meditasiexp", "latihanlevel", "trainexp"],
+  alias: ["meditasiexp", "entrenarnivel", "entrenarexp"],
   category: "user",
   description: "Entrenamiento de concentración Astral cada 30 minutos para ganar EXP al instante",
   usage: ".boostexp",

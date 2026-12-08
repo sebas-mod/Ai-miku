@@ -10,7 +10,7 @@ import { stopSchedulerByName, getFullSchedulerStatus } from '../../src/lib/syste
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'stopschedule',
-    alias: ['stopscheduler', 'schedstop', 'pauseschedule', 'stophorario'],
+    alias: ['detenerprogramador', 'programardetener', 'pausarhorario', 'detenerhorario'],
     category: 'owner',
     description: 'Detiene un programador concreto o todos',
     usage: '.stopschedule <nombre|all>',

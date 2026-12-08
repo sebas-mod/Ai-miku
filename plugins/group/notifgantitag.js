@@ -17,7 +17,7 @@ import te from "../../src/lib/core/error.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 const pluginConfig = {
   name: "notifgantitag",
-  alias: ["notiflabel", "notiftag", "labeltag", "notifgantietiquetar"],
+  alias: ["notificaretiqueta", "notificaretiquetado", "etiquetanombre", "notificarcambioetiqueta"],
   category: "group",
   description: "Configura las notificaciones de cambios de etiqueta de miembros",
   usage: ".notifgantitag <activar/desactivar>",

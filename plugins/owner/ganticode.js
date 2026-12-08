@@ -13,7 +13,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "ganticode",
-  alias: ["replaceplugin", "updateplugin", "gantiplugin", "cambiarcode"],
+  alias: ["reemplazarplugin", "actualizarplugin", "cambiarplugin", "cambiarcodigo"],
   category: "owner",
   description: "Cambia el código de un plugin existente",
   usage: ".ganticode [nombrefile] [folder]",

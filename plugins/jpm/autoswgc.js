@@ -15,7 +15,7 @@ const sendGroupStatus = MikuRuntime.sendGroupStatus;
 
 const pluginConfig = {
     name: "autoswgc",
-    alias: ['autoswgrupo'],
+    alias: ['autoestadogrupo'],
     category: "jpm",
     description: "Comando jpm autoswgc",
     usage: ".autoswgc",

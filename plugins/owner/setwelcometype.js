@@ -12,7 +12,7 @@ import config from "../../config.js";
 import { getDatabase } from "../../src/lib/data/database.js";
 const pluginConfig = {
   name: "setwelcometype",
-  alias: ["welcometype", "welcomevariant", "welcomestyle", "establecerwelcometype"],
+  alias: ["tipobienvenida", "varientebienvenida", "estilobienvenida", "establecertipobienvenida"],
   category: "owner",
   description: "Configura la apariencia del mensaje de bienvenida",
   usage: ".setwelcometype",

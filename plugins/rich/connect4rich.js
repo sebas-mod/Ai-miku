@@ -10,7 +10,7 @@ import { sendHtmlCard, buildGameBaseCss } from "../../src/lib/features/rich-engi
 
 const pluginConfig = {
   name: "connect4rich",
-  alias: ["connect4"],
+  alias: ["conecta4"],
   category: "rich",
   description: "Alinea 4 fichas de cristal contra la IA de Miku",
   usage: ".connect4rich",

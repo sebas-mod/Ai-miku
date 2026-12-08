@@ -16,7 +16,7 @@ import {
 
 const pluginConfig = {
   name: "play",
-  alias: ["p", "musica", "song", "ytplay", "reproducir"],
+  alias: ["p", "musica", "cancion", "reproduciryoutube", "reproducir"],
   category: "download",
   description: "Busca y descarga audio o video de YouTube",
   usage: ".play <nombre o link> | .play video <nombre o link>",

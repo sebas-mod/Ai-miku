@@ -15,7 +15,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
     name: "fakedev2",
-    alias: ["fdev2"],
+    alias: ["devfalso2"],
     category: "maker",
     description: "Crea una imagen de fakedev 2 con tu foto",
     usage: ".fakedev2 <texto> (responde o envía una foto)",

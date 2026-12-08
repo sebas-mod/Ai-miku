@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'welcomeall',
-    alias: ['wcall', 'globalwelcome', 'bienvenidaall'],
+    alias: ['wcall', 'bienvenidaglobal', 'bienvenidaall'],
     category: 'owner',
     description: 'Activa o desactiva la bienvenida en todos los grupos',
     usage: '.welcomeall <activar/desactivar>',

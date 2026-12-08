@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "ambulk",
-  alias: ["ambulkprem"],
+  alias: ["agregarmasivopremium"],
   category: "premium",
   description: "Reclama automáticamente cuentas de Alight Motion Premium con correo temporal",
   usage: ".ambulk [cantidad]",

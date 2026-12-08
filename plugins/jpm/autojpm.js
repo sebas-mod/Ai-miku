@@ -19,7 +19,7 @@ const JPM_MIN_INTERVAL = MikuRuntime.JPM_MIN_INTERVAL;
 
 const pluginConfig = {
     name: "autojpm",
-    alias: ["ajpm"],
+    alias: ["autojpm"],
     category: "jpm",
     description: "Comando jpm autojpm",
     usage: ".autojpm",

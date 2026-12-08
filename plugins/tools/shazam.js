@@ -16,7 +16,7 @@ import { join } from 'node:path';
 
 const pluginConfig = {
     name: "shazam",
-    alias: ["carilagu", "tebaklagu"],
+    alias: ["buscarcancion", "adivinarcancion"],
     category: "tools",
     description: "shazam",
     usage: ".shazam",

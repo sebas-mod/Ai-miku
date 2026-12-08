@@ -5,7 +5,7 @@ try {
 
 const pluginConfig = {
   name: "sinfondo",
-  alias: ["sinfondoimg", "rgb"],
+  alias: ["quitarfondoimagen", "rgb"],
   category: "tools",
   description: "Quita el fondo de una imagen",
   usage: ".sinfondo (responde a una imagen o envia una con el comando)",

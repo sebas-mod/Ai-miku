@@ -12,7 +12,7 @@ import { downloadMediaMessage } from '@rexxhayanasi/elaina-baileys'
 
 const pluginConfig = {
     name: "img2pdf",
-    alias: ['imagen2pdf'],
+    alias: ['imagenapdf'],
     category: "tools",
     description: "Comando tools img2pdf",
     usage: ".img2pdf",

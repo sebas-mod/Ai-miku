@@ -2,7 +2,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
     name: 'mute',
-    alias: ['bisukan', 'silenciar', 'callar'],
+    alias: ['silenciar', 'callar'],
     category: 'group',
     description: 'Silencia el grupo (solo administradores pueden hablar)',
     usage: '.mute',

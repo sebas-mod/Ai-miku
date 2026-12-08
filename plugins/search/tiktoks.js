@@ -2,7 +2,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "tiktoks",
-  alias: ["ttsearch", "tiktoksearch", "buscartiktok", "tiktokbuscar"],
+  alias: ["buscartiktok", "tiktokbuscar"],
   category: "search",
   description: "Busca y envía videos de TikTok por palabra clave.",
   usage: ".tiktoksearch <búsqueda>",

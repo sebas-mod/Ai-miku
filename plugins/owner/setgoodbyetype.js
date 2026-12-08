@@ -12,7 +12,7 @@ import config from "../../config.js";
 import { getDatabase } from "../../src/lib/data/database.js";
 const pluginConfig = {
   name: "setgoodbyetype",
-  alias: ["goodbyetype", "goodbyevariant", "goodbyestyle", "establecergoodbyetype"],
+  alias: ["tipodespedida", "variantedespedida", "estilodespedida", "establecertipodespedida"],
   category: "owner",
   description: "Configura la variante de visualización del mensaje de despedida",
   usage: ".setgoodbyetype",

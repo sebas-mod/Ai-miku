@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import * as levelHelper from '../../src/lib/data/level.js'
 const pluginConfig = {
     name: 'addexp',
-    alias: ['tambahexp', 'giveexp', 'addxp', 'agregarexp'],
+    alias: ['agregarexp', 'darexp'],
     category: 'owner',
     description: 'Añade EXP a un usuario (máx. 9 mil millones)',
     usage: '.addexp <cantidad> @user',

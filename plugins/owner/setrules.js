@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'setrules',
-    alias: ['setbotrules', 'setaturanbot', 'setreglas'],
+    alias: ['cambiareglasbot', 'cambiarreglasbot', 'cambiareglas'],
     category: 'owner',
     description: 'Configura reglas personalizadas del bot',
     usage: '.setrules <texto>',

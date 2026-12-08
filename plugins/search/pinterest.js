@@ -5,7 +5,7 @@ const sendAlbum = MikuRuntime.sendAlbum;
 
 const pluginConfig = {
     name: "pinterest",
-    alias: ["caripin", "pinsearch", "buscarpin", "pin"],
+    alias: ["caripin", "pinterest"],
     category: "search",
     description: "Busca imágenes en Pinterest o descarga desde un enlace.",
     usage: ".pinterest <búsqueda>",

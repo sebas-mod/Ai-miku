@@ -13,7 +13,7 @@ import te from "../../src/lib/core/error.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 const pluginConfig = {
   name: "renewsewa",
-  alias: ["perpanjangsewa", "extendsewa", "renewalquiler"],
+  alias: ["renovaralquiler"],
   category: "owner",
   description: "Amplía la duración del alquiler del grupo",
   usage: ".renewsewa <enlace/id del grupo> <duración>",

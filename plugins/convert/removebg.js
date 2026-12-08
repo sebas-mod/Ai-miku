@@ -10,7 +10,7 @@ import config from '../../config.js'
 
 const pluginConfig = {
     name: "removebg",
-    alias: ["nobg", "hapusbg", "quitarfondo"],
+    alias: ["quitarfondo", "borrarbg"],
     category: "convert",
     description: "Elimina el fondo de una imagen",
     usage: ".removebg",

@@ -17,7 +17,7 @@ import {
 
 const pluginConfig = {
   name: "levelup",
-  alias: ["lvlup", "naiklevel", "levelnotif", "nivelup"],
+  alias: ["subirnivel", "notificarnivel"],
   category: "user",
   description: "Comprueba la subida de nivel manualmente y ajusta el aviso de subida",
   usage: ".levelup [activar/desactivar]",

@@ -10,7 +10,7 @@ import { sendHtmlCard, buildGameBaseCss } from "../../src/lib/features/rich-engi
 
 const pluginConfig = {
   name: "colorrich",
-  alias: ["tebakwarna"],
+  alias: ["adivinaradvertenciaa"],
   category: "rich",
   description: "Prueba de reflejos: ¡elige el COLOR DE LA TINTA del texto, no la palabra escrita!",
   usage: ".colorrich",

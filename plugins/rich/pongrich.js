@@ -10,7 +10,7 @@ import { sendHtmlCard, buildGameBaseCss } from "../../src/lib/features/rich-engi
 
 const pluginConfig = {
   name: "pongrich",
-  alias: ["pingpongrich"],
+  alias: ["pingpongrico"],
   category: "rich",
   description: "Duelo de ping-pong de cristal contra la IA (gana quien llegue a 7 puntos)",
   usage: ".pongrich",

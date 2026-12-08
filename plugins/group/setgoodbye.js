@@ -9,7 +9,7 @@
 import { getDatabase } from "../../src/lib/data/database.js";
 const pluginConfig = {
   name: "setgoodbye",
-  alias: ["customgoodbye", "setdespedida"],
+  alias: ["despedidapersonalizada", "cambiardespedida"],
   category: "group",
   description: "Configura un mensaje de despedida personalizado",
   usage: ".setgoodbye <mensaje>",

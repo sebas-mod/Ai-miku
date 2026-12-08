@@ -19,7 +19,7 @@ const proto = baileys.proto || baileys.WAProto || baileys.default?.proto;
 
 const pluginConfig = {
   name: "tema",
-  alias: ["settema", "theme", "temagc"],
+  alias: ["cambiartema", "tema", "temagrupo"],
   category: "group",
   description:
     "Cambia el tema de color o el fondo del chat del grupo (hex, preajuste, foto, documento, URL)",

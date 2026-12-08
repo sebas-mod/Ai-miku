@@ -13,7 +13,7 @@ const jpmSetBlacklist = MikuRuntime.jpmSetBlacklist;
 
 const pluginConfig = {
     name: "blautojpm",
-    alias: ["blacklistautojpm", "autojpmbl", "listblautojpm"],
+    alias: ["blacklistautojpm", "autojpmbl", "listanegraautojpm"],
     category: "jpm",
     description: "Comando jpm blautojpm",
     usage: ".blautojpm",

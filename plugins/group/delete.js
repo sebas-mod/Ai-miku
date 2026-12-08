@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'delete',
-    alias: ['del', 'hapus', 'eliminar', 'd', 'eliminarmsg'],
+    alias: ['del', 'borrar', 'eliminar', 'd', 'borrarmensaje'],
     category: 'group',
     description: 'Borra un mensaje respondiéndolo',
     usage: '.delete (responde a un mensaje)',

@@ -15,7 +15,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "tiktok-repost",
-    alias: ["tiktokrepost"],
+    alias: ["tiktokrepublicar"],
     category: "search",
     description: "Comando search tiktok-repost",
     usage: ".tiktok-repost",

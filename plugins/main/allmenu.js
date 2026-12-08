@@ -22,7 +22,7 @@ import { getCasesByCategory, getCaseCount } from "../../src/case/miku.js";
 
 const pluginConfig = {
   name: "allmenu",
-  alias: ["fullmenu", "am", "allcommand", "semua", "menucompleto"],
+  alias: ["menucompleto", "am", "todoscomandos", "semua"],
   category: "main",
   description: "Muestra todas las funciones del bot con un diseño ordenado y compacto",
   usage: ".allmenu [categoría]",

@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import * as timeHelper from '../../src/lib/core/time.js'
 const pluginConfig = {
     name: 'listsewa',
-    alias: ['sewalist', 'daftarsewa', 'listaalquiler'],
+    alias: ['alquilerlista', 'registraralquiler', 'listaalquiler'],
     category: 'owner',
     description: 'Muestra los grupos registrados en el alquiler',
     usage: '.listsewa',

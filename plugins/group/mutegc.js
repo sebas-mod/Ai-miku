@@ -11,7 +11,7 @@ import { saluranCtx } from "../../src/lib/core/context.js";
 
 const pluginConfig = {
   name: "mutegc",
-  alias: ["mutegrup", "mutebot", "blockbot", "lockbot", "silenciargc"],
+  alias: ["silenciargrupo", "silenciarbot", "bloquearbot", "silenciargc"],
   category: "group",
   description: "Bloquea los comandos del bot para miembros; solo admin/dueño pueden usarlos",
   usage: ".mutegc",

@@ -13,7 +13,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "mcpedl",
-    alias: ['mcpedescargar'],
+    alias: ['descargarmcpe'],
     category: "search",
     description: "mcpedl",
     usage: ".mcpedl",

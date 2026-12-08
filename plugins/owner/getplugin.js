@@ -13,7 +13,7 @@ import { AIRich } from "../../src/lib/core/builder.js";
 
 const pluginConfig = {
   name: "getplugin",
-  alias: ["gp", "getcode", "plugincode", "sourcecode", "obtenerplugin"],
+  alias: ["gp", "obtenercodigo", "codigoplugin", "codigofuente", "obtenerplugin"],
   category: "owner",
   description: "Obtén el código fuente de un plugin",
   usage: ".getplugin <nombre plugin>",

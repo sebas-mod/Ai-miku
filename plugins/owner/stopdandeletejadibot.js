@@ -10,7 +10,7 @@ import { stopJadibot, getAllJadibotSessions } from '../../src/lib/features/jadib
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'stopdandeletejadibot',
-    alias: ['deletejadibot', 'removejadibot', 'hapusjadibot', 'stopdandeleteserbot'],
+    alias: ['borrarsubot', 'removejadibot', 'detenerborrarsubot'],
     category: 'owner',
     description: 'Detiene y borra permanentemente la sesión de jadibot de un usuario',
     usage: '.stopdandeletejadibot @user',

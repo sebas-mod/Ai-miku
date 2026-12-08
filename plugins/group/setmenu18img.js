@@ -2,7 +2,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "setmenu18img",
-  alias: ["setmenu18imagen", "menu18img", "menu18imagen", "delmenu18img", "quitarmenu18img", "borrarmenu18img", "resetmenu18img"],
+  alias: ["cambiarmenu18imagen", "menu18img", "menu18imagen", "quitarmen18imagen", "quitarmenu18img", "borrarmenu18img", "resetmenu18img"],
   category: "group",
   description: "Establece la imagen del menú +18 (URL original)",
   usage: ".setmenu18img <url|reset>",

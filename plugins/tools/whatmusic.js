@@ -13,7 +13,7 @@ const identifyAudio = MikuRuntime.identifyAudio;
 
 const pluginConfig = {
     name: "whatmusic",
-    alias: ['whatmusica'],
+    alias: ['quemusica'],
     category: "tools",
     description: "whatmusic",
     usage: ".whatmusic",

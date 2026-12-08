@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'hapusdata',
-    alias: ['resetdata', 'cleardata', 'wipedata', 'borrardata'],
+    alias: ['restablecerdatos', 'limpiardatos', 'borrardatos', 'borrardata'],
     category: 'owner',
     description: 'Restablece todos los datos de la base a los valores por defecto',
     usage: '.hapusdata',

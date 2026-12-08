@@ -19,7 +19,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "chvn",
-    alias: ['chnota'],
+    alias: ['notacanal'],
     category: "channel",
     description: "chvn <id/enlace del canal> (responde a un audio)",
     usage: ".chvn <id/enlace del canal> (responde a un audio)",

@@ -14,7 +14,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "imagetoasci",
-    alias: ['imagentoasci'],
+    alias: ['imagenascii'],
     category: "tools",
     description: "imagetoasci <responde a una imagen/url>",
     usage: ".imagetoasci <responde a una imagen/url>",

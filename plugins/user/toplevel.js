@@ -14,7 +14,7 @@ import { renderTop10, getUserAvatar, fmtInt } from "../../src/lib/core/rank-canv
 
 const pluginConfig = {
   name: "toplevel",
-  alias: ["lblevel", "topxp", "leaderboardlevel", "rankglobal", "topnivel"],
+  alias: ["lblevel", "topxp", "rankingglobal", "topnivel"],
   category: "user",
   description: "Clasificación de los 10 aventureros con más nivel y EXP (imagen)",
   usage: ".toplevel",

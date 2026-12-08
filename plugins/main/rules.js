@@ -11,7 +11,7 @@ import { getDatabase } from "../../src/lib/data/database.js"
 
 const pluginConfig = {
     name: "rules",
-    alias: ["aturanbot", "botrules", "peraturanbot", "reglas"],
+    alias: ["reglasbot", "reglas"],
     category: "main",
     description: "Muestra las reglas y normas de uso del bot completas",
     usage: ".rules",

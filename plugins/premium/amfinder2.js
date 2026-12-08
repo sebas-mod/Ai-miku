@@ -11,7 +11,7 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "amfind2",
-    alias: ["caripreset"],
+    alias: ["buscarajuste"],
     category: "premium",
     description: "amfind2 <url de TikTok>",
     usage: ".amfind2 <url de TikTok>",

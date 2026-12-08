@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'autoforward',
-    alias: ['autofw', 'autofwd'],
+    alias: ['autoreenviar'],
     category: 'group',
     description: 'Reenvía automáticamente a este grupo los mensajes que llegan al grupo',
     usage: '.autoforward <activar/desactivar>',

@@ -11,7 +11,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 
   const pluginConfig = {
       name: 'fakeijin',
-      alias: ['ijinfake', 'suratijin', 'fakeizin'],
+      alias: ['permisofalso', 'suratijin', 'falsopermiso'],
       category: "maker",
       description: 'Crea un permiso falso (solo para contenido/bromas)',
       usage: '.fakeijin <nombre> | <alasan>',

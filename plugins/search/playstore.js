@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "playstore",
-    alias: ['reproducirstore'],
+    alias: ['reproducirtienda'],
     category: "search",
     description: "playstore <package>",
     usage: ".playstore <package>",

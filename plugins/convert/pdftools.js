@@ -14,7 +14,7 @@ import { spawnSync, spawn } from 'child_process'
 
 const pluginConfig = {
     name: "pdftoimg",
-    alias: ["pdfsplit", "pdfhapus", "pdfrotate", "pdfinfo", "pdftext", "pdfwm", "pdfnomor", "pdfcompress", "teks2pdf", "pdfaimagen"],
+    alias: ["dividirpdf", "borrarpdf", "girarpdf", "infopdf", "textopdf", "marcapdf", "numerarpdf", "comprimirpdf", "textoapdf", "pdfaimagen"],
     category: "convert",
     description: "pdftoimg",
     usage: ".pdftoimg",

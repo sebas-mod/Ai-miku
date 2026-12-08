@@ -11,7 +11,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 
   const pluginConfig = {
       name: 'fakenikah',
-      alias: ['nikahfake', 'fakemarriage'],
+      alias: ['casamientofalso'],
       category: "maker",
       description: 'Crea un certificado de matrimonio falso (solo para contenido/bromas)',
       usage: '.fakenikah <nombre1> | <nombre2>',

@@ -11,7 +11,7 @@ import { isLid, lidToJid } from '../../src/lib/core/lid.js'
 
 const pluginConfig = {
     name: 'unmutemember',
-    alias: ['unmutmember', 'unsilentmember', 'unbisukanmember', 'listmutemember', 'listmute', 'dessilenciarmember'],
+    alias: ['dessilenciarmiembro', 'listasilenciados', 'dessilenciarmember'],
     category: 'group',
     description: 'Quita el silencio a un miembro concreto',
     usage: '.unmutemember <@mención/respuesta/número>',

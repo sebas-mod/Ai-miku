@@ -11,7 +11,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const config = {
   name: "capfree",
-  alias: ["capgratis", "setfree"],
+  alias: ["capturagratis", "cambiargratis"],
   category: "owner",
   description: "Marca muchas funciones a la vez como gratuitas",
   usage: ".capfree <nombre_fitur1> <nombre_fitur2> ...",

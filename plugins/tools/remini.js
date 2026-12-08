@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "remini",
-    alias: ["hdvideo", "mejorar"],
+    alias: ["videohd", "mejorar"],
     category: "tools",
     description: "hdvideo",
     usage: ".hdvideo",

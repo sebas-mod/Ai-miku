@@ -16,7 +16,7 @@ import ffmpegInstaller from '@ffmpeg-installer/ffmpeg'
 
 const pluginConfig = {
     name: "kumpul",
-    alias: ["pdfbuat", "kolase", "slideshow", "zipkan", "gabungvideo", "gabungaudio", "mixav"],
+    alias: ["crearpdf", "collage", "slideshow", "zipkan", "unirvideo", "uniraudio", "mixav"],
     category: "convert",
     description: "kumpul",
     usage: ".kumpul",

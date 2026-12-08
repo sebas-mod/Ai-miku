@@ -16,7 +16,7 @@ const chatIsIos = MikuRuntime.chatIsIos;
 
   const pluginConfig = {
     name: "brat",
-    alias: ["bratimg"],
+    alias: ["bratimagen"],
     category: "sticker",
     description: "Menú de variantes brat y generador de stickers brat",
     usage: ".brat | .bratimg <texto>",

@@ -11,7 +11,7 @@ import path from 'path'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'restart',
-    alias: ['reset', 'reboot', 'restartbot', 'reiniciar'],
+    alias: ['restablecer', 'reiniciar', 'reiniciarbot'],
     category: 'owner',
     description: 'Restart bot process (real restart)',
     usage: '.restart',

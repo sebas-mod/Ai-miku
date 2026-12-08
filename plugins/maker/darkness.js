@@ -14,7 +14,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
     name: "darkness",
-    alias: ["darkness", "drakness", "darknecaptura"],
+    alias: ["darkness", "oscuridad", "capturaoscura"],
     category: "maker",
     description: "Aplica un efecto oscuro a la imagen",
     usage: ".darkness [amount]",

@@ -19,7 +19,7 @@ const run = promisify(exec)
 
 const pluginConfig = {
     name: "upch",
-    alias: ["uploadch", "uploadsaluran", "uch"],
+    alias: ["subircanal", "uch"],
     category: "owner",
     description: "Sube imagen, audio, video o texto a un canal",
     usage: ".upch <id del canal> <texto opcional>",

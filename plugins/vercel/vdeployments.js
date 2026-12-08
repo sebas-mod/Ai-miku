@@ -10,7 +10,7 @@ import { getVercelToken, vercelRequest, sanitizeProjectName, missingTokenReply }
 
 const pluginConfig = {
   name: "vdeployments",
-  alias: ["vstatus", "vercelstatus"],
+  alias: ["estadovercel", "vercelstatus"],
   category: "vercel",
   description: "Consulta el historial y el estado del último despliegue del proyecto en Vercel",
   usage: ".vstatus [nombre-proyek]",

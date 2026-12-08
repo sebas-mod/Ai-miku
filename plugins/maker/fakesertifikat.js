@@ -14,7 +14,7 @@ const config = MikuRuntime.config;
 
   const pluginConfig = {
       name: 'fakesertifikat',
-      alias: ['sertifikatfake', 'fakecert'],
+      alias: ['certificadofalso'],
       category: "maker",
       description: 'Crea un certificado de premio falso (solo para contenido/bromas)',
       usage: '.fakesertifikat <nombre> | <penghargaan>',

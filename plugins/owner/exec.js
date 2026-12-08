@@ -15,7 +15,7 @@ import config from '../../config.js'
 import util from 'util'
 const pluginConfig = {
     name: 'exec',
-    alias: ['>', 'run', 'execute', 'ejecutar'],
+    alias: ['>', 'ejecutar'],
     category: 'owner',
     description: 'Ejecuta código JS del mensaje que respondas (solo dueño)',
     usage: '.> (reply mensaje berisi kode)',

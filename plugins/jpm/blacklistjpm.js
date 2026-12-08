@@ -13,7 +13,7 @@ const jpmSetBlacklist = MikuRuntime.jpmSetBlacklist;
 
 const pluginConfig = {
     name: "blacklistjpm",
-    alias: ["bljpm", "jpmbl", "jpmblacklist", "listblacklistjpm"],
+    alias: ["listanegrajpm", "jpmbl"],
     category: "jpm",
     description: "Comando jpm blacklistjpm",
     usage: ".blacklistjpm",

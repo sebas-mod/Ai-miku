@@ -12,7 +12,7 @@ const tempMailInbox = MikuRuntime.tempMailInbox;
 
 const pluginConfig = {
     name: "cekmail",
-    alias: ["mail", "verificarmail"],
+    alias: ["correo", "verificarmail"],
     category: "tools",
     description: "cekmail <email>",
     usage: ".cekmail <email>",

@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "barcode",
-    alias: ["bc", "buatbarcode"],
+    alias: ["difusion", "crearcodigobarras"],
     category: "tools",
     description: "barcode <texto>",
     usage: ".barcode <texto>",

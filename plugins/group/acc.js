@@ -10,7 +10,7 @@ import config from '../../config.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'acc',
-    alias: ['accall', 'joinrequest', 'reqjoin'],
+    alias: ['accall', 'solicitudunion', 'solicitarunion'],
     category: 'group',
     description: 'Gestiona las solicitudes para entrar al grupo (aceptar/rechazar)',
     usage: '.acc <list|approve|reject> [all|número]',

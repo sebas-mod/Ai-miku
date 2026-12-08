@@ -12,7 +12,7 @@ import { sendMikuNativeMenu } from "../../src/lib/core/native-menu.js";
 
 const pluginConfig = {
   name: "ajustesgroup",
-  alias: ["activar", "desactivar", "groupsettings", "gsettings", "ajustesgrupo", "configgrupo", "gruposet"],
+  alias: ["activar", "desactivar", "ajustesgrupo", "configgrupo"],
   category: "group",
   description: "Activa o desactiva funciones del grupo",
   usage: ".activar <opcion> / .desactivar <opcion>",

@@ -24,7 +24,7 @@ import {
 import { getGroupMode } from "../../src/lib/data/group-mode.js";
 const pluginConfig = {
   name: "addowner",
-  alias: ["addown", "setowner", "delowner", "dedown", "ownerlist", "listowner", "agregarcreador"],
+  alias: ["agregardueño", "cambiardueño", "quitardueño", "descargar", "listadueño", "listadueños", "agregarcreador"],
   category: "owner",
   description: "Kelola owner bot (mode-aware)",
   usage: ".addowner <número/@tag/responde>",

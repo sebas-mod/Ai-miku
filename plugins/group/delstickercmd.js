@@ -9,7 +9,7 @@
 import { getQuotedStickerHash, deleteStickerCommand, listStickerCommands, findByCommand } from '../../src/lib/features/sticker-command.js'
 const pluginConfig = {
     name: 'delstickercmd',
-    alias: ['delcmdsticker', 'removesticker', 'unsticker', 'eliminarstickercmd'],
+    alias: ['quitarcomandostiker', 'quitarstiker', 'borrarcomandostiker'],
     category: 'group',
     description: 'Borra el comando de stickers',
     usage: '.delstickercmd <comando> o responde a un sticker',

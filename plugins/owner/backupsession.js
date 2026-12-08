@@ -13,7 +13,7 @@ import { backupSessionNow, listBackups } from '../../src/lib/system/session-back
 
 const pluginConfig = {
     name: 'backupsession',
-    alias: ['backupsesi', 'bckpsession', 'sessionbackup', 'respaldosession'],
+    alias: ['backupsesi', 'respaldosession'],
     category: 'owner',
     description: 'Respalda manualmente la carpeta session (no hay respaldo automático)',
     usage: '.backupsession',

@@ -18,7 +18,7 @@ const botConfig = config;
 
 const pluginConfig = {
   name: "swgcall",
-  alias: ["swgcsemua", "swgcbroadcast", "swgcbc", "groupstoryall", "swgctodo"],
+  alias: ["estadogrupotodos", "difusionestadogrupo", "estadogrupodifusion", "grupohistoriatodos"],
   category: "owner",
   description: "Publica un estado/historia en TODOS los grupos a la vez (borde verde)",
   usage: ".swgcall <texto> o responde a un media",

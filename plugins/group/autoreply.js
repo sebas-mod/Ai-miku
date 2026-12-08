@@ -12,7 +12,7 @@ import fs from 'fs'
 import path from 'path'
 const pluginConfig = {
     name: 'autoreply',
-    alias: ['smarttrigger', 'smarttriggers', 'respuestaauto'],
+    alias: ['disparadorinteligente', 'disparadoresinteligentes', 'respuestaauto'],
     category: 'group',
     description: 'Configura las respuestas automáticas y los disparadores por grupo',
     usage: '.autoreply activar/off/add/del/list/private',

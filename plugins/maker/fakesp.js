@@ -14,7 +14,7 @@ const config = MikuRuntime.config;
 
   const pluginConfig = {
       name: 'fakesp',
-      alias: ['spfake', 'suratpanggilan', 'fakesuratpanggil'],
+      alias: ['spotifyfalso', 'cartallamada', 'cartallamadofalsa'],
       category: "maker",
       description: 'Crea una citación falsa (solo para contenido/bromas)',
       usage: '.fakesp <nombre> | <instansi>',

@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "stopjpmbasic",
-    alias: ["stopjpmb"],
+    alias: ["detenerjpm"],
     category: "jpm",
     description: "Comando jpm stopjpmbasic",
     usage: ".stopjpmbasic",

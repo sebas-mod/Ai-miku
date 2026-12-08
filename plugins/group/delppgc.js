@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'delppgc',
-    alias: ['delprofilegc', 'delppgroup', 'hapusppgc', 'eliminarppgc'],
+    alias: ['quitarperfilgrupo', 'quitardescripciongrupo', 'borrarfotogrupo'],
     category: 'group',
     description: 'Elimina la foto de perfil del grupo',
     usage: '.delppgc',

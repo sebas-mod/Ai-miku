@@ -11,7 +11,7 @@ import { need, pickTarget, assertCanPost, explain } from './setch.js'
 
 const pluginConfig = {
     name: "chdesc",
-    alias: ['chdecodigo'],
+    alias: ['descripcioncanal'],
     category: "channel",
     description: "chdesc <texto>",
     usage: ".chdesc <texto>",

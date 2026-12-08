@@ -11,7 +11,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 
   const pluginConfig = {
       name: 'fakeijazah',
-      alias: ['ijazahfake', 'fakediploma'],
+      alias: ['diplomafalso'],
       category: "maker",
       description: 'Crea un diploma falso (solo para contenido/bromas)',
       usage: '.fakeijazah <nombre> | <gelar> | <universitas>',

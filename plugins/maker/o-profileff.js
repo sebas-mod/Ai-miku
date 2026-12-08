@@ -14,7 +14,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
     name: "profileff",
-    alias: ["profilff", "pff", "perfilff"],
+    alias: ["perfilff", "pff"],
     category: "maker",
     description: "Crea una foto de perfil de FF llamativa",
     usage: ".profileff <nombre> | <guild> | <bg_index>",

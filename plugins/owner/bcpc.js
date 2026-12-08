@@ -12,7 +12,7 @@ import config from "../../config.js";
 
 const pluginConfig = {
   name: "bcpc",
-  alias: ["broadcastpc", "bcprivate"],
+  alias: ["difusionprivada", "difusionprivado"],
   category: "owner",
   description: "Difunde un mensaje a todos los contactos del chat privado",
   usage: ".bcpc <mensaje>",

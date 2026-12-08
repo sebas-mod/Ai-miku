@@ -19,7 +19,7 @@ import {
 
 const pluginConfig = {
   name: "menu",
-  alias: ["help", "bantuan", "commands", "m"],
+  alias: ["ayuda", "comandos", "m"],
   category: "main",
   description: "Muestra el menú principal del bot",
   usage: ".menu",

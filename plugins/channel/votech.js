@@ -11,7 +11,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: "votech",
-    alias: ["votesaluran", "votarch"],
+    alias: ["votarcanal", "votarch"],
     category: "channel",
     description: "votech",
     usage: ".votech",

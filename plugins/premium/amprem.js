@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "amprem",
-  alias: ["batalkan"],
+  alias: ["cancelar"],
   category: "premium",
   description: "Activa cuentas de Alight Motion Premium por Magic Link",
   usage: ".amprem <email>",

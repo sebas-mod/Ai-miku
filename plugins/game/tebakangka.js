@@ -10,7 +10,7 @@ import { getActiveGame, setActiveGame } from "../../src/lib/features/miku-game.j
 
 const pluginConfig = {
   name: "tebakangka",
-  alias: ["guessnum", "tangka", "adivinarangka"],
+  alias: ["adivinarnumero", "tangka", "adivinarangka"],
   category: "game",
   description: "Adivina el número secreto del 1 al 100 con radar frío/caliente",
   usage: ".tebakangka",

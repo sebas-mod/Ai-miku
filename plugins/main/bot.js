@@ -12,7 +12,7 @@ import { getDailyFeatureStatus } from "../../src/lib/data/daily-limit.js";
 
 const pluginConfig = {
   name: "bot",
-  alias: ["statusbot"],
+  alias: ["estadobot"],
   category: "main",
   description: "Muestra el estado del bot y el límite diario de funciones",
   usage: ".bot",

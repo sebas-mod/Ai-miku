@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: ['buatgrup', 'creategroup', 'newgroup'],
-    alias: ['buatgrupo'],
+    alias: ['creargrupo'],
     category: 'owner',
     description: 'Crea un grupo nuevo',
     usage: '.buatgrup <nombre>|<número1,número2,...>|<duración_menit>',

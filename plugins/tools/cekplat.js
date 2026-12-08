@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "cekplat",
-    alias: ["plat", "verificarplat"],
+    alias: ["plataforma", "verificarplat"],
     category: "tools",
     description: "cekplat",
     usage: ".cekplat",

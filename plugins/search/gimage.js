@@ -55,7 +55,7 @@ const libs = {
 
 const pluginConfig = {
     name: "gimage",
-    alias: ["carigambar", "gimg", "buscarimagen"],
+    alias: ["buscarimagen", "imagengrupo"],
     category: "search",
     description: "gimage <query>",
     usage: ".gimage <query>",

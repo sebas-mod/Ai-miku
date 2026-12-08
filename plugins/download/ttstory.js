@@ -81,7 +81,7 @@ import { load } from 'cheerio'
 
   const pluginConfig = {
     name: 'ttstory',
-    alias: ['voztory'],
+    alias: ['vozhistoria'],
     category: "download",
     description: 'Descarga historias de TikTok desde el usuario',
     usage: '.ttstory <usuario|enlace del perfil> [número|all]',

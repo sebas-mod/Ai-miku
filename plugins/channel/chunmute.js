@@ -11,7 +11,7 @@ import { need, pickTarget, explain } from './setch.js'
 
 const pluginConfig = {
     name: "chunmute",
-    alias: ['chdessilenciar'],
+    alias: ['dessilenciarcanal'],
     category: "channel",
     description: "chunmute <enlace>",
     usage: ".chunmute <enlace>",

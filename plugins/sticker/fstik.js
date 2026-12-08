@@ -13,7 +13,7 @@ const sendStickerPack = MikuRuntime.sendStickerPack;
 
 const pluginConfig = {
     name: "fstik",
-    alias: ["telegramsticker", "fsticker"],
+    alias: ["stikertelegram", "stikerfalso"],
     category: "sticker",
     description: "fstik",
     usage: ".fstik",

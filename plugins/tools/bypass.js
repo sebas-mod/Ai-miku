@@ -13,7 +13,7 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "bypass",
-    alias: ['bypacaptura'],
+    alias: ['capturaportapapeles'],
     category: "tools",
     description: "bypass <url>",
     usage: ".bypass <url>",

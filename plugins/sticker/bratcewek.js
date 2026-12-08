@@ -13,7 +13,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
       name: 'bratcewek',
-      alias: ["bcewek"],
+      alias: ["difusionchicas"],
       category: "sticker",
       description: 'Crea un sticker brat',
       usage: '.bratcewek <texto>',

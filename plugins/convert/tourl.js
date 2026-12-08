@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: "tourl",
-    alias: ["upload", "tolink", "upurl", "subir"],
+    alias: ["subir", "aenlace", "subirurl"],
     category: "convert",
     description: "tourl (reply media)",
     usage: ".tourl (reply media)",

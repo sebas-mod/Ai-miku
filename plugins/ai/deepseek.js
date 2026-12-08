@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "deepseek",
-  alias: ["ds", "deepseekai", "askdeepseek", "deepseekia"],
+  alias: ["ds", "deepseekai", "preguntardeepseek", "deepseekia"],
   category: "ai",
   description: "Preguntale lo que quieras a la IA DeepSeek",
   usage: ".deepseek <pregunta>",

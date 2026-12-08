@@ -17,7 +17,7 @@ const chatIsIos = MikuRuntime.chatIsIos;
 
   const pluginConfig = {
       name: 'qc',
-      alias: ["quotely", "quotechat", "citacion"],
+      alias: ["citarletra", "citarchat", "citacion"],
       category: "sticker",
       description: 'Crea un sticker de cita: escribe el texto y elige el color con los botones',
       usage: '.qc <texto> (y luego elige el color con los botones) | .qc <color> <texto>',

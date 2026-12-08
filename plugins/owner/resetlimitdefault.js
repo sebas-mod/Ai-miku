@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: 'resetlimitdefault',
-    alias: ['defaultlimitreset', 'restablecerlimitdefault'],
+    alias: ['predeterminadolimiterestablecer', 'restablecerlimitdefault'],
     category: 'owner',
     description: 'Restablece el límite predeterminado a la configuración original',
     usage: '.resetlimitdefault',

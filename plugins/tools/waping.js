@@ -11,7 +11,7 @@ import { performance } from 'perf_hooks'
 
 const pluginConfig = {
     name: "waping",
-    alias: ['wavelocidad'],
+    alias: ['velocidadwa'],
     category: "tools",
     description: "waping",
     usage: ".waping",

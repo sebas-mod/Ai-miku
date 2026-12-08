@@ -9,7 +9,7 @@
 import config from '../../config.js'
 const pluginConfig = {
     name: 'templateplugin',
-    alias: ['tplplugin', 'plugin-template'],
+    alias: ['plantillaplugin'],
     category: 'owner',
     description: 'Genera una plantilla de plugin (solo owner)',
     usage: '.templateplugin',

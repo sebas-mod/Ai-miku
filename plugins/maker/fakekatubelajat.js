@@ -14,7 +14,7 @@ const config = MikuRuntime.config;
 
   const pluginConfig = {
       name: 'fakekartupelajar',
-      alias: ['kartupelajarfake', 'fakestudentid', 'fakekps'],
+      alias: ['tarjetaestudiantefalso', 'carnetestudiantefalso', 'documentofalso'],
       category: "maker",
       description: 'Crea un carnet de estudiante falso (solo para contenido/bromas)',
       usage: '.fakekartupelajar <nombre> | <escuela>',

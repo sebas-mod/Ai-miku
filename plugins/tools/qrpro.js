@@ -13,7 +13,7 @@ const reactTo = MikuRuntime.reactTo;
 
 const pluginConfig = {
     name: "qr",
-    alias: ["qrpro", "qrwifi", "qrwa", "qrlist"],
+    alias: ["qrpro", "qrwifi", "qrwa", "listaqr"],
     category: "tools",
     description: "qr <texto/enlace> | preset | logo",
     usage: ".qr <texto/enlace> | preset | logo",

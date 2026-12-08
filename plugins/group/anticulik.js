@@ -11,7 +11,7 @@ import { saluranCtx } from "../../src/lib/core/context.js";
 
 const pluginConfig = {
   name: "anticulik",
-  alias: ["antikidnap", "antiileng", "anticulikgc"],
+  alias: ["antisecuestro", "antiileng", "antisecuestrogrupal"],
   category: "group",
   description: "El bot sale solo del grupo si lo añaden sin permiso",
   usage: ".anticulik activar/desactivar",

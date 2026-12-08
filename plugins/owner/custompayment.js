@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
   name: 'custompayment',
-  alias: ['setpayment', 'setpaytext', 'custompago'],
+  alias: ['cambiarpago', 'cambiarpagotexto', 'pagopersonalizado'],
   category: 'owner',
   description: 'Configura un texto personalizado para .payment con marcadores',
   usage: '.custompayment <texto> / .custompayment reset',

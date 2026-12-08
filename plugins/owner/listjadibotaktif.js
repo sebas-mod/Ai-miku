@@ -9,7 +9,7 @@
 import { getActiveJadibots } from '../../src/lib/features/jadibot-manager.js'
 const pluginConfig = {
     name: 'listjadibotaktif',
-    alias: ['jadibotaktif', 'activejadibots', 'listabotsaktif'],
+    alias: ['subotactivo', 'activarsubots', 'listabotsactivos'],
     category: 'owner',
     description: 'Muestra los jadibot activos con detalle',
     usage: '.listjadibotaktif',

@@ -17,7 +17,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
       name: 'bratvid',
-      alias: ["bvid"],
+      alias: ["bratvideo"],
       category: "sticker",
       description: 'Crea un sticker brat animado',
       usage: '.bratvid <texto>',

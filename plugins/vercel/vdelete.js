@@ -10,7 +10,7 @@ import { getVercelToken, vercelRequest, sanitizeProjectName, missingTokenReply }
 
 const pluginConfig = {
   name: "vdelete",
-  alias: ["verceldelete", "vdel", "veliminar"],
+  alias: ["verceldelete", "borrarvideo"],
   category: "vercel",
   description: "Elimina un proyecto de tu cuenta de Vercel",
   usage: ".vdelete <nombre-proyek>",

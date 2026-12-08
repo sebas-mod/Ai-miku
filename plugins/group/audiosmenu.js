@@ -63,7 +63,7 @@ Ai-miku by SebasMD`.trim();
 };
 const pluginConfig = {
   name: "menuaudios",
-  alias: ["menu2", "audios", "menú2", "memu2", "menuaudio", "menuaudios", "memuaudios", "memuaudio", "audio"],
+  alias: ["menu2", "audios", "menú2", "menuaudio2", "menuaudio", "menuaudios", "audio"],
   category: "audios",
   description: "Menú de audios automáticos",
   usage: ".audios",

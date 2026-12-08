@@ -12,7 +12,7 @@ import { calculateLevel, getRankInfo } from "../../src/lib/data/level.js";
 
 const pluginConfig = {
   name: "ceksn",
-  alias: ["sn", "kartudaftar", "idcard", "verificarsn"],
+  alias: ["sn", "tarjetaregistrar", "tarjetaidentidad", "verificarsn"],
   category: "user",
   description: "Consulta tu número de serie (SN) y tu tarjeta de registro",
   usage: ".ceksn",

@@ -12,7 +12,7 @@ const jpmSetCfg = MikuRuntime.jpmSetCfg;
 
 const pluginConfig = {
     name: "setdelayjpmtag",
-    alias: ['establecerdelayjpmtag'],
+    alias: ['establecerretrasojpmetiqueta'],
     category: "jpm",
     description: "Comando jpm setdelayjpmtag",
     usage: ".setdelayjpmtag",

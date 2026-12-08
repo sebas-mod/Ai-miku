@@ -10,7 +10,7 @@ import { createRichRunner } from "../../src/lib/features/rich-engine.js";
 
 const pluginConfig = {
   name: "ttcrich",
-  alias: ['tiktokcrich'],
+  alias: ['tiktokrico'],
   category: "rich",
   description: 'Tres en línea interactivo directamente en la tarjeta del chat',
   usage: ".ttcrich",

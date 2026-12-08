@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 const pluginConfig = {
   name: "delsewa",
-  alias: ["sewadel", "hapussewa", "removesewa", "quitaralquiler"],
+  alias: ["borraralquiler", "quitaralquiler"],
   category: "owner",
   description: "Elimina un grupo de la lista de alquiler",
   usage: ".delsewa <enlace/id del grupo>",

@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'notifdemote',
-    alias: ['notifdegradar'],
+    alias: ['notificardegradacion'],
     category: 'group',
     description: 'Activa o desactiva el aviso cuando alguien pierde el admin',
     usage: '.notifdemote activar/desactivar',

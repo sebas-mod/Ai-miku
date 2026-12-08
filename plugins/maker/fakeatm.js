@@ -14,7 +14,7 @@ const config = MikuRuntime.config;
 
   const pluginConfig = {
       name: 'fakeatm',
-      alias: ['atmfake', 'kartuatm', 'fakecardatm'],
+      alias: ['cajerofalso', 'tarjetaatm', 'tarjetacajerofalsa'],
       category: "maker",
       description: 'Crea una tarjeta ATM falsa (solo para contenido/bromas)',
       usage: '.fakeatm <nombre> | <bank>',

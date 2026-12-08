@@ -10,7 +10,7 @@ import { sendHtmlCard, buildGameBaseCss } from "../../src/lib/features/rich-engi
 
 const pluginConfig = {
   name: "whackrich",
-  alias: ["pukulslime"],
+  alias: ["golpearslime"],
   category: "rich",
   description: "Golpea al slime de cristal lo más rápido posible durante 30 segundos, ¡esquiva las bombas!",
   usage: ".whackrich",

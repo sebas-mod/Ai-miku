@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
     name: "setaudioallmenu",
-    alias: ["setaudioam", "audioallmenu"],
+    alias: ["cambiaraudioam", "todomenuaudio"],
     category: "owner",
     description: "Configura el estilo de audio del menú completo",
     usage: ".setaudioallmenu <1-4>",

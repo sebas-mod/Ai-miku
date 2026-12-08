@@ -16,7 +16,7 @@ const mediaContent = MikuRuntime.mediaContent;
 
 const pluginConfig = {
     name: "jpmch",
-    alias: ["jpmchannel"],
+    alias: ["canaljpm"],
     category: "jpm",
     description: "Comando jpm jpmch",
     usage: ".jpmch",

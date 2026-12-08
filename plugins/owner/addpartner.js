@@ -10,7 +10,7 @@ import config from '../../config.js'
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'addpartner',
-    alias: ['delpartner', 'listpartner', 'agregarpartner'],
+    alias: ['quitarpareja', 'listaparejas', 'agregarpartner'],
     category: 'owner',
     description: 'Gestiona la lista de socios del bot',
     usage: '.addpartner <número/@tag> [días]\n.delpartner <número/@tag>\n.listpartner\n.cekpartner <número/@tag>',

@@ -17,7 +17,7 @@ const tagList = MikuRuntime.tagList;
 
 const pluginConfig = {
     name: "jpmtag",
-    alias: ['jpmetiquetar'],
+    alias: ['etiquetarjpm'],
     category: "jpm",
     description: "Comando jpm jpmtag",
     usage: ".jpmtag",

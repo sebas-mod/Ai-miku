@@ -10,7 +10,7 @@ import sharp from 'sharp'
 
 const pluginConfig = {
     name: "compress",
-    alias: ['comprecaptura'],
+    alias: ['comprimirimagen'],
     category: "convert",
     description: "Comando convert compress",
     usage: ".compress",

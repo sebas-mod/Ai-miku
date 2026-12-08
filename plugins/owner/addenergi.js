@@ -10,7 +10,7 @@ import config from '../../config.js'
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'addenergi',
-    alias: ['tambahenergi', 'giveenergi', 'addenergy', 'agregarenergi'],
+    alias: ['agregarenergia', 'darenergia', 'agregarenergi'],
     category: 'owner',
     description: 'Añade energía a un usuario',
     usage: '.addenergi <cantidad> @user',

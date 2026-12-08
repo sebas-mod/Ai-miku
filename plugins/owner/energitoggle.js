@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import config from '../../config.js'
 const pluginConfig = {
     name: ['disableenergi', 'enableenergi'],
-    alias: ['offenergi', 'onenergi', 'desactivarenergi'],
+    alias: ['desactivarenergia', 'activarenergia', 'desactivarenergi'],
     category: 'owner',
     description: 'Enable/disable sistem energi',
     usage: '.disableenergi o .enableenergi',

@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 
 const pluginConfig = {
     name: "getcontact",
-    alias: ["getcont", "contacto", "obtenercontact"],
+    alias: ["obtenercontactos", "contacto"],
     category: "premium",
     description: "gc login <número>",
     usage: ".gc login <número>",

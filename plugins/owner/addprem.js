@@ -16,17 +16,7 @@ import {
 
 const pluginConfig = {
   name: "addprem",
-  alias: [
-    "addpremium",
-    "setprem",
-    "delprem",
-    "delpremium",
-    "listprem",
-    "premlist",
-    "agregarpremium",
-    "quitarpremium",
-    "listarpremium",
-   "darpremium"],
+  alias: ["agregarpremium", "asignarpremium", "quitarpremium", "listapremium", "listarpremium"],
   category: "owner",
   description: "Gestiona usuarios premium con duración flexible (días / meses / horas)",
   usage:

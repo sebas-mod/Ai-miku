@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
   name: ["buatsaluran", "createsaluran", "createnewsletter"],
-  alias: ['crearsaluran'],
+  alias: ['crearcanal3'],
   category: "owner",
   description: "Crea un canal/newsletter nuevo",
   usage: ".buatsaluran <nombre>|<descripción>",

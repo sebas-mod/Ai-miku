@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "lyrics",
-  alias: ["letra", "letras", "lyric", "lyricfind", "lyricsfind"],
+  alias: ["letra", "letras", "buscarletra"],
   category: "download",
   description: "Busca la letra de cualquier canción",
   usage: ".lyrics <canción o artista>",

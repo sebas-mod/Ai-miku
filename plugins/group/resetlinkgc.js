@@ -9,7 +9,7 @@
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'resetlinkgc',
-    alias: ['resetlink', 'revokelink', 'newlink', 'restablecerlinkgc'],
+    alias: ['restablecerenlace', 'revocarenlace', 'enlacenuevo', 'restablecerenlacegrupo'],
     category: 'group',
     description: 'Restablece el enlace de invitación del grupo',
     usage: '.resetlinkgc',

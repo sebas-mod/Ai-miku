@@ -10,7 +10,7 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "mlstalk",
-  alias: ["stalkml", "cekml", "stalkeoml"],
+  alias: ["stalkearml", "revisarml"],
   category: "stalker",
   description: "Consulta el apodo de la cuenta de Mobile Legends por User ID y Zone ID",
   usage: ".mlstalk <id> <zone>",

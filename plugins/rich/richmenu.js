@@ -22,7 +22,7 @@ import {
 
 const pluginConfig = {
   name: "richmenu",
-  alias: ["livemenu", "arcademenu", "richgames"],
+  alias: ["menuvivo", "arcademenu", "juegosrico"],
   category: "rich",
   description:
     "Menú de categorías de todas las funciones de Ai Miku en una vista HTML interactiva",

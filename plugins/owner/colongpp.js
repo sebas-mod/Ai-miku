@@ -13,7 +13,7 @@ import config from "../../config.js";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "colongpp",
-  alias: ["stealpp", "malingpp", "ambilpp"],
+  alias: ["robarperfil", "malingpp", "tomarperfil"],
   category: "owner",
   description: "Toma y usa la foto de perfil del objetivo como foto del bot",
   usage: ".colongpp (reply mensaje target)",

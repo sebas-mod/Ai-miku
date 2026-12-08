@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'addantilink',
-    alias: ['addalink', 'addblocklink', 'addantienlace'],
+    alias: ['agregarenlaceanti', 'agregarenlacebloqueado'],
     category: 'group',
     description: 'Añade un enlace a la lista de antilinks',
     usage: '.addantilink <domain/pattern>',

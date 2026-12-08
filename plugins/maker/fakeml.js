@@ -19,7 +19,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
     name: "fakeml",
-    alias: ["mlbbfake", "mlcard", "mlfake"],
+    alias: ["mlbbfalso", "tarjetaml", "mlfalso"],
     category: "maker",
     description: "Crea un perfil falso de ML",
     usage: ".fakeml <nombre> (responde o envía una foto)",

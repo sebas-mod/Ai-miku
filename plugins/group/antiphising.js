@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
     name: 'antiphising',
-    alias: ['antiphishing', 'antiscamlink', 'nophising'],
+    alias: ['antiphishing', 'antienlaceestafa', 'sinphishing'],
     category: 'group',
     description: 'Detecta contenido de phishing en el grupo',
     usage: '.antiphising <activar/desactivar/metode> [kick/remove]',

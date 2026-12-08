@@ -13,7 +13,7 @@ import config from '../../config.js'
 
 const pluginConfig = {
     name: 'setthumb',
-    alias: ['setmedia', 'cekmedia', 'establecerthumb'],
+    alias: ['setmedia', 'revisarmedia', 'establecerminiatura'],
     category: 'owner',
     description: 'Configura la URL de la miniatura del bot',
     usage: '.setthumb <key> <url>',

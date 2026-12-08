@@ -38,7 +38,7 @@ function buildSyntheticSwGcRawMessage(sock, remoteJid, innerMessage, messageId) 
 
 const pluginConfig = {
   name: "swgcv2",
-  alias: ["statusgrupv2"],
+  alias: ["estadogrupov2"],
   category: "owner",
   description: "Publica un estado de grupo V2 en un grupo elegido",
   usage: ".swgcv2 <texto> o responde a un media",

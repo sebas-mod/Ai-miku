@@ -12,7 +12,7 @@ import { Button } from '../../src/lib/core/builder.js'
 
 const pluginConfig = {
     name: "idch",
-    alias: ["cekidch", "channelid"],
+    alias: ["revisaridcanal", "canalid"],
     category: "channel",
     description: "Obtiene el ID de un canal de WhatsApp con botón de copiar",
     usage: ".idch <link channel>",

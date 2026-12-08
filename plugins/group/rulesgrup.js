@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js"
 
 const pluginConfig = {
     name: "rulesgrup",
-    alias: ["grouprules", "aturangrup", "grules", "reglasgrup"],
+    alias: ["reglasgrupo", "reglasgrup"],
     category: "group",
     description: "Muestra las reglas del grupo completas",
     usage: ".rulesgrup",

@@ -16,7 +16,7 @@ const guard = MikuRuntime.guard;
 
 const pluginConfig = {
     name: "kurs",
-    alias: ["cekkurs", "valas"],
+    alias: ["revisarcambiomoneda", "cambiomoneda"],
     category: "tools",
     description: "kurs",
     usage: ".kurs",

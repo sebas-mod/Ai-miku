@@ -10,7 +10,7 @@ import { getParticipantJid } from '../../src/lib/core/lid.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'promote',
-    alias: ['jadiadmin', 'admin', 'ascender'],
+    alias: ['seradmin', 'admin', 'ascender'],
     category: 'group',
     description: 'Nombra admin a un miembro',
     usage: '.promote @user',

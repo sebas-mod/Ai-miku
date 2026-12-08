@@ -25,7 +25,7 @@ const toPTT = MikuRuntime.toPTT;
 
 const pluginConfig = {
     name: "playch",
-    alias: ['reproducirch'],
+    alias: ['reproducircanal'],
     category: "channel",
     description: "playch <canción> | <id@newsletter>",
     usage: ".playch <canción> | <id@newsletter>",

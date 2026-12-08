@@ -1238,7 +1238,7 @@ handler.limit = true
 
 const pluginConfig = {
 	name: 'audiosticker',
-	alias: ['stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio'],
+	alias: ['stikeraudio', 'stikersonido', 'stikersonido2'],
 	category: 'convert',
 	description: 'Crea stickers estáticos o GIF animados con sonido de hasta 25 segundos mediante un sistema de sesiones.',
 	usage: '.audiosticker [pack|author]',

@@ -15,7 +15,7 @@ const te = MikuRuntime.te;
 
   const pluginConfig = {
     name: "dymc",
-    alias: ["dymc", "dynamiccircular"],
+    alias: ["dymc", "circulodinamico"],
     category: "maker",
     description: "Crea una imagen con efecto de texto circular dinámico",
     usage: ".dymc <texto>",

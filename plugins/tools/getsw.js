@@ -10,7 +10,7 @@ import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "getsw",
-    alias: ['obtenersw'],
+    alias: ['obtenerestado'],
     category: "tools",
     description: "getsw",
     usage: ".getsw",

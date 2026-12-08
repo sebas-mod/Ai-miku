@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'antitagsw',
-    alias: ['antitag', 'antistatustag'],
+    alias: ['antietiquetado', 'antistatustag'],
     category: 'group',
     description: 'Activa o desactiva el antitag de estados en el grupo',
     usage: '.antitagsw <activar/desactivar>',

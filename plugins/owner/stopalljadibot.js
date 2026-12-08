@@ -10,7 +10,7 @@ import { stopAllJadibots, getActiveJadibots } from '../../src/lib/features/jadib
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'stopalljadibot',
-    alias: ['stopsemuajadibot', 'killalljadibots', 'stopallserbot'],
+    alias: ['detenertodossubots', 'matartodossubots'],
     category: 'owner',
     description: 'Detiene todos los jadibot activos',
     usage: '.stopalljadibot',

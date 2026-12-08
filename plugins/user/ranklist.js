@@ -13,7 +13,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "ranklist",
-  alias: ["daftarrank", "tierlevel", "listrank", "infopangkat", "ranklista"],
+  alias: ["registrarrango", "niveltier", "listaranking", "inforango"],
   category: "user",
   description: "Muestra la lista completa de los 21 rangos Astral con su nivel requerido y sus bonos",
   usage: ".ranklist",

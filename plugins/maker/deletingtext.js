@@ -13,7 +13,7 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: "deletingtext",
-    alias: ['eliminaretingtext'],
+    alias: ['borrartextoetiqueta'],
     category: "maker",
     description: "deletingtext <texto>",
     usage: ".deletingtext <texto>",

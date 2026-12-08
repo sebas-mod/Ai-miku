@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'stop',
-    alias: ['shutdown', 'kill'],
+    alias: ['apagar', 'matar'],
     category: 'owner',
     description: 'Detiene el proceso del bot',
     usage: '.stop',

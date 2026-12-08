@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'setppgc',
-    alias: ['setprofilegc', 'setppgroup', 'setppgrup', 'fotogrupo'],
+    alias: ['cambiarperfilgc', 'cambiarfotogrupo', 'fotogrupo'],
     category: 'group',
     description: 'Cambia la foto de perfil del grupo',
     usage: '.setppgc (responde a una imagen)',

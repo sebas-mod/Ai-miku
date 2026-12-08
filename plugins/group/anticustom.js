@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "anticustom",
-  alias: ["antiaddcustom", "customanti"],
+  alias: ["antipersonalizado"],
   category: "group",
   description: "Crea AntiCustom con una sesión de preguntas paso a paso",
   usage: ".anticustom <activar/desactivar/list/add/del/metode/cancel>",

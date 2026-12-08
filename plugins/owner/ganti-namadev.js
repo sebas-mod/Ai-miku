@@ -11,7 +11,7 @@ import path from 'path'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'ganti-namadev',
-    alias: ['setnamadev', 'setnamedev', 'gantideveloper', 'cambiarnamadev'],
+    alias: ['cambiarnombredev', 'cambiardesarrollador', 'cambiarnamadev'],
     category: 'owner',
     description: 'Cambia el nombre del developer en config.js',
     usage: '.ganti-namadev <nombre baru>',

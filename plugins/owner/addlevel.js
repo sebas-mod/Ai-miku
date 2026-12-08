@@ -11,7 +11,7 @@ import { calculateLevel, getRole, checkAndNotifyLevelUp } from '../../src/lib/da
 
 const pluginConfig = {
     name: 'addlevel',
-    alias: ['tambahlevel', 'givelevel', 'addlvl', 'agregarnivel'],
+    alias: ['agregarnivel', 'darnivel'],
     category: 'owner',
     description: 'Sube el nivel de un usuario (con EXP)',
     usage: '.addlevel <cantidad> @user',

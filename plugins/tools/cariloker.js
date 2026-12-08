@@ -11,7 +11,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: "cariloker",
-    alias: ['buscarloker'],
+    alias: ['buscarempleo'],
     category: "tools",
     description: "cariloker <palabra clave>",
     usage: ".cariloker <palabra clave>",

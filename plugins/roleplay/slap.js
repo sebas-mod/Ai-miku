@@ -10,7 +10,7 @@ import { executeRpAction } from "../../src/lib/features/miku-roleplay.js";
 
 const pluginConfig = {
   name: "slap",
-  alias: ['tampar', 'bofetada'],
+  alias: ['cachetada', 'bofetada'],
   category: "roleplay",
   description: "Acción de rol de bofetada con animación anime",
   usage: ".slap @user",

@@ -11,7 +11,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'addenergiall',
-    alias: ['addenergianall', 'bonusenergiall', 'agregarenergiall'],
+    alias: ['agregarenergiatodos', 'bonoenergiatodos', 'agregarenergiall'],
     category: 'owner',
     description: 'Añade límite/energía a todos los miembros del grupo',
     usage: '.addenergiall <cantidad>',

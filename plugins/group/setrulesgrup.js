@@ -9,7 +9,7 @@
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'setrulesgrup',
-    alias: ['setgrouprules', 'setaturangrup', 'setrulesgrupo'],
+    alias: ['cambiareglasgrupo', 'cambiarreglasgrupo'],
     category: 'group',
     description: 'Define reglas personalizadas del grupo (solo admin)',
     usage: '.setrulesgrup <texto>',

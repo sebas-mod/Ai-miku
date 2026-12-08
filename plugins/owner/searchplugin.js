@@ -12,7 +12,7 @@ import { getAllPlugins } from "../../src/lib/core/plugins.js";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "searchplugin",
-  alias: ["splugin", "findplugin", "infoplugin", "buscarplugin"],
+  alias: ["splugin", "buscarplugin", "infoplugin"],
   category: "owner",
   description: "Busca y muestra la información de un plugin",
   usage: ".splugin <nombre>",

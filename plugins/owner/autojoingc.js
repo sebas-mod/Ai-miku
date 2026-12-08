@@ -11,7 +11,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "autojoingc",
-  alias: ["autojoin", "autojoingroup", "autojoingrupo"],
+  alias: ["autounirse", "autounirgrupo", "autojoingrupo"],
   category: "owner",
   description: "Entra automáticamente a los grupos cuyos enlaces se detecten en el chat",
   usage: ".autojoingc activar/desactivar",

@@ -13,7 +13,7 @@ const EXP_PER_LEVEL = 10000;
 
 const pluginConfig = {
   name: "dellevel",
-  alias: ["kuranglevel", "removelevel", "dellvl", "delnivel"],
+  alias: ["quitarnivel"],
   category: "owner",
   description: "Baja el nivel de un usuario (con EXP)",
   usage: ".dellevel <cantidad> @user",

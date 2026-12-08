@@ -10,7 +10,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
   name: 'bcpcjeda',
-  alias: ['delaybcpc', 'jedabcpc', 'setjedabcpc'],
+  alias: ['retrasodifusionprivada', 'pausardifusionprivada', 'cambiarpausadifusionprivada'],
   category: 'owner',
   description: 'Atur jeda broadcast private chat',
   usage: '.bcpcjeda <tiempo> (contoh: 5s, 2m, 1h)',

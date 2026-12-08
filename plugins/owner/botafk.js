@@ -10,7 +10,7 @@ import moment from 'moment-timezone'
 import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'botafk',
-    alias: ['afkbot', 'afkmode'],
+    alias: ['botausente', 'modoausente'],
     category: 'owner',
     description: 'Modo AFK del bot: no responde comandos, solo avisa que está ausente',
     usage: '.botafk <alasan>',

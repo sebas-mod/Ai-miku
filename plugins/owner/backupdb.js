@@ -9,7 +9,7 @@
 import { sendStoreBackup, SCHEMA_VERSION } from '../../src/lib/data/store-backup.js'
 const pluginConfig = {
     name: 'backupdb',
-    alias: ['dbbackup', 'backupstore', 'storebackup', 'respaldodb'],
+    alias: ['respaldobd', 'respaldotienda', 'tiendarespaldo', 'respaldodb'],
     category: 'owner',
     description: 'Respalda la base de datos/store y lo envía al dueño',
     usage: '.backupdb',
