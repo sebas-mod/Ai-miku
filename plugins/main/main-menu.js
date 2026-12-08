@@ -245,11 +245,6 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
       description: "Todos los menús de grupo con cada función",
       id: `${prefix}listmenu`,
     },
-    {
-      title: "Menú de juegos",
-      description: "Juegos y ranking de Rich",
-      id: `${prefix}richmenu`,
-    },
   ];
 
   const buttons = [
