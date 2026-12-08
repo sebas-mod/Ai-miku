@@ -3,6 +3,7 @@
  * Se envían como mensaje de bot de IA (igual que los minijuegos) para que WhatsApp las muestre.
  */
 import { CLASES, datosNivel, numero } from "./store.js";
+import { tituloTarjeta, pieTarjetaRpg } from "../core/tarjeta.js";
 
 const esc = (texto) =>
   String(texto ?? "").replace(/[&<>"']/g, (c) => ({
@@ -166,7 +167,7 @@ function tarjeta({ emoji = "🎮", marca = "Mundo RPG", titulo, sub, cuerpo }) {
     </div>
   </div>
   ${cuerpo}
-  <div class="pie">✦ Ai Miku • Sistema RPG ✦ · 🕘 ${hora}</div>
+  <div class="pie">${esc(pieTarjetaRpg())} · 🕘 ${hora}</div>
 </div></body></html>`;
 }
 
@@ -335,7 +336,7 @@ export async function enviarHtml(sock, m, html, titulo = "Mundo RPG") {
       message: {
         richResponseMessage: {
           messageType: 1,
-          submessages: [{ messageType: 2, messageText: "Ai Miku" }],
+          submessages: [{ messageType: 2, messageText: tituloTarjeta() }],
           unifiedResponse: {
             data: Buffer.from(
               JSON.stringify({
@@ -358,7 +359,7 @@ export async function enviarHtml(sock, m, html, titulo = "Mundo RPG") {
           contextInfo: {
             forwardingScore: 1,
             isForwarded: true,
-            forwardedAiBotMessageInfo: { botJid: "0@bot", botName: "Ai Miku" },
+            forwardedAiBotMessageInfo: { botJid: "0@bot", botName: tituloTarjeta() },
             forwardOrigin: 4,
           },
         },

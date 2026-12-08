@@ -1,3 +1,4 @@
+import { tituloTarjeta } from "../../src/lib/core/tarjeta.js"
 const pluginConfig = {
   name: "memorama",
   alias: ["memory","pares","memoria"],
@@ -31,7 +32,7 @@ async function handler(m, { sock }) {
             submessages: [
               {
                 messageType: 2,
-                messageText: "Ai Miku"
+                messageText: tituloTarjeta()
               }
             ],
             unifiedResponse: {
@@ -40,7 +41,7 @@ async function handler(m, { sock }) {
             contextInfo: {
               forwardingScore: 1,
               isForwarded: true,
-              forwardedAiBotMessageInfo: { botJid: "0@bot", botName: "Ai Miku" },
+              forwardedAiBotMessageInfo: { botJid: "0@bot", botName: tituloTarjeta() },
               forwardOrigin: 4,
             }
           }

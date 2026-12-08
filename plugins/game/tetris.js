@@ -1,3 +1,4 @@
+import { tituloTarjeta } from "../../src/lib/core/tarjeta.js"
 /**
  * Minijuego "tetris" para Ai Miku.
  * El HTML viaja en base64 dentro de un mensaje de bot de IA, igual que el resto de juegos.
@@ -39,7 +40,7 @@ async function handler(m, { sock }) {
             submessages: [
               {
                 messageType: 2,
-                messageText: "Ai Miku"
+                messageText: tituloTarjeta()
               }
             ],
             unifiedResponse: {
@@ -48,7 +49,7 @@ async function handler(m, { sock }) {
             contextInfo: {
               forwardingScore: 1,
               isForwarded: true,
-              forwardedAiBotMessageInfo: { botJid: "0@bot", botName: "Ai Miku" },
+              forwardedAiBotMessageInfo: { botJid: "0@bot", botName: tituloTarjeta() },
               forwardOrigin: 4
             }
           }

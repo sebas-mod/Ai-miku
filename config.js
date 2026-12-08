@@ -47,6 +47,12 @@ const config = {
     developer: "𝙎𝙀𝘽𝘼𝙎-𝙈𝘿👑", // Nombre del desarrollador
   },
 
+  // Textos de las tarjetas HTML de los juegos y del RPG
+  tarjetas: {
+    titulo: "Ai Miku", // Nombre que sale ARRIBA de cada juego/tarjeta (el de la línea chiquita)
+    pieRpg: "✦ Ai Miku • Sistema RPG ✦", // Pie de las tarjetas del RPG (abajo, antes de la hora)
+  },
+
   info: {
     website: "https://arthazyspace.my.id",
     grupwa: "https://chat.whatsapp.com/xxxx",
