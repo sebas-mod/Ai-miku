@@ -117,7 +117,7 @@ const config = {
     antiCall: false, // Si es true, el bot rechaza las llamadas entrantes
     blockIfCall: false, // Si es true, el bot bloquea el número que lo llame
     autoTyping: true,
-    autoRead: true,
+    autoRead: false,
     logMessage: true,
     dailyLimitReset: true,
     smartTriggers: false,
