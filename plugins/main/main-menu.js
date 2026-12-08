@@ -229,6 +229,30 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     ...categoryRows,
   ];
 
+  // menús propios del bot que no son categorías
+  const menuExtraRows = [
+    {
+      title: "Menú de audios",
+      description: "Audios automáticos y lista de este grupo",
+      id: `${prefix}menuaudios`,
+    },
+    {
+      title: "Menú multimedia",
+      description: "Funciones de multimedia: IQC, VOS y VOSV2",
+      id: `${prefix}menumedia`,
+    },
+    {
+      title: "Menús de grupo",
+      description: "Todos los menús de grupo con cada función",
+      id: `${prefix}listmenu`,
+    },
+    {
+      title: "Menú de juegos",
+      description: "Juegos y ranking de Rich",
+      id: `${prefix}richmenu`,
+    },
+  ];
+
   const buttons = [
     { name: "" },
     {
@@ -237,6 +261,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
         title: "Menú",
         sections: [
           { title: "MENÚ PRINCIPAL", rows: menuRows.slice(0, 5) },
+          { title: "MENÚS", rows: menuExtraRows },
           { title: "CATEGORÍAS", rows: categoryRows },
         ],
         icon: "DEFAULT",
