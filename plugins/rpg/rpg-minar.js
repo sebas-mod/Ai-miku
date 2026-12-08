@@ -12,7 +12,7 @@ import {
   textoEspera,
 } from "../../src/lib/rpg/store.js";
 import { aleatorio, personajeDe, suerte } from "../../src/lib/rpg/comun.js";
-import { enviarHtml, htmlEscena } from "../../src/lib/rpg/ui.js";
+import { enviarHtml, htmlMina } from "../../src/lib/rpg/ui.js";
 
 const pluginConfig = {
   name: "rpgminar",
@@ -34,7 +34,7 @@ const ESPERA = 3 * 60 * 1000;
 
 async function handler(m, ctx) {
   const sock = ctx.sock || ctx.conn;
-  const { pj, falta, prefix } = personajeDe(m, ctx);
+  const { pj, falta, prefix } = personajeDe(m, ctx, 15);
   if (falta) return m.reply(falta);
 
   const espera = esperaDe(pj, "minar", ESPERA);
@@ -62,21 +62,7 @@ async function handler(m, ctx) {
   guardarRpg();
   const subida = agregarExp(pj, exp);
 
-  const html = htmlEscena({
-    emoji: "⛏️",
-    titulo: "Cuevas de cristal",
-    sub: pj.nombre,
-    arte: "monedas",
-    texto: `Picaste piedra y encontraste minerales.${extra ? ` ${extra}` : ""}`,
-    etiquetas: [
-      { texto: `+${numero(oro)} oro`, tipo: "ok" },
-      { texto: `+${numero(exp)} EXP` },
-      { texto: `🪨 ${piedras}` },
-      ...(hierro ? [{ texto: `⛓️ ${hierro}` }] : []),
-      ...(gema ? [{ texto: "💎 1", tipo: "ok" }] : []),
-    ],
-    datos: [["Oro", numero(pj.oro)], ["Vida", `${pj.hp} / ${pj.hpMax}`]],
-  });
+  const html = htmlMina(pj, { oro, exp, piedras, hierro, gema, extra });
 
   const enviado = await enviarHtml(sock, m, html, "Minería RPG");
   if (!enviado) {

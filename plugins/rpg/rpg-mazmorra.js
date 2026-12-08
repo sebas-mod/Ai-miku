@@ -43,7 +43,7 @@ const MONSTRUOS = [
 
 async function handler(m, ctx) {
   const sock = ctx.sock || ctx.conn;
-  const { pj, falta } = personajeDe(m, ctx);
+  const { pj, falta } = personajeDe(m, ctx, 25);
   if (falta) return m.reply(falta);
 
   const espera = esperaDe(pj, "mazmorra", ESPERA);

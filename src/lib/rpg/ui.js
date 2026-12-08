@@ -84,6 +84,44 @@ html,body{background:transparent;color:#fdf4ff;font-family:-apple-system,BlinkMa
 @keyframes titilar{0%{opacity:.4}100%{opacity:1}}
 .icono{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:44px;animation:flotar 2.2s ease-in-out infinite alternate;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
 @keyframes flotar{0%{transform:translateX(-50%) translateY(2px) scale(.96)}100%{transform:translateX(-50%) translateY(-8px) scale(1.05)}}
+/* Escena de la mina */
+.mina{position:relative;height:152px;border-radius:13px;overflow:hidden;margin:10px 0;border:1px solid rgba(255,255,255,.08);
+  background:radial-gradient(circle at 50% 118%,rgba(251,191,36,.18),transparent 55%),linear-gradient(180deg,#1b1220 0%,#140d17 55%,#0b070d 100%)}
+.mina::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.05) 18px 20px)}
+.veta{position:absolute;width:5px;height:5px;border-radius:50%;background:#fbbf24;box-shadow:0 0 9px #fbbf24;animation:brillar 1.7s ease-in-out infinite alternate}
+@keyframes brillar{0%{opacity:.2;transform:scale(.75)}100%{opacity:1;transform:scale(1.2)}}
+.minero{position:absolute;bottom:34px;left:25%;font-size:40px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.pico{position:absolute;bottom:58px;left:30%;font-size:26px;transform-origin:10% 90%;animation:picar 1s ease-in-out infinite}
+@keyframes picar{0%,100%{transform:rotate(-38deg)}45%{transform:rotate(10deg)}62%{transform:rotate(2deg)}}
+.chispa{position:absolute;bottom:64px;left:35%;width:5px;height:5px;border-radius:50%;background:#fde68a;box-shadow:0 0 10px #fbbf24;animation:chispazo 1.4s ease-out infinite}
+@keyframes chispazo{0%{transform:translate(0,0) scale(.6);opacity:0}18%{opacity:1}100%{transform:translate(-28px,36px) scale(.15);opacity:0}}
+.vagon{position:absolute;right:17px;bottom:26px;width:58px;height:24px;border-radius:5px;background:linear-gradient(180deg,#71717a,#3f3f46);border:2px solid #a1a1aa;animation:vaiven 1.3s ease-in-out infinite alternate}
+.vagon::before,.vagon::after{content:"";position:absolute;bottom:-7px;width:11px;height:11px;border-radius:50%;background:#27272a;border:2px solid #52525b}
+.vagon::before{left:8px}.vagon::after{right:8px}
+@keyframes vaiven{0%{transform:translateY(0) rotate(-1deg)}100%{transform:translateY(-2px) rotate(1deg)}}
+.lingote{position:absolute;right:36px;bottom:50px;font-size:16px;animation:salir 2s ease-out infinite}
+@keyframes salir{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-48px);opacity:0}}
+.polvo{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 30% 70%,rgba(255,255,255,.12),transparent),radial-gradient(2px 2px at 62% 52%,rgba(255,255,255,.1),transparent);animation:flotarPolvo 6s linear infinite}
+@keyframes flotarPolvo{0%{transform:translateY(0)}100%{transform:translateY(-26px)}}
+/* Escena del atraco */
+.atraco{position:relative;height:164px;border-radius:13px;overflow:hidden;margin:10px 0;border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,#1a1024 0%,#120c1c 60%,#0a0710 100%)}
+.calle{position:absolute;left:0;right:0;bottom:22px;height:34px;background:#1c1722}
+.linea-calle{position:absolute;left:0;right:0;bottom:38px;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 20px,transparent 20px 40px)}
+.edificio{position:absolute;right:10px;bottom:56px;font-size:58px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+.letrero{position:absolute;right:16px;bottom:120px;font-size:8px;letter-spacing:2px;color:#fbcfe8;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px}
+.camion-atraco{position:absolute;bottom:52px;font-size:34px;animation:llegar 5s ease-in-out infinite}
+@keyframes llegar{0%{left:-72px}55%{left:54%}100%{left:54%}}
+.faro{position:absolute;bottom:60px;width:64px;height:26px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.5),transparent 70%);animation:llegarFaro 5s ease-in-out infinite}
+@keyframes llegarFaro{0%{left:-16px}55%{left:40%}100%{left:40%}}
+.ladron{position:absolute;bottom:14px;left:54%;font-size:22px;opacity:0;animation:aparecer 5s ease-in-out infinite}
+@keyframes aparecer{0%,50%{opacity:0;transform:translateY(7px)}62%,100%{opacity:1;transform:translateY(0)}}
+.alarma{position:absolute;top:10px;left:12px;font-size:22px;opacity:0;animation:alarmaOn 5s ease-in-out infinite}
+@keyframes alarmaOn{0%,60%{opacity:0;transform:scale(.85)}70%,100%{opacity:1;transform:scale(1)}}
+.fulgor{position:absolute;top:62px;right:62px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.9),transparent 70%);opacity:0;animation:fulgor 5s ease-in-out infinite}
+@keyframes fulgor{0%,52%{opacity:0;transform:scale(.3)}62%{opacity:1;transform:scale(1.2)}78%,100%{opacity:0;transform:scale(.5)}}
+.atraco.fallo .edificio{animation:temblor .55s ease-in-out infinite}
+@keyframes temblor{0%,100%{transform:translateX(0)}50%{transform:translateX(-2px)}}
 .pie{margin-top:11px;font-size:9.5px;color:rgba(255,255,255,.4);text-align:center;letter-spacing:.4px}
 `;
 
@@ -362,6 +400,81 @@ export function htmlEscena({
     ${rejilla}`;
 
   return tarjeta({ emoji, titulo, sub, cuerpo });
+}
+
+/** Escena animada de la mina: minero picando, chispas y vagón cargado. */
+export function htmlMina(pj, datos = {}) {
+  const { oro = 0, exp = 0, piedras = 0, hierro = 0, gema = 0, extra = "" } = datos;
+  const vetas = [
+    [16, 62],
+    [30, 36],
+    [45, 70],
+    [58, 42],
+    [72, 66],
+    [85, 38],
+  ]
+    .map(([x, y], i) => `<div class="veta" style="left:${x}%;top:${y}%;animation-delay:${(i * 0.25).toFixed(2)}s"></div>`)
+    .join("");
+  const chispas = [0, 1, 2, 3]
+    .map((i) => `<div class="chispa" style="animation-delay:${(i * 0.3).toFixed(2)}s"></div>`)
+    .join("");
+  const lingotes = [0, 1, 2]
+    .map((i) => `<div class="lingote" style="animation-delay:${(i * 0.6).toFixed(1)}s">🪙</div>`)
+    .join("");
+
+  const cuerpo = `
+    <div class="mina">
+      <div class="polvo"></div>
+      ${vetas}
+      <div class="minero">🧑‍🦱</div>
+      <div class="pico">⛏️</div>
+      ${chispas}
+      <div class="vagon"></div>
+      ${lingotes}
+    </div>
+    <div class="texto" style="margin-top:2px">El minero golpea la veta y el vagón se llena de mineral.${extra ? `<br><span class="pill bad">${esc(extra)}</span>` : ""}</div>
+    <div class="texto">
+      <span class="pill ok">+${numero(oro)} oro</span>
+      <span class="pill">+${numero(exp)} EXP</span>
+      <span class="pill">🪨 ${numero(piedras)}</span>
+      ${hierro ? `<span class="pill">⛓️ ${numero(hierro)}</span>` : ""}
+      ${gema ? `<span class="pill ok">💎 ${numero(gema)}</span>` : ""}
+    </div>
+    <div class="grid">
+      <div class="dato"><span>Oro</span><b>💰 ${numero(pj.oro)}</b></div>
+      <div class="dato"><span>Vida</span><b>❤️ ${numero(pj.hp)} / ${numero(pj.hpMax)}</b></div>
+    </div>`;
+
+  return tarjeta({ emoji: "⛏️", titulo: "La mina de cristal", sub: pj.nombre, cuerpo });
+}
+
+/** Escena animada del atraco: el camión llega al banco y ocurre la acción. */
+export function htmlAtraco(pj, datos = {}) {
+  const { exito = false, cambio = 0, exp = 0, texto = "", carcel = false } = datos;
+  const cuerpo = `
+    <div class="atraco ${exito ? "exito" : "fallo"}">
+      <div class="calle"></div>
+      <div class="linea-calle"></div>
+      <div class="letrero">BANCO</div>
+      <div class="edificio">🏦</div>
+      <div class="faro"></div>
+      <div class="camion-atraco">🚚</div>
+      <div class="ladron">🕶️</div>
+      <div class="fulgor"></div>
+      <div class="alarma">${exito ? "💰" : "🚨"}</div>
+    </div>
+    <div class="texto" style="margin-top:2px">${esc(texto)}</div>
+    <div class="texto">
+      <span class="pill ${exito ? "ok" : "bad"}">${exito ? "+" : "-"}${numero(Math.abs(cambio))} oro</span>
+      ${exito ? `<span class="pill">+${numero(exp)} EXP</span>` : ""}
+      ${carcel ? `<span class="pill bad">⛓️ cárcel</span>` : ""}
+    </div>
+    <div class="grid">
+      <div class="dato"><span>Cartera</span><b>💰 ${numero(pj.oro)}</b></div>
+      <div class="dato"><span>Vida</span><b>❤️ ${numero(pj.hp)} / ${numero(pj.hpMax)}</b></div>
+    </div>`;
+
+  return tarjeta({ emoji: exito ? "💰" : "🚨", titulo: exito ? "Golpe perfecto" : "El golpe falló", sub: pj.nombre, cuerpo });
 }
 
 export { esc };

@@ -43,7 +43,7 @@ const MISIONES = [
 
 async function handler(m, ctx) {
   const sock = ctx.sock || ctx.conn;
-  const { pj, falta } = personajeDe(m, ctx);
+  const { pj, falta } = personajeDe(m, ctx, 10);
   if (falta) return m.reply(falta);
 
   const espera = esperaDe(pj, "mision", ESPERA);

@@ -86,18 +86,38 @@ async function handler(m, ctx) {
     { title: "💸 Transferir", description: "Enviar oro a otro jugador", id: `${prefix}rpgtransferir` },
   ];
 
+  const filasAventura = [
+    { title: "⛏️ Minar", description: "Mina de cristal animada", id: `${prefix}rpgminar` },
+    { title: "🎣 Pescar", description: "Peces y objetos raros", id: `${prefix}rpgpescar` },
+    { title: "🏹 Cazar", description: "Cuero y EXP en el bosque", id: `${prefix}rpgcazar` },
+    { title: "🏚️ Mazmorra", description: "Pelea contra monstruos", id: `${prefix}rpgmazmorra` },
+    { title: "📜 Misión", description: "Encargos con recompensa", id: `${prefix}rpgmision` },
+    { title: "🎁 Cofre diario", description: "Gratis cada 24 horas", id: `${prefix}rpgdiario` },
+  ];
+
+  const filasMundo = [
+    { title: "🐾 Mascota", description: "Adopta y entrena una mascota", id: `${prefix}rpgmascota` },
+    { title: "🏰 Clan", description: "Crea o únete a un clan", id: `${prefix}rpgclan` },
+    { title: "🐉 Jefe mundial", description: "Ataca al jefe con todos", id: `${prefix}rpgjefe` },
+    { title: "🏟️ Torneo PvP", description: "Compite por el pozo de oro", id: `${prefix}rpgtorneo` },
+    { title: "🏪 Mercado", description: "Compra a otros jugadores", id: `${prefix}rpgmercado` },
+    { title: "🌾 Granja", description: "Siembra y cosecha", id: `${prefix}rpggranja` },
+  ];
+
   const filasExtra = [
-    { title: "🎁 Cofre diario", description: "Recompensa cada 24 horas", id: `${prefix}rpgdiario` },
-    { title: "🏪 Tienda", description: "Armas, armaduras y pociones", id: `${prefix}rpgtie` },
+    { title: "🛒 Tienda", description: "Armas, armaduras y pociones", id: `${prefix}rpgtie` },
     { title: "🎒 Mochila", description: "Tus objetos y equipo", id: `${prefix}rpginventario` },
-    { title: "📜 Misiones", description: "Encargos con buenas recompensas", id: `${prefix}rpgmision` },
-    { title: "🏆 Ranking RPG", description: "Los jugadores más ricos", id: `${prefix}rpgtop` },
+    { title: "🏠 Casa", description: "Renta pasiva cada 8 horas", id: `${prefix}rpgcasa` },
+    { title: "🏅 Logros", description: "Premios por objetivos", id: `${prefix}rpglogros` },
+    { title: "🏆 Ranking", description: "Los jugadores más ricos", id: `${prefix}rpgtop` },
     { title: "📖 Todos los comandos", description: "Lista completa del RPG", id: `${prefix}rpgayuda` },
   ];
 
   const secciones = [
     { title: "TU PERSONAJE", rows: filasPersonaje },
     { title: "ACCIONES RPG", rows: filasAcciones },
+    { title: "AVENTURA", rows: filasAventura },
+    { title: "MUNDO", rows: filasMundo },
     { title: "MÁS ACCIONES", rows: filasExtra },
   ];
 

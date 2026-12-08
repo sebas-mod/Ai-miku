@@ -11,6 +11,7 @@ import {
   numero,
 } from "../../src/lib/rpg/store.js";
 import { enviarHtml, htmlTrabajo } from "../../src/lib/rpg/ui.js";
+import { personajeDe } from "../../src/lib/rpg/comun.js";
 
 const pluginConfig = {
   name: "rpgtrabajar",
@@ -53,7 +54,8 @@ async function handler(m, ctx) {
     );
   }
 
-  const pj = getPersonaje(m.sender);
+  const { pj, falta: sinPj } = personajeDe(m, ctx, 10);
+  if (sinPj) return m.reply(sinPj);
   if (!pj) {
     return m.reply(
       `⚠️ Primero crea tu personaje.\n> Escribe *${prefix}rpgregistro Nombre Clase*`

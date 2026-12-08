@@ -1,7 +1,7 @@
 /**
  * Ayudantes compartidos por los plugins RPG.
  */
-import { estadoRpg, getPersonaje } from "./store.js";
+import { energiaActual, estadoRpg, gastarEnergia, getPersonaje } from "./store.js";
 
 export const aleatorio = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 export const elegir = (lista) => lista[Math.floor(Math.random() * lista.length)];
@@ -22,11 +22,23 @@ export function sinPersonaje(prefix) {
 /**
  * Devuelve { pj, prefix } o { falta, prefix } con el mensaje listo para responder.
  */
-export function personajeDe(m, ctx) {
+export function personajeDe(m, ctx, costoEnergia = 0) {
   const prefix = prefijoDe(m, ctx);
   if (!estadoRpg(m.chat)) return { falta: avisoApagado(prefix), prefix };
   const pj = getPersonaje(m.sender);
   if (!pj) return { falta: sinPersonaje(prefix), prefix };
+  if (costoEnergia > 0) {
+    const actual = energiaActual(pj);
+    if (actual < costoEnergia) {
+      return {
+        falta:
+          `🔋 No tienes energía suficiente (${actual}/${pj.energiaMax}).\n` +
+          `> Se recupera 1 punto cada 90 segundos.\n> Mira tu energía con *${prefix}rpgenergia*.`,
+        prefix,
+      };
+    }
+    gastarEnergia(pj, costoEnergia);
+  }
   return { pj, prefix };
 }
 

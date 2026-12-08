@@ -4,7 +4,9 @@
  */
 import {
   ataqueTotal,
+  carcelRestante,
   defensaTotal,
+  encarcelar,
   esperaDe,
   guardarRpg,
   getPersonaje,
@@ -37,6 +39,11 @@ async function handler(m, ctx) {
   const sock = ctx.sock || ctx.conn;
   const { pj, falta, prefix } = personajeDe(m, ctx);
   if (falta) return m.reply(falta);
+
+  const preso = carcelRestante(pj);
+  if (preso) {
+    return m.reply(`⛓️ Sigues en la cárcel por robar.\n\n> Sal en *${textoEspera(preso)}* o paga la fianza con *${prefix}rpgcarcel fianza*.`);
+  }
 
   const espera = esperaDe(pj, "robar", ESPERA);
   if (espera) {
@@ -87,6 +94,7 @@ async function handler(m, ctx) {
   const dano = aleatorio(10, 25);
   pj.oro = Math.max(0, (Number(pj.oro) || 0) - multa);
   pj.hp = Math.max(1, (Number(pj.hp) || 1) - dano);
+  encarcelar(pj, 5);
   guardarRpg();
 
   const html = htmlEscena({
@@ -98,6 +106,7 @@ async function handler(m, ctx) {
     etiquetas: [
       { texto: `-${numero(multa)} oro`, tipo: "bad" },
       { texto: `-${numero(dano)} vida`, tipo: "bad" },
+      { texto: "⛓️ 5 min de cárcel", tipo: "bad" },
     ],
     datos: [["Tu oro", numero(pj.oro)], ["Vida", `${pj.hp} / ${pj.hpMax}`]],
   });

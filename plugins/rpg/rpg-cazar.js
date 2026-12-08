@@ -35,7 +35,7 @@ const PRESAS = ["un jabalí", "un ciervo", "un conejo gigante", "un zorro platea
 
 async function handler(m, ctx) {
   const sock = ctx.sock || ctx.conn;
-  const { pj, falta } = personajeDe(m, ctx);
+  const { pj, falta } = personajeDe(m, ctx, 15);
   if (falta) return m.reply(falta);
 
   const espera = esperaDe(pj, "cazar", ESPERA);

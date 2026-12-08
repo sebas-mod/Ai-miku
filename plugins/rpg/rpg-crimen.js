@@ -11,7 +11,9 @@ import {
   getPersonaje,
   numero,
 } from "../../src/lib/rpg/store.js";
-import { enviarHtml, htmlCrimen } from "../../src/lib/rpg/ui.js";
+import { enviarHtml, htmlAtraco } from "../../src/lib/rpg/ui.js";
+import { personajeDe } from "../../src/lib/rpg/comun.js";
+import { carcelRestante, encarcelar, textoEspera } from "../../src/lib/rpg/store.js";
 
 const pluginConfig = {
   name: "rpgcrimen",
@@ -55,9 +57,12 @@ async function handler(m, ctx) {
     );
   }
 
-  const pj = getPersonaje(m.sender);
-  if (!pj) {
-    return m.reply(`⚠️ Primero crea tu personaje.\n> Escribe *${prefix}rpgregistro Nombre Clase*`);
+  const { pj, falta: sinPj } = personajeDe(m, ctx, 15);
+  if (sinPj) return m.reply(sinPj);
+
+  const preso = carcelRestante(pj);
+  if (preso) {
+    return m.reply(`⛓️ Estás en la cárcel por tus delitos.\n\n> Sal en *${textoEspera(preso)}* o paga con *${prefix}rpgcarcel fianza*.`);
   }
 
   const espera = esperaRestante(pj.ultimoCrimen, CRIMEN_ESPERA);
@@ -97,10 +102,16 @@ async function handler(m, ctx) {
     const dano = aleatorio(15, 30);
     pj.hp = Math.max(1, (Number(pj.hp) || 1) - dano);
     pj.fallos = (Number(pj.fallos) || 0) + 1;
+    encarcelar(pj, 5);
     texto = `${FALLOS[aleatorio(0, FALLOS.length - 1)]} (-${dano} de vida)`;
   }
 
-  const enviado = await enviarHtml(sock, m, htmlCrimen(pj, exito, cambio, exp, texto), "Crimen RPG");
+  const enviado = await enviarHtml(
+    sock,
+    m,
+    htmlAtraco(pj, { exito, cambio, exp, texto, carcel: !exito }),
+    "Crimen RPG"
+  );
 
   if (!enviado) {
     await m.reply(
