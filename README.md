@@ -1,145 +1,104 @@
 <div align="center">
 
-<img src="https://cdn.zass.in/AQ8Q6HTlMC.jpeg" alt="Ai Miku Banner" width="100%" />
+<img src="https://cdn.zass.in/AQ8Q6HTlMC.jpeg" alt="Ai Miku Bot" width="100%" />
 
-<br><br>
+<br>
 
-<h1>
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=34&duration=2500&pause=800&color=FF69B4&center=true&vCenter=true&width=700&lines=%C2%A1Bienvenido+a+Ai+Miku+Bot!;%F0%9F%8E%B5+Tu+asistente+multifuncional;%E2%9C%A8+R%C3%A1pido+%C2%B7+Moderno+%C2%B7+En+espa%C3%B1ol;%F0%9F%9A%80+Automatiza+%C2%B7+Crea+%C2%B7+Juega" alt="Typing SVG" />
-</h1>
+# Ai Miku Bot
 
-<p>
-  <img src="https://img.shields.io/badge/Version-1.0.0-ff69b4?style=for-the-badge&logo=semver&logoColor=white" alt="Version" />
-  <img src="https://img.shields.io/badge/Node.js-ESM-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node ESM" />
-  <img src="https://img.shields.io/badge/WhatsApp-Baileys-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" />
-  <img src="https://img.shields.io/badge/Language-Espa%C3%B1ol-FFD700?style=for-the-badge&logo=googletranslate&logoColor=black" alt="Spanish" />
-  <img src="https://img.shields.io/badge/Status-Activo-00C853?style=for-the-badge" alt="Status" />
-  <img src="https://img.shields.io/badge/Plugins-800%2B-9C27B0?style=for-the-badge" alt="Plugins" />
-</p>
+**Bot de WhatsApp multifuncional, rápido y moderno — completamente en español.**
 
-<p>
-  <a href="https://github.com/sebas-mod/Ai-miku/stargazers">
-    <img src="https://img.shields.io/github/stars/sebas-mod/Ai-miku?style=social" alt="Stars" />
-  </a>
-  <a href="https://github.com/sebas-mod/Ai-miku/fork">
-    <img src="https://img.shields.io/github/forks/sebas-mod/Ai-miku?style=social" alt="Forks" />
-  </a>
-  <a href="https://github.com/sebas-mod/Ai-miku/watchers">
-    <img src="https://img.shields.io/github/watchers/sebas-mod/Ai-miku?style=social" alt="Watchers" />
-  </a>
-</p>
+[![Version](https://img.shields.io/badge/version-1.0.0-ff69b4?style=flat-square)](https://github.com/sebas-mod/Ai-miku/releases)
+[![Node.js](https://img.shields.io/badge/Node.js-ESM-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Baileys-25D366?style=flat-square&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
+[![Language](https://img.shields.io/badge/Language-Español-FFD700?style=flat-square)](https://github.com/sebas-mod/Ai-miku)
+[![License](https://img.shields.io/badge/License-MIT-00C853?style=flat-square)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Activo-00C853?style=flat-square)](https://github.com/sebas-mod/Ai-miku)
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=14&duration=2000&pause=500&color=00C853&center=true&vCenter=true&width=600&lines=%E2%9C%A8+%C2%A1Explora+los+comandos+y+descubre+todo+lo+que+puedes+hacer!;%F0%9F%94%A5+M%C3%A1s+de+800+plugins+listos+para+usar;%F0%9F%92%AC+Responde+en+espa%C3%B1ol+y+al+instante" alt="Sub SVG" />
+<br>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=16&duration=3000&pause=1000&color=FF69B4&center=true&vCenter=true&width=600&lines=Automatiza+%C2%B7+Crea+%C2%B7+Juega+%C2%B7+Disfruta;800%2B+plugins+modulares+en+espa%C3%B1ol;R%C3%A1pido+%C2%B7+Moderno+%C2%B7+Escalable" alt="Typing" />
 
 </div>
 
 ---
 
-## 👋 ¡Hola y bienvenido!
+## Tabla de contenidos
 
-¡Bienvenido al repositorio de **Ai Miku Bot**! 🎵  
-Este es un bot de WhatsApp multifuncional, rápido y moderno, completamente en **español**, pensado para comunidades, grupos y usuarios que quieren automatizar tareas, crear stickers, jugar, generar imágenes y mucho más — todo desde una sola conversación.
-
-> ✨ *Un bot que crece contigo: RPG, juegos, makers, stickers con audio, menús interactivos y más.*
-
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=15&duration=3000&pause=1000&color=FF69B4&center=true&vCenter=true&width=500&lines=%F0%9F%8E%AE+Juega+%C2%B7+%F0%9F%8E%A8+Crea+%C2%B7+%F0%9F%8E%B5+Disfruta" alt="Mini SVG" />
-</div>
+- [Descripción](#descripción)
+- [Características](#características)
+- [Creador](#creador)
+- [Versión](#versión)
+- [Comandos](#comandos)
+- [Instalación](#instalación)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Tecnologías](#tecnologías)
+- [Contribuciones](#contribuciones)
+- [Licencia](#licencia)
 
 ---
 
-## 👤 Creador
+## Descripción
+
+**Ai Miku Bot** es un bot de WhatsApp construido sobre **Baileys** (ESM) con una arquitectura modular de plugins. Está diseñado para comunidades, grupos y usuarios que buscan automatizar tareas, crear stickers, jugar, generar imágenes y gestionar un sistema RPG completo — todo desde una sola conversación y completamente en español.
+
+El proyecto cuenta con más de **800 plugins** organizados por categorías, menús interactivos, escenas animadas en HTML y una experiencia cuidada de principio a fin.
+
+---
+
+## Características
+
+| Categoría | Descripción |
+|:----------|:------------|
+| 🎮 **RPG** | Sistema completo: registro, tienda, inventario, cofre diario, escenas animadas (mina, atraco), aventuras y batallas. |
+| 🕹️ **Minijuegos** | Tetris, Snake, Sudoku, Piedra-Papel-Tijera, Trivia, Memorama, Ahorcado, Ruleta y más. |
+| 🎨 **Makers** | Tarjetas estilo Instagram/TikTok, edición de imágenes con IA, conversión a sticker. |
+| 🎵 **Stickers con audio** | Stickers estáticos o animados con sonido, hasta 25 segundos, con exif personalizado. |
+| 📋 **Menús interactivos** | Navegación por secciones, menú principal, submenús por categoría y ayuda detallada. |
+| 🔧 **Herramientas** | Conversión de medios, compresión, blur, extracción de audio, conversión a video. |
+| 🌐 **HTML animado** | Escenas y tarjetas renderizadas con HTML y CSS para una experiencia visual rica. |
+
+---
+
+## Creador
 
 <div align="center">
 
 <a href="https://github.com/sebas-mod">
-  <img src="https://avatars.githubusercontent.com/u/169330308?v=4" width="130" height="130" style="border-radius:50%; border: 4px solid #FF69B4;" alt="Sebas-MD" />
+  <img src="https://avatars.githubusercontent.com/u/169330308?v=4" width="110" height="110" style="border-radius:50%; border: 3px solid #FF69B4;" alt="Sebas-MD" />
 </a>
 
 ### Sebas-MD
-**`@sebas-mod`**
 
-[![GitHub](https://img.shields.io/badge/GitHub-sebas--mod-181717?style=for-the-badge&logo=github)](https://github.com/sebas-mod)
-[![Follow](https://img.shields.io/github/followers/sebas-mod?style=for-the-badge&logo=github&label=Seguidores)](https://github.com/sebas-mod)
+**`@sebas-mod`** · Desarrollador y creador de Ai Miku Bot
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=14&duration=3000&pause=1000&color=FFD700&center=true&vCenter=true&width=400&lines=%F0%9F%91%8B+%C2%A1Hola!+Soy+el+creador+de+Ai+Miku+Bot;%F0%9F%92%BB+Desarrollador+apasionado+por+la+automatizaci%C3%B3n" alt="Creator SVG" />
+[![GitHub](https://img.shields.io/badge/GitHub-sebas--mod-181717?style=flat-square&logo=github)](https://github.com/sebas-mod)
+[![Followers](https://img.shields.io/github/followers/sebas-mod?style=flat-square&logo=github&label=Seguidores)](https://github.com/sebas-mod)
 
 </div>
 
 ---
 
-## 📌 Versión
-
-<div align="center">
+## Versión
 
 ```
-╔══════════════════════════════════════╗
-║           Ai Miku Bot v1.0.0          ║
-║   Release: Estable · Español · ESM   ║
-║   Plugins: 800+ · Baileys · Node.js  ║
-╚══════════════════════════════════════╝
+╔══════════════════════════════════════════════╗
+║              Ai Miku Bot v1.0.0              ║
+║   Release: Estable · Español · ESM           ║
+║   Plugins: 800+ · Baileys · Node.js          ║
+╚══════════════════════════════════════════════╝
 ```
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=800&color=00C853&center=true&vCenter=true&width=500&lines=%F0%9F%9F%A2+v1.0.0+%E2%80%94+Primera+release+estable;%E2%9C%A8+Listo+para+producci%C3%B3n+y+comunidades" alt="Version SVG" />
-
-</div>
+**v1.0.0** — Primera release estable. Listo para producción y comunidades.
 
 ---
 
-## 🤖 ¿Qué es Ai Miku Bot?
+## Comandos
 
-**Ai Miku Bot** es un bot de WhatsApp construido sobre **Baileys** (ESM), con una arquitectura modular de plugins. Incluye:
-
-- 🎮 **Sistema RPG completo** — registro, tienda, inventario, cofre diario, escenas animadas.
-- 🕹️ **Minijuegos** — Tetris, Snake, Sudoku, PPT, Trivia y más.
-- 🎨 **Makers** — tarjetas estilo Instagram/TikTok, edición de imágenes con IA.
-- 🎵 **Stickers con audio** — stickers estáticos o animados con sonido.
-- 📋 **Menús interactivos** — navegación por secciones, menú +18 y más.
-- 🔧 **Herramientas** — conversión de medios, compresión, blur, etc.
-
-Todo en **español**, con respuestas rápidas y una experiencia cuidada.
-
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=14&duration=3000&pause=1000&color=9C27B0&center=true&vCenter=true&width=600&lines=%F0%9F%93%A6+800%2B+plugins+modulares+listos+para+usar;%F0%9F%94%A7+Arquitectura+limpia+y+escalable" alt="Arch SVG" />
-</div>
-
----
-
-## ⚡ Comandos más llamativos
-
-<div align="center">
+### Sistema RPG
 
 | Comando | Descripción |
-|:-------:|:------------|
-| 📋 `.menu` | Menú principal con todas las secciones |
-| 🎮 `.rpg` | Sistema RPG: registro, tienda, inventario |
-| 🎵 `.audiosticker` | Crea stickers con sonido (estáticos o animados) |
-| 🖼️ `.igpreview` | Tarjeta estilo publicación de Instagram |
-| 💬 `.tiktokkomen` | Imagen estilo comentario de TikTok |
-| 🎨 `.editimg` | Edita imágenes con IA a partir de un prompt |
-| 🕹️ `.tetris` / `.snake` / `.sudoku` | Minijuegos clásicos |
-| 📦 `.sticker` | Convierte imágenes/videos a sticker |
-
-</div>
-
-> 💡 Usa `.help <comando>` para ver la ayuda detallada de cualquier comando.
-
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=800&color=FF69B4&center=true&vCenter=true&width=500&lines=%F0%9F%92%A1+Prueba+.help+para+ver+todas+las+opciones" alt="Help SVG" />
-</div>
-
----
-
-## 📖 Comandos en detalle
-
-### 🎮 Sistema RPG
-
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2000&pause=600&color=FF69B4&center=true&vCenter=true&width=600&lines=%F0%9F%97%A1%EF%B8%8F+Explora+%C2%B7+Lucha+%C2%B7+Sube+de+nivel+%C2%B7+Conquista" alt="RPG SVG" />
-</div>
-
-| Comando | Descripción detallada |
-|:--------|:----------------------|
+|:--------|:------------|
 | `.rpg` / `.menu rpg` | Abre el menú del RPG con todas las opciones |
 | `.registrar` | Crea tu personaje (nombre, edad, imagen) |
 | `.perfil` | Muestra tu ficha de personaje |
@@ -151,28 +110,20 @@ Todo en **español**, con respuestas rápidas y una experiencia cuidada.
 | `.aventura` | Inicia una aventura con enemigos |
 | `.batalla` | Combate contra otros jugadores |
 
-### 🎨 Makers (creación de imágenes)
+### Makers (creación de imágenes)
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2000&pause=600&color=00C853&center=true&vCenter=true&width=600&lines=%F0%9F%8E%A8+Dise%C3%B1a+%C2%B7+Personaliza+%C2%B7+Comparte" alt="Maker SVG" />
-</div>
-
-| Comando | Descripción detallada |
-|:--------|:----------------------|
+| Comando | Descripción |
+|:--------|:------------|
 | `.igpreview <texto>` | Tarjeta estilo publicación de Instagram (responde a una foto) |
 | `.tiktokkomen <texto>` | Imagen estilo comentario de TikTok |
 | `.editimg <prompt>` | Edita una imagen con IA a partir de un prompt |
 | `.sticker` | Convierte imagen/video a sticker (WebP) |
 | `.audiosticker` | Crea sticker con sonido (estático o animado, hasta 25s) |
 
-### 🕹️ Minijuegos
+### Minijuegos
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2000&pause=600&color=FFD700&center=true&vCenter=true&width=600&lines=%F0%9F%8E%AE+Compite+%C2%B7+Gana+%C2%B7+Divi%C3%A9rtete" alt="Game SVG" />
-</div>
-
-| Comando | Descripción detallada |
-|:--------|:----------------------|
+| Comando | Descripción |
+|:--------|:------------|
 | `.tetris` | Juega Tetris en el chat |
 | `.snake` | Juega Snake en el chat |
 | `.sudoku` | Resuelve un Sudoku |
@@ -182,14 +133,10 @@ Todo en **español**, con respuestas rápidas y una experiencia cuidada.
 | `.ahorcado` | Ahorcado clásico |
 | `.ruleta` | Ruleta de la fortuna |
 
-### 📋 Menús
+### Menús
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2000&pause=600&color=9C27B0&center=true&vCenter=true&width=600&lines=%F0%9F%93%8B+Navega+%C2%B7+Explora+%C2%B7+Descubre" alt="Menu SVG" />
-</div>
-
-| Comando | Descripción detallada |
-|:--------|:----------------------|
+| Comando | Descripción |
+|:--------|:------------|
 | `.menu` | Menú principal con todas las secciones |
 | `.menu rpg` | Menú del sistema RPG |
 | `.menu maker` | Menú de creadores de imágenes |
@@ -198,107 +145,109 @@ Todo en **español**, con respuestas rápidas y una experiencia cuidada.
 | `.menu tools` | Menú de herramientas |
 | `.help <cmd>` | Ayuda detallada de un comando |
 
-### 🔧 Herramientas
+### Herramientas
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2000&pause=600&color=2196F3&center=true&vCenter=true&width=600&lines=%F0%9F%94%A7+Convierte+%C2%B7+Comprime+%C2%B7+Edita" alt="Tools SVG" />
-</div>
-
-| Comando | Descripción detallada |
-|:--------|:----------------------|
-| `.sticker` | Convierte imagen/video a sticker WebP |
+| Comando | Descripción |
+|:--------|:------------|
 | `.toimg` | Convierte sticker a imagen |
 | `.compress` | Comprime imágenes o videos |
 | `.blur` | Aplica efecto blur a una imagen |
 | `.tomp3` | Extrae audio de un video |
 | `.tovideo` | Convierte a video |
 
----
-
-## 🎨 Características destacadas
-
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2500&pause=800&color=00C853&center=true&vCenter=true&width=700&lines=%E2%9C%85+Plugins+modulares+y+en+espa%C3%B1ol;%E2%9C%85+Stickers+con+audio+y+exif+personalizado;%E2%9C%85+RPG+con+escenas+animadas+en+HTML;%E2%9C%85+Makers+de+Instagram+y+TikTok;%E2%9C%85+Minijuegos+interactivos;%E2%9C%85+Men%C3%BAs+din%C3%A1micos+y+coloridos;%E2%9C%85+800%2B+plugins+listos+para+usar" alt="Features SVG" />
-
-<br>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=14&duration=2000&pause=600&color=FF69B4&center=true&vCenter=true&width=600&lines=%F0%9F%94%A5+R%C3%A1pido+%C2%B7+%F0%9F%92%AA+Potente+%C2%B7+%F0%9F%8E%A8+Visual" alt="Power SVG" />
-
-</div>
+> 💡 Usa `.help <comando>` para ver la ayuda detallada de cualquier comando.
 
 ---
 
-## 🚀 Instalación rápida
+## Instalación
+
+### Requisitos previos
+
+- **Node.js** (versión con soporte ESM)
+- **ffmpeg** instalado en el sistema (para stickers con audio)
+- **Git**
+
+### Pasos
 
 ```bash
-# Clonar el repositorio
+# 1. Clonar el repositorio
 git clone https://github.com/sebas-mod/Ai-miku.git
 cd Ai-miku
 
-# Instalar dependencias
+# 2. Instalar dependencias
 npm install
 
-# Configurar variables de entorno
+# 3. Configurar variables de entorno
 cp .env.example .env
+# Edita .env con tus valores
 
-# Iniciar el bot
+# 4. Iniciar el bot
 npm start
 ```
 
-> ⚠️ Requiere **Node.js** (ESM) y **ffmpeg** instalado en el sistema para los stickers con audio.
-
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=800&color=FFD700&center=true&vCenter=true&width=500&lines=%E2%9A%A1+Listo+en+minutos+%C2%B7+Sin+configuraci%C3%B3n+compleja" alt="Install SVG" />
-</div>
+> ⚠️ El bot requiere **ffmpeg** en el PATH del sistema para la creación de stickers con audio.
 
 ---
 
-## 📂 Estructura del proyecto
+## Estructura del proyecto
 
 ```
 Ai-miku/
-├── plugins/          # Plugins modulares (ai, rpg, maker, convert, game, ...)
-├── src/              # Núcleo del bot (handler, lib, core)
-├── config.js         # Configuración central (tarjetas, RPG, etc.)
+├── plugins/          # Plugins modulares organizados por categoría
+│   ├── ai/           # Inteligencia artificial
+│   ├── rpg/          # Sistema RPG
+│   ├── maker/        # Creadores de imágenes
+│   ├── convert/      # Conversión de medios
+│   ├── game/         # Minijuegos
+│   ├── sticker/      # Stickers
+│   ├── tools/        # Herramientas
+│   └── ...
+├── src/              # Núcleo del bot
+│   ├── handler.js    # Manejador de mensajes
+│   └── lib/          # Librerías y utilidades
+├── config.js         # Configuración central
 ├── index.js          # Punto de entrada
 └── package.json
 ```
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=800&color=2196F3&center=true&vCenter=true&width=500&lines=%F0%9F%93%81+Organizado+%C2%B7+Modular+%C2%B7+F%C3%A1cil+de+extender" alt="Struct SVG" />
-</div>
+---
+
+## Tecnologías
+
+| Tecnología | Uso |
+|:-----------|:----|
+| [Node.js](https://nodejs.org/) | Runtime (ESM) |
+| [Baileys](https://github.com/WhiskeySockets/Baileys) | Conexión con WhatsApp |
+| [ffmpeg](https://ffmpeg.org/) | Conversión de medios y stickers con audio |
+| [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas) | Renderizado de imágenes y escenas |
+| [sharp](https://sharp.pixelplumbing.com/) | Procesamiento de imágenes |
 
 ---
 
-## 🤝 Contribuciones
+## Contribuciones
 
-¡Las contribuciones son bienvenidas!  
-Abre un **issue** o envía un **pull request** para mejorar el bot.
+Las contribuciones son bienvenidas. Para contribuir:
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=2500&pause=800&color=00C853&center=true&vCenter=true&width=500&lines=%F0%9F%A4%9D+%C2%A1Tu+aporte+hace+crecer+el+proyecto!" alt="Contrib SVG" />
-</div>
+1. Haz un **fork** del repositorio.
+2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`).
+3. Realiza tus cambios y haz commit (`git commit -m 'feat: descripción'`).
+4. Haz push a tu rama (`git push origin feature/nueva-funcionalidad`).
+5. Abre un **Pull Request**.
 
----
-
-## 📄 Licencia
-
-Este proyecto se distribuye bajo la licencia **MIT**.  
-Consulta el archivo `LICENSE` para más detalles.
+> Por favor, mantén el estilo de código existente y asegúrate de que los plugins sigan el formato nativo (`pluginConfig` + `export`).
 
 ---
 
+## Licencia
+
+Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+
+---
+
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=4000&pause=1000&color=FF69B4&center=true&vCenter=true&width=600&lines=Hecho+con+%E2%9D%A4%EF%B8%8F+por+Sebas-MD;Ai+Miku+Bot+%C2%A9+2026;%F0%9F%8E%B5+%C2%A1Gracias+por+visitar!" alt="Footer SVG" />
+**Ai Miku Bot** © 2026 · Creado por [Sebas-MD](https://github.com/sebas-mod)
 
-<br>
-
-**⭐ Si te gustó el proyecto, dale una estrella en GitHub ⭐**
-
-<br>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=13&duration=3000&pause=1000&color=FFD700&center=true&vCenter=true&width=500&lines=%E2%AD%90+Stars+%C2%B7+%F0%9F%8D%B4+Forks+%C2%B7+%F0%9F%92%AC+Issues+%C2%B7+%F0%9F%93%A5+PRs" alt="Footer2 SVG" />
+⭐ Si te gustó el proyecto, dale una estrella en GitHub ⭐
 
 </div>
