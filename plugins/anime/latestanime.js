@@ -12,7 +12,7 @@ import axios from "axios";
 
   const pluginConfig = {
     name: "latestanime",
-    alias: ["latestanim", "animlatest", "ultimanime"],
+    alias: ["ultimosanime", "animesnuevos", "estrenosanime"],
     category: "anime",
     description: "Muestra los últimos animes añadidos / en emisión",
     usage: ".latestanime",
