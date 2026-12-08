@@ -7,15 +7,15 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
-import { need, pickTarget, assertCanPost, setCurrent, getCurrent, explain } from './setch.js'
+import { need, pickTarget, assertCanPost, explain } from './channel-setch.js'
 
 const pluginConfig = {
-    name: "chname",
-    alias: [],
+    name: "chdesc",
+    alias: ['descripcioncanal'],
     category: "channel",
-    description: "chname <nombre>",
-    usage: ".chname <nombre>",
-    example: ".chname <nombre>",
+    description: "chdesc <texto>",
+    usage: ".chdesc <texto>",
+    example: ".chdesc <texto>",
     isOwner: true,
     isPremium: false,
     isGroup: false,
@@ -30,14 +30,13 @@ const pluginConfig = {
       try {
           const t = await pickTarget(sock, String(text || ''), p)
           assertCanPost(t)
-          need(sock, 'newsletterUpdateName')
-          if (!t.rest) return reply(`Introduzca un nuevo nombre.\nEjemplo: ${p}chname Información Ai Miku`)
-          if (t.rest.length > 100) return reply('El nombre máximo del canal es 100 caracteres.')
-          await sock.newsletterUpdateName(t.id, t.rest)
-          if (getCurrent()?.id === t.id) setCurrent({ ...getCurrent(), name: t.rest })
-          return reply(`✅ El nombre del canal cambió a *${t.rest}*.`)
+          need(sock, 'newsletterUpdateDescription')
+          if (!t.rest) return reply(`Complete la nueva descripción.\nEjemplo: ${p}chdesc Actualización de funciones bot`)
+          if (t.rest.length > 500) return reply('La descripción debe tener como máximo 500 caracteres.')
+          await sock.newsletterUpdateDescription(t.id, t.rest)
+          return reply(`✅ Descripción del canal *${t.name}* actualizada.`)
       } catch (err) {
-          console.log('[CH] chname:', err.message)
+          console.log('[CH] chdesc:', err.message)
           return reply(`❌ ${explain(err)}`)
       }
   }

@@ -314,49 +314,49 @@ try {
   tembakPlugin = await import("../plugins/fun/tembak.js");
 } catch { }
 try {
-  geminiPlugin = await import("../plugins/ai/gemini.js");
+  geminiPlugin = await import("../plugins/ai/ai-gemini.js");
 } catch { }
 try {
-  anticustomReplyHandler = (await import("../plugins/group/anticustom.js"))
+  anticustomReplyHandler = (await import("../plugins/group/group-anticustom.js"))
     .replyHandler;
 } catch { }
 try {
-  checkAfk = (await import("../plugins/group/afk.js")).checkAfk;
+  checkAfk = (await import("../plugins/group/group-afk.js")).checkAfk;
 } catch { }
 try {
-  isMuted = (await import("../plugins/group/mute.js")).isMuted;
+  isMuted = (await import("../plugins/group/group-mute.js")).isMuted;
 } catch { }
 try {
-  isMutedMember = (await import("../plugins/group/mutemember.js"))
+  isMutedMember = (await import("../plugins/group/group-mutemember.js"))
     .isMutedMember;
 } catch { }
 try {
-  isMutegc = (await import("../plugins/group/mutegc.js")).isMutegc;
+  isMutegc = (await import("../plugins/group/group-mutegc.js")).isMutegc;
 } catch { }
 try {
-  detectBot = (await import("../plugins/group/antibot.js")).detectBot;
+  detectBot = (await import("../plugins/group/group-antibot.js")).detectBot;
 } catch { }
 try {
-  autoStickerHandler = (await import("../plugins/group/autosticker.js"))
+  autoStickerHandler = (await import("../plugins/group/group-autosticker.js"))
     .autoStickerHandler;
 } catch { }
 try {
-  audiosMenuHandler = (await import("../plugins/group/audios.js")).before;
+  audiosMenuHandler = (await import("../plugins/group/group-audios.js")).before;
 } catch { }
 try {
-  autoMediaHandler = (await import("../plugins/group/automedia.js"))
+  autoMediaHandler = (await import("../plugins/group/group-automedia.js"))
     .autoMediaHandler;
 } catch { }
 try {
-  checkAntidocument = (await import("../plugins/group/antidocument.js"))
+  checkAntidocument = (await import("../plugins/group/group-antidocument.js"))
     .checkAntidocument;
 } catch { }
 try {
-  checkAntisticker = (await import("../plugins/group/antisticker.js"))
+  checkAntisticker = (await import("../plugins/group/group-antisticker.js"))
     .checkAntisticker;
 } catch { }
 try {
-  checkAntimedia = (await import("../plugins/group/antimedia.js"))
+  checkAntimedia = (await import("../plugins/group/group-antimedia.js"))
     .checkAntimedia;
 } catch { }
 try {
@@ -370,22 +370,22 @@ try {
     .checkStickerCommand;
 } catch { }
 try {
-  sendWelcomeMessage = (await import("../plugins/group/welcome.js"))
+  sendWelcomeMessage = (await import("../plugins/group/group-welcome.js"))
     .sendWelcomeMessage;
 } catch { }
 try {
-  sendGoodbyeMessage = (await import("../plugins/group/goodbye.js"))
+  sendGoodbyeMessage = (await import("../plugins/group/group-goodbye.js"))
     .sendGoodbyeMessage;
 } catch { }
 try {
-  autoJoinDetector = (await import("../plugins/owner/autojoingc.js"))
+  autoJoinDetector = (await import("../plugins/owner/owner-autojoingc.js"))
     .autoJoinDetector;
 } catch { }
 
 let checkSpam = null,
   handleSpamAction = null;
 try {
-  const m = await import("../plugins/group/antispam.js");
+  const m = await import("../plugins/group/group-antispam.js");
   checkSpam = m.checkSpam;
   handleSpamAction = m.handleSpamAction;
 } catch { }
@@ -393,17 +393,17 @@ try {
 let checkSlowmode = null,
   incrementChatCount = null;
 try {
-  checkSlowmode = (await import("../plugins/group/slowmode.js")).checkSlowmode;
+  checkSlowmode = (await import("../plugins/group/group-slowmode.js")).checkSlowmode;
 } catch { }
 try {
-  incrementChatCount = (await import("../plugins/group/topchat.js"))
+  incrementChatCount = (await import("../plugins/group/group-topchat.js"))
     .incrementChatCount;
 } catch { }
 
 let isToxic = null,
   handleToxicMessage = null;
 try {
-  const m = await import("../plugins/group/antitoxic.js");
+  const m = await import("../plugins/group/group-antitoxic.js");
   isToxic = m.isToxic;
   handleToxicMessage = m.handleToxicMessage;
 } catch { }
@@ -466,17 +466,17 @@ async function handleGameAnswer(m, sock) {
       if (handled) return true;
     }
 
-    const utPlugin = cachedGamePlugins.get('ulartangga');
+    const utPlugin = cachedGamePlugins.get('ulartangga') || cachedGamePlugins.get('game-ulartangga');
     if (utPlugin?.answerHandler) {
       if (await utPlugin.answerHandler(m, sock)) return true;
     }
 
-    const tttPlugin = cachedGamePlugins.get('tictactoe');
+    const tttPlugin = cachedGamePlugins.get('tictactoe') || cachedGamePlugins.get('game-tictactoe');
     if (tttPlugin?.answerHandler) {
       if (await tttPlugin.answerHandler(m, sock)) return true;
     }
 
-    const suitPlugin = cachedGamePlugins.get('suitpvp');
+    const suitPlugin = cachedGamePlugins.get('suitpvp') || cachedGamePlugins.get('game-suitpvp');
     if (suitPlugin?.answerHandler) {
       if (await suitPlugin.answerHandler(m, sock)) return true;
     }
@@ -486,7 +486,9 @@ async function handleGameAnswer(m, sock) {
     const session = getSession(m.chat);
     if (!session) return false;
 
-    const targeted = cachedGamePlugins.get(session.gameType);
+    const targeted =
+      cachedGamePlugins.get(session.gameType) ||
+      cachedGamePlugins.get('game-' + session.gameType);
     if (targeted) {
       const handled = await targeted.answerHandler(m, sock);
       if (handled) return true;
@@ -700,7 +702,7 @@ async function messageHandler(msg, sock, options = {}) {
     if (global.giveawaySessions?.has(m.sender)) {
       try {
         const { handleSession: gaHandler } =
-          await import("../plugins/group/giveaway.js");
+          await import("../plugins/group/group-giveaway.js");
         const gaHandled = await gaHandler(m, sock);
         if (gaHandled) return;
       } catch (e) { }
@@ -1362,7 +1364,7 @@ async function messageHandler(msg, sock, options = {}) {
       if (/^ls(?:\s+.*)?$/i.test(rawBody.trim())) {
         const target = rawBody.trim().slice(2).trim();
         try {
-          const { buildLsOutput } = await import("../plugins/owner/ls.js");
+          const { buildLsOutput } = await import("../plugins/owner/owner-ls.js");
           await m.reply(buildLsOutput(target));
         } catch (e) {
           await m.reply(`❌ Error al leer el directorio: ${e.message}`);
@@ -1477,7 +1479,7 @@ async function messageHandler(msg, sock, options = {}) {
 
       // AudioSticker (.saudio): captura el audio/nota de voz directamente cuando la sesión de 60 segundos está activa
       if (!m.fromMe && globalThis.__audioStickerSessions?.has(`${m.chat}:${m.sender}`)) {
-        const asMod = await import("../plugins/convert/audiosticker.js").catch(() => null);
+        const asMod = await import("../plugins/convert/convert-audiosticker.js").catch(() => null);
         if (asMod?.handleAudioStickerBefore) {
           const handled = await asMod.handleAudioStickerBefore(m, sock);
           if (handled) return;
@@ -1495,7 +1497,7 @@ async function messageHandler(msg, sock, options = {}) {
 
       // AMPrem: capturar enlace Firebase de verificación de Alight Motion automáticamente
       if (!m.fromMe && global.ampremState?.[m.sender] && /alight-creative\.firebaseapp\.com/i.test(m.body || m.text || "")) {
-        const ampremMod = await import("../plugins/premium/amprem.js").catch(() => null);
+        const ampremMod = await import("../plugins/premium/premium-amprem.js").catch(() => null);
         if (ampremMod?.replyHandler) {
           const amHandled = await ampremMod.replyHandler(m);
           if (amHandled) return;

@@ -623,7 +623,7 @@ async function startConnection(options = {}) {
       }
       try {
         const { startGiveawayChecker } =
-          await import("../plugins/group/giveaway.js");
+          await import("../plugins/group/group-giveaway.js");
         const db = (await import("./lib/data/database.js")).getDatabase();
         startGiveawayChecker(sock, db);
       } catch (e) {
@@ -724,7 +724,7 @@ async function startConnection(options = {}) {
 
           try {
             const { handleAntiCulik } =
-              await import("../plugins/group/anticulik.js");
+              await import("../plugins/group/group-anticulik.js");
             const culikHandled = await handleAntiCulik(event, sock, db);
             if (culikHandled) return;
           } catch { }
@@ -909,7 +909,7 @@ async function startConnection(options = {}) {
         if (protocolMessage?.type === 30 && protocolMessage?.memberLabel) {
           try {
             const { handleLabelChange } =
-              await import("../plugins/group/notifgantitag.js");
+              await import("../plugins/group/group-notifgantitag.js");
             if (handleLabelChange) {
               await handleLabelChange(msg, currentSock);
             }

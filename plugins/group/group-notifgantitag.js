@@ -10,7 +10,7 @@ import {
   isToxic,
   handleToxicMessage,
   DEFAULT_TOXIC_WORDS,
-} from "./antitoxic.js";
+} from "./group-antitoxic.js";
 import config from "../../config.js";
 import { getDatabase } from "../../src/lib/data/database.js";
 import te from "../../src/lib/core/error.js";

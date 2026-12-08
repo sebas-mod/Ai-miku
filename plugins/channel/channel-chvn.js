@@ -13,7 +13,7 @@ import path from 'path'
 import crypto from 'crypto'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
-import { parseRef, metadata, getCurrent, assertCanPost, explain } from './setch.js'
+import { parseRef, metadata, getCurrent, assertCanPost, explain } from './channel-setch.js'
 
 const reactTo = MikuRuntime.reactTo;
 

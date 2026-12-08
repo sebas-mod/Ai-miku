@@ -7,17 +7,15 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
-import { need, pickTarget, assertCanPost, explain } from './setch.js'
-
-const pickImage = MikuRuntime.pickImage;
+import { need, pickTarget, assertCanPost, setCurrent, getCurrent, explain } from './channel-setch.js'
 
 const pluginConfig = {
-    name: "chpp",
+    name: "chname",
     alias: [],
     category: "channel",
-    description: "chpp (responde a una foto)",
-    usage: ".chpp (responde a una foto)",
-    example: ".chpp (responde a una foto)",
+    description: "chname <nombre>",
+    usage: ".chname <nombre>",
+    example: ".chname <nombre>",
     isOwner: true,
     isPremium: false,
     isGroup: false,
@@ -32,15 +30,14 @@ const pluginConfig = {
       try {
           const t = await pickTarget(sock, String(text || ''), p)
           assertCanPost(t)
-          need(sock, 'newsletterUpdatePicture')
-          const img = pickImage(m)
-          if (!img) return reply(`Enviar o responder a una imagen con ${p}chpp.`)
-          const buffer = await img.download()
-          if (!Buffer.isBuffer(buffer)) return reply('No se pudo descargar la imagen. Intente reenviar.')
-          await sock.newsletterUpdatePicture(t.id, buffer)
-          return reply(`✅ Foto del canal *${t.name}* actualizada.`)
+          need(sock, 'newsletterUpdateName')
+          if (!t.rest) return reply(`Introduzca un nuevo nombre.\nEjemplo: ${p}chname Información Ai Miku`)
+          if (t.rest.length > 100) return reply('El nombre máximo del canal es 100 caracteres.')
+          await sock.newsletterUpdateName(t.id, t.rest)
+          if (getCurrent()?.id === t.id) setCurrent({ ...getCurrent(), name: t.rest })
+          return reply(`✅ El nombre del canal cambió a *${t.rest}*.`)
       } catch (err) {
-          console.log('[CH] chpp:', err.message)
+          console.log('[CH] chname:', err.message)
           return reply(`❌ ${explain(err)}`)
       }
   }

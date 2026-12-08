@@ -7,7 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
-import { pickTarget, assertCanPost, getCurrent, explain } from './setch.js'
+import { pickTarget, assertCanPost, getCurrent, explain } from './channel-setch.js'
 
 const pickMedia = MikuRuntime.pickMedia;
 

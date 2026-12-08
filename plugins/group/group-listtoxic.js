@@ -7,7 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { getDatabase } from '../../src/lib/data/database.js'
-import { DEFAULT_TOXIC_WORDS } from './antitoxic.js'
+import { DEFAULT_TOXIC_WORDS } from './group-antitoxic.js'
 const pluginConfig = {
     name: 'listtoxic',
     alias: ['listatoxicos', 'palabraofensiva', 'verpalabra', 'listatoxic'],

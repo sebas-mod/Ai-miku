@@ -8,7 +8,7 @@
  */
 import te from "../../src/lib/core/error.js";
 /**
- * @file plugins/owner/schedule.js
+ * @file plugins/owner/owner-schedule.js
  * @description Comando para gestionar mensajes programados
  * @author Lucky Archz, Keisya, hyuuSATAN
  * @version 1.1.0

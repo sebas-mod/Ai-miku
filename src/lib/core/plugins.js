@@ -151,7 +151,7 @@ const removePluginFromStore = (plugin) => {
  * @param {string} filePath - Path ke file plugin
  * @returns {Plugin|null} Objeto plugin o null si falla
  * @example
- * const plugin = await loadPlugin('./plugins/main/ping.js');
+ * const plugin = await loadPlugin('./plugins/main/main-ping.js');
  */
 import { pathToFileURL } from "url";
 

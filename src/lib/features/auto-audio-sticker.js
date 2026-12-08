@@ -88,7 +88,7 @@ async function autoAudioStickerHandler(m, sock) {
     // Se borra antes de procesar para no repetir con un segundo audio
     visuales.delete(m.chat);
 
-    const modulo = await import("../../../plugins/convert/audiosticker.js").catch(
+    const modulo = await import("../../../plugins/convert/convert-audiosticker.js").catch(
       () => null,
     );
     // El plugin puede exportar el handler como default o como named; soportamos ambos.

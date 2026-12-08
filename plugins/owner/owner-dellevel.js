@@ -7,7 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { getDatabase } from "../../src/lib/data/database.js";
-import { calculateLevel, getRole } from "../user/level.js";
+import { calculateLevel, getRole } from "../user/user-level.js";
 
 const EXP_PER_LEVEL = 10000;
 

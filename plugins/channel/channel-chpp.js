@@ -7,15 +7,17 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
-import { need, pickTarget, assertCanPost, explain } from './setch.js'
+import { need, pickTarget, assertCanPost, explain } from './channel-setch.js'
+
+const pickImage = MikuRuntime.pickImage;
 
 const pluginConfig = {
-    name: "chdesc",
-    alias: ['descripcioncanal'],
+    name: "chpp",
+    alias: [],
     category: "channel",
-    description: "chdesc <texto>",
-    usage: ".chdesc <texto>",
-    example: ".chdesc <texto>",
+    description: "chpp (responde a una foto)",
+    usage: ".chpp (responde a una foto)",
+    example: ".chpp (responde a una foto)",
     isOwner: true,
     isPremium: false,
     isGroup: false,
@@ -30,13 +32,15 @@ const pluginConfig = {
       try {
           const t = await pickTarget(sock, String(text || ''), p)
           assertCanPost(t)
-          need(sock, 'newsletterUpdateDescription')
-          if (!t.rest) return reply(`Complete la nueva descripción.\nEjemplo: ${p}chdesc Actualización de funciones bot`)
-          if (t.rest.length > 500) return reply('La descripción debe tener como máximo 500 caracteres.')
-          await sock.newsletterUpdateDescription(t.id, t.rest)
-          return reply(`✅ Descripción del canal *${t.name}* actualizada.`)
+          need(sock, 'newsletterUpdatePicture')
+          const img = pickImage(m)
+          if (!img) return reply(`Enviar o responder a una imagen con ${p}chpp.`)
+          const buffer = await img.download()
+          if (!Buffer.isBuffer(buffer)) return reply('No se pudo descargar la imagen. Intente reenviar.')
+          await sock.newsletterUpdatePicture(t.id, buffer)
+          return reply(`✅ Foto del canal *${t.name}* actualizada.`)
       } catch (err) {
-          console.log('[CH] chdesc:', err.message)
+          console.log('[CH] chpp:', err.message)
           return reply(`❌ ${explain(err)}`)
       }
   }

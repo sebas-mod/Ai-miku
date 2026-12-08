@@ -7,7 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
-import { parseRef, getCurrent, metadata, link, explain } from './setch.js'
+import { parseRef, getCurrent, metadata, link, explain } from './channel-setch.js'
 
 const pluginConfig = {
     name: "chinfo",

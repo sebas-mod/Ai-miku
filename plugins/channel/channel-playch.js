@@ -17,7 +17,7 @@ import yts from 'yt-search'
  */
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
 import axios from 'axios'
-import { parseRef, metadata, getCurrent, assertCanPost, explain } from './setch.js'
+import { parseRef, metadata, getCurrent, assertCanPost, explain } from './channel-setch.js'
 
 const reactTo = MikuRuntime.reactTo;
 const ytdl = MikuRuntime.ytdl;

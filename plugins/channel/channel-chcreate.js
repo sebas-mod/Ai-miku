@@ -7,7 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
-import { need, normalize, setCurrent, link, ChannelError, explain } from './setch.js'
+import { need, normalize, setCurrent, link, ChannelError, explain } from './channel-setch.js'
 
 const pluginConfig = {
     name: "chcreate",

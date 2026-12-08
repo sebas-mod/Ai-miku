@@ -1,91 +1,91 @@
 [
   {
-    "file": "plugins/convert/pdftools.js",
+    "file": "plugins/convert/convert-pdftools.js",
     "line": 608,
     "reason": "nombres de opciones usados como valores de comparacion"
   },
   {
-    "file": "plugins/group/goodbye.js",
+    "file": "plugins/group/group-goodbye.js",
     "line": 66,
     "reason": "ejemplo de comando; el comando no se traduce"
   },
   {
-    "file": "plugins/group/goodbye.js",
+    "file": "plugins/group/group-goodbye.js",
     "line": 453,
     "reason": "texto con nombre de comando"
   },
   {
-    "file": "plugins/group/goodbye.js",
+    "file": "plugins/group/group-goodbye.js",
     "line": 470,
     "reason": "texto con nombre de comando"
   },
   {
-    "file": "plugins/group/goodbye.js",
+    "file": "plugins/group/group-goodbye.js",
     "line": 484,
     "reason": "texto con nombre de comando"
   },
   {
-    "file": "plugins/group/goodbye.js",
+    "file": "plugins/group/group-goodbye.js",
     "line": 485,
     "reason": "texto con nombre de comando"
   },
   {
-    "file": "plugins/group/goodbye.js",
+    "file": "plugins/group/group-goodbye.js",
     "line": 486,
     "reason": "texto con nombre de comando"
   },
   {
-    "file": "plugins/group/goodbye.js",
+    "file": "plugins/group/group-goodbye.js",
     "line": 487,
     "reason": "texto con nombre de comando"
   },
   {
-    "file": "plugins/group/jadwalgroup.js",
+    "file": "plugins/group/group-jadwalgroup.js",
     "line": 93,
     "reason": "opciones open/close del comando"
   },
   {
-    "file": "plugins/group/jadwalgroup.js",
+    "file": "plugins/group/group-jadwalgroup.js",
     "line": 125,
     "reason": "opciones open/close del comando"
   },
   {
-    "file": "plugins/owner/schedule.js",
+    "file": "plugins/owner/owner-schedule.js",
     "line": 152,
     "reason": "valores de opciones repeat/daily/harian/once/sekali/off"
   },
   {
-    "file": "plugins/search/berita.js",
+    "file": "plugins/search/search-berita.js",
     "line": 24,
     "reason": "valores de categoria del comando"
   },
   {
-    "file": "plugins/search/berita.js",
+    "file": "plugins/search/search-berita.js",
     "line": 31,
     "reason": "Antara News es nombre propio"
   },
   {
-    "file": "plugins/sticker/bratgura.js",
+    "file": "plugins/sticker/sticker-bratgura.js",
     "line": 22,
     "reason": "ejemplo con nombre de comando"
   },
   {
-    "file": "plugins/sticker/bratvid2.js",
+    "file": "plugins/sticker/sticker-bratvid2.js",
     "line": 20,
     "reason": "ejemplo generico hello world"
   },
   {
-    "file": "plugins/sticker/smeme.js",
+    "file": "plugins/sticker/sticker-smeme.js",
     "line": 24,
     "reason": "nombres de opciones atas/bawah"
   },
   {
-    "file": "plugins/tools/cekhosting.js",
+    "file": "plugins/tools/tools-cekhosting.js",
     "line": 88,
     "reason": "clave de respuesta de API externa"
   },
   {
-    "file": "plugins/owner/templateplugin.js",
+    "file": "plugins/owner/owner-templateplugin.js",
     "line": 29,
     "reason": "plantilla de codigo, no texto visible"
   },
@@ -115,12 +115,12 @@
     "reason": "comparacion con valor centinela"
   },
   {
-    "file": "plugins/owner/swgc.js",
+    "file": "plugins/owner/owner-swgc.js",
     "line": 301,
     "reason": "valor centinela usado como titulo por defecto"
   },
   {
-    "file": "plugins/owner/swgcv2.js",
+    "file": "plugins/owner/owner-swgcv2.js",
     "line": 274,
     "reason": "valor centinela usado como titulo por defecto"
   },
@@ -130,17 +130,17 @@
     "reason": "valor centinela persistido en base de datos"
   },
   {
-    "file": "plugins/anime/animewall.js",
+    "file": "plugins/anime/anime-animewall.js",
     "line": 20,
     "reason": "texto ambiguo o propio; revisado, se conserva"
   },
   {
-    "file": "plugins/convert/tts.js",
+    "file": "plugins/convert/convert-tts.js",
     "line": 48,
     "reason": "texto ambiguo o propio; revisado, se conserva"
   },
   {
-    "file": "plugins/convert/tts2.js",
+    "file": "plugins/convert/convert-tts2.js",
     "line": 48,
     "reason": "texto ambiguo o propio; revisado, se conserva"
   },
@@ -165,132 +165,132 @@
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/group/jadwalgroup.js",
+    "file": "plugins/group/group-jadwalgroup.js",
     "line": 89,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/group/jadwalgroup.js",
+    "file": "plugins/group/group-jadwalgroup.js",
     "line": 90,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/group/jadwalgroup.js",
+    "file": "plugins/group/group-jadwalgroup.js",
     "line": 94,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/group/jadwalgroup.js",
+    "file": "plugins/group/group-jadwalgroup.js",
     "line": 149,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/group/jadwalgroup.js",
+    "file": "plugins/group/group-jadwalgroup.js",
     "line": 150,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/group/setgoodbye.js",
+    "file": "plugins/group/group-setgoodbye.js",
     "line": 43,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/group/setgoodbye.js",
+    "file": "plugins/group/group-setgoodbye.js",
     "line": 48,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/group/setwelcome.js",
+    "file": "plugins/group/group-setwelcome.js",
     "line": 43,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/group/setwelcome.js",
+    "file": "plugins/group/group-setwelcome.js",
     "line": 49,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/jpm/jpmupdate.js",
+    "file": "plugins/jpm/jpm-jpmupdate.js",
     "line": 32,
     "reason": "texto ambiguo o propio; revisado, se conserva"
   },
   {
-    "file": "plugins/main/ping2.js",
+    "file": "plugins/main/main-ping2.js",
     "line": 90,
     "reason": "codigo, dato tecnico o nombre propio"
   },
   {
-    "file": "plugins/maker/fake-tweet.js",
+    "file": "plugins/maker/maker-fake-tweet.js",
     "line": 67,
     "reason": "codigo, dato tecnico o nombre propio"
   },
   {
-    "file": "plugins/maker/fakekarcis.js",
+    "file": "plugins/maker/maker-fakekarcis.js",
     "line": 71,
     "reason": "codigo, dato tecnico o nombre propio"
   },
   {
-    "file": "plugins/owner/addprem.js",
+    "file": "plugins/owner/owner-addprem.js",
     "line": 263,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/owner/autobackup.js",
+    "file": "plugins/owner/owner-autobackup.js",
     "line": 50,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/owner/schedule.js",
+    "file": "plugins/owner/owner-schedule.js",
     "line": 173,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/owner/schedule.js",
+    "file": "plugins/owner/owner-schedule.js",
     "line": 196,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/owner/schedule.js",
+    "file": "plugins/owner/owner-schedule.js",
     "line": 614,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/search/detik.js",
+    "file": "plugins/search/search-detik.js",
     "line": 16,
     "reason": "texto ambiguo o propio; revisado, se conserva"
   },
   {
-    "file": "plugins/search/detik.js",
+    "file": "plugins/search/search-detik.js",
     "line": 35,
     "reason": "texto ambiguo o propio; revisado, se conserva"
   },
   {
-    "file": "plugins/search/detik.js",
+    "file": "plugins/search/search-detik.js",
     "line": 52,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/search/detik.js",
+    "file": "plugins/search/search-detik.js",
     "line": 75,
     "reason": "texto ambiguo o propio; revisado, se conserva"
   },
   {
-    "file": "plugins/search/detik.js",
+    "file": "plugins/search/search-detik.js",
     "line": 81,
     "reason": "texto ambiguo o propio; revisado, se conserva"
   },
   {
-    "file": "plugins/search/pinterest.js",
+    "file": "plugins/search/search-pinterest.js",
     "line": 132,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/search/pinterest2.js",
+    "file": "plugins/search/search-pinterest2.js",
     "line": 157,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/search/pinterest3.js",
+    "file": "plugins/search/search-pinterest3.js",
     "line": 131,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
@@ -300,157 +300,157 @@
     "reason": "codigo, dato tecnico o nombre propio"
   },
   {
-    "file": "plugins/tools/calc.js",
+    "file": "plugins/tools/tools-calc.js",
     "line": 42,
     "reason": "codigo, dato tecnico o nombre propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 41,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 46,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 47,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 48,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 49,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 50,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 51,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 64,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 68,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 72,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 73,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekplat.js",
+    "file": "plugins/tools/tools-cekplat.js",
     "line": 75,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/cekresispx.js",
+    "file": "plugins/tools/tools-cekresispx.js",
     "line": 218,
     "reason": "codigo, dato tecnico o nombre propio"
   },
   {
-    "file": "plugins/tools/checkban.js",
+    "file": "plugins/tools/tools-checkban.js",
     "line": 74,
     "reason": "texto ambiguo o propio; revisado, se conserva"
   },
   {
-    "file": "plugins/tools/kodepos.js",
+    "file": "plugins/tools/tools-kodepos.js",
     "line": 227,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/tools/mytoken.js",
+    "file": "plugins/tools/tools-mytoken.js",
     "line": 44,
     "reason": "texto ambiguo o propio; revisado, se conserva"
   },
   {
-    "file": "plugins/tools/samsat.js",
+    "file": "plugins/tools/tools-samsat.js",
     "line": 59,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/samsat.js",
+    "file": "plugins/tools/tools-samsat.js",
     "line": 81,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/samsat.js",
+    "file": "plugins/tools/tools-samsat.js",
     "line": 131,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/samsat.js",
+    "file": "plugins/tools/tools-samsat.js",
     "line": 161,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/samsat.js",
+    "file": "plugins/tools/tools-samsat.js",
     "line": 162,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/samsat.js",
+    "file": "plugins/tools/tools-samsat.js",
     "line": 163,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/samsat.js",
+    "file": "plugins/tools/tools-samsat.js",
     "line": 165,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/samsat.js",
+    "file": "plugins/tools/tools-samsat.js",
     "line": 176,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/tools/samsat.js",
+    "file": "plugins/tools/tools-samsat.js",
     "line": 178,
     "reason": "nombre geografico propio"
   },
   {
-    "file": "plugins/user/ceksn.js",
+    "file": "plugins/user/user-ceksn.js",
     "line": 52,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/user/daftar.js",
+    "file": "plugins/user/user-daftar.js",
     "line": 20,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/user/daftar.js",
+    "file": "plugins/user/user-daftar.js",
     "line": 134,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/user/daftar.js",
+    "file": "plugins/user/user-daftar.js",
     "line": 135,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },
   {
-    "file": "plugins/user/unreg.js",
+    "file": "plugins/user/user-unreg.js",
     "line": 40,
     "reason": "ejemplo o palabra clave de comando; no se traduce"
   },

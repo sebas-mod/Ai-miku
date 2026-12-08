@@ -7,15 +7,15 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
-import { need, pickTarget, explain } from './setch.js'
+import { need, pickTarget, explain } from './channel-setch.js'
 
 const pluginConfig = {
-    name: "chunmute",
-    alias: ['dessilenciarcanal'],
+    name: "chfollow",
+    alias: [],
     category: "channel",
-    description: "chunmute <enlace>",
-    usage: ".chunmute <enlace>",
-    example: ".chunmute <enlace>",
+    description: "chfollow <enlace>",
+    usage: ".chfollow <enlace>",
+    example: ".chfollow <enlace>",
     isOwner: true,
     isPremium: false,
     isGroup: false,
@@ -27,13 +27,13 @@ const pluginConfig = {
 
   async function handler(m, { sock, text, prefix, reply }) {
       try {
-          need(sock, 'newsletterUnmute')
+          need(sock, 'newsletterFollow')
           const t = await pickTarget(sock, text, prefix)
-          await sock.newsletterUnmute(t.id)
-          return reply(`✅ Silencio del canal desactivado: *${t.name}*`)
+          await sock.newsletterFollow(t.id)
+          return reply(`✅ Ahora siguiendo los canales: *${t.name}*`)
       } catch (err) {
-          console.log('[CH] chunmute:', err.message)
-          return reply(`❌ ${explain(err)}${/Todavía no hay canal/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chunmute <enlace del canal>`}`)
+          console.log('[CH] chfollow:', err.message)
+          return reply(`❌ ${explain(err)}${/Belum ada saluran/.test(String(err.message)) ? '' : `\nEjemplo: ${prefix || '.'}chfollow <enlace del canal>`}`)
       }
   }
 

@@ -7,7 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { getDatabase } from '../../src/lib/data/database.js'
-import { DEFAULT_INTRO } from './intro.js'
+import { DEFAULT_INTRO } from './group-intro.js'
 const pluginConfig = {
     name: 'resetintro',
     alias: ['borrarintro', 'quitarintro', 'restablecerintro'],

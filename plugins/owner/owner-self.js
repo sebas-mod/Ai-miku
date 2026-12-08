@@ -8,18 +8,18 @@
  */
 import config from '../../config.js'
 /**
- * @file plugins/owner/public.js
- * @description Plugin para activar el modo público (todos pueden acceder)
+ * @file plugins/owner/owner-self.js
+ * @description Plugin para activar el modo self (solo owner y bot)
  */
 import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
-    name: 'public',
-    alias: ['modopublico', 'publico', 'publicobot'],
+    name: 'self',
+    alias: ['modopropio', 'modoprivado', 'privado'],
     category: 'owner',
-    description: 'Activa el modo público (todos los usuarios pueden acceder)',
-    usage: '.public',
-    example: '.public',
+    description: 'Activa el modo self (solo el dueño y el bot tienen acceso)',
+    usage: '.self',
+    example: '.self',
     isOwner: true,
     isPremium: false,
     isGroup: false,
@@ -30,7 +30,7 @@ const pluginConfig = {
 };
 
 /**
- * Handler para el comando public
+ * Handler para el comando self
  */
 async function handler(m, { sock }) {
     try {
@@ -39,20 +39,22 @@ async function handler(m, { sock }) {
             return await m.reply('🚫 *ACCESO DENEGADO*\n\n> ¡Solo el owner puede cambiar el modo del bot!');
         }
         const currentMode = config.mode;
-        if (currentMode === 'public') {
-            return await m.reply('ℹ️ El bot ya está en modo *público*');
+        if (currentMode === 'self') {
+            return await m.reply('ℹ️ El bot ya está en modo *self*');
         }
-        config.mode = 'public';
+        config.mode = 'self';
         const db = getDatabase();
-        db.setting('botMode', 'public');
+        db.setting('botMode', 'self');
 
-        const responseText = `🌐 *MODO PÚBLICO ACTIVO*\n\n` +
-            `> ¡El bot ahora responde a todos los usuarios!\n\n` +
-            `_Usa .self para cerrar el acceso_`;
+        const responseText = `🔒 *MODO SELF ACTIVO*\n\n` +
+            `> El bot ahora solo responde a:\n` +
+            `> • Owner bot\n` +
+            `> • El propio bot (fromMe)\n\n` +
+            `_Usa .public para abrir el acceso_`;
         await m.reply(responseText);
-        console.log(`[Mode] Changed to PUBLIC by ${m.pushName} (${m.sender})`);
+        console.log(`[Mode] Changed to SELF by ${m.pushName} (${m.sender})`);
     } catch (error) {
-        console.error('[Public Command Error]', error);
+        console.error('[Self Command Error]', error);
         await m.reply(te(m.prefix, m.command, m.pushName));
     }
 }
