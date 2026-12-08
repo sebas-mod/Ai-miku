@@ -122,6 +122,22 @@ html,body{background:transparent;color:#fdf4ff;font-family:-apple-system,BlinkMa
 @keyframes fulgor{0%,52%{opacity:0;transform:scale(.3)}62%{opacity:1;transform:scale(1.2)}78%,100%{opacity:0;transform:scale(.5)}}
 .atraco.fallo .edificio{animation:temblor .55s ease-in-out infinite}
 @keyframes temblor{0%,100%{transform:translateX(0)}50%{transform:translateX(-2px)}}
+/* Escena del cofre diario */
+.cofre-escena{position:relative;height:170px;border-radius:13px;overflow:hidden;margin:10px 0;border:1px solid rgba(255,255,255,.08);
+  background:radial-gradient(circle at 50% 80%,rgba(251,191,36,.22),transparent 55%),linear-gradient(180deg,#1c1226 0%,#130d1c 65%,#0a0710 100%);perspective:260px}
+.cofre{position:absolute;bottom:30px;left:50%;width:82px;height:52px;margin-left:-41px;border-radius:6px;border:3px solid #fbbf24;
+  background:linear-gradient(180deg,#b45309,#7c2d12);box-shadow:0 10px 22px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.15)}
+.cofre::after{content:"";position:absolute;left:50%;top:15px;width:14px;height:17px;margin-left:-7px;border-radius:3px;background:#fde68a;box-shadow:0 0 12px #fbbf24}
+.tapa{position:absolute;bottom:80px;left:50%;width:88px;height:30px;margin-left:-44px;border-radius:8px 8px 4px 4px;border:3px solid #fbbf24;
+  background:linear-gradient(180deg,#d97706,#9a3412);transform-origin:50% 100%;animation:abrirCofre 4.5s ease-in-out infinite}
+@keyframes abrirCofre{0%,18%{transform:rotateX(0)}48%,100%{transform:rotateX(-112deg)}}
+.brillo{position:absolute;bottom:52px;left:50%;width:126px;height:126px;margin-left:-63px;border-radius:50%;
+  background:radial-gradient(circle,rgba(253,224,71,.55),transparent 62%);opacity:0;animation:luzCofre 4.5s ease-in-out infinite}
+@keyframes luzCofre{0%,20%{opacity:0;transform:scale(.6)}48%,100%{opacity:1;transform:scale(1.12)}}
+.moneda-cofre{position:absolute;bottom:76px;left:50%;font-size:17px;animation:volar 3.2s ease-out infinite}
+@keyframes volar{0%{transform:translate(-50%,0) scale(.7);opacity:0}20%{opacity:1}100%{transform:translate(calc(-50% + var(--dx,0px)),-76px) rotate(280deg) scale(.9);opacity:0}}
+.destello-cofre{position:absolute;bottom:52px;left:50%;width:6px;height:6px;border-radius:50%;background:#fff7ed;box-shadow:0 0 12px #fbbf24;animation:chispaCofre 2.4s ease-out infinite}
+@keyframes chispaCofre{0%,30%{opacity:0;transform:translate(0,0)}45%{opacity:1}100%{opacity:0;transform:translate(var(--dx,10px),-48px)}}
 .pie{margin-top:11px;font-size:9.5px;color:rgba(255,255,255,.4);text-align:center;letter-spacing:.4px}
 `;
 
@@ -157,6 +173,7 @@ export function htmlPerfil(pj) {
     <div class="grid">
       <div class="dato"><span>Nivel</span><b>⭐ ${n.nivel}</b></div>
       <div class="dato"><span>Clase</span><b>${c.emoji} ${esc(c.nombre)}</b></div>
+      ${pj.edad ? `<div class="dato"><span>Edad</span><b>🎂 ${numero(pj.edad)} años</b></div>` : ""}
       <div class="dato"><span>Oro</span><b>💰 ${numero(pj.oro)}</b></div>
       <div class="dato"><span>Banco</span><b>🏦 ${numero(pj.banco)}</b></div>
     </div>
@@ -446,6 +463,50 @@ export function htmlMina(pj, datos = {}) {
     </div>`;
 
   return tarjeta({ emoji: "⛏️", titulo: "La mina de cristal", sub: pj.nombre, cuerpo });
+}
+
+/** Escena animada del cofre diario: la tapa se abre y salen monedas. */
+export function htmlCofre(pj, datos = {}) {
+  const { oro = 0, exp = 0, pocion = 0 } = datos;
+  const monedas = [
+    [-48, "🪙"],
+    [-24, "🪙"],
+    [0, "💰"],
+    [24, "🪙"],
+    [48, "🪙"],
+  ]
+    .map(
+      ([dx, emoji], i) =>
+        `<div class="moneda-cofre" style="--dx:${dx}px;animation-delay:${(i * 0.32).toFixed(2)}s">${emoji}</div>`
+    )
+    .join("");
+  const destellos = [-20, 8, 30]
+    .map(
+      (dx, i) =>
+        `<div class="destello-cofre" style="--dx:${dx}px;animation-delay:${(i * 0.5).toFixed(1)}s"></div>`
+    )
+    .join("");
+
+  const cuerpo = `
+    <div class="cofre-escena">
+      <div class="brillo"></div>
+      <div class="tapa"></div>
+      <div class="cofre"></div>
+      ${monedas}
+      ${destellos}
+    </div>
+    <div class="texto" style="margin-top:2px">El cofre se abre solo para ti una vez cada 24 horas.</div>
+    <div class="texto">
+      <span class="pill ok">+${numero(oro)} oro</span>
+      <span class="pill">+${numero(exp)} EXP</span>
+      ${pocion ? `<span class="pill ok">🧪 +${numero(pocion)} poción</span>` : ""}
+    </div>
+    <div class="grid">
+      <div class="dato"><span>Oro</span><b>💰 ${numero(pj.oro)}</b></div>
+      <div class="dato"><span>Vida</span><b>❤️ ${numero(pj.hp)} / ${numero(pj.hpMax)}</b></div>
+    </div>`;
+
+  return tarjeta({ emoji: "🎁", titulo: "Cofre diario", sub: pj.nombre, cuerpo });
 }
 
 /** Escena animada del atraco: el camión llega al banco y ocurre la acción. */

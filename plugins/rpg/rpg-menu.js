@@ -61,7 +61,7 @@ async function handler(m, ctx) {
     "︵‿୨♡୧‿︵︵‿୨♡୧‿︵",
     "",
     "✿﹕ ¿CÓMO FUNCIONA?",
-    "│ 🌸 1. Crea tu personaje con *" + prefix + "rpgregistro Nombre Clase*",
+    "│ 🌸 1. Crea tu personaje con *" + prefix + "rpgregistro Nombre Edad*",
     "│ 🌸 2. Trabaja con *" + prefix + "rpgtrabajar* para ganar oro y EXP",
     "│ 🌸 3. Guarda tu oro con *" + prefix + "rpgbanco depositar 500*",
     "│ 🌸 4. Arriesga en *" + prefix + "rpgcrimen* (puedes ganar o perder)",
@@ -75,7 +75,7 @@ async function handler(m, ctx) {
   ].join("\n");
 
   const filasPersonaje = [
-    { title: "🪪 Crear personaje", description: "Registro en texto: nombre y clase", id: `${prefix}rpgregistro` },
+    { title: "🪪 Crear personaje", description: "Registro con nombre y edad", id: `${prefix}rpgregistro` },
     { title: "👤 Ver mi personaje", description: "Nivel, vida, maná, oro y banco", id: `${prefix}rpgperfil` },
   ];
 

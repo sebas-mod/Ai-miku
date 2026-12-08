@@ -110,11 +110,12 @@ export function listaPersonajes() {
   return Object.values(cargar().personajes);
 }
 
-function nuevoPersonaje(jid, nombre, claseKey) {
+function nuevoPersonaje(jid, nombre, claseKey, edad = 0) {
   const clase = CLASES[claseKey];
   return {
     jid: clave(jid),
     nombre,
+    edad: Math.max(0, Math.floor(Number(edad) || 0)),
     clase: claseKey,
     nivel: 1,
     exp: 0,
@@ -134,12 +135,12 @@ function nuevoPersonaje(jid, nombre, claseKey) {
   };
 }
 
-export function crearPersonaje(jid, nombre, claseKey) {
+export function crearPersonaje(jid, nombre, claseKey, edad = 0) {
   const base = cargar();
   const id = clave(jid);
   if (!id) throw new Error("No se pudo identificar tu número de WhatsApp.");
   if (base.personajes[id]) throw new Error("Ya tienes un personaje creado.");
-  const pj = nuevoPersonaje(id, nombre, claseKey);
+  const pj = nuevoPersonaje(id, nombre, claseKey, edad);
   base.personajes[id] = pj;
   guardarRpg();
   return pj;
@@ -280,6 +281,7 @@ export function normalizar(pj) {
   if (!pj) return pj;
   pj.nivel = Math.max(1, Number(pj.nivel) || 1);
   pj.exp = Math.max(0, Number(pj.exp) || 0);
+  pj.edad = Math.max(0, Number(pj.edad) || 0);
   pj.hpMax = Math.max(1, Number(pj.hpMax) || 100 + (pj.nivel - 1) * 12);
   pj.manaMax = Math.max(1, Number(pj.manaMax) || 50 + (pj.nivel - 1) * 10);
   pj.hp = pj.hp === undefined ? pj.hpMax : Math.max(0, Math.min(pj.hpMax, Number(pj.hp) || 0));

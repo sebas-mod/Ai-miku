@@ -12,7 +12,7 @@ import {
   textoEspera,
 } from "../../src/lib/rpg/store.js";
 import { personajeDe } from "../../src/lib/rpg/comun.js";
-import { enviarHtml, htmlEscena } from "../../src/lib/rpg/ui.js";
+import { enviarHtml, htmlCofre } from "../../src/lib/rpg/ui.js";
 
 const pluginConfig = {
   name: "rpgdiario",
@@ -50,19 +50,7 @@ async function handler(m, ctx) {
   guardarRpg();
   agregarExp(pj, exp);
 
-  const html = htmlEscena({
-    emoji: "🎁",
-    titulo: "Cofre diario",
-    sub: pj.nombre,
-    arte: "monedas",
-    texto: "¡Volviste! Aquí está tu recompensa de hoy.",
-    etiquetas: [
-      { texto: `+${numero(oro)} oro`, tipo: "ok" },
-      { texto: `+${numero(exp)} EXP`, tipo: "ok" },
-      { texto: "🧪 Poción x1" },
-    ],
-    datos: [["Oro", numero(pj.oro)], ["Nivel", String(pj.nivel)]],
-  });
+  const html = htmlCofre(pj, { oro, exp, pocion: 1 });
 
   const enviado = await enviarHtml(sock, m, html, "Diario RPG");
   if (!enviado) {

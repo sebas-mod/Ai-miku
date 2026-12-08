@@ -25,7 +25,7 @@ const GRUPOS = [
     titulo: "👤 PERFIL",
     filas: [
       ["rpg", "menú del RPG"],
-      ["rpgregistro Nombre clase", "crear personaje"],
+      ["rpgregistro Nombre Edad", "crear personaje"],
       ["rpgperfil", "ficha del personaje"],
       ["rpgstats", "ataque, defensa y equipo"],
       ["rpglogros", "logros y premios"],
