@@ -78,41 +78,25 @@ async function buildWelcomeMessage(
   prefix = ".",
 ) {
   const greetings = [
-    `Por fin llegó`,
-    `Bienvenido`,
-    `Bienvenida`,
-    `Hola`,
-    `Hey`,
-    `Yokoso~`,
-    `Ohayou~`,
+    "¡Hola!",
+    "¡Bienvenido/a!",
+    "¡Qué bueno verte!",
+    "¡Llegaste!",
+    "¡Hola, hola!",
+    "¡Qué alegría tenerte aquí!",
   ];
   const quotes = [
-    `¡No te quedes solo leyendo!`,
-    `Tranquilo, siéntete como en casa.`,
-    `¡Venga, empieza a hablar!`,
-    `¡Prepárate para la buena conversación!`,
-    `No seas tímido, ¡aquí todos somos amigos!`,
-    `Si no sabes por dónde empezar, saluda y ya 😄`,
+    "Un grupo es más divertido cuando todos participan.",
+    "Siéntete como en casa, aquí todos somos amigos.",
+    "No seas tímido/a: saluda y ya 😄",
+    "Cada nuevo miembro hace el grupo más especial.",
+    "Pasa, ponte cómodo/a y únete a la conversación.",
+    "Tu primera palabra puede ser un simple ¡hola!",
   ];
-  const emojis = ["🎐", "🌸", "✨", "💫", "🪸", "🔥", "💖"];
-  const headers = [
-    `🎐 ¡Ohayou~ minna-san!
-Hoy nos llega un nuevo tomodachi 🌱
-Vamos a darle la bienvenida entre todos~`,
-    `🌸 ¡Ohayou minna-san!
-Por fin se unió un nuevo amigo ✨
-Que se sienta a gusto y participe desde ya~`,
-    `✨ ¡Ohayou~!
-Llega un nuevo tomodachi con vibras nuevas 💫
-¡Yoroshiku ne~ vamos a divertirnos juntos!`,
-    `🪸 ¡Ohayou minna-san!
-Este grupo suma un miembro más a la familia 🤍
-¡Pasemos buenos momentos juntos~`,
-  ];
+  const emojis = ["🌸", "✨", "🎐", "💫", "🌱", "💖"];
   const greeting = greetings[Math.floor(Math.random() * greetings.length)];
   const quote = quotes[Math.floor(Math.random() * quotes.length)];
   const emoji = emojis[Math.floor(Math.random() * emojis.length)];
-  const header = headers[Math.floor(Math.random() * headers.length)];
   const username = participant?.split("@")[0] || "User";
   const now = moment().tz("America/Argentina/Buenos_Aires");
   const dayNames = {
@@ -136,19 +120,25 @@ Este grupo suma un miembro más a la familia 🤍
       prefix,
     );
   }
-  let msg = `👋🏻 *NUEVO MIEMBRO* 👋🏻\n\n`;
-  msg += `${header}\n`;
-  msg += `${emoji} ${greeting}, *@${username}* 💫\n\n`;
-  msg += `📌 *INFO DEL GRUPO*\n`;
-  msg += `> 🏠 *Nombre* : ${groupName}\n`;
-  msg += `> 👥 *Miembros* : ${memberCount}\n`;
-  msg += `> 📅 *Fecha* : ${moment().tz("America/Argentina/Buenos_Aires").format("DD/MM/YYYY")}\n`;
-
-  if (groupDesc) {
-    msg += `\n📝 *Descripción*\n> ❝ ${groupDesc.slice(0, 120)}${groupDesc.length > 120 ? "..." : ""} ❞\n`;
-  }
-
-  msg += `\n✨ *Consejo del día*\n> 「 ${quote} 」\n\n🌸 _¡Yoroshiku ne~ que estés a gusto!_ 🤍`;
+  const desc = groupDesc
+    ? `\n📝 *DESCRIPCIÓN*\n> ❝ ${groupDesc.slice(0, 120)}${groupDesc.length > 120 ? "..." : ""} ❞\n`
+    : "";
+  let msg = `°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°\n\n`;
+  msg += `      ${emoji} *BIENVENIDO / A* ${emoji}\n\n`;
+  msg += `°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°\n\n`;
+  msg += `👋 ${greeting} *@${username}*\n\n`;
+  msg += `Te damos la bienvenida a *${groupName}*.\n`;
+  msg += `Ya eres parte de la familia 🌱\n`;
+  msg += `▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n`;
+  msg += `📋 *DATOS DEL GRUPO*\n`;
+  msg += `▸ 👥 Miembros: *${memberCount}*\n`;
+  msg += `▸ 📅 Fecha: *${now.format("DD/MM/YYYY")}*\n`;
+  msg += `▸ 🕒 Hora: *${now.format("HH:mm")}*\n`;
+  msg += `▸ 🗓️ Día: *${dayId}*\n`;
+  msg += `▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n`;
+  msg += desc;
+  msg += `✿ ${quote}\n\n`;
+  msg += `> 🌸 _¡Yoroshiku ne~ disfruta tu estadía!_ 🤍`;
 
   return msg;
 }

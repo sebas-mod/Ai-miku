@@ -84,41 +84,25 @@ async function buildGoodbyeMessage(
   prefix = ".",
 ) {
   const farewells = [
-    `Sayonara`,
-    `Hasta pronto`,
-    `Adiós`,
-    `Chao`,
-    `Nos vemos`,
-    `Cuídate`,
-    `Oyasumi~`,
+    "Hasta pronto",
+    "Nos vemos",
+    "Cuídate",
+    "Sayonara",
+    "Adiós",
+    "Que te vaya bonito",
   ];
   const quotes = [
-    `Que tu camino siempre sea fácil de aquí en adelante.`,
-    `Gracias por haber formado parte de este grupo.`,
-    `Ojalá nos volvamos a encontrar en otra ocasión.`,
-    `La puerta queda abierta si algún día quieres volver.`,
-    `Cuídate mucho, tomodachi.`,
-    `Los recuerdos de aquí se quedan con nosotros.`,
+    "Que tu camino siempre sea fácil de aquí en adelante.",
+    "Gracias por haber formado parte de este grupo.",
+    "Ojalá nos volvamos a encontrar en otra ocasión.",
+    "La puerta queda abierta si algún día quieres volver.",
+    "Cuídate mucho, tomodachi.",
+    "Los recuerdos de aquí se quedan con nosotros.",
   ];
-  const emojis = ["🌙", "👋", "🥀", "💫", "😢", "🤍"];
-  const headers = [
-    `🌙 Oyasumi~ minna-san...
-Hoy un tomodachi tiene que despedirse.
-Que su nuevo camino esté lleno de cosas buenas.`,
-    `🥀 Minna-san...
-Hoy hay una pequeña despedida.
-Gracias por haber caminado con nosotros.`,
-    `💫 Sayonara~
-No es un final, solo un hasta luego.
-Que tus días estén siempre cálidos.`,
-    `🌌 Minna-san...
-Una estrella cambió de cielo esta noche.
-Deseémosle lo mejor.`,
-  ];
+  const emojis = ["🌙", "👋", "🥀", "💫", "🤍", "🌌"];
   const farewell = farewells[Math.floor(Math.random() * farewells.length)];
   const quote = quotes[Math.floor(Math.random() * quotes.length)];
   const emoji = emojis[Math.floor(Math.random() * emojis.length)];
-  const header = headers[Math.floor(Math.random() * headers.length)];
   const username = participant?.split("@")[0] || "User";
   const now = moment().tz("America/Argentina/Buenos_Aires");
   const dayNames = {
@@ -142,17 +126,25 @@ Deseémosle lo mejor.`,
       prefix,
     );
   }
-  let msg = `👋🏻 *HASTA PRONTO* 👋🏻\n\n`;
-  msg += `${header}\n`;
-  msg += `${emoji} ${farewell}, *@${username}* 🤍\n\n`;
-  msg += `📌 *INFO DEL GRUPO*\n`;
-  msg += `> 🏠 *Nombre* : ${groupName}\n`;
-  msg += `> 👥 *Miembros restantes* : ${memberCount}\n`;
-  msg += `> 📅 *Fecha* : ${now.format("DD/MM/YYYY")}\n\n`;
-  msg += `💌 *Mensaje*\n> 「 ${quote} 」\n\n🌸 _Hasta pronto, tomodachi._ 🤍`;
-
-  return msg;
-
+  const desc = groupDesc
+    ? `\n📝 *DESCRIPCIÓN*\n> ❝ ${groupDesc.slice(0, 120)}${groupDesc.length > 120 ? "..." : ""} ❞\n`
+    : "";
+  let msg = `°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°\n\n`;
+  msg += `      🌙 *HASTA PRONTO* 🌙\n\n`;
+  msg += `°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°\n\n`;
+  msg += `${emoji} ${farewell}, *@${username}*\n\n`;
+  msg += `Gracias por haber estado en *${groupName}*.\n`;
+  msg += `Te deseamos lo mejor en tu camino 🌸\n`;
+  msg += `▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n`;
+  msg += `📋 *DATOS DEL GRUPO*\n`;
+  msg += `▸ 👥 Miembros restantes: *${memberCount}*\n`;
+  msg += `▸ 📅 Fecha: *${now.format("DD/MM/YYYY")}*\n`;
+  msg += `▸ 🕒 Hora: *${now.format("HH:mm")}*\n`;
+  msg += `▸ 🗓️ Día: *${dayId}*\n`;
+  msg += `▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n`;
+  msg += desc;
+  msg += `💌 ${quote}\n\n`;
+  msg += `> 🌙 _La puerta queda abierta, tomodachi._ 🤍`;
   return msg;
 }
 async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta) {
