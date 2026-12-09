@@ -256,20 +256,9 @@ function printMikuWelcome() {
   const B = "\x1b[1m";
   const fg = (n) => `\x1b[38;5;${n}m`;
 
-  const botName = config.bot?.name || "Ai Miku";
   const version = config.bot?.version || "1.0.0";
   const ownerName = config.bot?.owner || "sebas";
   const mode = String(config.mode || "public").toUpperCase();
-
-  // Degradado pastel: rosa → lila → celeste → menta
-  const palette = [219, 213, 177, 141, 111, 117, 81, 121];
-  const paint = (text, offset = 0) =>
-    [...text]
-      .map(
-        (ch, i) =>
-          `${B}${fg(palette[(i + offset) % palette.length])}m${ch}${R}`,
-      )
-      .join("");
 
   const pairingDigits = String(config.session?.pairingNumber || "").replace(/\D/g, "");
   const maskedNumber =
@@ -285,26 +274,22 @@ function printMikuWelcome() {
         ? `${maskedNumber} (desde config.js)`
         : "ESCRIBE EL NÚMERO EN LA TERMINAL";
 
-  const title = [...botName.toUpperCase()].join(" ");
-  const rule = paint("━".repeat(54));
-  const label = (text) => `${fg(183)}${text.padEnd(9)}${R} ${B}${fg(219)}`;
+  const line = `${fg(141)}${"━".repeat(46)}${R}`;
+  const label = (t) => `${fg(183)}${t.padEnd(9)}${R}`;
 
   console.log("");
-  console.log(`  ${rule}`);
+  console.log(`  ${line}`);
+  console.log(`  ${B}${fg(219)}Ai Miku${R}`);
+  console.log(`  ${fg(250)}powered by ${B}${fg(213)}SebasMD${R}`);
+  console.log(`  ${line}`);
+  console.log(`  ${fg(183)}bienvenido de nuevo, ${B}${fg(219)}${ownerName}${R}`);
   console.log("");
-  console.log(
-    `     ${fg(213)}⋆.ೃ࿔*:･⋆✴︎˚｡⋆${R}  ${paint(title)}  ${fg(213)}⋆｡˚✴︎⋆･:࿔*ೃ.⋆${R}`,
-  );
-  console.log(`        ${fg(177)}✦  ${fg(183)}bienvenido de nuevo, ${ownerName}${R}  ✦${R}`);
+  console.log(`  ${label("Bot")} ${fg(255)}Ai Miku${R}`);
+  console.log(`  ${label("Versión")} ${fg(255)}${version}${R}`);
+  console.log(`  ${label("Modo")} ${fg(255)}${mode}${R}`);
+  console.log(`  ${label("Número")} ${fg(255)}${nomorText}${R}`);
   console.log("");
-  console.log(`  ${rule}`);
-  console.log("");
-  console.log(`  ${fg(219)}╭ ✦ :${R} ${B}${fg(213)}${ownerName}${R} ${fg(219)}﹒‹𝟹${R}`);
-  console.log(`  ${fg(219)}│${R} 🧼 ${label("Bot")}${botName}${R}`);
-  console.log(`  ${fg(219)}│${R} 🌸 ${label("Versión")}${version}${R}`);
-  console.log(`  ${fg(219)}│${R} 🌙 ${label("Modo")}${mode}${R}`);
-  console.log(`  ${fg(219)}│${R} 🍥 ${label("Número")}${nomorText}${R}`);
-  console.log(`  ${fg(219)}╰ ✦ • ⺌ ${fg(177)}todo listo, iniciando el bot...${R} .❀`);
+  console.log(`  ${fg(141)}todo listo, iniciando el bot...${R}`);
   console.log("");
 }
 
