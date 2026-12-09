@@ -7,12 +7,14 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { getDatabase } from "../../src/lib/data/database.js";
-import * as timeHelper from "../../src/lib/core/time.js";
+import moment from "moment-timezone";
+
+const TZ = "America/Argentina/Buenos_Aires";
 
 const pluginConfig = {
   name: "checkactivacion",
   alias: ["verificaractivacion", "restanteactivacion", "estadoactivacion", "checkactiv"],
-  category: "group",
+  category: "alquiler",
   description: "Consulta el tiempo restante de activación del bot en este grupo",
   usage: ".checkactivacion",
   example: ".checkactivacion",
@@ -25,17 +27,22 @@ const pluginConfig = {
   isEnabled: true,
 };
 
-function formatCountdown(expiredAt, isLifetime) {
+function fmtDate(ts) {
+  if (!ts) return "Permanente ♾️";
+  return moment.tz(ts, TZ).format("DD/MM/YYYY HH:mm [(GMT-3)]");
+}
+
+function formatCountdown(expiresAt, isLifetime) {
   if (isLifetime) return { text: "Permanente ♾️", expired: false };
-  const diff = expiredAt - Date.now();
+  const diff = expiresAt - Date.now();
   if (diff <= 0) return { text: "EXPIRADO", expired: true };
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor((diff % 86400000) / 3600000);
   const minutes = Math.floor((diff % 3600000) / 60000);
   let text = "";
-  if (days > 0) text += `${days} días `;
-  if (hours > 0) text += `${hours} horas `;
-  if (minutes > 0 && days === 0) text += `${minutes} minutos`;
+  if (days > 0) text += `${days} día${days === 1 ? "" : "s"} `;
+  if (hours > 0) text += `${hours} hora${hours === 1 ? "" : "s"} `;
+  if (minutes > 0 && days === 0) text += `${minutes} minuto${minutes === 1 ? "" : "s"}`;
   return { text: text.trim(), expired: false };
 }
 
@@ -45,13 +52,13 @@ async function handler(m) {
   const act = activations.find((a) => a.groupId === m.chat && !a.expired);
 
   if (!act) {
-    // maybe expired one exists
     const expired = activations.find((a) => a.groupId === m.chat && a.expired);
     if (expired) {
       return m.reply(
         `❌ *ACTIVACIÓN EXPIRADA*\n\n` +
           `Grupo: *${expired.groupName}*\n` +
-          `Venció: *${timeHelper.fromTimestamp(expired.expiresAt, "D MMMM YYYY HH:mm")}*\n\n` +
+          `Inicio: *${fmtDate(expired.startAt)}*\n` +
+          `Venció: *${fmtDate(expired.expiresAt)}*\n\n` +
           `Contacta al dueño para renovar.`,
       );
     }
@@ -61,10 +68,6 @@ async function handler(m) {
   }
 
   const countdown = formatCountdown(act.expiresAt, act.isLifetime);
-  const expiredStr = act.isLifetime
-    ? "Permanente"
-    : timeHelper.fromTimestamp(act.expiresAt, "D MMMM YYYY HH:mm");
-  const startStr = timeHelper.fromTimestamp(act.startAt, "D MMMM YYYY HH:mm");
 
   if (countdown.expired) {
     act.expired = true;
@@ -73,20 +76,22 @@ async function handler(m) {
     return m.reply(
       `❌ *ACTIVACIÓN EXPIRADA*\n\n` +
         `Grupo: *${act.groupName}*\n` +
-        `Venció: *${expiredStr}*\n\n` +
+        `Inicio: *${fmtDate(act.startAt)}*\n` +
+        `Venció: *${fmtDate(act.expiresAt)}*\n\n` +
         `Contacta al dueño para renovar.`,
     );
   }
 
-  m.react(countdown.expired ? "❌" : "⏱️");
+  await m.react("⏱️");
   let text = `⏱️ *ESTADO DE ACTIVACIÓN*\n\n`;
   text += `Grupo: *${act.groupName}*\n`;
   text += `Comprador: *${act.buyerName}*\n`;
-  text += `Inicio: *${startStr}*\n`;
+  text += `Inicio: *${fmtDate(act.startAt)}*\n`;
   text += `Tiempo restante: *${countdown.text}*\n`;
-  text += `Vence: *${expiredStr}*\n`;
+  text += `Vence: *${fmtDate(act.expiresAt)}*\n`;
+  if (act.activatedBy) text += `Activado por: @${String(act.activatedBy).split("@")[0]}\n`;
 
-  return m.reply(text);
+  return m.reply(text, act.activatedBy ? { mentions: [act.activatedBy] } : {});
 }
 
 export { pluginConfig as config, handler };

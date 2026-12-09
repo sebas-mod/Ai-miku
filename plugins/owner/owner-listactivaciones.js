@@ -7,12 +7,14 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { getDatabase } from "../../src/lib/data/database.js";
-import * as timeHelper from "../../src/lib/core/time.js";
+import moment from "moment-timezone";
+
+const TZ = "America/Argentina/Buenos_Aires";
 
 const pluginConfig = {
   name: "listactivaciones",
   alias: ["listacompras", "buyers", "listaactivaciones", "compradores"],
-  category: "owner",
+  category: "alquiler",
   description: "Lista los compradores del bot con su número y estado",
   usage: ".listactivaciones",
   example: ".listactivaciones",
@@ -24,6 +26,11 @@ const pluginConfig = {
   energi: 0,
   isEnabled: true,
 };
+
+function fmtDate(ts) {
+  if (!ts) return "Permanente ♾️";
+  return moment.tz(ts, TZ).format("DD/MM/YYYY HH:mm");
+}
 
 async function handler(m) {
   const db = getDatabase();
@@ -44,12 +51,10 @@ async function handler(m) {
         : a.isLifetime
           ? "♾️ Permanente"
           : "✅ Activo";
-      const expiry = a.isLifetime
-        ? "Permanente"
-        : timeHelper.fromTimestamp(a.expiresAt, "DD-MM-YYYY");
       text += `• *${a.buyerName}* — ${a.buyerNumber}\n`;
-      text += `   Grupo: ${a.groupName}\n`;
-      text += `   Estado: ${status} | Vence: ${expiry}\n\n`;
+      text += `   Grupo: ${a.groupName || a.groupId}\n`;
+      text += `   Inicio: ${fmtDate(a.startAt)} | Vence: ${fmtDate(a.expiresAt)}\n`;
+      text += `   Estado: ${status}\n\n`;
     }
   }
 
@@ -57,7 +62,8 @@ async function handler(m) {
   if (pending.length > 0) {
     text += `*Códigos pendientes (${pending.length}):*\n`;
     for (const c of pending) {
-      text += `• *${c.buyerName}* — ${c.buyerNumber} | Código: ${c.code}\n`;
+      text += `• *${c.buyerName}* — ${c.buyerNumber}\n`;
+      text += `   Código: ${c.code} | Inicio: ${fmtDate(c.startAt)} | Vence: ${fmtDate(c.expiresAt)}\n`;
     }
   }
 

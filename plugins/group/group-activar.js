@@ -8,15 +8,17 @@
  */
 import config from "../../config.js";
 import { getDatabase } from "../../src/lib/data/database.js";
-import * as timeHelper from "../../src/lib/core/time.js";
+import moment from "moment-timezone";
+
+const TZ = "America/Argentina/Buenos_Aires";
 
 const pluginConfig = {
-  name: "activar",
-  alias: ["activarbot", "activacion", "activarcodigo", "redeem"],
-  category: "group",
+  name: "activarbot",
+  alias: ["canjear", "redeem", "activarclave", "codigoactivar"],
+  category: "alquiler",
   description: "Activa el bot en este grupo con un código de activación",
-  usage: ".activar <código>",
-  example: ".activar ABCD1234",
+  usage: ".activarbot <código>",
+  example: ".activarbot ABCD1234",
   isOwner: false,
   isPremium: false,
   isGroup: true,
@@ -26,13 +28,18 @@ const pluginConfig = {
   isEnabled: true,
 };
 
+function fmtDate(ts) {
+  if (!ts) return "Permanente ♾️";
+  return moment.tz(ts, TZ).format("DD/MM/YYYY HH:mm [(GMT-3)]");
+}
+
 async function handler(m, { sock }) {
   const db = getDatabase();
   const code = (m.args || []).join("").trim().toUpperCase();
   if (!code) {
     return m.reply(
       `🎫 *ACTIVAR BOT*\n\n` +
-        `Uso: *${m.prefix}activar <código>*\n\n` +
+        `Uso: *${m.prefix}activarbot <código>*\n\n` +
         `Ingresa el código que te envió el dueño del bot.`,
     );
   }
@@ -52,10 +59,25 @@ async function handler(m, { sock }) {
       return m.reply(`❌ Este código ya fue usado.`);
     }
 
+    const activations = db.setting("activations") || [];
+    const existing = activations.find((a) => a.groupId === m.chat && !a.expired);
+    if (existing) {
+      await m.react("❌");
+      return m.reply(
+        `⚠️ Este grupo ya tiene una activación activa.\n\n` +
+          `Vence: *${fmtDate(existing.expiresAt)}*\n` +
+          `Usa *${m.prefix}checkactivacion* para ver el estado.`,
+      );
+    }
+
     const now = Date.now();
-    const expiresAt =
-      entry.durationMs === Infinity ? 0 : now + entry.durationMs;
-    const isLifetime = entry.durationMs === Infinity;
+    const startAt = typeof entry.startAt === "number" ? entry.startAt : now;
+    const isLifetime = entry.durationMs === Infinity || entry.expiresAt === 0 && entry.durationMs === Infinity;
+    const expiresAt = isLifetime
+      ? 0
+      : (typeof entry.expiresAt === "number" && entry.expiresAt > 0
+          ? entry.expiresAt
+          : (entry.durationMs === Infinity ? 0 : startAt + (entry.durationMs || 0)));
 
     let groupName = m.chat.split("@")[0];
     try {
@@ -63,45 +85,54 @@ async function handler(m, { sock }) {
       groupName = meta?.subject || groupName;
     } catch {}
 
+    const activator = m.sender;
+    const activatorNum = String(activator).split("@")[0];
+
     const activation = {
       code,
       groupId: m.chat,
       groupName,
       buyerName: entry.buyerName,
       buyerNumber: entry.buyerNumber,
-      startAt: now,
+      startAt,
       expiresAt: isLifetime ? 0 : expiresAt,
       isLifetime,
       reminded: false,
       expired: false,
-      activatedBy: m.sender,
+      activatedBy: activator,
+      activatedAt: now,
     };
 
-    const activations = db.setting("activations") || [];
     activations.push(activation);
     db.setting("activations", activations);
 
     entry.used = true;
     entry.usedAt = now;
+    entry.usedBy = activator;
     entry.usedByGroup = m.chat;
     codes[code] = entry;
     db.setting("activationCodes", codes);
     db.db.write();
 
-    // Notify buyer PV with expiry date
-    const jid = `${entry.buyerNumber}@s.whatsapp.net`;
-    const expiryStr = isLifetime
-      ? "Permanente"
-      : timeHelper.fromTimestamp(expiresAt, "D MMMM YYYY HH:mm");
+    const startFmt = fmtDate(startAt);
+    const expiryFmt = isLifetime ? "Permanente ♾️" : fmtDate(expiresAt);
+
+    // Notificar al comprador por PV (etiquetando/mencionando a quien activó)
+    const buyerJid = `${entry.buyerNumber}@s.whatsapp.net`;
+    let buyerNotified = false;
     try {
-      await sock.sendMessage(jid, {
+      await sock.sendMessage(buyerJid, {
         text:
-          `✅ *ACTIVACIÓN COMPLETADA*\n\n` +
-          `El bot se activó en el grupo *${groupName}*.\n\n` +
-          `Inicio: *${timeHelper.fromTimestamp(now, "D MMMM YYYY HH:mm")}*\n` +
-          `Vencimiento: *${expiryStr}*\n\n` +
+          `✅ *BOT ACTIVADO*\n\n` +
+          `Tu bot ya fue activado en el grupo *${groupName}*.\n\n` +
+          `👤 Activado por: @${activatorNum}\n` +
+          `📅 Inicio del alquiler: *${startFmt}*\n` +
+          `📆 Vencimiento: *${expiryFmt}*\n` +
+          `⏱️ Duración: *${isLifetime ? "Permanente" : Math.round((entry.durationMs || 0) / 86400000) + " días"}*\n\n` +
           `_Se te avisará un día antes del vencimiento._`,
+        mentions: [activator],
       });
+      buyerNotified = true;
     } catch {}
 
     await m.react("✅");
@@ -109,9 +140,14 @@ async function handler(m, { sock }) {
       `✅ *BOT ACTIVADO*\n\n` +
         `Grupo: *${groupName}*\n` +
         `Comprador: *${entry.buyerName}*\n` +
-        `Duración: *${isLifetime ? "Permanente" : Math.round(entry.durationMs / 86400000) + " días"}*\n` +
-        `Vence: *${expiryStr}*\n\n` +
-        `El comprador fue notificado por PV.`,
+        `Activado por: @${activatorNum}\n` +
+        `Inicio: *${startFmt}*\n` +
+        `Vence: *${expiryFmt}*\n` +
+        `Duración: *${isLifetime ? "Permanente" : Math.round((entry.durationMs || 0) / 86400000) + " días"}*\n\n` +
+        (buyerNotified
+          ? `Se notificó al comprador por privado.`
+          : `⚠️ No se pudo notificar al comprador por privado.`),
+      { mentions: [activator] },
     );
   } catch (error) {
     await m.react("☢");

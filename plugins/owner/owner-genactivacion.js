@@ -8,15 +8,17 @@
  */
 import config from "../../config.js";
 import { getDatabase } from "../../src/lib/data/database.js";
-import * as timeHelper from "../../src/lib/core/time.js";
+import moment from "moment-timezone";
+
+const TZ = "America/Argentina/Buenos_Aires";
 
 const pluginConfig = {
   name: "genactivacion",
   alias: ["generarcodigo", "crearactivacion", "genactiv", "codigoactivacion"],
-  category: "owner",
+  category: "alquiler",
   description: "Genera un código de activación de un solo uso para un comprador",
-  usage: ".genactivacion <duración> <número> <nombre>",
-  example: ".genactivacion 30d 54911223344 Juan Perez",
+  usage: ".genactivacion <duración> <inicio> <número> <nombre>",
+  example: ".genactivacion 30d 15/05/2026 54911223344 Juan Perez",
   isOwner: true,
   isPremium: false,
   isGroup: false,
@@ -44,7 +46,33 @@ function parseDuration(str) {
 function formatDuration(ms) {
   if (ms === Infinity) return "Permanente";
   const days = Math.round(ms / 86400000);
-  return `${days} días`;
+  if (days >= 1) return `${days} día${days === 1 ? "" : "s"}`;
+  const hours = Math.round(ms / 3600000);
+  return `${hours} hora${hours === 1 ? "" : "s"}`;
+}
+
+function parseStartDate(str) {
+  if (!str) return null;
+  const s = String(str).trim().toLowerCase();
+  if (["hoy", "ahora", "now"].includes(s)) return Date.now();
+  // formatos: DD/MM/YYYY, DD-MM-YYYY, YYYY-MM-DD, opcional HH:mm con _ o - o ,
+  const normalized = s.replace(",", " ").replace("_", " ");
+  const formats = [
+    "DD/MM/YYYY HH:mm",
+    "DD-MM-YYYY HH:mm",
+    "YYYY-MM-DD HH:mm",
+    "DD/MM/YYYY",
+    "DD-MM-YYYY",
+    "YYYY-MM-DD",
+  ];
+  const m = moment.tz(normalized, formats, true, TZ);
+  if (!m.isValid()) return null;
+  return m.valueOf();
+}
+
+function fmtDate(ts) {
+  if (!ts) return "Permanente";
+  return moment.tz(ts, TZ).format("DD/MM/YYYY HH:mm [(GMT-3)]");
 }
 
 function genCode() {
@@ -59,25 +87,34 @@ function genCode() {
 async function handler(m, { sock }) {
   const db = getDatabase();
   const args = m.args || [];
-  if (args.length < 3) {
+  if (args.length < 4) {
     return m.reply(
       `📝 *GENERAR CÓDIGO DE ACTIVACIÓN*\n\n` +
-        `Formato: *${m.prefix}genactivacion <duración> <número> <nombre>*\n\n` +
+        `Formato: *${m.prefix}genactivacion <duración> <inicio> <número> <nombre>*\n\n` +
         `Ejemplos:\n` +
-        `• ${m.prefix}genactivacion 30d 54911223344 Juan Perez\n` +
-        `• ${m.prefix}genactivacion 7 54911223344 Maria\n\n` +
-        `Duración: número de días o 30d/12h/1m (permanente = lifetime)`,
+        `• ${m.prefix}genactivacion 30d 15/05/2026 54911223344 Juan Perez\n` +
+        `• ${m.prefix}genactivacion 7 15/05/2026 54911223344 Maria\n` +
+        `• ${m.prefix}genactivacion 30d hoy 54911223344 Juan Perez\n\n` +
+        `Duración: días (30) o 30d/12h/1m (permanente = lifetime)\n` +
+        `Inicio: DD/MM/YYYY (o hoy). El vencimiento se calcula desde esta fecha.`,
     );
   }
 
   const durationStr = args[0];
-  const number = String(args[1]).replace(/[^0-9]/g, "");
-  const name = args.slice(2).join(" ").trim();
+  const startStr = args[1];
+  const number = String(args[2]).replace(/[^0-9]/g, "");
+  const name = args.slice(3).join(" ").trim();
 
   const durationMs = parseDuration(durationStr);
   if (!durationMs) {
-    return m.reply(`❌ Duración no válida. Usa días (30) o 30d/12h/1m.`);
+    return m.reply(`❌ Duración no válida. Usa días (30) o 30d/12h/1m (permanente = lifetime).`);
   }
+
+  const startAt = parseStartDate(startStr);
+  if (!startAt) {
+    return m.reply(`❌ Fecha de inicio no válida. Usa DD/MM/YYYY (ej: 15/05/2026) o "hoy".`);
+  }
+
   if (!number || number.length < 8) {
     return m.reply(`❌ Número no válido.`);
   }
@@ -92,36 +129,42 @@ async function handler(m, { sock }) {
     let code = genCode();
     while (codes[code]) code = genCode();
 
+    const expiresAt = durationMs === Infinity ? 0 : startAt + durationMs;
+    const isLifetime = durationMs === Infinity;
+
     codes[code] = {
       code,
       buyerName: name,
       buyerNumber: number,
       durationMs,
+      startAt,
+      expiresAt,
       createdAt: Date.now(),
       used: false,
     };
     db.setting("activationCodes", codes);
     db.db.write();
 
-    const expiresPreview = new Date(Date.now() + durationMs).toLocaleString("es-AR");
+    const startFmt = fmtDate(startAt);
+    const expiryFmt = isLifetime ? "Permanente ♾️" : fmtDate(expiresAt);
 
-    // Send code to buyer PV
+    const buyerMsg =
+      `🎫 *CÓDIGO DE ACTIVACIÓN*\n\n` +
+      `Hola *${name}*, tu código de activación del bot es:\n\n` +
+      `*${code}*\n\n` +
+      `📅 Inicio del alquiler: *${startFmt}*\n` +
+      `📆 Vencimiento: *${expiryFmt}*\n` +
+      `⏱️ Duración: *${formatDuration(durationMs)}*\n\n` +
+      `Para activar el bot en tu grupo, escribe en el grupo:\n` +
+      `*.activarbot ${code}*\n\n` +
+      `_El código es de un solo uso. Cuando se active, recibirás la confirmación._`;
+
     const jid = `${number}@s.whatsapp.net`;
+    let sentPv = false;
     try {
-      await sock.sendMessage(jid, {
-        text:
-          `🎫 *CÓDIGO DE ACTIVACIÓN*\n\n` +
-          `Hola *${name}*, tu código de activación del bot es:\n\n` +
-          `*${code}*\n\n` +
-          `Duración: *${formatDuration(durationMs)}*\n` +
-          `Vence (si se activa ahora): *${expiresPreview}*\n\n` +
-          `Para activar el bot en tu grupo, escribe en el grupo:\n` +
-          `*.activar ${code}*\n\n` +
-          `_El código es de un solo uso._`,
-      });
-    } catch (e) {
-      // ignore send errors
-    }
+      await sock.sendMessage(jid, { text: buyerMsg });
+      sentPv = true;
+    } catch {}
 
     await m.react("✅");
     return m.reply(
@@ -129,8 +172,12 @@ async function handler(m, { sock }) {
         `Código: *${code}*\n` +
         `Comprador: *${name}*\n` +
         `Número: *${number}*\n` +
+        `Inicio: *${startFmt}*\n` +
+        `Vencimiento: *${expiryFmt}*\n` +
         `Duración: *${formatDuration(durationMs)}*\n\n` +
-        `El código se envió al PV del comprador (si fue posible).`,
+        (sentPv
+          ? `El código se envió al PV del comprador.`
+          : `⚠️ No se pudo enviar el PV al comprador (debe iniciar chat con el bot). Entrégale el código manualmente.`),
     );
   } catch (error) {
     await m.react("☢");
