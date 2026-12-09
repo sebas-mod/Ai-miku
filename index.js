@@ -23,7 +23,7 @@ import {
   initScheduler,
   loadScheduledMessages,
   startGroupScheduleChecker,
-  startSewaChecker,
+  startActivationChecker,
 } from "./src/lib/system/scheduler.js";
 import { handleAntiTagSW } from "./src/lib/features/group-protection.js";
 import { initNotifScheduler } from "./src/lib/system/notif-scheduler.js";
@@ -434,7 +434,7 @@ async function main() {
         logConnection("connected", sock.user?.name || "Bot");
         loadScheduledMessages(sock);
         startGroupScheduleChecker(sock);
-        startSewaChecker(sock);
+        startActivationChecker(sock);
         initScheduler(config, sock);
         initAutoJpmScheduler(sock);
         initNotifScheduler(sock);
