@@ -92,14 +92,15 @@ async function handler(m, { sock }) {
       code,
       groupId: m.chat,
       groupName,
-      buyerName: entry.buyerName,
-      buyerNumber: entry.buyerNumber,
+      buyerName: entry.buyerName || m.pushName || activatorNum,
+      buyerNumber: entry.buyerNumber || activatorNum,
       startAt,
       expiresAt: isLifetime ? 0 : expiresAt,
       isLifetime,
       reminded: false,
       expired: false,
       activatedBy: activator,
+      activatedByName: m.pushName || activatorNum,
       activatedAt: now,
     };
 

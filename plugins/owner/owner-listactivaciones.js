@@ -61,7 +61,11 @@ async function handler(m) {
       text += `• *${a.buyerName || num}* — @${num}\n`;
       text += `   Grupo: ${a.groupName || a.groupId}\n`;
       text += `   Inicio: ${fmtDate(a.startAt)} | Vence: ${fmtDate(a.expiresAt)}\n`;
-      if (a.activatedBy) text += `   Activado por: @${String(a.activatedBy).split("@")[0]}\n`;
+      if (a.activatedBy) {
+        const an = String(a.activatedBy).split("@")[0];
+        const aname = a.activatedByName ? ` (${a.activatedByName})` : "";
+        text += `   Activado por: @${an}${aname}\n`;
+      }
       text += `   Estado: ${status}\n\n`;
     }
   }
