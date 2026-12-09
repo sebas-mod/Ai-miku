@@ -59,14 +59,7 @@ async function handler(m, { sock }) {
     (item) => `│ ✧ *${item.label}* — *${item.price}*`
   ).join("\n");
 
-  const activeMethods = (config.donasi?.payment || [])
-    .filter((pm) => pm.number && !pm.number.includes("xxxx"))
-    .map((pm) => `${pm.name} (${pm.number}${pm.holder ? ` a nombre de ${pm.holder}` : ""})`);
-
-  const paymentLine =
-    activeMethods.length > 0
-      ? activeMethods.join(" • ") + (config.donasi?.qris ? " • QRIS" : "")
-      : "DANA • GoPay • OVO • QRIS";
+  const paymentLine = "DANA • GoPay • OVO • QRIS";
 
   const caption =
     `╭─── ❖ 『 💎 *PRECIOS DE ALQUILER DEL BOT* 』 ❖\n` +

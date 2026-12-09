@@ -19,23 +19,4 @@ export default {
     banks: [],
     customText: "https://imgdrop.web.id/KodpV.webp",
   },
-
-  donasi: {
-    payment: [
-      { name: "Dana", number: "6289677587355", holder: "arthazy" },
-      { name: "GoPay", number: "08xxxxxxxxxx", holder: "Nombre" },
-      { name: "OVO", number: "08xxxxxxxxxx", holder: "Nombre" },
-    ],
-    links: [
-      { name: "Saweria", url: "saweria.co/username" },
-      { name: "Trakteer", url: "trakteer.id/username" },
-    ],
-    benefits: [
-      "Apoya el desarrollo",
-      "Servidor más estable",
-      "Funciones nuevas más rápido",
-      "Soporte prioritario",
-    ],
-    qris: "https://imgdrop.web.id/KodpV.webp",
-  }
 };

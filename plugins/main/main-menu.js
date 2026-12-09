@@ -285,7 +285,6 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
             title: `SUPPORT ${botName}`,
             rows: [
               { title: "Contactar al dueño", description: "Hablar directamente con el desarrollador", id: `${prefix}owner` },
-              { title: "Donar", description: "Apoyar el desarrollo del bot", id: `${prefix}donasi` },
             ],
           },
         ],
