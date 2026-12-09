@@ -60,6 +60,7 @@ const CATEGORY_EMOJIS = {
   media: "🎬",
   ai: "🤖",
   group: "👥",
+  alquiler: "💳",
   info: "ℹ️",
   menfess: "💌",
   user: "📊",
@@ -80,7 +81,7 @@ const CATEGORY_EMOJIS = {
 const CATEGORY_ORDER = [
   "main", "utility", "tools", "ai", "download", "search", "media",
   "sticker", "game",
-    "rich", "fun", "group", "economy", "canvas",
+    "rich", "fun", "group", "alquiler", "economy", "canvas",
   "random", "convert", "info", "menfess", "user", "premium", "store",
   "ephoto", "jpm", "vps", "linode", "tts",
   "anime", "berita", "audios", "owner",
