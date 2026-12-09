@@ -43,6 +43,8 @@ async function handler(m) {
 
   let text = `📋 *LISTA DE COMPRADORES*\n\n`;
 
+  const mentions = [];
+
   if (activations.length > 0) {
     text += `*Activaciones (${activations.length}):*\n`;
     for (const a of activations) {
@@ -51,9 +53,15 @@ async function handler(m) {
         : a.isLifetime
           ? "♾️ Permanente"
           : "✅ Activo";
-      text += `• *${a.buyerName}* — ${a.buyerNumber}\n`;
+      const num = String(a.buyerNumber || "").replace(/[^0-9]/g, "");
+      const jid = num ? `${num}@s.whatsapp.net` : null;
+      if (jid) mentions.push(jid);
+      const who = a.activatedBy || jid;
+      if (a.activatedBy) mentions.push(a.activatedBy);
+      text += `• *${a.buyerName || num}* — @${num}\n`;
       text += `   Grupo: ${a.groupName || a.groupId}\n`;
       text += `   Inicio: ${fmtDate(a.startAt)} | Vence: ${fmtDate(a.expiresAt)}\n`;
+      if (a.activatedBy) text += `   Activado por: @${String(a.activatedBy).split("@")[0]}\n`;
       text += `   Estado: ${status}\n\n`;
     }
   }
@@ -62,12 +70,15 @@ async function handler(m) {
   if (pending.length > 0) {
     text += `*Códigos pendientes (${pending.length}):*\n`;
     for (const c of pending) {
-      text += `• *${c.buyerName}* — ${c.buyerNumber}\n`;
+      const num = String(c.buyerNumber || "").replace(/[^0-9]/g, "");
+      const jid = num ? `${num}@s.whatsapp.net` : null;
+      if (jid) mentions.push(jid);
+      text += `• *${c.buyerName || num}* — @${num}\n`;
       text += `   Código: ${c.code} | Inicio: ${fmtDate(c.startAt)} | Vence: ${fmtDate(c.expiresAt)}\n`;
     }
   }
 
-  return m.reply(text);
+  return m.reply(text, { mentions: [...new Set(mentions)] });
 }
 
 export { pluginConfig as config, handler };
