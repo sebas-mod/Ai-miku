@@ -33,6 +33,18 @@ function fmtDate(ts) {
   return moment.tz(ts, TZ).format("DD/MM/YYYY HH:mm [(GMT-3)]");
 }
 
+function formatDuration(ms) {
+  if (ms === Infinity || !ms) return "Permanente";
+  const totalHours = Math.round(ms / 3600000);
+  if (totalHours < 24) return `${totalHours} hora${totalHours === 1 ? "" : "s"}`;
+  const days = Math.round(ms / 86400000);
+  if (days % 30 === 0) {
+    const months = days / 30;
+    return `${months} mes${months === 1 ? "" : "es"}`;
+  }
+  return `${days} día${days === 1 ? "" : "s"}`;
+}
+
 async function handler(m, { sock }) {
   const db = getDatabase();
   const code = (m.args || []).join("").trim().toUpperCase();
@@ -92,8 +104,8 @@ async function handler(m, { sock }) {
       code,
       groupId: m.chat,
       groupName,
-      buyerName: entry.buyerName || m.pushName || activatorNum,
-      buyerNumber: entry.buyerNumber || activatorNum,
+      buyerName: m.pushName || entry.buyerName || activatorNum,
+      buyerNumber: activatorNum,
       startAt,
       expiresAt: isLifetime ? 0 : expiresAt,
       isLifetime,
@@ -119,22 +131,25 @@ async function handler(m, { sock }) {
     const expiryFmt = isLifetime ? "Permanente ♾️" : fmtDate(expiresAt);
 
     // Notificar al comprador por PV (etiquetando/mencionando a quien activó)
-    const buyerJid = `${entry.buyerNumber}@s.whatsapp.net`;
+    const buyerNum = String(entry.buyerNumber || activatorNum || "").replace(/[^0-9]/g, "");
+    const buyerJid = buyerNum ? `${buyerNum}@s.whatsapp.net` : null;
     let buyerNotified = false;
-    try {
-      await sock.sendMessage(buyerJid, {
-        text:
-          `✅ *BOT ACTIVADO*\n\n` +
-          `Tu bot ya fue activado en el grupo *${groupName}*.\n\n` +
-          `👤 Activado por: @${activatorNum}\n` +
-          `📅 Inicio del alquiler: *${startFmt}*\n` +
-          `📆 Vencimiento: *${expiryFmt}*\n` +
-          `⏱️ Duración: *${isLifetime ? "Permanente" : Math.round((entry.durationMs || 0) / 86400000) + " días"}*\n\n` +
-          `_Se te avisará un día antes del vencimiento._`,
-        mentions: [activator],
-      });
-      buyerNotified = true;
-    } catch {}
+    if (buyerJid) {
+      try {
+        await sock.sendMessage(buyerJid, {
+          text:
+            `✅ *BOT ACTIVADO*\n\n` +
+            `Tu bot ya fue activado en el grupo *${groupName}*.\n\n` +
+            `👤 Activado por: @${activatorNum}\n` +
+            `📅 Inicio del alquiler: *${startFmt}*\n` +
+            `📆 Vencimiento: *${expiryFmt}*\n` +
+            `⏱️ Duración: *${isLifetime ? "Permanente" : formatDuration(entry.durationMs || 0)}*\n\n` +
+            `_Se te avisará un día antes del vencimiento._`,
+          mentions: [activator],
+        });
+        buyerNotified = true;
+      } catch {}
+    }
 
     await m.react("✅");
     return m.reply(
@@ -144,7 +159,7 @@ async function handler(m, { sock }) {
         `Activado por: @${activatorNum}\n` +
         `Inicio: *${startFmt}*\n` +
         `Vence: *${expiryFmt}*\n` +
-        `Duración: *${isLifetime ? "Permanente" : Math.round((entry.durationMs || 0) / 86400000) + " días"}*\n\n` +
+        `Duración: *${isLifetime ? "Permanente" : formatDuration(entry.durationMs || 0)}*\n\n` +
         (buyerNotified
           ? `Se notificó al comprador por privado.`
           : `⚠️ No se pudo notificar al comprador por privado.`),

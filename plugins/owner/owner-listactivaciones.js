@@ -53,12 +53,12 @@ async function handler(m) {
         : a.isLifetime
           ? "♾️ Permanente"
           : "✅ Activo";
-      const num = String(a.buyerNumber || "").replace(/[^0-9]/g, "");
+      const num = String(a.buyerNumber || a.activatedBy?.split("@")[0] || "").replace(/[^0-9]/g, "");
       const jid = num ? `${num}@s.whatsapp.net` : null;
       if (jid) mentions.push(jid);
-      const who = a.activatedBy || jid;
       if (a.activatedBy) mentions.push(a.activatedBy);
-      text += `• *${a.buyerName || num}* — @${num}\n`;
+      const tag = num ? `@${num}` : "(sin número)";
+      text += `• *${a.buyerName || num || "Comprador"}* — ${tag}\n`;
       text += `   Grupo: ${a.groupName || a.groupId}\n`;
       text += `   Inicio: ${fmtDate(a.startAt)} | Vence: ${fmtDate(a.expiresAt)}\n`;
       if (a.activatedBy) {
@@ -77,7 +77,8 @@ async function handler(m) {
       const num = String(c.buyerNumber || "").replace(/[^0-9]/g, "");
       const jid = num ? `${num}@s.whatsapp.net` : null;
       if (jid) mentions.push(jid);
-      text += `• *${c.buyerName || num}* — @${num}\n`;
+      const tag = num ? `@${num}` : "(se asigna al canjear)";
+      text += `• *${c.buyerName || "Pendiente"}* — ${tag}\n`;
       text += `   Código: ${c.code} | Inicio: ${fmtDate(c.startAt)} | Vence: ${fmtDate(c.expiresAt)}\n`;
     }
   }

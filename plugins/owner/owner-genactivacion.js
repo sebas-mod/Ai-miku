@@ -30,25 +30,32 @@ const pluginConfig = {
 
 function parseDuration(str) {
   if (!str) return null;
-  const s = String(str).toLowerCase().trim();
-  if (["lifetime", "permanente", "infinito"].includes(s)) return Infinity;
-  const match = s.match(/^(\d+)([dhm])$/);
-  if (match) {
-    const value = parseInt(match[1]);
-    const unit = match[2];
-    const mult = { h: 3600000, d: 86400000, m: 2592000000 };
-    return value * (mult[unit] || 86400000);
-  }
-  if (/^\d+$/.test(s)) return parseInt(s) * 86400000;
-  return null;
+  const s = String(str).toLowerCase().trim().replace(/\s+/g, "");
+  if (["lifetime", "permanente", "infinito", "perm"].includes(s)) return Infinity;
+  const m = s.match(/^(\d+)(h|hr|hrs|hora|horas|d|dia|dias|day|days|sem|semana|semanas|w|week|weeks|m|mes|meses|month|months)?$/i);
+  if (!m) return null;
+  const value = parseInt(m[1]);
+  if (!value || value < 1) return null;
+  const unit = (m[2] || "d").toLowerCase();
+  const mult = {
+    h: 3600000, hr: 3600000, hrs: 3600000, hora: 3600000, horas: 3600000,
+    d: 86400000, dia: 86400000, dias: 86400000, day: 86400000, days: 86400000,
+    sem: 604800000, semana: 604800000, semanas: 604800000, w: 604800000, week: 604800000, weeks: 604800000,
+    m: 2592000000, mes: 2592000000, meses: 2592000000, month: 2592000000, months: 2592000000,
+  };
+  return value * (mult[unit] || 86400000);
 }
 
 function formatDuration(ms) {
   if (ms === Infinity) return "Permanente";
+  const totalHours = Math.round(ms / 3600000);
+  if (totalHours < 24) return `${totalHours} hora${totalHours === 1 ? "" : "s"}`;
   const days = Math.round(ms / 86400000);
-  if (days >= 1) return `${days} día${days === 1 ? "" : "s"}`;
-  const hours = Math.round(ms / 3600000);
-  return `${hours} hora${hours === 1 ? "" : "s"}`;
+  if (days % 30 === 0) {
+    const months = days / 30;
+    return `${months} mes${months === 1 ? "" : "es"}`;
+  }
+  return `${days} día${days === 1 ? "" : "s"}`;
 }
 
 function parseStartDate(str) {
@@ -96,52 +103,59 @@ async function handler(m, { sock }) {
   const mentioned = m.mentionedJid?.[0] || m.quoted?.sender || null;
   const mentionedNum = mentioned ? String(mentioned).split("@")[0].replace(/[^0-9]/g, "") : "";
 
-  if (parts.length < 2) {
+  if (parts.length < 1 || !parts[0]) {
     return m.reply(
       `📝 *GENERAR CÓDIGO DE ACTIVACIÓN*\n\n` +
-        `Formato: *${m.prefix}genactivacion <duración> | <número> | <nombre>*\n\n` +
+        `Formato: *${m.prefix}genactivacion <duración>*\n\n` +
         `Ejemplos:\n` +
-        `• ${m.prefix}genactivacion 30d | 54911223344 | Juan Perez\n` +
-        `• ${m.prefix}genactivacion 7d | @usuario\n` +
-        `• ${m.prefix}genactivacion permanente | 54911223344 | Juan\n\n` +
-        `Duración: 30 / 30d / 12h / 1m / permanente\n` +
-        `La fecha de inicio se toma automáticamente (hora local).\n` +
-        `También puedes incluir inicio: *${m.prefix}genactivacion 30d | 15/05/2026 | 54911223344 | Juan*`,
+        `• ${m.prefix}genactivacion 1dia\n` +
+        `• ${m.prefix}genactivacion 1hora\n` +
+        `• ${m.prefix}genactivacion 1mes\n` +
+        `• ${m.prefix}genactivacion 2meses\n` +
+        `• ${m.prefix}genactivacion permanente\n\n` +
+        `Duración: 1h/1hora, 1d/1dia, 1semana, 1mes/2meses, permanente.\n` +
+        `La fecha de inicio se toma automáticamente al generar.\n` +
+        `El comprador y su etiqueta se guardan cuando canjee el código en el grupo.`,
     );
   }
 
-  const durationStr = parts[0];
+  let durationStr = parts[0];
+  let rest = parts.slice(1);
+  if (!usedPipe && rest.length >= 1 && /^\d+$/.test(parts[0]) && /^(h|hr|hrs|hora|horas|d|dia|dias|day|days|sem|semana|semanas|w|week|weeks|m|mes|meses|month|months)$/i.test(parts[1])) {
+    durationStr = parts[0] + parts[1];
+    rest = parts.slice(2);
+  }
+
   let startAt = Date.now();
   let number = "";
   let name = "";
 
-  if (parts.length === 2) {
-    // duracion | numero/o @mencion
-    number = String(parts[1]).replace(/[^0-9]/g, "") || mentionedNum;
-    name = mentionedNum && number === mentionedNum ? (m.quoted?.pushName || m.quoted?.name || "") : "";
-  } else if (parts.length === 3) {
-    // duracion | inicio | numero  OR  duracion | numero | nombre
-    const maybeStart = parseStartDate(parts[1]);
-    const maybeNum = String(parts[1]).replace(/[^0-9]/g, "");
+  if (rest.length === 1) {
+    // numero/@mencion o inicio
+    const maybeStart = parseStartDate(rest[0]);
+    const maybeNum = String(rest[0]).replace(/[^0-9]/g, "");
+    if (maybeStart && !maybeNum) startAt = maybeStart;
+    else { number = maybeNum || mentionedNum; name = mentionedNum && number === mentionedNum ? (m.quoted?.pushName || m.quoted?.name || "") : ""; }
+  } else if (rest.length === 2) {
+    const maybeStart = parseStartDate(rest[0]);
+    const maybeNum = String(rest[0]).replace(/[^0-9]/g, "");
     if (maybeStart && !maybeNum) {
       startAt = maybeStart;
-      number = String(parts[2]).replace(/[^0-9]/g, "") || mentionedNum;
+      number = String(rest[1]).replace(/[^0-9]/g, "") || mentionedNum;
       name = mentionedNum && number === mentionedNum ? (m.quoted?.pushName || m.quoted?.name || "") : "";
     } else {
       number = maybeNum || mentionedNum;
-      name = parts[2].trim();
+      name = rest[1].trim();
     }
-  } else {
-    // duracion | inicio | numero | nombre...
-    const maybeStart = parseStartDate(parts[1]);
+  } else if (rest.length >= 3) {
+    const maybeStart = parseStartDate(rest[0]);
     if (maybeStart) {
       startAt = maybeStart;
-      number = String(parts[2]).replace(/[^0-9]/g, "") || mentionedNum;
-      name = joinName(parts.slice(3));
+      number = String(rest[1]).replace(/[^0-9]/g, "") || mentionedNum;
+      name = joinName(rest.slice(2));
     } else {
-      // duracion | numero | nombre | ...
-      number = String(parts[1]).replace(/[^0-9]/g, "") || mentionedNum;
-      name = joinName(parts.slice(2));
+      number = String(rest[0]).replace(/[^0-9]/g, "") || mentionedNum;
+      name = joinName(rest.slice(1));
     }
   }
 
@@ -149,19 +163,15 @@ async function handler(m, { sock }) {
   if (!name && mentionedNum && number === mentionedNum) {
     name = m.quoted?.pushName || m.quoted?.name || String(number);
   }
-  if (!name) name = String(number);
+  // nombre/número opcionales: se completan cuando el comprador canjea el código
 
   const durationMs = parseDuration(durationStr);
   if (!durationMs) {
-    return m.reply(`❌ Duración no válida. Usa días (30) o 30d/12h/1m (permanente = lifetime).`);
+    return m.reply(`❌ Duración no válida. Usa: 1h, 1dia, 7dias, 1semana, 1mes, 2meses, permanente.`);
   }
 
   if (!startAt) {
     return m.reply(`❌ Fecha de inicio no válida. Usa DD/MM/YYYY (ej: 15/05/2026) o "hoy".`);
-  }
-
-  if (!number || number.length < 8) {
-    return m.reply(`❌ Número no válido. Ejemplo: ${m.prefix}genactivacion 30d | 54911223344 | Juan`);
   }
 
   await m.react("🕕");
@@ -192,7 +202,7 @@ async function handler(m, { sock }) {
 
     const buyerMsg =
       `🎫 *CÓDIGO DE ACTIVACIÓN*\n\n` +
-      `Hola *${name}*, tu código de activación del bot es:\n\n` +
+      `Hola${name ? ` *${name}*` : ""}, tu código de activación del bot es:\n\n` +
       `*${code}*\n\n` +
       `📅 Inicio del alquiler: *${startFmt}*\n` +
       `📆 Vencimiento: *${expiryFmt}*\n` +
@@ -201,26 +211,30 @@ async function handler(m, { sock }) {
       `*.activarbot ${code}*\n\n` +
       `_El código es de un solo uso. Cuando se active, recibirás la confirmación._`;
 
-    const jid = `${number}@s.whatsapp.net`;
+    const jid = number ? `${number}@s.whatsapp.net` : null;
     let sentPv = false;
-    try {
-      await sock.sendMessage(jid, { text: buyerMsg, mentions: [jid] });
-      sentPv = true;
-    } catch {}
+    if (jid) {
+      try {
+        await sock.sendMessage(jid, { text: buyerMsg, mentions: [jid] });
+        sentPv = true;
+      } catch {}
+    }
 
     await m.react("✅");
+    const buyerLine = number ? `Comprador: *${name || number}*\nNúmero: @${number}\n` : `Comprador: *(se asigna al canjear el código)*\n`;
     return m.reply(
       `✅ *CÓDIGO GENERADO*\n\n` +
         `Código: *${code}*\n` +
-        `Comprador: *${name}*\n` +
-        `Número: @${number}\n` +
+        buyerLine +
         `Inicio: *${startFmt}*\n` +
         `Vencimiento: *${expiryFmt}*\n` +
         `Duración: *${formatDuration(durationMs)}*\n\n` +
-        (sentPv
-          ? `El código se envió al PV del comprador.`
-          : `⚠️ No se pudo enviar el PV al comprador (debe iniciar chat con el bot). Entrégale el código manualmente.`),
-      { mentions: [jid] },
+        (jid
+          ? (sentPv
+              ? `El código se envió al PV del comprador.`
+              : `⚠️ No se pudo enviar el PV al comprador (debe iniciar chat con el bot). Entrégale el código manualmente.`)
+          : `Entrega este código al comprador. Cuando lo canjee en el grupo, se guardará su etiqueta/número en la lista.`),
+      jid ? { mentions: [jid] } : {},
     );
   } catch (error) {
     await m.react("☢");
