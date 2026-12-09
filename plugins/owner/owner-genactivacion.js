@@ -9,6 +9,7 @@
 import config from "../../config.js";
 import { getDatabase } from "../../src/lib/data/database.js";
 import moment from "moment-timezone";
+import { Button } from "../../src/lib/core/builder.js";
 
 const TZ = "America/Argentina/Buenos_Aires";
 
@@ -222,7 +223,7 @@ async function handler(m, { sock }) {
 
     await m.react("✅");
     const buyerLine = number ? `Comprador: *${name || number}*\nNúmero: @${number}\n` : `Comprador: *(se asigna al canjear el código)*\n`;
-    return m.reply(
+    const teks =
       `✅ *CÓDIGO GENERADO*\n\n` +
         `Código: *${code}*\n` +
         buyerLine +
@@ -233,9 +234,20 @@ async function handler(m, { sock }) {
           ? (sentPv
               ? `El código se envió al PV del comprador.`
               : `⚠️ No se pudo enviar el PV al comprador (debe iniciar chat con el bot). Entrégale el código manualmente.`)
-          : `Entrega este código al comprador. Cuando lo canjee en el grupo, se guardará su etiqueta/número en la lista.`),
-      jid ? { mentions: [jid] } : {},
-    );
+          : `Entrega este código al comprador. Cuando lo canjee en el grupo, se guardará su etiqueta/número en la lista.`);
+
+    try {
+      const btn = new Button(sock)
+        .setBody(teks)
+        .setFooter(config.bot?.name || "Ai Miku")
+        .addButton("cta_copy", {
+          display_text: "📋 Copiar código",
+          copy_code: code,
+        });
+      return await btn.send(m.chat, { quoted: m.raw || m, ...(jid ? { contextInfo: { mentionedJid: [jid] } } : {}) });
+    } catch {
+      return m.reply(teks, jid ? { mentions: [jid] } : {});
+    }
   } catch (error) {
     await m.react("☢");
     return m.reply("❌ Error al generar el código.");
