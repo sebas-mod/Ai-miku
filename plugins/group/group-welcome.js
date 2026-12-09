@@ -147,7 +147,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta) {
     const db = getDatabase();
     const groupData = db.getGroup(groupJid);
     if (groupData?.welcome !== true) return false;
-    const welcomeType = db.setting("welcomeType") || 1;
+    const welcomeType = Number(db.setting("welcomeType")) || 1;
     const realParticipant = resolveAnyLidToJid(
       participant,
       groupMeta?.participants || [],
@@ -163,7 +163,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta) {
     const text = await buildWelcomeMessage(
       realParticipant,
       groupMeta?.subject,
-      groupMeta?.descOwner,
+      groupMeta?.desc,
       memberCount,
       groupData?.welcomeMsg,
       groupMeta?.owner?.split("@")[0] || "",
@@ -332,9 +332,25 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta) {
         messageId: msg.key.id,
       });
     } else {
+      let canvasBuffer = null;
+      try {
+        canvasBuffer = await createWideDiscordCard(
+          userName,
+          ppUrl,
+          groupName,
+          memberCount.toLocaleString(),
+        );
+      } catch (e) {
+        console.error("Welcome Canvas Error:", e.message);
+      }
       await sock.sendMessage(groupJid, {
-        text: text,
+        image: canvasBuffer || getAssetBuffer("welcome"),
+        caption: text,
         mentions: [realParticipant],
+        contextInfo: {
+          ...saluranCtx(),
+          mentionedJid: [realParticipant],
+        },
       });
     }
     return true;

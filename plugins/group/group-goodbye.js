@@ -152,7 +152,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta) {
     const db = getDatabase();
     const groupData = db.getGroup(groupJid);
     if (groupData?.goodbye !== true && groupData?.leave !== true) return false;
-    const goodbyeType = db.setting("goodbyeType") || 1;
+    const goodbyeType = Number(db.setting("goodbyeType")) || 1;
     if (groupMeta?.participants) {
       cacheParticipantLids(groupMeta.participants);
     }
@@ -187,7 +187,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta) {
     const text = await buildGoodbyeMessage(
       realParticipant,
       groupMeta?.subject,
-      groupMeta?.descOwner,
+      groupMeta?.desc,
       memberCount,
       groupData?.goodbyeMsg,
       groupMeta?.owner?.split("@")[0] || "",
@@ -368,7 +368,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta) {
         console.error("Goodbye Canvas Error:", e.message);
       }
       await sock.sendMessage(groupJid, {
-        image: canvasBuffer,
+        image: canvasBuffer || getAssetBuffer("goodbye"),
         caption: text,
         mentions: [realParticipant],
         contextInfo: {
