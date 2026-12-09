@@ -10,13 +10,14 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function progressBar(percent, size = 10) {
   const filled = Math.round((percent / 100) * size);
-  return `${'▰'.repeat(filled)}${'▱'.repeat(Math.max(0, size - filled))}`;
+  const empty = Math.max(0, size - filled);
+  return `[${'█'.repeat(filled)}${'░'.repeat(empty)}]`;
 }
 
 export async function runMenuLoading(sock, chat, title = 'menu') {
   const steps = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
   const first = await sock.sendMessage(chat, {
-    text: `◉ *Preparando ${title}...*\n\n${progressBar(0)} 0%`,
+    text: `cargando ${title}...\n${progressBar(0)} 0%`,
   });
   const key = first?.key;
   if (!key) return;
@@ -24,7 +25,7 @@ export async function runMenuLoading(sock, chat, title = 'menu') {
   for (const percent of steps.slice(1)) {
     await delay(320);
     await sock.sendMessage(chat, {
-      text: `◉ *Preparando ${title}...*\n\n${progressBar(percent)} ${percent}%`,
+      text: `cargando ${title}...\n${progressBar(percent)} ${percent}%`,
       edit: key,
     });
   }

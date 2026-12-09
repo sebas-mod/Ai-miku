@@ -7,6 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import { getThumb, getJpegThumb } from "../../src/lib/core/media.js";
+import { runMenuLoading } from "../../src/lib/core/menu-loading.js";
 import fs from "fs";
 import sharp from "sharp";
 import { convertToVoiceNote } from "../../src/lib/core/vn-audio.js";
@@ -176,6 +177,7 @@ function findRequestedCategory(input, categories) {
 }
 
 async function handler(m, { sock, config: botConfig, db }) {
+  await runMenuLoading(sock, m.chat, "menu");
   const prefix = botConfig.command?.prefix || ".";
   const groupData = m.isGroup ? db.getGroup(m.chat) || {} : {};
   const botMode = groupData.botMode || "md";

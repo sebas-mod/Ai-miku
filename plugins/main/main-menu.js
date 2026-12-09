@@ -12,6 +12,7 @@ import {
   generateWAMessageFromContent,
 } from "@rexxhayanasi/elaina-baileys";
 import { formatUptime } from "../../src/lib/core/formatter.js";
+import { runMenuLoading } from "../../src/lib/core/menu-loading.js";
 import {
   getCommandsByCategory,
   getCategories,
@@ -143,6 +144,7 @@ let _headerCache = { key: null, media: null, ts: 0 };
 const HEADER_CACHE_TTL = 15 * 60 * 1000;
 
 async function handler(m, { sock, config: botConfig, db, uptime }) {
+  await runMenuLoading(sock, m.chat, "menu");
   const groupData = m.isGroup ? db.getGroup(m.chat) || {} : {};
   const botMode = groupData.botMode || "md";
 

@@ -8,6 +8,7 @@
  */
 import config from "../../config.js";
 import { getPluginsByCategory } from "../../src/lib/core/plugins.js";
+import { runMenuLoading } from "../../src/lib/core/menu-loading.js";
 import { sendMikuNativeMenu } from "../../src/lib/core/native-menu.js";
 
 const pluginConfig = {
@@ -36,6 +37,7 @@ const truncate = (text, max = 72) => {
 };
 
 async function handler(m, { sock }) {
+  await runMenuLoading(sock, m.chat, "menu");
   const prefix = m.prefix || config.command?.prefix || ".";
   const plugins = getPluginsByCategory("group")
     .filter((plugin) => plugin?.config?.isEnabled !== false)
