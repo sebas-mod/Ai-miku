@@ -61,7 +61,7 @@ async function handler(m, { sock }) {
         { key: 'groups', label: '👥 Grupos' },
         { key: 'settings', label: '⚙️ Settings' },
         { key: 'stats', label: '📊 Stats' },
-        { key: 'sewa', label: '🏪 Sewa' },
+
         { key: 'premium', label: '⭐ Premium' },
         { key: 'owner', label: '👑 Propietario' },
         { key: 'partner', label: '🤝 Partner' },

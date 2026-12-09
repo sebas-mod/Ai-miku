@@ -1714,22 +1714,10 @@ async function messageHandler(msg, sock, options = {}) {
 
         const jadibotBlockedCategories = [
           "owner",
-          "sewa",
           "panel",
           "store",
         ];
         const jadibotBlockedCommands = [
-          "sewa",
-          "sewabot",
-          "sewalist",
-          "listsewa",
-          "addsewa",
-          "delsewa",
-          "extendsewa",
-          "checksewa",
-          "sewainfo",
-          "sewagroup",
-          "stopsewa",
           "jadibot",
           "listjadibot",
           "addowner",

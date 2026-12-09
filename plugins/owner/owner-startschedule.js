@@ -37,7 +37,6 @@ async function handler(m, { sock, args }) {
 *Programadores disponibles:*
 • \`limitreset\` - Reinicio de límite diario
 • \`groupschedule\` - Programación de grupos
-• \`sewa\` - Verificación de alquiler
 • \`messages\` - Mensajes programados
 • \`all\` - Todos los programadores
 

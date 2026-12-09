@@ -729,34 +729,6 @@ async function startConnection(options = {}) {
             if (culikHandled) return;
           } catch { }
 
-          const sewaData = db?.db?.data?.sewa;
-
-          if (sewaData?.enabled) {
-            const groupSewa = sewaData.groups?.[event.id];
-            const isWhitelisted =
-              groupSewa &&
-              (groupSewa.isLifetime || groupSewa.expiredAt > Date.now());
-
-            if (!isWhitelisted) {
-              const ownerContact =
-                config.bot?.support || config.bot?.developer || "owner";
-              await sock.sendMessage(event.id, {
-                text:
-                  `⛔ *sᴇᴡᴀʙᴏᴛ*\n\n` +
-                  `> Este grupo no está registrado en el sistema de alquiler.\n` +
-                  `> El bot va a salir de este grupo.\n\n` +
-                  `_Contacta a ${ownerContact} para alquilar el bot._`,
-              });
-              await new Promise((r) => setTimeout(r, 2000));
-              await sock.groupLeave(event.id);
-              colors.logger.warn(
-                "sewa",
-                `auto-left non-whitelisted group: ${event.id}`,
-              );
-              return;
-            }
-          }
-
           const inviter = event.author || "";
           const inviterMention = inviter
             ? `@${inviter.split("@")[0]}`

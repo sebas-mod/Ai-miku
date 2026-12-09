@@ -208,7 +208,7 @@ function stopAllSchedulers() {
   }
   activeCronJobs.clear();
   if (groupScheduleSock) groupScheduleSock = null;
-  sewaSock = null;
+  activationSock = null;
   logger.info("Scheduler", "All schedulers stopped");
 }
 
@@ -234,10 +234,10 @@ const schedulerRegistry = {
     key: "groupSchedule",
     description: "Apertura/cierre automático del grupo",
   },
-  sewaChecker: {
-    name: "Sewa Checker",
-    key: "sewaChecker",
-    description: "Revisa alquileres vencidos cada 10 minutos",
+  activationChecker: {
+    name: "Activation Checker",
+    key: "activationChecker",
+    description: "Revisa activaciones vencidas cada 10 minutos",
   },
   scheduledMessages: {
     name: "Schedule Planner",
@@ -252,8 +252,8 @@ function isSchedulerRunning(name) {
     return activeCronJobs.has("dailyLimitReset");
   if (key === "groupschedule" || key === "groupsched" || key === "group")
     return activeCronJobs.has("groupSchedule");
-  if (key === "sewachecker" || key === "sewa")
-    return activeCronJobs.has("sewaChecker");
+  if (key === "activationchecker" || key === "activation")
+    return activeCronJobs.has("activationChecker");
   if (key === "scheduledmessages" || key === "messages" || key === "msg")
     return scheduledTasks.size > 0;
   return false;
@@ -280,10 +280,10 @@ function getFullSchedulerStatus() {
         stats: {},
       },
       {
-        name: "Sewa Checker",
-        key: "sewa",
-        running: activeCronJobs.has("sewaChecker"),
-        description: "Revisa alquileres vencidos cada 10 minutos",
+        name: "Activation Checker",
+        key: "activation",
+        running: activeCronJobs.has("activationChecker"),
+        description: "Revisa activaciones vencidas cada 10 minutos",
         lastRun: "-",
         stats: {},
       },
@@ -332,14 +332,14 @@ function stopSchedulerByName(name) {
     schedulerName = "Programación de grupos";
   }
 
-  if (key === "sewachecker" || key === "sewa") {
-    if (activeCronJobs.has("sewaChecker")) {
-      activeCronJobs.get("sewaChecker").stop();
-      activeCronJobs.delete("sewaChecker");
+  if (key === "activationchecker" || key === "activation") {
+    if (activeCronJobs.has("activationChecker")) {
+      activeCronJobs.get("activationChecker").stop();
+      activeCronJobs.delete("activationChecker");
       stopped = true;
-      schedulerName = "Sewa Checker";
+      schedulerName = "Activation Checker";
     }
-    sewaSock = null;
+    activationSock = null;
   }
 
   if (key === "scheduledmessages" || key === "messages" || key === "msg") {
@@ -383,11 +383,11 @@ function startSchedulerByName(name, sock, config = null) {
     }
   }
 
-  if (key === "sewachecker" || key === "sewa") {
-    if (sock && !activeCronJobs.has("sewaChecker")) {
-      startSewaChecker(sock);
+  if (key === "activationchecker" || key === "activation") {
+    if (sock && !activeCronJobs.has("activationChecker")) {
+      startActivationChecker(sock);
       started = true;
-      schedulerName = "Sewa Checker";
+      schedulerName = "Activation Checker";
     }
   }
 
@@ -403,7 +403,7 @@ function startSchedulerByName(name, sock, config = null) {
     if (sock) {
       initScheduler(cfg, sock);
       startGroupScheduleChecker(sock);
-      startSewaChecker(sock);
+      startActivationChecker(sock);
       return { started: true, name: "All Schedulers" };
     }
   }
@@ -592,123 +592,90 @@ async function startGroupScheduleChecker(sock) {
   );
 }
 
-let sewaSock = null;
+let activationSock = null;
 
-async function startSewaChecker(sock) {
-  sewaSock = sock;
+async function startActivationChecker(sock) {
+  activationSock = sock;
 
   const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
   const ONE_HOUR_MS = 60 * 60 * 1000;
 
-  if (activeCronJobs.has("sewaChecker")) {
-    activeCronJobs.get("sewaChecker").stop();
-    activeCronJobs.delete("sewaChecker");
+  if (activeCronJobs.has("activationChecker")) {
+    activeCronJobs.get("activationChecker").stop();
+    activeCronJobs.delete("activationChecker");
   }
 
   const doCheck = async () => {
     try {
       const db = getDatabase();
-      const sewaData = db.db.data.sewa;
-      if (
-        !sewaData ||
-        !sewaData.enabled ||
-        !sewaData.groups ||
-        Object.keys(sewaData.groups).length === 0
-      )
-        return;
+      const activations = db.setting("activations") || [];
+      if (!Array.isArray(activations) || activations.length === 0) return;
 
-      const sewaGroups = db.db.data.sewa.groups || {};
       const now = Date.now();
+      const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+      let remindedCount = 0;
       let expiredCount = 0;
-      let warnedCount = 0;
+      let changed = false;
 
-      for (const [groupId, data] of Object.entries(sewaGroups)) {
-        if (data.isLifetime) continue;
-        if (data.status === "expired") continue;
+      for (const act of activations) {
+        if (act.expired) continue;
+        const remaining = act.expiresAt - now;
 
-        if (data.expiredAt <= now) {
-          try {
-            await sewaSock.sendText(
-              groupId,
-              `⏰ *ALQUILER FINALIZADO*\n\nEl alquiler del bot en este grupo terminó.\nEl bot va a salir del grupo.\n\nContacta al dueño para renovar el alquiler.`,
-              null,
-              {
-                contextInfo: saluranCtx(),
-              },
-            ).catch(() => { });
-            await new Promise((r) => setTimeout(r, 2000));
-            await sewaSock.groupLeave(groupId).catch(() => { });
-          } catch (e) {
-            logger.error(
-              "Scheduler",
-              `No se pudo salir del grupo expirado: ${e.message}`,
-            );
-          } finally {
-            data.status = "expired";
-            data.expiredLeftAt = Date.now();
-            expiredCount++;
-            await new Promise((r) => setTimeout(r, 3000));
+        if (remaining <= 0) {
+          act.expired = true;
+          changed = true;
+          expiredCount++;
+          const jid = act.buyerNumber ? `${act.buyerNumber}@s.whatsapp.net` : null;
+          if (jid && activationSock) {
+            try {
+              await activationSock.sendMessage(jid, {
+                text:
+                  `⏰ *ACTIVACIÓN FINALIZADA*\n\n` +
+                  `El tiempo del bot en el grupo *${act.groupName || act.groupId}* terminó.\n\n` +
+                  `Contacta al dueño para renovar.`,
+              });
+            } catch {}
           }
           continue;
         }
 
-        const remaining = data.expiredAt - now;
-
-        if (remaining <= ONE_HOUR_MS && !data._warned1h) {
-          try {
-            const minutes = Math.floor(remaining / 60000);
-            await sewaSock.sendText(
-              groupId,
-              `⚠️ *AVISO DE ALQUILER*\n\n¡Quedan solo *${minutes} minutos* de alquiler!\nContacta al dueño para renovar cuanto antes.\n\nSi no se renueva, el bot saldrá automáticamente.`,
-              null,
-              {
-                contextInfo: saluranCtx(),
-              },
-            );
-            data._warned1h = true;
-            warnedCount++;
-            await new Promise((r) => setTimeout(r, 2000));
-          } catch { }
-        } else if (
-          remaining <= THREE_DAYS_MS &&
-          remaining > ONE_HOUR_MS &&
-          !data._warned3d
-        ) {
-          try {
-            const days = Math.floor(remaining / 86400000);
-            const hours = Math.floor((remaining % 86400000) / 3600000);
-            await sewaSock.sendText(
-              groupId,
-              `⚠️ *AVISO DE ALQUILER*\n\nQuedan *${days}d ${hours}h* de alquiler\nContacta al dueño para renovar cuanto antes.\n\nSi no se renueva, el bot saldrá automáticamente.`,
-              null,
-              {
-                contextInfo: saluranCtx(),
-              },
-            );
-            data._warned3d = true;
-            warnedCount++;
-            await new Promise((r) => setTimeout(r, 2000));
-          } catch { }
+        if (remaining <= ONE_DAY_MS && !act.reminded) {
+          act.reminded = true;
+          changed = true;
+          remindedCount++;
+          const jid = act.buyerNumber ? `${act.buyerNumber}@s.whatsapp.net` : null;
+          if (jid && activationSock) {
+            try {
+              await activationSock.sendMessage(jid, {
+                text:
+                  `⚠️ *RECORDATORIO*\n\n` +
+                  `La activación del bot en *${act.groupName || act.groupId}* vence en menos de 1 día.\n` +
+                  `Vence: *${new Date(act.expiresAt).toLocaleString("es-AR")}*\n\n` +
+                  `Contacta al dueño para renovar.`,
+              });
+            } catch {}
+          }
         }
       }
 
-      if (expiredCount > 0 || warnedCount > 0) {
+      if (changed) {
+        db.setting("activations", activations);
         db.db.write();
         logger.success(
           "Scheduler",
-          `Sewa check: ${expiredCount} expired, ${warnedCount} warned`,
+          `Activation check: ${expiredCount} expired, ${remindedCount} reminded`,
         );
       }
     } catch (error) {
-      logger.error("Scheduler", `Sewa check failed: ${error.message}`);
+      logger.error("Scheduler", `Activation check failed: ${error.message}`);
     }
   };
 
   doCheck();
 
   const job = new CronJob("*/10 * * * *", doCheck, null, true, TZ);
-  activeCronJobs.set("sewaChecker", job);
-  logger.info("Scheduler", "Sewa checker enabled (CronJob, every 10 minutes)");
+  activeCronJobs.set("activationChecker", job);
+  logger.info("Scheduler", "Activation checker enabled (CronJob, every 10 minutes)");
 }
 
 function startAutoBioChecker(sock) {
@@ -769,7 +736,7 @@ export {
   stopAllSchedulers,
   startDailyLimitReset,
   startGroupScheduleChecker,
-  startSewaChecker,
+  startActivationChecker,
   startAutoBioChecker,
   scheduleMessage,
   cancelScheduledMessage,
