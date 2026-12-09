@@ -142,11 +142,11 @@ async function buildWelcomeMessage(
 
   return msg;
 }
-async function sendWelcomeMessage(sock, groupJid, participant, groupMeta) {
+async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, options = {}) {
   try {
     const db = getDatabase();
     const groupData = db.getGroup(groupJid);
-    if (groupData?.welcome !== true) return false;
+    if (!options.simulate && groupData?.welcome !== true) return false;
     const welcomeType = Number(db.setting("welcomeType")) || 1;
     const realParticipant = resolveAnyLidToJid(
       participant,

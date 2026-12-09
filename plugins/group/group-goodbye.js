@@ -147,11 +147,11 @@ async function buildGoodbyeMessage(
   msg += `> 🌙 _La puerta queda abierta, tomodachi._ 🤍`;
   return msg;
 }
-async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta) {
+async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, options = {}) {
   try {
     const db = getDatabase();
     const groupData = db.getGroup(groupJid);
-    if (groupData?.goodbye !== true && groupData?.leave !== true) return false;
+    if (!options.simulate && groupData?.goodbye !== true && groupData?.leave !== true) return false;
     const goodbyeType = Number(db.setting("goodbyeType")) || 1;
     if (groupMeta?.participants) {
       cacheParticipantLids(groupMeta.participants);
