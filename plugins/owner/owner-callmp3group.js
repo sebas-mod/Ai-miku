@@ -16,6 +16,7 @@ import path from "path";
 import { execFile } from "child_process";
 import ffmpegInstaller from "@ffmpeg-installer/ffmpeg";
 import { MikuRuntime } from "../../src/lib/system/bridge.js";
+import { resolveFromSock } from "../../src/lib/core/lid.js";
 
 const makeVoipClient = baileys.makeVoipClient || baileys.default?.makeVoipClient;
 const TEMP_DIR = path.join(process.cwd(), "storage", "temp");
@@ -196,7 +197,44 @@ async function numeroDeTelefono(sock, jid) {
     if (limpio?.endsWith("@s.whatsapp.net")) return limpio.split("@")[0];
   } catch { }
 
+  try {
+    const pn = await resolveFromSock(jid, sock);
+    const limpio = normalizarJid(pn);
+    if (limpio?.endsWith("@s.whatsapp.net")) return limpio.split("@")[0];
+  } catch { }
+
   return null;
+}
+
+// Cambia los LID por números cuando WhatsApp los tiene guardados. La llamada
+// grupal timbra con las dos formas, pero el número es el dato importante.
+async function completarNumeros(sock, jids) {
+  const lids = [...new Set(jids.filter((jid) => jid.endsWith("@lid")))];
+  if (!lids.length) return jids;
+
+  const mapa = new Map();
+  try {
+    const pares = await Promise.race([
+      sock.signalRepository?.lidMapping?.getPNsForLIDs?.(lids) ?? null,
+      new Promise((r) => setTimeout(() => r(null), 6000)),
+    ]);
+    for (const par of pares || []) {
+      const lid = normalizarJid(par?.lid);
+      const pn = normalizarJid(par?.pn);
+      if (lid && pn?.endsWith("@s.whatsapp.net")) mapa.set(lid, pn);
+    }
+  } catch (e) {
+    console.log("[CALLMP3GROUP] No se pudo cambiar LID por número:", e?.message || e);
+  }
+
+  for (const lid of lids) {
+    if (mapa.has(lid)) continue;
+    const pn = await numeroDeTelefono(sock, lid);
+    if (pn) mapa.set(lid, `${pn}@s.whatsapp.net`);
+  }
+
+  console.log(`[CALLMP3GROUP] LID con número: ${mapa.size} de ${lids.length}`);
+  return [...new Set(jids.map((jid) => mapa.get(jid) || jid))];
 }
 
 async function resolverGrupo(sock, m, texto) {
@@ -314,6 +352,11 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     if (!seleccion.length) {
       return m.reply(`❌ No hay a quién llamar en *${nombreGrupo}*.`);
     }
+
+    // Sin número, la llamada se queda en "sonando" y no llega a nadie.
+    seleccion = await completarNumeros(sock, seleccion);
+    const conNumero = seleccion.filter((jid) => jid.endsWith("@s.whatsapp.net")).length;
+    const sinNumero = seleccion.length - conNumero;
 
     await m.react?.("⏳").catch?.(() => { });
     await m.reply(`🔍 Buscando la canción: *${titulo}*...`);
@@ -433,10 +476,14 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     console.log("[CALLMP3GROUP] Llamada creada:", {
       grupo: grupo.jid,
       participantes: seleccion.length,
-      conNumero: seleccion.filter((j) => j.endsWith("@s.whatsapp.net")).length,
-      soloLid: seleccion.filter((j) => j.endsWith("@lid")).length,
+      conNumero,
+      soloLid: sinNumero,
       duracion,
     });
+
+    setTimeout(() => {
+      console.log("[CALLMP3GROUP] Estado de la llamada a los 4 s:", call.state);
+    }, 4000);
 
     let conectado = false;
     call.on?.("connected", () => {
@@ -474,6 +521,19 @@ async function handler(m, { sock, text, command, prefix } = {}) {
           console.log("[CALLMP3GROUP] Audio cortado a la fuerza.");
         }
       } catch { }
+
+      // Aviso al dueño para saber por qué no timbró, sin mirar la consola.
+      if (!conectado) {
+        try {
+          m.reply?.(
+            `⚠️ La llamada terminó sin que nadie contestara.\n` +
+            `> Miembros llamados: ${seleccion.length}\n` +
+            `> Con número: ${conNumero}\n` +
+            `> Solo con LID: ${sinNumero}\n` +
+            `> Estado final: ${call.state}`
+          );
+        } catch { }
+      }
     };
 
     global.activeGroupCall = call;
