@@ -144,8 +144,7 @@ async function buildWelcomeMessage(
 }
 const BANNER_URL = "https://api-yosoyyo-api-ofc.onrender.com/api/image/welcome-banner";
 const BANNER_API_KEY = process.env.YOSOYO_API_KEY || "sebasapi2024";
-const BANNER_BG =
-  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&h=500&q=80";
+const BANNER_BG = "https://iili.io/oIJTI5v.jpg";
 const BANNER_DEFAULT_PP = "https://github.com/Andresv27728.png";
 
 async function createWelcomeBanner(userName, ppUrl, groupName) {
