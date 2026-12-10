@@ -142,6 +142,39 @@ async function buildWelcomeMessage(
 
   return msg;
 }
+const BANNER_URL = "https://api-yosoyyo-api-ofc.onrender.com/api/image/welcome-banner";
+const BANNER_API_KEY = process.env.YOSOYO_API_KEY || "sebasapi2024";
+const BANNER_BG =
+  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&h=500&q=80";
+const BANNER_DEFAULT_PP = "https://github.com/Andresv27728.png";
+
+async function createWelcomeBanner(userName, ppUrl, groupName) {
+  const profile = /^https?:\/\//i.test(String(ppUrl || "")) ? ppUrl : BANNER_DEFAULT_PP;
+  const { data } = await axios.get(BANNER_URL, {
+    params: {
+      width: 1000,
+      height: 500,
+      backgroundUrl: BANNER_BG,
+      profileUrl: profile,
+      profileSize: 200,
+      profileX: 500,
+      profileY: 200,
+      text1: /^\d+$/.test(String(userName || "")) ? "¡Bienvenido/a!" : `¡Bienvenido/a, ${userName}!`,
+      text1X: 500,
+      text1Y: 350,
+      text2: groupName || "Grupo",
+      text2X: 500,
+      text2Y: 400,
+      apiKey: BANNER_API_KEY,
+    },
+    responseType: "arraybuffer",
+    timeout: 30000,
+  });
+  const buffer = Buffer.from(data);
+  if (!buffer.length) throw new Error("El banner llegó vacío");
+  return buffer;
+}
+
 async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, options = {}) {
   try {
     const db = getDatabase();
@@ -334,14 +367,21 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
     } else {
       let canvasBuffer = null;
       try {
-        canvasBuffer = await createWideDiscordCard(
-          userName,
-          ppUrl,
-          groupName,
-          memberCount.toLocaleString(),
-        );
+        canvasBuffer = await createWelcomeBanner(userName, ppUrl, groupName);
       } catch (e) {
-        console.error("Welcome Canvas Error:", e.message);
+        console.error("Welcome Banner Error:", e?.response?.data?.message || e.message);
+      }
+      if (!canvasBuffer) {
+        try {
+          canvasBuffer = await createWideDiscordCard(
+            userName,
+            ppUrl,
+            groupName,
+            memberCount.toLocaleString(),
+          );
+        } catch (e) {
+          console.error("Welcome Canvas Error:", e.message);
+        }
       }
       await sock.sendMessage(groupJid, {
         image: canvasBuffer || getAssetBuffer("welcome"),
