@@ -11,6 +11,7 @@ import yts from "yt-search";
 import { youtube } from "btch-downloader";
 import axios from "axios";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { execFile } from "child_process";
 import ffmpegInstaller from "@ffmpeg-installer/ffmpeg";
@@ -21,6 +22,20 @@ const TEMP_DIR = path.join(process.cwd(), "storage", "temp");
 
 let voipClient = null;
 let voipSock = null;
+let llamadaEnCurso = false;
+
+const ESPERA_MOTOR_MS = 60000;
+const ESPERA_SONIDO_MS = 30000;
+const MEMORIA_MINIMA = 250 * 1024 * 1024;
+
+function conTiempoLimite(promesa, ms, etiqueta) {
+  return Promise.race([
+    promesa,
+    new Promise((_, rechazar) =>
+      setTimeout(() => rechazar(new Error(`${etiqueta} tardó más de ${Math.round(ms / 1000)} s`)), ms),
+    ),
+  ]);
+}
 
 const pluginConfig = {
   name: "callmp3group",
@@ -168,6 +183,8 @@ async function resolverGrupo(sock, m, texto) {
 async function handler(m, { sock, text, command, prefix } = {}) {
   if (!m.isOwner) return m.reply("❌ Solo para el dueño del bot.");
 
+  if (llamadaEnCurso) return m.reply("⏳ Ya hay una llamada en curso. Espera a que termine.");
+
   if (!makeVoipClient) {
     return m.reply("❌ Tu versión de `@rexxhayanasi/elaina-baileys` no tiene `makeVoipClient`.");
   }
@@ -291,16 +308,29 @@ async function handler(m, { sock, text, command, prefix } = {}) {
 
     const duracion = (await getAudioDurationSec(filePath, video.seconds || 180)) + 3;
 
+    if (os.freemem() < MEMORIA_MINIMA) {
+      return m.reply(
+        "❌ El servidor tiene poca memoria libre. El motor de llamadas usa mucho y puede apagar el bot.\n" +
+        "> Libera memoria o usa un plan con más RAM.",
+      );
+    }
+
+    llamadaEnCurso = true;
     if (!voipClient || voipSock !== sock) {
       // ffmpegPath es obligatorio si ffmpeg no está en el PATH del servidor.
-      voipClient = await makeVoipClient(sock, {
-        ffmpegPath: ffmpegInstaller?.path,
-      });
+      voipClient = await conTiempoLimite(
+        makeVoipClient(sock, { ffmpegPath: ffmpegInstaller?.path }),
+        ESPERA_MOTOR_MS,
+        "El motor de llamadas",
+      );
       voipSock = sock;
     }
 
     if (individual) {
-      if (!seleccion?.length) return m.reply("❌ No hay a quién llamar en ese grupo.");
+      if (!seleccion?.length) {
+        llamadaEnCurso = false;
+        return m.reply("❌ No hay a quién llamar en ese grupo.");
+      }
       let ok = 0;
       let fallaron = 0;
       for (let i = 0; i < seleccion.length; i += 1) {
@@ -323,6 +353,7 @@ async function handler(m, { sock, text, command, prefix } = {}) {
           console.error(`[CALLMP3GROUP] Falló la llamada a ${num}:`, e?.message || e);
         }
       }
+      llamadaEnCurso = false;
       try { if (filePath && fs.existsSync(filePath)) fs.unlinkSync(filePath); } catch { }
       await m.react?.("✅").catch?.(() => { });
       return m.reply(
@@ -353,13 +384,26 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       participantes: seleccion ? seleccion : "todos",
       duracion,
     });
-    call.on?.("ringing", () => console.log("[CALLMP3GROUP] Está sonando en el grupo."));
+
+    let sono = false;
+    call.on?.("ringing", () => {
+      sono = true;
+      console.log("[CALLMP3GROUP] Está sonando en el grupo.");
+    });
+
+    // Si en 30 s nadie recibe la llamada, se corta para no dejar el motor colgado.
+    setTimeout(() => {
+      if (sono) return;
+      console.log("[CALLMP3GROUP] Nadie recibió la llamada en 30 s; se corta.");
+      try { call.end?.(); } catch { }
+    }, ESPERA_SONIDO_MS);
     call.on?.("connected", () => console.log("[CALLMP3GROUP] Alguien contestó."));
 
     let limpiado = false;
     const cleanup = () => {
       if (limpiado) return;
       limpiado = true;
+      llamadaEnCurso = false;
       if (global.activeGroupCall === call) global.activeGroupCall = null;
       if (global.activeGroupCallCleanup === cleanup) global.activeGroupCallCleanup = null;
 
@@ -393,6 +437,7 @@ async function handler(m, { sock, text, command, prefix } = {}) {
 
     await m.react?.("✅").catch?.(() => { });
   } catch (e) {
+    llamadaEnCurso = false;
     console.error("[CALLMP3GROUP]", e);
     try {
       if (filePath && fs.existsSync(filePath)) fs.unlinkSync(filePath);

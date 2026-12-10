@@ -11,6 +11,7 @@ import yts from "yt-search";
 import { youtube } from "btch-downloader";
 import axios from "axios";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { execFile } from "child_process";
 import ffmpegInstaller from "@ffmpeg-installer/ffmpeg";
@@ -21,6 +22,19 @@ const TEMP_DIR = path.join(process.cwd(), "storage", "temp");
 
 let voipClient = null;
 let voipSock = null;
+let llamadaEnCurso = false;
+
+const ESPERA_MOTOR_MS = 60000;
+const MEMORIA_MINIMA = 250 * 1024 * 1024;
+
+function conTiempoLimite(promesa, ms, etiqueta) {
+  return Promise.race([
+    promesa,
+    new Promise((_, rechazar) =>
+      setTimeout(() => rechazar(new Error(`${etiqueta} tardó más de ${Math.round(ms / 1000)} s`)), ms),
+    ),
+  ]);
+}
 
 const pluginConfig = {
   name: "callmp3",
@@ -78,6 +92,8 @@ async function hasWrtc() {
 
 async function handler(m, { sock, text, command, prefix } = {}) {
   if (!m.isOwner) return m.reply("❌ Solo para el dueño del bot.");
+
+  if (llamadaEnCurso) return m.reply("⏳ Ya hay una llamada en curso. Espera a que termine.");
 
   if (!makeVoipClient) {
     return m.reply("❌ Tu versión de `@rexxhayanasi/elaina-baileys` no tiene `makeVoipClient`.");
@@ -142,11 +158,21 @@ async function handler(m, { sock, text, command, prefix } = {}) {
 
     const duracion = (await getAudioDurationSec(filePath, video.seconds || 180)) + 3;
 
+    if (os.freemem() < MEMORIA_MINIMA) {
+      return m.reply(
+        "❌ El servidor tiene poca memoria libre. El motor de llamadas usa mucho y puede apagar el bot.\n" +
+        "> Libera memoria o usa un plan con más RAM.",
+      );
+    }
+
+    llamadaEnCurso = true;
     if (!voipClient || voipSock !== sock) {
       // ffmpegPath es obligatorio si ffmpeg no está en el PATH del servidor.
-      voipClient = await makeVoipClient(sock, {
-        ffmpegPath: ffmpegInstaller?.path,
-      });
+      voipClient = await conTiempoLimite(
+        makeVoipClient(sock, { ffmpegPath: ffmpegInstaller?.path }),
+        ESPERA_MOTOR_MS,
+        "El motor de llamadas",
+      );
       voipSock = sock;
     }
 
@@ -161,6 +187,7 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     const cleanup = () => {
       if (limpiado) return;
       limpiado = true;
+      llamadaEnCurso = false;
       if (global.activeCall === call) global.activeCall = null;
       if (global.activeCallCleanup === cleanup) global.activeCallCleanup = null;
 
@@ -194,6 +221,7 @@ async function handler(m, { sock, text, command, prefix } = {}) {
 
     await m.react?.("✅").catch?.(() => { });
   } catch (e) {
+    llamadaEnCurso = false;
     console.error("[CALLMP3]", e);
     try {
       if (filePath && fs.existsSync(filePath)) fs.unlinkSync(filePath);
