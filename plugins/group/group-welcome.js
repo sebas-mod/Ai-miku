@@ -13,6 +13,8 @@ import { createWideDiscordCard } from "../../src/lib/core/welcome-card.js";
 import {
   resolveAnyLidToJid,
   resolveFromSock,
+  isLidConverted,
+  normalizeToPhoneNumber,
 } from "../../src/lib/core/lid.js";
 import path from "path";
 import fs from "fs";
@@ -102,6 +104,7 @@ async function buildWelcomeMessage(
   const quote = quotes[Math.floor(Math.random() * quotes.length)];
   const emoji = emojis[Math.floor(Math.random() * emojis.length)];
   const username = displayName || participant?.split("@")[0] || "User";
+  const userTag = tagText(username);
   const now = moment().tz("America/Argentina/Buenos_Aires");
   const dayNames = {
     Sunday: "Domingo",
@@ -130,7 +133,7 @@ async function buildWelcomeMessage(
   let msg = `°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°\n\n`;
   msg += `      ${emoji} *BIENVENIDO / A* ${emoji}\n\n`;
   msg += `°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°\n\n`;
-  msg += `👋 ${greeting} *${username}*\n\n`;
+  msg += `👋 ${greeting} *${userTag}*\n\n`;
   msg += `Te damos la bienvenida a *${groupName}*.\n`;
   msg += `Ya eres parte de la familia 🌱\n`;
   msg += `▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n`;
@@ -208,12 +211,24 @@ async function getMemberDisplayName(sock, jid, participantRaw, groupMeta, groupJ
   // 4) Consulta general del bot (contactos, perfil comercial, onWhatsApp)
   try {
     if (typeof sock?.getName === "function") {
-      const name = cleanName(await sock.getName(jid, groupJid));
+      const found = String((await sock.getName(jid, groupJid)) || "").trim();
+      if (/^\+?\d{7,}$/.test(found)) return found.replace(/\D/g, "");
+      const name = cleanName(found);
       if (name) return name;
     }
   } catch { }
 
-  return "nuevo miembro";
+  // 5) Sin nombre: usar el número real (o el LID) para poder etiquetar
+  for (const id of ids) {
+    const number = normalizeToPhoneNumber(id, groupMeta?.participants || []);
+    if (number) return number;
+  }
+  const raw = String(jid || "").split("@")[0];
+  return raw;
+}
+
+function tagText(nick) {
+  return /^\d+$/.test(String(nick || "")) ? `@${nick}` : nick;
 }
 
 async function createWelcomeBanner(userName, ppUrl, groupName) {
@@ -275,6 +290,10 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
       groupJid,
     );
     const userName = memberName;
+    const mentionJid =
+      realParticipant?.endsWith("@s.whatsapp.net") && isLidConverted(realParticipant)
+        ? realParticipant.replace("@s.whatsapp.net", "@lid")
+        : realParticipant;
     let ppUrl = BANNER_DEFAULT_PP;
     try {
       ppUrl = await sock.profilePictureUrl(realParticipant, "image");
@@ -306,7 +325,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
       await sock.sendMessage(groupJid, {
         interactiveMessage: {
           body: {
-            text: `👋 Bienvenido *${userName}*`,
+            text: `👋 Bienvenido *${tagText(userName)}*`,
           },
           footer: { text: config.bot?.name || "Ai Miku" },
           header: { title: "Welcome", hasMediaAttachment: false },
@@ -338,7 +357,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
           },
           contextInfo: {
             ...saluranCtx(),
-            mentionedJid: [realParticipant],
+            mentionedJid: [mentionJid],
           },
         },
       });
@@ -353,20 +372,20 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
           groupMeta?.owner?.split("@")[0] || "",
           config.command?.prefix || ".",
         )
-        : `*Hola* ${userName} 👋\nBienvenido al grupo *${groupName}* 🌸`;
+        : `*Hola* ${tagText(userName)} 👋\nBienvenido al grupo *${groupName}* 🌸`;
       await sock.sendMessage(groupJid, {
         text: textOnly,
         contextInfo: {
           ...saluranCtx(),
-          mentionedJid: [realParticipant]
+          mentionedJid: [mentionJid]
         },
       });
     } else if (welcomeType === 4) {
       await sock.sendText(groupJid, text, null, {
-        mentions: [realParticipant],
+        mentions: [mentionJid],
         contextInfo: {
           ...saluranCtx(),
-          mentionedJid: [realParticipant],
+          mentionedJid: [mentionJid],
         },
       });
     } else if (welcomeType === 5) {
@@ -382,7 +401,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
         },
         {
           contextInfo: {
-            mentionedJid: [realParticipant],
+            mentionedJid: [mentionJid],
           }
         }
       );
@@ -391,7 +410,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
         image: getAssetBuffer("welcome"),
         caption: text,
         contextInfo: {
-          mentionedJid: [realParticipant],
+          mentionedJid: [mentionJid],
         }
       });
     } else if (welcomeType === 7) {
@@ -428,7 +447,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
                 text: config.bot?.name || "Ai Miku"
               },
               contextInfo: {
-                mentionedJid: [realParticipant],
+                mentionedJid: [mentionJid],
                 isForwarded: true,
                 forwardingScore: 9
               },
@@ -476,10 +495,10 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
       await sock.sendMessage(groupJid, {
         image: canvasBuffer || getAssetBuffer("welcome"),
         caption: text,
-        mentions: [realParticipant],
+        mentions: [mentionJid],
         contextInfo: {
           ...saluranCtx(),
-          mentionedJid: [realParticipant],
+          mentionedJid: [mentionJid],
         },
       });
     }
@@ -592,4 +611,5 @@ export {
   handler,
   sendWelcomeMessage,
   getMemberDisplayName,
+  tagText,
 };

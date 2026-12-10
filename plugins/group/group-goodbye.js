@@ -19,7 +19,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 import { createGoodbyeCard } from "../../src/lib/core/welcome-card.js";
 import { resolveAnyLidToJid } from "../../src/lib/core/lid.js";
-import { getMemberDisplayName } from "./group-welcome.js";
+import { getMemberDisplayName, tagText } from "./group-welcome.js";
 import path from "path";
 import fs from "fs";
 import te from "../../src/lib/core/error.js";
@@ -134,7 +134,7 @@ async function buildGoodbyeMessage(
   let msg = `°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°\n\n`;
   msg += `      🌙 *HASTA PRONTO* 🌙\n\n`;
   msg += `°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°\n\n`;
-  msg += `${emoji} ${farewell}, *@${username}*\n\n`;
+  msg += `${emoji} ${farewell}, *${tagText(username)}*\n\n`;
   msg += `Gracias por haber estado en *${groupName}*.\n`;
   msg += `Te deseamos lo mejor en tu camino 🌸\n`;
   msg += `▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n`;
@@ -187,6 +187,10 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
       groupMeta,
       groupJid,
     );
+    const mentionJid =
+      realParticipant?.endsWith("@s.whatsapp.net") && isLidConverted(realParticipant)
+        ? realParticipant.replace("@s.whatsapp.net", "@lid")
+        : realParticipant;
     let ppUrl = "https://github.com/Andresv27728.png";
     try {
       ppUrl = (await sock.profilePictureUrl(realParticipant, "image")) || ppUrl;
@@ -218,7 +222,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
       await sock.sendMessage(groupJid, {
         interactiveMessage: {
           body: {
-            text: `👋 *Sayonara* *${userName}*`,
+            text: `👋 *Sayonara* *${tagText(userName)}*`,
           },
           footer: { text: config.bot?.name || "Ai Miku" },
           header: { title: "Goodbye", hasMediaAttachment: false },
@@ -250,7 +254,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
           },
           contextInfo: {
             ...saluranCtx(),
-            mentionedJid: [realParticipant],
+            mentionedJid: [mentionJid],
           },
         },
       });
@@ -265,20 +269,20 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
           groupMeta?.owner?.split("@")[0] || "",
           config.command?.prefix || ".",
         )
-        : `*Sayonara* ${userName} 👋`;
+        : `*Sayonara* ${tagText(userName)} 👋`;
       await sock.sendMessage(groupJid, {
         text: textOnly,
         contextInfo: {
           ...saluranCtx(),
-          mentionedJid: [realParticipant]
+          mentionedJid: [mentionJid]
         },
       });
     } else if (goodbyeType === 4) {
       await sock.sendText(groupJid, text, null, {
-        mentions: [realParticipant],
+        mentions: [mentionJid],
         contextInfo: {
           ...saluranCtx(),
-          mentionedJid: [realParticipant],
+          mentionedJid: [mentionJid],
         },
       });
     } else if (goodbyeType === 5) {
@@ -288,13 +292,13 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
           caption: "https://goodbye.guys " + text,
           url: "https://goodbye.guys",
           title: `Despedida de ${groupName}`,
-          description: `👋 Sayonara ${userName}!`,
+          description: `👋 Sayonara ${tagText(userName)}!`,
           image: ppUrl,
           previewType: 1,
         },
         {
           contextInfo: {
-            mentionedJid: [realParticipant],
+            mentionedJid: [mentionJid],
           }
         }
       );
@@ -303,7 +307,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
         image: getAssetBuffer("goodbye"),
         caption: text,
         contextInfo: {
-          mentionedJid: [realParticipant],
+          mentionedJid: [mentionJid],
         }
       });
     } else if (goodbyeType === 7) {
@@ -340,7 +344,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
                 text: config.bot?.name || "Ai Miku"
               },
               contextInfo: {
-                mentionedJid: [realParticipant],
+                mentionedJid: [mentionJid],
                 isForwarded: true,
                 forwardingScore: 9
               },
@@ -378,10 +382,10 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
       await sock.sendMessage(groupJid, {
         image: canvasBuffer || getAssetBuffer("goodbye"),
         caption: text,
-        mentions: [realParticipant],
+        mentions: [mentionJid],
         contextInfo: {
           ...saluranCtx(),
-          mentionedJid: [realParticipant]
+          mentionedJid: [mentionJid]
         },
       });
     }
