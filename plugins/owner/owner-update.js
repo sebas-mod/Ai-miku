@@ -1,4 +1,6 @@
 import { execSync, spawn } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
 
 const pluginConfig = {
   name: "update",
@@ -27,6 +29,29 @@ function enPanel() {
       process.env.SERVER_MEMORY ||
       /\/home\/container/.test(process.cwd()),
   );
+}
+
+async function recargarPlugins() {
+  const { hotReloadPlugin } = await import("../../src/lib/core/plugins.js");
+  const base = path.join(process.cwd(), "plugins");
+  const archivos = [];
+  const recorrer = (dir) => {
+    for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, item.name);
+      if (item.isDirectory()) recorrer(full);
+      else if (item.name.endsWith(".js") && !item.name.startsWith("_")) archivos.push(full);
+    }
+  };
+  recorrer(base);
+
+  let ok = 0;
+  for (const archivo of archivos) {
+    try {
+      const r = await hotReloadPlugin(archivo);
+      if (r?.success) ok++;
+    } catch {}
+  }
+  return { ok, total: archivos.length };
 }
 
 function scheduleRestart() {
@@ -60,9 +85,15 @@ async function handler(m, { text }) {
 
     if (messager.includes("Updating") || messager.trim()) {
       if (enPanel()) {
-        return m.reply(
-          `*[ UPDATE ]*\n\n${messager}\n\n> Código actualizado. Ahora toca el botón *Reiniciar* del panel para aplicar los cambios.`,
-        );
+        // El panel no reinicia solo: se recargan los plugins sin apagar el bot.
+        let recarga = null;
+        try {
+          recarga = await recargarPlugins();
+        } catch {}
+        const extra = recarga
+          ? `\n> Plugins recargados: *${recarga.ok}/${recarga.total}*. No hace falta reiniciar.`
+          : `\n> Toca *Reiniciar* en el panel para aplicar los cambios.`;
+        return m.reply(`*[ UPDATE ]*\n\n${messager}${extra}`);
       }
       await m.reply(`*[ UPDATE ]*\n\n${messager}\n\n> Reiniciando...`);
       scheduleRestart();
