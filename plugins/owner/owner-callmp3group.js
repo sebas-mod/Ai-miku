@@ -76,9 +76,17 @@ async function hasWrtc() {
   }
 }
 
+const LINK_RE = /(?:https?:\/\/)?chat\.whatsapp\.com\/([A-Za-z0-9]+)/gi;
+
 function extraerLinkGrupo(texto) {
-  const match = String(texto || "").match(/chat\.whatsapp\.com\/([A-Za-z0-9]+)/i);
-  return match?.[1] || null;
+  const match = String(texto || "").match(LINK_RE);
+  if (!match?.[0]) return null;
+  const code = String(match[0]).split("/").pop();
+  return code || null;
+}
+
+function quitarLink(texto) {
+  return String(texto || "").replace(LINK_RE, " ").replace(/\s+/g, " ").trim();
 }
 
 async function resolverGrupo(sock, m, texto) {
@@ -116,8 +124,7 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     );
   }
 
-  const sinLink = rawText.replace(/chat\.whatsapp\.com\/[A-Za-z0-9]+/i, "").replace(/^\s*[|,-]\s*/, "");
-  const titulo = sinLink.replace(/^\|\s*/, "").trim();
+  const titulo = quitarLink(rawText).replace(/^[|,\-]+\s*/, "").trim();
 
   if (!titulo) {
     return m.reply(`❌ Falta el título de la canción.\nEjemplo: ${cmdPrefix}${cmdName} on my way`);
