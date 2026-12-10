@@ -259,6 +259,7 @@ async function handler(m, { sock, text, command, prefix } = {}) {
 
     if (!fs.existsSync(TEMP_DIR)) fs.mkdirSync(TEMP_DIR, { recursive: true });
     filePath = path.join(TEMP_DIR, `callgc_${Date.now()}.mp3`);
+    console.log("[CALLMP3GROUP] Audio:", filePath);
 
     const res = await axios.get(audioUrl, { responseType: "stream", timeout: 60000 });
     const writer = fs.createWriteStream(filePath);
@@ -269,10 +270,19 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       res.data.on("error", reject);
     });
 
+    const peso = fs.statSync(filePath).size;
+    if (!peso || peso < 10000) {
+      return m.reply("❌ El audio bajó vacío o incompleto. Prueba con otra canción.");
+    }
+    console.log(`[CALLMP3GROUP] Audio listo: ${peso} bytes`);
+
     const duracion = (await getAudioDurationSec(filePath, video.seconds || 180)) + 3;
 
     if (!voipClient || voipSock !== sock) {
-      voipClient = await makeVoipClient(sock);
+      // ffmpegPath es obligatorio si ffmpeg no está en el PATH del servidor.
+      voipClient = await makeVoipClient(sock, {
+        ffmpegPath: ffmpegInstaller?.path,
+      });
       voipSock = sock;
     }
 
@@ -292,6 +302,13 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       audioSource: filePath,
       ...(seleccion ? { participants: seleccion } : {}),
     });
+    console.log("[CALLMP3GROUP] Llamada creada:", {
+      grupo: grupo.jid,
+      participantes: seleccion ? seleccion : "todos",
+      duracion,
+    });
+    call.on?.("ringing", () => console.log("[CALLMP3GROUP] Está sonando en el grupo."));
+    call.on?.("connected", () => console.log("[CALLMP3GROUP] Alguien contestó."));
 
     let limpiado = false;
     const cleanup = () => {

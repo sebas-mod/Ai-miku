@@ -135,10 +135,18 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       res.data.on("error", reject);
     });
 
+    const peso = fs.statSync(filePath).size;
+    if (!peso || peso < 10000) {
+      return m.reply("❌ El audio bajó vacío o incompleto. Prueba con otra canción.");
+    }
+
     const duracion = (await getAudioDurationSec(filePath, video.seconds || 180)) + 3;
 
     if (!voipClient || voipSock !== sock) {
-      voipClient = await makeVoipClient(sock);
+      // ffmpegPath es obligatorio si ffmpeg no está en el PATH del servidor.
+      voipClient = await makeVoipClient(sock, {
+        ffmpegPath: ffmpegInstaller?.path,
+      });
       voipSock = sock;
     }
 
