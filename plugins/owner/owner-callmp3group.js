@@ -143,25 +143,59 @@ function limpiarNumeros(texto) {
     .filter((n) => n.length >= 8 && n.length <= 20);
 }
 
-function buscarParticipante(participantes, numero) {
-  for (const p of participantes || []) {
-    const datos = [p.id, p.jid, p.lid, p.phoneNumber]
-      .filter(Boolean)
-      .map((v) => {
-        const texto = String(v);
-        const digitos = texto.split("@")[0].replace(/\D/g, "");
-        return { digitos, esLid: texto.endsWith("@lid") || digitos.length >= 14 };
-      });
+// Deja el JID en la forma número@servidor, sin el dispositivo (:12).
+function normalizarJid(valor) {
+  const texto = String(valor || "").trim();
+  const [usuario, servidor] = texto.split("@");
+  if (!usuario || !servidor) return null;
+  const numero = usuario.split(":")[0].replace(/\D/g, "");
+  if (!numero) return null;
+  const dominio = servidor === "lid" || servidor === "hosted.lid" ? "lid" : "s.whatsapp.net";
+  return `${numero}@${dominio}`;
+}
 
-    const coincide = datos.some(({ digitos, esLid }) => {
-      if (!digitos) return false;
+// La llamada grupal necesita el número real. En los grupos con LID, `id` es el
+// LID y el número viene en `phoneNumber`; si no hay número, se usa el LID.
+function jidPrincipal(participante) {
+  const candidatos = [participante?.phoneNumber, participante?.id, participante?.jid]
+    .map(normalizarJid)
+    .filter(Boolean);
+
+  const numero = candidatos.find((jid) => jid.endsWith("@s.whatsapp.net"));
+  if (numero) return numero;
+
+  return candidatos[0] || normalizarJid(participante?.lid) || null;
+}
+
+function buscarParticipantes(participantes, numero) {
+  const encontrados = [];
+  for (const p of participantes || []) {
+    const datos = [p.id, p.jid, p.lid, p.phoneNumber].map(normalizarJid).filter(Boolean);
+
+    const coincide = datos.some((jid) => {
+      const digitos = jid.split("@")[0];
       if (digitos === numero) return true;
-      if (esLid) return false;
+      if (jid.endsWith("@lid")) return false;
       return digitos.length >= 10 && numero.length >= 10 && digitos.slice(-10) === numero.slice(-10);
     });
 
-    if (coincide) return p.id || p.jid || p.lid;
+    const principal = jidPrincipal(p);
+    if (coincide && principal) encontrados.push(principal);
   }
+  return [...new Set(encontrados)];
+}
+
+// Convierte un LID en número de teléfono para el modo "uno por uno".
+async function numeroDeTelefono(sock, jid) {
+  const numero = String(jid).split("@")[0];
+  if (String(jid).endsWith("@s.whatsapp.net")) return numero;
+
+  try {
+    const pn = await sock.signalRepository?.lidMapping?.getPNForLID?.(jid);
+    const limpio = normalizarJid(pn);
+    if (limpio?.endsWith("@s.whatsapp.net")) return limpio.split("@")[0];
+  } catch { }
+
   return null;
 }
 
@@ -247,14 +281,24 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     }
     const nombreGrupo = meta.subject || grupo.nombre || "el grupo";
 
+    // Armamos la lista nosotros: así siempre va el número de cada miembro
+    // y la llamada grupal puede timbrar, aunque el grupo use LID.
+    const selfId = String(sock.user?.id || sock.authState?.creds?.me?.id || "")
+      .split(":")[0]
+      .split("@")[0];
+    const todos = (meta.participants || [])
+      .map(jidPrincipal)
+      .filter((jid) => jid && jid.split("@")[0] !== selfId);
+    const todosUnicos = [...new Set(todos)];
+
     // Si el dueño eligió números, se llama solo a esos y no a todo el grupo.
-    let seleccion = null;
+    let seleccion = todosUnicos;
     let noEncontrados = [];
     if (numeros && numeros.length) {
       const jids = [];
       for (const numero of numeros) {
-        const jid = buscarParticipante(meta.participants, numero);
-        if (jid) jids.push(jid);
+        const encontrados = buscarParticipantes(meta.participants, numero);
+        if (encontrados.length) jids.push(...encontrados);
         else noEncontrados.push(numero);
       }
       const unicos = [...new Set(jids)];
@@ -267,13 +311,8 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       seleccion = unicos;
     }
 
-    if (individual && !seleccion) {
-      const selfId = String(sock.user?.id || sock.authState?.creds?.me?.id || "")
-        .split(":")[0]
-        .split("@")[0];
-      seleccion = (meta.participants || [])
-        .map((p) => p.id || p.jid || p.lid)
-        .filter((jid) => jid && String(jid).split("@")[0] !== selfId);
+    if (!seleccion.length) {
+      return m.reply(`❌ No hay a quién llamar en *${nombreGrupo}*.`);
     }
 
     await m.react?.("⏳").catch?.(() => { });
@@ -319,7 +358,12 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     if (!voipClient || voipSock !== sock) {
       // ffmpegPath es obligatorio si ffmpeg no está en el PATH del servidor.
       voipClient = await conTiempoLimite(
-        makeVoipClient(sock, { ffmpegPath: ffmpegInstaller?.path }),
+        makeVoipClient(sock, {
+          ffmpegPath: ffmpegInstaller?.path,
+          // Muestra los pasos del motor en la consola: sirven para saber
+          // dónde se corta cuando una llamada no timbra.
+          logger: (...args) => console.log("[VOIP]", ...args),
+        }),
         ESPERA_MOTOR_MS,
         "El motor de llamadas",
       );
@@ -327,7 +371,7 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     }
 
     if (individual) {
-      if (!seleccion?.length) {
+      if (!seleccion.length) {
         llamadaEnCurso = false;
         return m.reply("❌ No hay a quién llamar en ese grupo.");
       }
@@ -335,10 +379,16 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       let fallaron = 0;
       for (let i = 0; i < seleccion.length; i += 1) {
         const jid = seleccion[i];
-        const num = String(jid).split("@")[0];
+        // La llamada 1 a 1 solo entiende números, no LID.
+        const num = await numeroDeTelefono(sock, jid);
+        if (!num) {
+          fallaron += 1;
+          console.log(`[CALLMP3GROUP] Sin número para ${jid}; se omite.`);
+          continue;
+        }
         try {
           await m.reply(`📞 Llamando a *+${num}* (${i + 1}/${seleccion.length})...`);
-          const llamada = await voipClient.call(jid, {
+          const llamada = await voipClient.call(num, {
             durationMs: duracion * 1000,
             audioSource: filePath,
           });
@@ -363,9 +413,9 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       );
     }
 
-    const quienes = seleccion
-      ? `Solo a ${seleccion.length} número(s): *${(numeros || []).filter((n) => !noEncontrados.includes(n)).map((n) => `+${n}`).join(", ")}*`
-      : "A todos los miembros";
+    const quienes = numeros?.length
+      ? `Solo a ${seleccion.length} número(s): *${numeros.filter((n) => !noEncontrados.includes(n)).map((n) => `+${n}`).join(", ")}*`
+      : `A todo el grupo (${seleccion.length} miembros)`;
 
     await m.reply(
       `📞 Llamando al grupo *${nombreGrupo}* mientras suena *${video.title}* (${duracion} segundos)...\n` +
@@ -377,32 +427,36 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     const call = await voipClient.callGroup(grupo.jid, {
       durationMs: duracion * 1000,
       audioSource: filePath,
-      ...(seleccion ? { participants: seleccion } : {}),
+      metadata: meta,
+      participants: seleccion,
     });
     console.log("[CALLMP3GROUP] Llamada creada:", {
       grupo: grupo.jid,
-      participantes: seleccion ? seleccion : "todos",
+      participantes: seleccion.length,
+      conNumero: seleccion.filter((j) => j.endsWith("@s.whatsapp.net")).length,
+      soloLid: seleccion.filter((j) => j.endsWith("@lid")).length,
       duracion,
     });
 
-    let sono = false;
-    call.on?.("ringing", () => {
-      sono = true;
-      console.log("[CALLMP3GROUP] Está sonando en el grupo.");
+    let conectado = false;
+    call.on?.("connected", () => {
+      conectado = true;
+      console.log("[CALLMP3GROUP] Alguien contestó.");
     });
 
     // Si en 30 s nadie recibe la llamada, se corta para no dejar el motor colgado.
-    setTimeout(() => {
-      if (sono) return;
+    // "ringing" solo llega en llamadas entrantes, por eso miramos el estado.
+    const corteTimer = setTimeout(() => {
+      if (conectado || Number(call.state ?? 0) >= 2) return;
       console.log("[CALLMP3GROUP] Nadie recibió la llamada en 30 s; se corta.");
       try { call.end?.(); } catch { }
     }, ESPERA_SONIDO_MS);
-    call.on?.("connected", () => console.log("[CALLMP3GROUP] Alguien contestó."));
 
     let limpiado = false;
     const cleanup = () => {
       if (limpiado) return;
       limpiado = true;
+      clearTimeout(corteTimer);
       llamadaEnCurso = false;
       if (global.activeGroupCall === call) global.activeGroupCall = null;
       if (global.activeGroupCallCleanup === cleanup) global.activeGroupCallCleanup = null;
@@ -415,8 +469,8 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       } catch { }
 
       try {
-        if (call && typeof call.terminate === "function") {
-          call.terminate();
+        if (call && typeof call.end === "function") {
+          call.end();
           console.log("[CALLMP3GROUP] Audio cortado a la fuerza.");
         }
       } catch { }
