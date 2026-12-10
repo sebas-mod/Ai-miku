@@ -144,16 +144,31 @@ async function buildWelcomeMessage(
 }
 const BANNER_URL = "https://api-yosoyyo-api-ofc.onrender.com/api/image/welcome-banner";
 const BANNER_API_KEY = process.env.YOSOYO_API_KEY || "sebasapi2024";
-const BANNER_BG = "https://iili.io/oIJTI5v.jpg";
+const BANNER_BGS = [
+  "https://files.evogb.win/UzvONJ.jpg",
+  "https://iili.io/oIJTI5v.jpg",
+];
 const BANNER_DEFAULT_PP = "https://github.com/Andresv27728.png";
 
 async function createWelcomeBanner(userName, ppUrl, groupName) {
   const profile = /^https?:\/\//i.test(String(ppUrl || "")) ? ppUrl : BANNER_DEFAULT_PP;
+  let lastError = null;
+  for (const background of BANNER_BGS) {
+    try {
+      return await requestWelcomeBanner(background, profile, userName, groupName);
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw lastError || new Error("No se pudo crear el banner");
+}
+
+async function requestWelcomeBanner(backgroundUrl, profile, userName, groupName) {
   const { data } = await axios.get(BANNER_URL, {
     params: {
       width: 1000,
       height: 500,
-      backgroundUrl: BANNER_BG,
+      backgroundUrl,
       profileUrl: profile,
       profileSize: 200,
       profileX: 500,
@@ -187,8 +202,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
     const memberCount = groupMeta?.participants?.length || 0;
     const groupName = groupMeta?.subject || "Grupo";
     let userName = realParticipant?.split("@")[0] || "User";
-    let ppUrl =
-      "https://cdn.gimita.id/download/pp%20kosong%20wa%20default%20(1)_1769506608569_52b57f5b.jpg";
+    let ppUrl = BANNER_DEFAULT_PP;
     try {
       ppUrl = await sock.profilePictureUrl(realParticipant, "image");
     } catch { }
