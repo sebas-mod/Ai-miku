@@ -82,6 +82,7 @@ async function buildWelcomeMessage(
   groupOwner = "",
   prefix = ".",
   displayName = null,
+  mentionText = null,
 ) {
   const greetings = [
     "¡Hola!",
@@ -104,7 +105,7 @@ async function buildWelcomeMessage(
   const quote = quotes[Math.floor(Math.random() * quotes.length)];
   const emoji = emojis[Math.floor(Math.random() * emojis.length)];
   const username = displayName || participant?.split("@")[0] || "User";
-  const userTag = tagText(username);
+  const userTag = mentionText || tagText(username);
   const now = moment().tz("America/Argentina/Buenos_Aires");
   const dayNames = {
     Sunday: "Domingo",
@@ -231,6 +232,17 @@ function tagText(nick) {
   return /^\d+$/.test(String(nick || "")) ? `@${nick}` : nick;
 }
 
+// El texto y la lista de menciones deben usar el MISMO número.
+// Si el miembro viene con LID, se etiqueta con el LID; si no, con su número.
+function toMentionJid(participant) {
+  const jid = String(participant || "");
+  if (!jid) return null;
+  if (jid.endsWith("@lid")) return jid;
+  if (isLidConverted(jid)) return jid.replace("@s.whatsapp.net", "@lid");
+  if (jid.includes("@")) return jid;
+  return `${jid}@s.whatsapp.net`;
+}
+
 async function createWelcomeBanner(userName, ppUrl, groupName) {
   const profile = /^https?:\/\//i.test(String(ppUrl || "")) ? ppUrl : BANNER_DEFAULT_PP;
   let lastError = null;
@@ -290,10 +302,10 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
       groupJid,
     );
     const userName = memberName;
-    const mentionJid =
-      realParticipant?.endsWith("@s.whatsapp.net") && isLidConverted(realParticipant)
-        ? realParticipant.replace("@s.whatsapp.net", "@lid")
-        : realParticipant;
+    const mentionJid = toMentionJid(participant) || realParticipant;
+    const mentionText = mentionJid
+      ? `@${String(mentionJid).split("@")[0]}`
+      : tagText(userName);
     let ppUrl = BANNER_DEFAULT_PP;
     try {
       ppUrl = await sock.profilePictureUrl(realParticipant, "image");
@@ -307,6 +319,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
       groupMeta?.owner?.split("@")[0] || "",
       config.command?.prefix || ".",
       memberName,
+      mentionText,
     );
     const saluranId = config.saluran?.id || "120363393471527483@newsletter";
     const saluranName = config.saluran?.name || config.bot?.name || "Ai Miku";
@@ -325,7 +338,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
       await sock.sendMessage(groupJid, {
         interactiveMessage: {
           body: {
-            text: `👋 Bienvenido *${tagText(userName)}*`,
+            text: `👋 Bienvenido *${mentionText}*`,
           },
           footer: { text: config.bot?.name || "Ai Miku" },
           header: { title: "Welcome", hasMediaAttachment: false },
@@ -372,7 +385,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
           groupMeta?.owner?.split("@")[0] || "",
           config.command?.prefix || ".",
         )
-        : `*Hola* ${tagText(userName)} 👋\nBienvenido al grupo *${groupName}* 🌸`;
+        : `*Hola* ${mentionText} 👋\nBienvenido al grupo *${groupName}* 🌸`;
       await sock.sendMessage(groupJid, {
         text: textOnly,
         contextInfo: {
@@ -612,4 +625,5 @@ export {
   sendWelcomeMessage,
   getMemberDisplayName,
   tagText,
+  toMentionJid,
 };
