@@ -96,8 +96,8 @@ async function resolverGrupo(sock, m, texto) {
     return { jid: info?.id || null, nombre: info?.subject || "" };
   }
 
-  const textoPlano = String(texto || "").trim();
-  if (/^\d{15,20}@g\.us$/.test(textoPlano)) return { jid: textoPlano, nombre: "" };
+  const jidSuelto = String(texto || "").match(/\d{15,20}@g\.us/);
+  if (jidSuelto?.[0]) return { jid: jidSuelto[0], nombre: "" };
 
   if (String(m.chat || "").endsWith("@g.us")) return { jid: m.chat, nombre: "" };
 
@@ -124,7 +124,11 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     );
   }
 
-  const titulo = quitarLink(rawText).replace(/^[|,\-]+\s*/, "").trim();
+  const titulo = quitarLink(rawText)
+    .replace(/\d{15,20}@g\.us/g, " ")
+    .replace(/^[|,\-]+\s*/, "")
+    .replace(/\s+/g, " ")
+    .trim();
 
   if (!titulo) {
     return m.reply(`❌ Falta el título de la canción.\nEjemplo: ${cmdPrefix}${cmdName} on my way`);
