@@ -76,6 +76,7 @@ async function buildWelcomeMessage(
   customMsg = null,
   groupOwner = "",
   prefix = ".",
+  displayName = null,
 ) {
   const greetings = [
     "¡Hola!",
@@ -97,7 +98,7 @@ async function buildWelcomeMessage(
   const greeting = greetings[Math.floor(Math.random() * greetings.length)];
   const quote = quotes[Math.floor(Math.random() * quotes.length)];
   const emoji = emojis[Math.floor(Math.random() * emojis.length)];
-  const username = participant?.split("@")[0] || "User";
+  const username = displayName || participant?.split("@")[0] || "User";
   const now = moment().tz("America/Argentina/Buenos_Aires");
   const dayNames = {
     Sunday: "Domingo",
@@ -126,7 +127,7 @@ async function buildWelcomeMessage(
   let msg = `°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°\n\n`;
   msg += `      ${emoji} *BIENVENIDO / A* ${emoji}\n\n`;
   msg += `°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･°\n\n`;
-  msg += `👋 ${greeting} *@${username}*\n\n`;
+  msg += `👋 ${greeting} *${username}*\n\n`;
   msg += `Te damos la bienvenida a *${groupName}*.\n`;
   msg += `Ya eres parte de la familia 🌱\n`;
   msg += `▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n`;
@@ -149,6 +150,29 @@ const BANNER_BGS = [
   "https://iili.io/oIJTI5v.jpg",
 ];
 const BANNER_DEFAULT_PP = "https://github.com/Andresv27728.png";
+
+function looksLikeRawId(value) {
+  return /^\d{10,}$/.test(String(value || ""));
+}
+
+function getMemberDisplayName(sock, jid, participantRaw, groupMeta) {
+  const candidates = [jid, participantRaw]
+    .filter(Boolean)
+    .flatMap((id) => [id, String(id).split("@")[0]]);
+  for (const p of groupMeta?.participants || []) {
+    if (!candidates.includes(p?.id) && !candidates.includes(p?.lid)) continue;
+    const name = p?.name || p?.notify || p?.verifiedName;
+    if (name && !looksLikeRawId(name)) return name;
+  }
+  for (const id of candidates) {
+    const contact =
+      sock?.store?.contacts?.[id] || sock?.store?.contacts?.[id.split("@")[0]];
+    const name = contact?.name || contact?.notify || contact?.verifiedName;
+    if (name && !looksLikeRawId(name)) return name;
+  }
+  const raw = jid?.split("@")[0] || "";
+  return looksLikeRawId(raw) ? "nuevo miembro" : raw || "nuevo miembro";
+}
 
 async function createWelcomeBanner(userName, ppUrl, groupName) {
   const profile = /^https?:\/\//i.test(String(ppUrl || "")) ? ppUrl : BANNER_DEFAULT_PP;
@@ -201,7 +225,13 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
     );
     const memberCount = groupMeta?.participants?.length || 0;
     const groupName = groupMeta?.subject || "Grupo";
-    let userName = realParticipant?.split("@")[0] || "User";
+    const memberName = getMemberDisplayName(
+      sock,
+      realParticipant,
+      participant,
+      groupMeta,
+    );
+    const userName = memberName;
     let ppUrl = BANNER_DEFAULT_PP;
     try {
       ppUrl = await sock.profilePictureUrl(realParticipant, "image");
@@ -214,6 +244,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
       groupData?.welcomeMsg,
       groupMeta?.owner?.split("@")[0] || "",
       config.command?.prefix || ".",
+      memberName,
     );
     const saluranId = config.saluran?.id || "120363393471527483@newsletter";
     const saluranName = config.saluran?.name || config.bot?.name || "Ai Miku";
@@ -232,7 +263,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
       await sock.sendMessage(groupJid, {
         interactiveMessage: {
           body: {
-            text: `👋 Bienvenido *@${userName}*`,
+            text: `👋 Bienvenido *${userName}*`,
           },
           footer: { text: config.bot?.name || "Ai Miku" },
           header: { title: "Welcome", hasMediaAttachment: false },
@@ -251,7 +282,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
                     {
                       name: "quick_reply",
                       buttonParamsJson: JSON.stringify({
-                        display_text: "👋 Hola @" + userName,
+                        display_text: "👋 Hola " + userName,
                         id: "hi",
                       }),
                     },
@@ -279,7 +310,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
           groupMeta?.owner?.split("@")[0] || "",
           config.command?.prefix || ".",
         )
-        : `*Hola* @${userName} 👋\nBienvenido al grupo *${groupName}* 🌸`;
+        : `*Hola* ${userName} 👋\nBienvenido al grupo *${groupName}* 🌸`;
       await sock.sendMessage(groupJid, {
         text: textOnly,
         contextInfo: {
@@ -379,8 +410,11 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
       });
     } else {
       let canvasBuffer = null;
+      const imageGroupName = String(groupName)
+        .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "")
+        .trim();
       try {
-        canvasBuffer = await createWelcomeBanner(userName, ppUrl, groupName);
+        canvasBuffer = await createWelcomeBanner(userName, ppUrl, imageGroupName || groupName);
       } catch (e) {
         console.error("Welcome Banner Error:", e?.response?.data?.message || e.message);
       }
@@ -389,7 +423,7 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
           canvasBuffer = await createWideDiscordCard(
             userName,
             ppUrl,
-            groupName,
+            imageGroupName || groupName,
             memberCount.toLocaleString(),
           );
         } catch (e) {
