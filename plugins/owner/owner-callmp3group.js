@@ -26,9 +26,9 @@ const pluginConfig = {
   name: "callmp3group",
   alias: ["callmp3gc", "llamargrupo"],
   category: "owner",
-  description: "Llama a un grupo de WhatsApp mientras reproduce una canción de YouTube",
-  usage: ".callmp3group <título>  (dentro del grupo) · .callmp3group <link> | <título>",
-  example: ".callmp3group on my way",
+  description: "Llama a un grupo de WhatsApp mientras reproduce una canción de YouTube (a todos o solo a algunos números)",
+  usage: ".callmp3group <título> | solo <números>  ·  .callmp3group <link> | <título> | solo <números>",
+  example: ".callmp3group on my way | solo 628123456789, 628987654321",
   isOwner: true,
   isPremium: false,
   isGroup: false,
@@ -89,6 +89,67 @@ function quitarLink(texto) {
   return String(texto || "").replace(LINK_RE, " ").replace(/\s+/g, " ").trim();
 }
 
+const SOLO_RE = /^(?:solo|sólo|numeros|números|solo\s+a|solo\s+estos|llamar\s+a)\s*:?\s*([\s\S]+)$/i;
+
+function separarSeleccion(texto) {
+  const partes = String(texto || "").split("|").map((p) => p.trim());
+  let numeros = null;
+  const restantes = [];
+
+  for (const parte of partes) {
+    if (parte && numeros === null && SOLO_RE.test(parte)) {
+      numeros = parte.match(SOLO_RE)[1];
+      continue;
+    }
+    restantes.push(parte);
+  }
+
+  return {
+    titulo: restantes.filter(Boolean).join(" | ").trim(),
+    numeros: numeros === null ? null : limpiarNumeros(numeros),
+  };
+}
+
+function limpiarNumeros(texto) {
+  const limpio = String(texto || "").trim();
+  const brutos = /[,;\n]/.test(limpio) ? limpio.split(/[,;\n]+/) : [limpio];
+
+  // Un número con "+" o "-" puede llevar espacios (ej. +62 812-3456-789).
+  // Si no lleva signos, los espacios separan números distintos.
+  const partes = brutos.flatMap((t) => {
+    const limpioToken = t.trim();
+    if (!limpioToken) return [];
+    if (/[+\-]/.test(limpioToken)) return [limpioToken];
+    return limpioToken.split(/\s+/).filter(Boolean);
+  });
+
+  return partes
+    .map((n) => n.replace(/[^\d]/g, ""))
+    .filter((n) => n.length >= 8 && n.length <= 20);
+}
+
+function buscarParticipante(participantes, numero) {
+  for (const p of participantes || []) {
+    const datos = [p.id, p.jid, p.lid, p.phoneNumber]
+      .filter(Boolean)
+      .map((v) => {
+        const texto = String(v);
+        const digitos = texto.split("@")[0].replace(/\D/g, "");
+        return { digitos, esLid: texto.endsWith("@lid") || digitos.length >= 14 };
+      });
+
+    const coincide = datos.some(({ digitos, esLid }) => {
+      if (!digitos) return false;
+      if (digitos === numero) return true;
+      if (esLid) return false;
+      return digitos.length >= 10 && numero.length >= 10 && digitos.slice(-10) === numero.slice(-10);
+    });
+
+    if (coincide) return p.id || p.jid || p.lid;
+  }
+  return null;
+}
+
 async function resolverGrupo(sock, m, texto) {
   const link = extraerLinkGrupo(texto);
   if (link) {
@@ -119,19 +180,33 @@ async function handler(m, { sock, text, command, prefix } = {}) {
   if (!grupo?.jid) {
     return m.reply(
       `❌ No sé a qué grupo llamar.\n\n` +
-      `Formato: ${cmdPrefix}${cmdName} <link del grupo> | título de la canción\n` +
-      `O usa el comando dentro del grupo: ${cmdPrefix}${cmdName} título de la canción`
+      `Formato: ${cmdPrefix}${cmdName} <link del grupo> | título de la canción | solo <números>\n` +
+      `O usa el comando dentro del grupo: ${cmdPrefix}${cmdName} título de la canción | solo <números>\n\n` +
+      `Sin "solo <números>" llama a todos los miembros.`
     );
   }
 
-  const titulo = quitarLink(rawText)
-    .replace(/\d{15,20}@g\.us/g, " ")
-    .replace(/^[|,\-]+\s*/, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  const { titulo, numeros } = separarSeleccion(
+    quitarLink(rawText)
+      .replace(/\d{15,20}@g\.us/g, " ")
+      .replace(/^[|,\-]+\s*/, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
+
+  if (numeros && !numeros.length) {
+    return m.reply(
+      `❌ Escribiste "solo" pero no leí ningún número válido.\n` +
+      `Ejemplo: ${cmdPrefix}${cmdName} on my way | solo 628123456789, 628987654321`
+    );
+  }
 
   if (!titulo) {
-    return m.reply(`❌ Falta el título de la canción.\nEjemplo: ${cmdPrefix}${cmdName} on my way`);
+    return m.reply(
+      `❌ Falta el título de la canción.\n` +
+      `Ejemplo: ${cmdPrefix}${cmdName} on my way\n` +
+      `Solo algunos números: ${cmdPrefix}${cmdName} on my way | solo 628123456789, 628987654321`
+    );
   }
 
   if (!(await hasWrtc())) {
@@ -150,6 +225,26 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       return m.reply("❌ El bot no está en ese grupo. Agrégale al grupo y vuelve a intentarlo.");
     }
     const nombreGrupo = meta.subject || grupo.nombre || "el grupo";
+
+    // Si el dueño eligió números, se llama solo a esos y no a todo el grupo.
+    let seleccion = null;
+    let noEncontrados = [];
+    if (numeros && numeros.length) {
+      const jids = [];
+      for (const numero of numeros) {
+        const jid = buscarParticipante(meta.participants, numero);
+        if (jid) jids.push(jid);
+        else noEncontrados.push(numero);
+      }
+      const unicos = [...new Set(jids)];
+      if (!unicos.length) {
+        return m.reply(
+          `❌ Ninguno de esos números está en *${nombreGrupo}*.\n` +
+          `Revisa los números o llama a todos sin poner "solo".`
+        );
+      }
+      seleccion = unicos;
+    }
 
     await m.react?.("⏳").catch?.(() => { });
     await m.reply(`🔍 Buscando la canción: *${titulo}*...`);
@@ -181,14 +276,21 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       voipSock = sock;
     }
 
+    const quienes = seleccion
+      ? `Solo a ${seleccion.length} número(s): *${(numeros || []).filter((n) => !noEncontrados.includes(n)).map((n) => `+${n}`).join(", ")}*`
+      : "A todos los miembros";
+
     await m.reply(
       `📞 Llamando al grupo *${nombreGrupo}* mientras suena *${video.title}* (${duracion} segundos)...\n` +
-      `> Se llama a todos los miembros. Si nadie contesta, la llamada se corta.`
+      `> ${quienes}.\n` +
+      `> Si nadie contesta, la llamada se corta.` +
+      (noEncontrados.length ? `\n> ⚠️ No están en el grupo: ${noEncontrados.map((n) => `+${n}`).join(", ")}` : "")
     );
 
     const call = await voipClient.callGroup(grupo.jid, {
       durationMs: duracion * 1000,
       audioSource: filePath,
+      ...(seleccion ? { participants: seleccion } : {}),
     });
 
     let limpiado = false;
