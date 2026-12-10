@@ -17,6 +17,18 @@ function run(cmd) {
   return execSync(cmd, { encoding: "utf-8", timeout: 120000, stdio: ["ignore", "pipe", "pipe"] });
 }
 
+// En paneles como Pterodactyl o Altare el proceso lo controla el panel.
+// Si el bot abre otra copia y se cierra, el panel corta el reinicio y queda apagado.
+function enPanel() {
+  return Boolean(
+    process.env.P_SERVER_UUID ||
+      process.env.P_SERVER_CONTAINER ||
+      process.env.PTERODACTYL ||
+      process.env.SERVER_MEMORY ||
+      /\/home\/container/.test(process.cwd()),
+  );
+}
+
 function scheduleRestart() {
   setTimeout(() => {
     const cwd = process.cwd();
@@ -46,13 +58,12 @@ async function handler(m, { text }) {
       return m.reply("⚠️ 𝙔𝘼 𝙀𝙎𝙏𝘼 𝘼𝘾𝙏𝙐𝘼𝙇𝙄𝙕𝘼𝘿𝙊 𝘼 𝙇𝘼 𝙑𝙀𝙍𝙎𝙄𝙊́𝙉 𝙍𝙀𝘾𝙄𝙀𝙉𝙏𝙀.");
     }
 
-    if (messager.includes("Updating")) {
-      await m.reply(`*[ UPDATE ]*\n\n${messager}\n\n> Reiniciando...`);
-      scheduleRestart();
-      return;
-    }
-
-    if (messager.trim()) {
+    if (messager.includes("Updating") || messager.trim()) {
+      if (enPanel()) {
+        return m.reply(
+          `*[ UPDATE ]*\n\n${messager}\n\n> Código actualizado. Ahora toca el botón *Reiniciar* del panel para aplicar los cambios.`,
+        );
+      }
       await m.reply(`*[ UPDATE ]*\n\n${messager}\n\n> Reiniciando...`);
       scheduleRestart();
       return;
