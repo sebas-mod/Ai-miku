@@ -10,7 +10,10 @@ import moment from "moment-timezone";
 import config from "../../config.js";
 import { getDatabase } from "../../src/lib/data/database.js";
 import { createWideDiscordCard } from "../../src/lib/core/welcome-card.js";
-import { resolveAnyLidToJid } from "../../src/lib/core/lid.js";
+import {
+  resolveAnyLidToJid,
+  resolveFromSock,
+} from "../../src/lib/core/lid.js";
 import path from "path";
 import fs from "fs";
 import axios from "axios";
@@ -155,23 +158,62 @@ function looksLikeRawId(value) {
   return /^\d{10,}$/.test(String(value || ""));
 }
 
-function getMemberDisplayName(sock, jid, participantRaw, groupMeta) {
-  const candidates = [jid, participantRaw]
-    .filter(Boolean)
-    .flatMap((id) => [id, String(id).split("@")[0]]);
+function cleanName(name) {
+  const value = String(name || "").trim();
+  if (!value) return null;
+  if (looksLikeRawId(value)) return null;
+  if (/^\+?\d[\d\s-]{6,}$/.test(value)) return null;
+  return value;
+}
+
+function contactName(sock, id) {
+  if (!id) return null;
+  const contact = sock?.store?.contacts?.[id];
+  return cleanName(
+    contact?.name || contact?.notify || contact?.pushName || contact?.verifiedName,
+  );
+}
+
+async function getMemberDisplayName(sock, jid, participantRaw, groupMeta, groupJid) {
+  const ids = [jid, participantRaw].filter(Boolean);
+  const numbers = ids.map((id) => String(id).split("@")[0]);
+
+  // 1) Nombre guardado en la lista de participantes del grupo
   for (const p of groupMeta?.participants || []) {
-    if (!candidates.includes(p?.id) && !candidates.includes(p?.lid)) continue;
-    const name = p?.name || p?.notify || p?.verifiedName;
-    if (name && !looksLikeRawId(name)) return name;
+    const fields = [p?.id, p?.jid, p?.lid, p?.phoneNumber]
+      .filter(Boolean)
+      .map((v) => String(v).split("@")[0]);
+    if (!fields.some((v) => numbers.includes(v))) continue;
+    const name = cleanName(p?.name || p?.notify || p?.verifiedName);
+    if (name) return name;
   }
-  for (const id of candidates) {
-    const contact =
-      sock?.store?.contacts?.[id] || sock?.store?.contacts?.[id.split("@")[0]];
-    const name = contact?.name || contact?.notify || contact?.verifiedName;
-    if (name && !looksLikeRawId(name)) return name;
+
+  // 2) Contactos guardados del bot (por JID y por LID)
+  for (const id of ids) {
+    const name = contactName(sock, id) || contactName(sock, id.split("@")[0]);
+    if (name) return name;
   }
-  const raw = jid?.split("@")[0] || "";
-  return looksLikeRawId(raw) ? "nuevo miembro" : raw || "nuevo miembro";
+
+  // 3) Corregir el LID y buscar el número real, luego su nombre
+  for (const id of ids) {
+    try {
+      const realJid = await resolveFromSock(id, sock);
+      if (realJid && realJid !== id) {
+        const name = contactName(sock, realJid);
+        if (name) return name;
+      }
+    } catch { }
+  }
+
+  // 4) Consulta general del bot (contactos, perfil comercial, onWhatsApp)
+  try {
+    if (typeof sock?.getName === "function") {
+      const name = cleanName(await sock.getName(jid, groupJid));
+      if (name) return name;
+    }
+  } catch { }
+
+  return "nuevo miembro";
 }
 
 async function createWelcomeBanner(userName, ppUrl, groupName) {
@@ -225,11 +267,12 @@ async function sendWelcomeMessage(sock, groupJid, participant, groupMeta, option
     );
     const memberCount = groupMeta?.participants?.length || 0;
     const groupName = groupMeta?.subject || "Grupo";
-    const memberName = getMemberDisplayName(
+    const memberName = await getMemberDisplayName(
       sock,
       realParticipant,
       participant,
       groupMeta,
+      groupJid,
     );
     const userName = memberName;
     let ppUrl = BANNER_DEFAULT_PP;
@@ -544,4 +587,9 @@ async function handler(m, { sock }) {
     `> \`${m.prefix}resetwelcome\` → Volver al mensaje por defecto`,
   );
 }
-export { pluginConfig as config, handler, sendWelcomeMessage };
+export {
+  pluginConfig as config,
+  handler,
+  sendWelcomeMessage,
+  getMemberDisplayName,
+};

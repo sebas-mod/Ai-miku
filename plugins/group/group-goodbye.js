@@ -19,6 +19,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 import { createGoodbyeCard } from "../../src/lib/core/welcome-card.js";
 import { resolveAnyLidToJid } from "../../src/lib/core/lid.js";
+import { getMemberDisplayName } from "./group-welcome.js";
 import path from "path";
 import fs from "fs";
 import te from "../../src/lib/core/error.js";
@@ -82,6 +83,7 @@ async function buildGoodbyeMessage(
   customMsg = null,
   groupOwner = "",
   prefix = ".",
+  displayName = null,
 ) {
   const farewells = [
     "Hasta pronto",
@@ -103,7 +105,7 @@ async function buildGoodbyeMessage(
   const farewell = farewells[Math.floor(Math.random() * farewells.length)];
   const quote = quotes[Math.floor(Math.random() * quotes.length)];
   const emoji = emojis[Math.floor(Math.random() * emojis.length)];
-  const username = participant?.split("@")[0] || "User";
+  const username = displayName || participant?.split("@")[0] || "User";
   const now = moment().tz("America/Argentina/Buenos_Aires");
   const dayNames = {
     Sunday: "Domingo",
@@ -178,9 +180,14 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
     }
     const memberCount = groupMeta?.participants?.length || 0;
     const groupName = groupMeta?.subject || "Grupo";
-    let userName = realParticipant?.split("@")[0] || "User";
-    let ppUrl =
-      "https://cdn.gimita.id/download/pp%20kosong%20wa%20default%20(1)_1769506608569_52b57f5b.jpg";
+    const userName = await getMemberDisplayName(
+      sock,
+      realParticipant,
+      participant,
+      groupMeta,
+      groupJid,
+    );
+    let ppUrl = "https://github.com/Andresv27728.png";
     try {
       ppUrl = (await sock.profilePictureUrl(realParticipant, "image")) || ppUrl;
     } catch { }
@@ -192,6 +199,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
       groupData?.goodbyeMsg,
       groupMeta?.owner?.split("@")[0] || "",
       config.command?.prefix || ".",
+      userName,
     );
     const saluranId = config.saluran?.id || "120363393471527483@newsletter";
     const saluranName = config.saluran?.name || config.bot?.name || "Ai Miku";
@@ -210,7 +218,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
       await sock.sendMessage(groupJid, {
         interactiveMessage: {
           body: {
-            text: `👋 *Sayonara* *@${userName}*`,
+            text: `👋 *Sayonara* *${userName}*`,
           },
           footer: { text: config.bot?.name || "Ai Miku" },
           header: { title: "Goodbye", hasMediaAttachment: false },
@@ -257,7 +265,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
           groupMeta?.owner?.split("@")[0] || "",
           config.command?.prefix || ".",
         )
-        : `*Sayonara* @${userName} 👋`;
+        : `*Sayonara* ${userName} 👋`;
       await sock.sendMessage(groupJid, {
         text: textOnly,
         contextInfo: {
@@ -280,7 +288,7 @@ async function sendGoodbyeMessage(sock, groupJid, participant, groupMeta, option
           caption: "https://goodbye.guys " + text,
           url: "https://goodbye.guys",
           title: `Despedida de ${groupName}`,
-          description: `👋 Sayonara @${userName}!`,
+          description: `👋 Sayonara ${userName}!`,
           image: ppUrl,
           previewType: 1,
         },
