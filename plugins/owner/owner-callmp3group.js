@@ -27,8 +27,8 @@ const pluginConfig = {
   alias: ["callmp3gc", "llamargrupo"],
   category: "owner",
   description: "Llama a un grupo de WhatsApp mientras reproduce una canción de YouTube (a todos o solo a algunos números)",
-  usage: ".callmp3group <título> | solo <números>  ·  .callmp3group <link> | <título> | solo <números>",
-  example: ".callmp3group on my way | solo 628123456789, 628987654321",
+  usage: ".callmp3group <título> | solo <números> | uno por uno",
+  example: ".callmp3group on my way | solo 628123456789 | uno por uno",
   isOwner: true,
   isPremium: false,
   isGroup: false,
@@ -186,13 +186,17 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     );
   }
 
-  const { titulo, numeros } = separarSeleccion(
+  const { titulo: tituloCrudo, numeros } = separarSeleccion(
     quitarLink(rawText)
       .replace(/\d{15,20}@g\.us/g, " ")
       .replace(/^[|,\-]+\s*/, " ")
       .replace(/\s+/g, " ")
       .trim()
   );
+
+  // Modo alternativo: llamar a cada número por separado (1 a 1), uno tras otro.
+  const individual = /\|\s*(uno por uno|de a uno|individual)\s*$/i.test(tituloCrudo);
+  const titulo = tituloCrudo.replace(/\|\s*(uno por uno|de a uno|individual)\s*$/i, "").trim();
 
   if (numeros && !numeros.length) {
     return m.reply(
@@ -246,6 +250,15 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       seleccion = unicos;
     }
 
+    if (individual && !seleccion) {
+      const selfId = String(sock.user?.id || sock.authState?.creds?.me?.id || "")
+        .split(":")[0]
+        .split("@")[0];
+      seleccion = (meta.participants || [])
+        .map((p) => p.id || p.jid || p.lid)
+        .filter((jid) => jid && String(jid).split("@")[0] !== selfId);
+    }
+
     await m.react?.("⏳").catch?.(() => { });
     await m.reply(`🔍 Buscando la canción: *${titulo}*...`);
 
@@ -284,6 +297,39 @@ async function handler(m, { sock, text, command, prefix } = {}) {
         ffmpegPath: ffmpegInstaller?.path,
       });
       voipSock = sock;
+    }
+
+    if (individual) {
+      if (!seleccion?.length) return m.reply("❌ No hay a quién llamar en ese grupo.");
+      let ok = 0;
+      let fallaron = 0;
+      for (let i = 0; i < seleccion.length; i += 1) {
+        const jid = seleccion[i];
+        const num = String(jid).split("@")[0];
+        try {
+          await m.reply(`📞 Llamando a *+${num}* (${i + 1}/${seleccion.length})...`);
+          const llamada = await voipClient.call(jid, {
+            durationMs: duracion * 1000,
+            audioSource: filePath,
+          });
+          await Promise.race([
+            llamada.waitForEnd ? llamada.waitForEnd() : Promise.resolve(),
+            new Promise((r) => setTimeout(r, duracion * 1000 + 15000)),
+          ]).catch(() => { });
+          try { llamada.end?.(); } catch { }
+          ok += 1;
+        } catch (e) {
+          fallaron += 1;
+          console.error(`[CALLMP3GROUP] Falló la llamada a ${num}:`, e?.message || e);
+        }
+      }
+      try { if (filePath && fs.existsSync(filePath)) fs.unlinkSync(filePath); } catch { }
+      await m.react?.("✅").catch?.(() => { });
+      return m.reply(
+        `✅ Terminé las llamadas una por una.\n` +
+        `> Llamé a ${ok} número(s).\n` +
+        `> Fallaron ${fallaron}.`
+      );
     }
 
     const quienes = seleccion
@@ -335,8 +381,8 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     global.activeGroupCall = call;
     global.activeGroupCallCleanup = cleanup;
 
-    call.on?.("ended", () => {
-      console.log("[CALLMP3GROUP] La llamada terminó.");
+    call.on?.("ended", (reason) => {
+      console.log("[CALLMP3GROUP] La llamada terminó:", reason || "sin motivo");
       cleanup();
     });
 
