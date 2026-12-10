@@ -21,6 +21,15 @@ const makeVoipClient = baileys.makeVoipClient || baileys.default?.makeVoipClient
 const TEMP_DIR = path.join(process.cwd(), "storage", "temp");
 
 let voipClient = null;
+
+// El motor ocupa mucha memoria y se queda cargado si no se apaga. Al terminar
+// la llamada se cierra para que el servidor no se quede sin RAM.
+function liberarMotor() {
+  try { voipClient?.disconnect?.(); } catch { }
+  voipClient = null;
+  try { if (global.gc) global.gc(); } catch { }
+  console.log("[CALLMP3] Motor de llamadas liberado.");
+}
 let voipSock = null;
 let llamadaEnCurso = false;
 
@@ -169,7 +178,10 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     if (!voipClient || voipSock !== sock) {
       // ffmpegPath es obligatorio si ffmpeg no está en el PATH del servidor.
       voipClient = await conTiempoLimite(
-        makeVoipClient(sock, { ffmpegPath: ffmpegInstaller?.path }),
+        makeVoipClient(sock, {
+          ffmpegPath: ffmpegInstaller?.path,
+          logger: (...args) => console.log("[VOIP]", ...args),
+        }),
         ESPERA_MOTOR_MS,
         "El motor de llamadas",
       );
@@ -199,11 +211,13 @@ async function handler(m, { sock, text, command, prefix } = {}) {
       } catch { }
 
       try {
-        if (call && typeof call.terminate === "function") {
-          call.terminate();
+        if (call && typeof call.end === "function") {
+          call.end();
           console.log("[CALLMP3] Audio cortado a la fuerza.");
         }
       } catch { }
+
+      liberarMotor();
     };
 
     global.activeCall = call;
@@ -222,6 +236,7 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     await m.react?.("✅").catch?.(() => { });
   } catch (e) {
     llamadaEnCurso = false;
+    liberarMotor();
     console.error("[CALLMP3]", e);
     try {
       if (filePath && fs.existsSync(filePath)) fs.unlinkSync(filePath);

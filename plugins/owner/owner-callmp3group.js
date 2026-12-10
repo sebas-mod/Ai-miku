@@ -27,7 +27,17 @@ let llamadaEnCurso = false;
 
 const ESPERA_MOTOR_MS = 60000;
 const ESPERA_SONIDO_MS = 30000;
-const MEMORIA_MINIMA = 250 * 1024 * 1024;
+const MEMORIA_MINIMA = 400 * 1024 * 1024;
+
+// El motor ocupa mucha memoria y se queda cargado si no se apaga. Al terminar
+// la llamada se cierra para que el servidor no se quede sin RAM.
+function liberarMotor() {
+  try { voipClient?.disconnect?.(); } catch { }
+  voipClient = null;
+  voipSock = null;
+  try { if (global.gc) global.gc(); } catch { }
+  console.log("[CALLMP3GROUP] Motor de llamadas liberado.");
+}
 
 function conTiempoLimite(promesa, ms, etiqueta) {
   return Promise.race([
@@ -447,6 +457,7 @@ async function handler(m, { sock, text, command, prefix } = {}) {
         }
       }
       llamadaEnCurso = false;
+      liberarMotor();
       try { if (filePath && fs.existsSync(filePath)) fs.unlinkSync(filePath); } catch { }
       await m.react?.("✅").catch?.(() => { });
       return m.reply(
@@ -522,6 +533,8 @@ async function handler(m, { sock, text, command, prefix } = {}) {
         }
       } catch { }
 
+      liberarMotor();
+
       // Aviso al dueño para saber por qué no timbró, sin mirar la consola.
       if (!conectado) {
         try {
@@ -552,6 +565,7 @@ async function handler(m, { sock, text, command, prefix } = {}) {
     await m.react?.("✅").catch?.(() => { });
   } catch (e) {
     llamadaEnCurso = false;
+    liberarMotor();
     console.error("[CALLMP3GROUP]", e);
     try {
       if (filePath && fs.existsSync(filePath)) fs.unlinkSync(filePath);

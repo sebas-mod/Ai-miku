@@ -4,7 +4,7 @@
   "description": "Ai Miku - WhatsApp Multi-Device Bot base dengan sistem plugin modular",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
+    "start": "node --expose-gc index.js",
     "clean-session": "node src/lib/system/clean-session.js",
     "test": "node test/i18n-check.js",
     "test:i18n": "node test/i18n-check.js",
