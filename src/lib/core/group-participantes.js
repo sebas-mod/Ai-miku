@@ -30,7 +30,7 @@ export async function avisosDeParticipantes(update, sock) {
 
     const db = getDatabase();
     const grupo = db.getGroup(groupId) || {};
-    if (grupo.notifEventos === false) return;
+    if (grupo.notifEventos !== true) return;
 
     const lista = Array.isArray(update.participants)
       ? update.participants
