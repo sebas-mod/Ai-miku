@@ -1,6 +1,4 @@
 import { execSync, spawn } from "node:child_process";
-import fs from "node:fs";
-import path from "node:path";
 
 const pluginConfig = {
   name: "update",
@@ -17,29 +15,6 @@ const pluginConfig = {
 
 function run(cmd) {
   return execSync(cmd, { encoding: "utf-8", timeout: 120000, stdio: ["ignore", "pipe", "pipe"] });
-}
-
-async function recargarPlugins() {
-  const { hotReloadPlugin } = await import("../../src/lib/core/plugins.js");
-  const base = path.join(process.cwd(), "plugins");
-  const archivos = [];
-  const recorrer = (dir) => {
-    for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, item.name);
-      if (item.isDirectory()) recorrer(full);
-      else if (item.name.endsWith(".js") && !item.name.startsWith("_")) archivos.push(full);
-    }
-  };
-  recorrer(base);
-
-  let ok = 0;
-  for (const archivo of archivos) {
-    try {
-      const r = await hotReloadPlugin(archivo);
-      if (r?.success) ok++;
-    } catch {}
-  }
-  return { ok, total: archivos.length };
 }
 
 function scheduleRestart() {
@@ -76,14 +51,7 @@ async function handler(m, { text }) {
     }
 
     if (messager.includes("Updating") || messager.trim()) {
-      // Recarga los plugins primero: si el reinicio tarda, los comandos ya quedan al día.
-      let recarga = null;
-      try {
-        recarga = await recargarPlugins();
-      } catch {}
-      const extra = recarga ? `\n> Plugins recargados: *${recarga.ok}/${recarga.total}*.` : "";
-
-      await m.reply(`*[ UPDATE ]*\n\n${messager}${extra}\n\n> Reiniciando el bot para aplicar los cambios...`);
+      await m.reply(`*[ UPDATE ]*\n\n${messager}\n\n> Reiniciando el bot para aplicar los cambios...`);
       console.log("[Update] Reinicio programado después de git pull");
       scheduleRestart();
       return;
