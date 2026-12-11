@@ -13,6 +13,7 @@ import {
   fetchAudioBuffer,
   DownloadError,
 } from "../../src/lib/features/yt-download.js";
+import { startLoading } from "../../src/lib/core/menu-loading.js";
 
 const pluginConfig = {
   name: "play",
@@ -146,15 +147,18 @@ async function handler(m, { sock }) {
     }
 
     const esAudio = formato === "mp3";
-    await m.reply(
-      `╭─── ❖ 『 ${esAudio ? "🎧" : "🎬"} *${esAudio ? "AUDIO" : "VIDEO"}* 』 ❖\n` +
-        `│ ⏳ Descargando${info?.title ? ` *${info.title}*` : ""}...\n` +
-        `│ 🌸 Un momento, por favor ♡\n` +
-        `╰──────────────────❖`
-    ).catch(() => {});
+    const carga = await startLoading(sock, m.chat, esAudio ? "música de YouTube" : "video de YouTube");
 
-    const result = await downloadYouTube(videoId, formato);
+    let result;
+    try {
+      result = await downloadYouTube(videoId, formato);
+    } catch (e) {
+      await carga.finish();
+      throw e;
+    }
+
     const title = result.title || info?.title || "YouTube";
+    await carga.finish();
 
     if (esAudio) {
       const buffer = await fetchAudioBuffer(result.url);
