@@ -13,7 +13,7 @@ const pluginConfig = {
   name: "notifeventos",
   alias: ["avisoseventos", "notifgrupo", "avisosgrupo", "notificareventos"],
   category: "group",
-  description: "Activa o desactiva el aviso cuando cambia el grupo (nombre, ajustes, miembros)",
+  description: "Activa o desactiva los avisos cuando cambia el grupo (nombre, descripción, ajustes, admins)",
   usage: ".notifeventos <on/off>",
   example: ".notifeventos on",
   isOwner: false,
@@ -35,16 +35,19 @@ async function handler(m) {
   const grupo = db.getGroup(m.chat) || {};
   const sub = String(m.args?.[0] || "").toLowerCase();
   const nombreGrupo = m.groupMetadata?.subject || "Grupo";
-  const activo = grupo.notifEventos === true;
+  const activo = grupo.notifEventos !== false;
 
   if (!["on", "off", "activar", "desactivar", "1", "0"].includes(sub)) {
     return m.reply(
       `🔔 *AVISOS DE EVENTOS DEL GRUPO*\n\n` +
         `> Estado: *${activo ? "✅ ACTIVADO" : "❌ DESACTIVADO"}*\n\n` +
         `Con esto activo, el bot avisa cuando:\n` +
+        `> ▸ Le dan o le quitan admin a alguien\n` +
         `> ▸ Cambian el nombre del grupo\n` +
+        `> ▸ Cambian o borran la descripción\n` +
         `> ▸ Cierran o abren el grupo\n` +
-        `> ▸ Cambian quién puede editar la información\n\n` +
+        `> ▸ Cambian quién puede editar la información\n` +
+        `> ▸ Activan o desactivan la aprobación de nuevos miembros\n\n` +
         `\`${m.prefix}notifeventos on\` → Activar\n` +
         `\`${m.prefix}notifeventos off\` → Desactivar`,
     );
