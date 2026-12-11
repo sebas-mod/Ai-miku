@@ -35,8 +35,8 @@ export async function avisosDeAjustes(update, sock) {
     const db = getDatabase();
     const grupo = db.getGroup(groupId) || {};
     const autorJid = update.author || "";
-    // Por defecto avisa; se apaga con .notifeventos off
-    const avisar = grupo.notifEventos !== false;
+    // Por defecto está apagado; se prende con .notifeventos on
+    const avisar = grupo.notifEventos === true;
 
     const enviar = async (aviso) => {
       await sock.sendMessage(groupId, {
