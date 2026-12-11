@@ -22,6 +22,7 @@ import axios from "axios";
 import te from "../../src/lib/core/error.js";
 import { saluranCtx } from "../../src/lib/core/context.js";
 import { getAssetBuffer } from "../../src/lib/core/media.js";
+import { avisoEstado } from "../../src/lib/core/aviso-grupo.js";
 import { prepareWAMessageMedia, generateWAMessageFromContent } from "@rexxhayanasi/elaina-baileys";
 function resolvePlaceholders(
   template,
@@ -542,10 +543,13 @@ async function handler(m, { sock }) {
         count++;
       }
       m.react("✅");
-      return m.reply(
-        `✅ *BIENVENIDA GLOBAL ACTIVADA*\n\n` +
-        `> ¡Bienvenida activada en *${count}* grupos!`,
-      );
+      const aviso = avisoEstado(m, {
+        comando: "welcome all",
+        activo: true,
+        grupo: `todos los grupos (${count})`,
+        detalle: "La bienvenida quedó activa en todos tus grupos.",
+      });
+      return m.reply(aviso.texto, { mentions: aviso.mentions });
     } catch (err) {
       m.react("☢");
       return m.reply(te(m.prefix, m.command, m.pushName));
@@ -565,47 +569,56 @@ async function handler(m, { sock }) {
         count++;
       }
       m.react("✅");
-      return m.reply(
-        `❌ *BIENVENIDA GLOBAL DESACTIVADA*\n\n` +
-        `> ¡Bienvenida desactivada en *${count}* grupos!`,
-      );
+      const aviso = avisoEstado(m, {
+        comando: "welcome off all",
+        activo: false,
+        grupo: `todos los grupos (${count})`,
+        detalle: "La bienvenida quedó desactivada en todos tus grupos.",
+      });
+      return m.reply(aviso.texto, { mentions: aviso.mentions });
     } catch (err) {
       m.react("☢");
       return m.reply(te(m.prefix, m.command, m.pushName));
     }
   }
+  const nombreGrupo = m.groupMetadata?.subject || m.chat;
   if (sub === "on" || sub === "activar") {
     if (currentStatus) {
-      return m.reply(
-        `⚠️ *BIENVENIDA YA ACTIVA*\n\n` +
-        `> Estado: *✅ ON*\n` +
-        `> La bienvenida ya está activa en este grupo.\n\n` +
-        `_Usa \`${m.prefix}welcome off\` para desactivarla._`,
-      );
+      const aviso = avisoEstado(m, {
+        comando: "welcome",
+        activo: true,
+        grupo: nombreGrupo,
+        detalle: "La bienvenida ya estaba activada en este grupo.",
+      });
+      return m.reply(aviso.texto, { mentions: aviso.mentions });
     }
     db.setGroup(m.chat, { welcome: true });
-    return m.reply(
-      `✅ *BIENVENIDA ACTIVADO*\n\n` +
-      `> ¡Mensaje de bienvenida activado!\n` +
-      `> Los nuevos miembros recibirán la bienvenida automáticamente.\n\n` +
-      `_Usa \`${m.prefix}setwelcome\` para personalizar el mensaje._`,
-    );
+    const aviso = avisoEstado(m, {
+      comando: "welcome",
+      activo: true,
+      grupo: nombreGrupo,
+      detalle: "Los nuevos miembros recibirán la bienvenida automáticamente.",
+    });
+    return m.reply(aviso.texto, { mentions: aviso.mentions });
   }
   if (sub === "off" || sub === "desactivar") {
     if (!currentStatus) {
-      return m.reply(
-        `⚠️ *BIENVENIDA YA DESACTIVADA*\n\n` +
-        `> Estado: *❌ OFF*\n` +
-        `> La bienvenida ya estaba desactivada en este grupo.\n\n` +
-        `_Usa \`${m.prefix}welcome on\` para activarla._`,
-      );
+      const aviso = avisoEstado(m, {
+        comando: "welcome",
+        activo: false,
+        grupo: nombreGrupo,
+        detalle: "La bienvenida ya estaba desactivada en este grupo.",
+      });
+      return m.reply(aviso.texto, { mentions: aviso.mentions });
     }
     db.setGroup(m.chat, { welcome: false });
-    return m.reply(
-      `❌ *BIENVENIDA DESACTIVADO*\n\n` +
-      `> Mensaje de bienvenida desactivado.\n` +
-      `> Los nuevos miembros ya no recibirán la bienvenida.`,
-    );
+    const aviso = avisoEstado(m, {
+      comando: "welcome",
+      activo: false,
+      grupo: nombreGrupo,
+      detalle: "Los nuevos miembros ya no recibirán la bienvenida.",
+    });
+    return m.reply(aviso.texto, { mentions: aviso.mentions });
   }
   m.reply(
     `👋 *AJUSTES DE BIENVENIDA*\n\n` +
