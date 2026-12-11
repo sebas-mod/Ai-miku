@@ -6,6 +6,8 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
+import { avisoAccion } from "../../src/lib/core/aviso-grupo.js";
+
 const pluginConfig = {
     name: 'setppgc',
     alias: ['cambiarperfilgc', 'cambiarfotogrupo', 'fotogrupo'],
@@ -51,9 +53,14 @@ async function handler(m, { sock }) {
     }
     try {
         await sock.updateProfilePicture(m.chat, buffer)
-        await m.reply(
-            `✅ ¡La foto del Grupo se ha actualizado!`
-        )
+        const aviso = avisoAccion({
+            grupo: m.groupMetadata?.subject || m.chat,
+            accion: '🖼️ Cambiaron la *foto de perfil* del grupo.',
+            icono: '🖼️',
+            autorJid: m.sender,
+            autorNombre: m.pushName,
+        })
+        await m.reply(aviso.texto, { mentions: aviso.mentions })
     } catch (error) {
         await m.reply(
             `❌ No se pudo cambiar la foto del grupo.\n` +
