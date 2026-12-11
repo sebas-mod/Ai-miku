@@ -9,6 +9,7 @@
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
 import axios from 'axios'
 import * as cheerio from 'cheerio'
+import { startLoading } from '../../src/lib/core/menu-loading.js'
 
 const sendAlbum = MikuRuntime.sendAlbum;
 
@@ -240,6 +241,8 @@ const pluginConfig = {
       )
     }
 
+    const carga = await startLoading(conn, m.chat, 'tu tiktok')
+
     try {
       const url = /https?:\/\//i.test(input) ? input : await searchTikTok(input)
       const r = await extractTikTok(url)
@@ -254,6 +257,8 @@ const pluginConfig = {
 ❀ Duración : ${formatDuration(r.duration)}
 ❀ Views : ${formatNumber(r.views)}
 `.trim()
+
+      await carga.finish()
 
       if (r.type === 'photo' && r.images?.length) {
         const imgs = r.images.slice(0, MAX_SLIDES)
@@ -284,6 +289,7 @@ const pluginConfig = {
 
       await m.react('✅')
     } catch (e) {
+      await carga.finish()
       await m.react('❌')
       throw String(e?.message || e)
     }

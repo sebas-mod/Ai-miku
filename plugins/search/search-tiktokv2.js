@@ -7,6 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import axios from "axios";
+import { startLoading } from "../../src/lib/core/menu-loading.js";
 
 const pluginConfig = {
   name: "tiktokv2",
@@ -91,6 +92,7 @@ async function handler(m, { sock }) {
   if (!query) return m.reply(ayuda(prefix));
 
   await m.react("🔎").catch(() => {});
+  const carga = await startLoading(sock, m.chat, "tu tiktok");
 
   try {
     const { data } = await axios.get(API_URL, {
@@ -110,6 +112,8 @@ async function handler(m, { sock }) {
           : "No encontré videos para esa búsqueda.",
       );
     }
+
+    await carga.finish();
 
     const v = videos[Math.floor(Math.random() * Math.min(videos.length, 6))];
     const enlace = v.id
@@ -142,6 +146,7 @@ async function handler(m, { sock }) {
     await m.react("✅").catch(() => {});
   } catch (err) {
     console.error("[TIKTOKV2]", err.message);
+    await carga.finish();
     await m.react("❌").catch(() => {});
     await m.reply(`❌ ${err.message || "No pude buscar en TikTok."}\n\n${ayuda(prefix)}`);
   }
