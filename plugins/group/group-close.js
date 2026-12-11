@@ -6,6 +6,8 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
+import { avisoAccion } from "../../src/lib/core/aviso-grupo.js";
+
 const pluginConfig = {
     name: 'close',
     alias: ['cerrar', 'cerrargrupo'],
@@ -39,11 +41,15 @@ async function handler(m, { sock }) {
 
         await sock.groupSettingUpdate(m.chat, 'announcement');
 
-        const senderNum = m.sender.split('@')[0];
+        const aviso = avisoAccion({
+            grupo: m.groupMetadata?.subject || m.chat,
+            accion: '🔒 Cerraron el grupo. Solo los administradores pueden escribir.',
+            icono: '🔒',
+            autorJid: m.sender,
+            autorNombre: m.pushName,
+        });
 
-        const successMsg = `✅ @${senderNum} ha cerrado este grupo`;
-
-        await m.reply(successMsg, {mentions: [m.sender]})
+        await m.reply(aviso.texto, { mentions: aviso.mentions })
 
     } catch (error) {
         await m.reply(
