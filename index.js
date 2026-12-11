@@ -17,6 +17,7 @@ import {
   groupSettingsHandler,
   handleAntiRemoveFromUpsert,
 } from "./src/handler.js";
+import { avisosDeAjustes } from "./src/lib/core/group-avisos.js";
 import { loadPlugins, pluginStore } from "./src/lib/core/plugins.js";
 import { initDatabase, getDatabase } from "./src/lib/data/database.js";
 import {
@@ -263,7 +264,7 @@ function printMikuWelcome() {
   const pairingDigits = String(config.session?.pairingNumber || "").replace(/\D/g, "");
   const maskedNumber =
     pairingDigits.length > 7
-      ? `+${pairingDigits.slice(0, 5)}${"•".repeat(pairingDigits.length - 8)}${pairingDigits.slice(-3)}`
+      ? `+${pairingDigits.slice(0, 5)} ${"•".repeat(pairingDigits.length - 8)}${pairingDigits.slice(-3)}`
       : pairingDigits
         ? `+${pairingDigits}`
         : "";
@@ -397,7 +398,7 @@ async function main() {
 
     onGroupSettingsUpdate: async (update, sock) => {
       try {
-        await groupSettingsHandler(update, sock);
+        await avisosDeAjustes(update, sock);
       } catch (error) {
         logger.error("GROUP", error.message);
       }
