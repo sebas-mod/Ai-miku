@@ -6,6 +6,8 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
+import { avisoEstado } from "../../src/lib/core/aviso-grupo.js";
+
 const pluginConfig = {
     name: 'notifopengroup',
     alias: ['notificarabrir', 'notificaraperturagrupo'],
@@ -35,16 +37,30 @@ function handler(m, { sock, db }) {
         return m.reply(`🔓 *NOTIF. APERTURA DE GRUPO*\n\n> Estado: ${status}\n\n*Uso:*\n\`${m.prefix}notifopengroup on\` - Activar\n\`${m.prefix}notifopengroup off\` - Desactivar`)
     }
 
-    if ((args === 'activar' || args === 'on' || args === 'activar')) {
+    const nombreGrupo = m.groupMetadata?.subject || m.chat
+
+    if (args === 'activar' || args === 'on') {
         group.notifOpenGroup = true
         db.setGroup(m.chat, group)
-        return m.reply(`✅ *NOTIF APERTURA DE GRUPO ACTIVADO*`)
+        const aviso = avisoEstado(m, {
+            comando: 'notifopengroup',
+            activo: true,
+            grupo: nombreGrupo,
+            detalle: 'Avisaré en el grupo cada vez que lo abran.',
+        })
+        return m.reply(aviso.texto, { mentions: aviso.mentions })
     }
 
-    if ((args === 'desactivar' || args === 'off' || args === 'desactivar')) {
+    if (args === 'desactivar' || args === 'off') {
         group.notifOpenGroup = false
         db.setGroup(m.chat, group)
-        return m.reply(`❌ *NOTIF APERTURA DE GRUPO DESACTIVADO*`)
+        const aviso = avisoEstado(m, {
+            comando: 'notifopengroup',
+            activo: false,
+            grupo: nombreGrupo,
+            detalle: 'Ya no avisaré cuando abran el grupo.',
+        })
+        return m.reply(aviso.texto, { mentions: aviso.mentions })
     }
 }
 
