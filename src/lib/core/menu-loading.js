@@ -14,26 +14,63 @@ function progressBar(percent, size = 10) {
   return `[${'█'.repeat(filled)}${'░'.repeat(empty)}]`;
 }
 
-export async function runMenuLoading(sock, chat, title = 'menu') {
-  const steps = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
-  const first = await sock.sendMessage(chat, {
-    text: `cargando ${title}...\n${progressBar(0)} 0%`,
-  });
-  const key = first?.key;
-  if (!key) return;
+/**
+ * Se mantiene por compatibilidad con los menús viejos.
+ * El menú ya no muestra la barra de carga; ahora solo se usa en descargas.
+ */
+export async function runMenuLoading() {
+  return;
+}
 
-  for (const percent of steps.slice(1)) {
-    await delay(320);
-    await sock.sendMessage(chat, {
-      text: `cargando ${title}...\n${progressBar(percent)} ${percent}%`,
-      edit: key,
-    });
-  }
+/**
+ * Muestra "cargando <texto>..." con una barra que avanza sola.
+ * Devuelve { finish } para cerrarla cuando el archivo ya se envió.
+ */
+export async function startLoading(sock, chat, title = 'archivo') {
+  const texto = (percent) => `cargando ${title}...\n${progressBar(percent)} ${percent}%`;
 
-  await delay(350);
+  let key = null;
   try {
-    await sock.sendMessage(chat, { delete: key });
-  } catch (e) {
-    // Si el borrado falla en ciertas versiones de Baileys, deja el último mensaje tal cual.
-  }
+    const first = await sock.sendMessage(chat, { text: texto(0) });
+    key = first?.key || null;
+  } catch {}
+
+  if (!key) return { finish: async () => {} };
+
+  let percent = 0;
+  let stopped = false;
+
+  const loop = (async () => {
+    while (!stopped && percent < 90) {
+      await delay(320);
+      if (stopped) break;
+      percent += 10;
+      try {
+        await sock.sendMessage(chat, { text: texto(percent), edit: key });
+      } catch {
+        break;
+      }
+    }
+  })();
+
+  let closed = false;
+  const finish = async () => {
+    if (closed) return;
+    closed = true;
+    stopped = true;
+    try {
+      await loop;
+    } catch {}
+    try {
+      await sock.sendMessage(chat, { text: texto(100), edit: key });
+      await delay(250);
+    } catch {}
+    try {
+      await sock.sendMessage(chat, { delete: key });
+    } catch {
+      // Si el borrado falla en algunas versiones de Baileys, queda el último mensaje.
+    }
+  };
+
+  return { finish };
 }

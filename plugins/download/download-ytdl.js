@@ -7,6 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import axios from "axios";
+import { startLoading } from "../../src/lib/core/menu-loading.js";
 
 const pluginConfig = {
   name: "ytdl",
@@ -77,15 +78,9 @@ async function handler(m, { sock }) {
 
   const esAudio = formato === "mp3";
   await m.react("🕕").catch(() => {});
+  const carga = await startLoading(sock, m.chat, esAudio ? "música de YouTube" : "video de YouTube");
 
   try {
-    await m.reply(
-      `╭─── ❖ 『 ${esAudio ? "🎧" : "🎬"} *YTDL* 』 ❖\n` +
-        `│ ⏳ Preparando la descarga...\n` +
-        `│ 🌸 Un momento, por favor ♡\n` +
-        `╰──────────────────❖`,
-    ).catch(() => {});
-
     const { data } = await axios.get(API_URL, {
       params: { url },
       timeout: 90000,
@@ -109,6 +104,8 @@ async function handler(m, { sock }) {
       (r.duration ? `│ ⏱ ${r.duration}\n` : "") +
       (r.size ? `│ 💾 ${r.size}\n` : "") +
       `╰──────────────────❖`;
+
+    await carga.finish();
 
     if (esAudio) {
       let buffer = null;
@@ -143,6 +140,7 @@ async function handler(m, { sock }) {
     await m.react("✅").catch(() => {});
   } catch (err) {
     console.error("[YTDL]", err.message);
+    await carga.finish();
     await m.react("❌").catch(() => {});
     await m.reply(`❌ ${err.message || "No pude descargarlo."}\n\n${ayuda(prefix)}`);
   }

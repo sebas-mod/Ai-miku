@@ -7,6 +7,7 @@
 ————–· 「 YT: ARTHAZYY 」·–————
  */
 import axios from "axios";
+import { startLoading } from "../../src/lib/core/menu-loading.js";
 
 const pluginConfig = {
   name: "ytmp3",
@@ -64,15 +65,9 @@ async function handler(m, { sock }) {
   }
 
   await m.react("🕕").catch(() => {});
+  const carga = await startLoading(sock, m.chat, "música de YouTube");
 
   try {
-    await m.reply(
-      `╭─── ❖ 『 🎧 *YTMP3* 』 ❖\n` +
-        `│ ⏳ Convirtiendo el audio...\n` +
-        `│ 🌸 Un momento, por favor ♡\n` +
-        `╰──────────────────❖`
-    ).catch(() => {});
-
     const apiUrl = `https://api-gura-test.onrender.com/download/ytdl?url=${encodeURIComponent(url)}`;
     const { data } = await axios.get(apiUrl, { timeout: 60000 });
 
@@ -92,6 +87,8 @@ async function handler(m, { sock }) {
     } catch (e) {
       console.error("[YTMP3] buffer fetch failed, falling back to url", e?.message);
     }
+
+    await carga.finish();
 
     if (buffer) {
       await sock.sendMessage(
@@ -116,6 +113,7 @@ async function handler(m, { sock }) {
     await m.react("✅").catch(() => {});
   } catch (err) {
     console.error("[YTMP3]", err);
+    await carga.finish();
     await m.react("❌").catch(() => {});
     const msg = err?.message || "No pude descargar el audio.";
     await m.reply(`❌ ${msg}\n\n${AYUDA_PLAY(prefix)}`);
