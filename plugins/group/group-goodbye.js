@@ -24,6 +24,7 @@ import path from "path";
 import fs from "fs";
 import te from "../../src/lib/core/error.js";
 import { getAssetBuffer } from "../../src/lib/core/media.js";
+import { avisoEstado } from "../../src/lib/core/aviso-grupo.js";
 import { prepareWAMessageMedia, generateWAMessageFromContent } from "@rexxhayanasi/elaina-baileys";
 function resolvePlaceholders(
   template,
@@ -418,10 +419,13 @@ async function handler(m, { sock }) {
         count++;
       }
       m.react("✅");
-      return m.reply(
-        `✅ *DESPEDIDA GLOBAL ACTIVADA*\n\n` +
-        `> ¡Despedida activada en *${count}* grupos!`,
-      );
+      const aviso = avisoEstado(m, {
+        comando: "goodbye all",
+        activo: true,
+        grupo: `todos los grupos (${count})`,
+        detalle: "La despedida quedó activada en todos tus grupos.",
+      });
+      return m.reply(aviso.texto, { mentions: aviso.mentions });
     } catch (err) {
       m.react("☢");
       return m.reply(te(m.prefix, m.command, m.pushName));
@@ -441,47 +445,56 @@ async function handler(m, { sock }) {
         count++;
       }
       m.react("✅");
-      return m.reply(
-        `❌ *DESPEDIDA GLOBAL DESACTIVADA*\n\n` +
-        `> ¡Despedida desactivada en *${count}* grupos!`,
-      );
+      const aviso = avisoEstado(m, {
+        comando: "goodbye off all",
+        activo: false,
+        grupo: `todos los grupos (${count})`,
+        detalle: "La despedida quedó desactivada en todos tus grupos.",
+      });
+      return m.reply(aviso.texto, { mentions: aviso.mentions });
     } catch (err) {
       m.react("☢");
       return m.reply(te(m.prefix, m.command, m.pushName));
     }
   }
+  const nombreGrupo = m.groupMetadata?.subject || m.chat;
   if (sub === "on" || sub === "activar") {
     if (currentStatus) {
-      return m.reply(
-        `⚠️ *DESPEDIDA YA ACTIVA*\n\n` +
-        `> Estado: *✅ ON*\n` +
-        `> La despedida ya está activa en este grupo.\n\n` +
-        `_Usa \`${m.prefix}goodbye off\` para desactivarla._`,
-      );
+      const aviso = avisoEstado(m, {
+        comando: "goodbye",
+        activo: true,
+        grupo: nombreGrupo,
+        detalle: "La despedida ya estaba activada en este grupo.",
+      });
+      return m.reply(aviso.texto, { mentions: aviso.mentions });
     }
     db.setGroup(m.chat, { goodbye: true, leave: true });
-    return m.reply(
-      `✅ *DESPEDIDA ACTIVADA*\n\n` +
-      `> ¡Mensaje de despedida activado!\n` +
-      `> Quien salga del grupo recibirá un mensaje.\n\n` +
-      `_Usa \`${m.prefix}setgoodbye\` para personalizar el mensaje._`,
-    );
+    const aviso = avisoEstado(m, {
+      comando: "goodbye",
+      activo: true,
+      grupo: nombreGrupo,
+      detalle: "Quien salga del grupo recibirá un mensaje.",
+    });
+    return m.reply(aviso.texto, { mentions: aviso.mentions });
   }
   if (sub === "off" || sub === "desactivar") {
     if (!currentStatus) {
-      return m.reply(
-        `⚠️ *DESPEDIDA YA INACTIVA*\n\n` +
-        `> Estado: *❌ OFF*\n` +
-        `> La despedida ya estaba desactivada en este grupo.\n\n` +
-        `_Usa \`${m.prefix}goodbye on\` para activarla._`,
-      );
+      const aviso = avisoEstado(m, {
+        comando: "goodbye",
+        activo: false,
+        grupo: nombreGrupo,
+        detalle: "La despedida ya estaba desactivada en este grupo.",
+      });
+      return m.reply(aviso.texto, { mentions: aviso.mentions });
     }
     db.setGroup(m.chat, { goodbye: false, leave: false });
-    return m.reply(
-      `❌ *DESPEDIDA DESACTIVADA*\n\n` +
-      `> Mensaje de despedida desactivado.\n` +
-      `> Quien salga del grupo ya no recibirá mensaje.`,
-    );
+    const aviso = avisoEstado(m, {
+      comando: "goodbye",
+      activo: false,
+      grupo: nombreGrupo,
+      detalle: "Quien salga del grupo ya no recibirá mensaje.",
+    });
+    return m.reply(aviso.texto, { mentions: aviso.mentions });
   }
   m.reply(
     `👋 *AJUSTES DE DESPEDIDA*\n\n` +
