@@ -1,11 +1,8 @@
 /**
  * Avisos de cambios en el grupo.
- * Muestran quién hizo la acción (etiqueta) y la hora.
+ * Muestran quién hizo la acción (etiqueta).
  */
-import moment from "moment-timezone";
 import config from "../../../config.js";
-
-const TZ = "America/Argentina/Buenos_Aires";
 
 export function numeroDe(jid) {
   return String(jid || "")
@@ -27,17 +24,14 @@ export function autorDe(m) {
  * Aviso de un comando que se activó o desactivó.
  * Devuelve { texto, mentions } para usar con m.reply(texto, { mentions }).
  */
-export function avisoEstado(m, { comando, activo, grupo, detalle = "" }) {
+export function avisoEstado(m, { comando, activo, detalle = "" }) {
   const autor = autorDe(m);
-  const ahora = moment().tz(TZ);
   const lineas = [
     "╭─────「 ⚙️ *AJUSTE DE GRUPO* 」",
     "│",
     `│ ${activo ? "✅" : "❌"} Comando: *${comando}*`,
     `│ 🔔 Estado: *${activo ? "ACTIVADO" : "DESACTIVADO"}*`,
     `│ 👤 Por: ${autor.texto}`,
-    `│ 🏘️ Grupo: *${grupo || "Grupo"}*`,
-    `│ 🕒 Hora: ${ahora.format("HH:mm")}`,
     "╰───────────────",
   ];
   if (detalle) lineas.push("", `> ${detalle}`);
@@ -49,14 +43,7 @@ export function avisoEstado(m, { comando, activo, grupo, detalle = "" }) {
  * Aviso de un movimiento del grupo (cierre, apertura, foto, nombre...).
  * Devuelve { texto, mentions }.
  */
-export function avisoAccion({
-  grupo,
-  accion,
-  icono = "🔔",
-  autorJid = "",
-  autorNombre = "",
-}) {
-  const ahora = moment().tz(TZ);
+export function avisoAccion({ accion, icono = "🔔", autorJid = "", autorNombre = "" }) {
   const numero = numeroDe(autorJid);
   const nombre = String(autorNombre || "").trim();
   let quien = "un administrador";
@@ -66,8 +53,6 @@ export function avisoAccion({
     "│",
     `│ ${accion}`,
     `│ 👤 Por: ${quien}`,
-    `│ 🏘️ Grupo: *${grupo || "Grupo"}*`,
-    `│ 🕒 Hora: ${ahora.format("HH:mm")}`,
     "╰───────────────",
     `> 🌸 _${config.bot?.name || "Miku"} lo registró automáticamente._`,
   ].join("\n");
