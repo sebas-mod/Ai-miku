@@ -105,7 +105,7 @@ async function handler(m, { sock, command }) {
     }
     const value = isEnable;
     const next = { ...chat };
-    const stringOnOff = new Set(["antilinkgc","antilinkall","antiremove","antijudol","antiphising","anticustom","antiswg c","antitagsw"]);
+    const stringOnOff = new Set(["antilinkgc","antilinkall","antiremove","antijudol","antiphising","anticustom","antiswgc","antitagsw"]);
     if (feature.key === "antispam") {
       next.antispam = value;
     } else if (stringOnOff.has(feature.field)) {
