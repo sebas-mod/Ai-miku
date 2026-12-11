@@ -35,13 +35,13 @@ async function handler(m) {
   const grupo = db.getGroup(m.chat) || {};
   const sub = String(m.args?.[0] || "").toLowerCase();
   const nombreGrupo = m.groupMetadata?.subject || "Grupo";
-  const activo = grupo.notifEventos !== false;
+  const activo = grupo.notifEventos === true;
 
   if (!["on", "off", "activar", "desactivar", "1", "0"].includes(sub)) {
     return m.reply(
       `🔔 *AVISOS DE EVENTOS DEL GRUPO*\n\n` +
         `> Estado: *${activo ? "✅ ACTIVADO" : "❌ DESACTIVADO"}*\n\n` +
-        `Con esto activo, el bot avisa cuando:\n` +
+        `Por defecto está desactivado. Con esto activo, el bot avisa cuando:\n` +
         `> ▸ Le dan o le quitan admin a alguien\n` +
         `> ▸ Cambian el nombre del grupo\n` +
         `> ▸ Cambian o borran la descripción\n` +
