@@ -18,6 +18,7 @@ import {
   handleAntiRemoveFromUpsert,
 } from "./src/handler.js";
 import { avisosDeAjustes } from "./src/lib/core/group-avisos.js";
+import { avisosDeParticipantes } from "./src/lib/core/group-participantes.js";
 import { loadPlugins, pluginStore } from "./src/lib/core/plugins.js";
 import { initDatabase, getDatabase } from "./src/lib/data/database.js";
 import {
@@ -382,6 +383,7 @@ async function main() {
 
     onGroupUpdate: async (update, sock) => {
       try {
+        await avisosDeParticipantes(update, sock);
         await groupHandler(update, sock);
       } catch (error) {
         logger.error("GROUP", error.message);
