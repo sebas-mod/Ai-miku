@@ -19,18 +19,6 @@ function run(cmd) {
   return execSync(cmd, { encoding: "utf-8", timeout: 120000, stdio: ["ignore", "pipe", "pipe"] });
 }
 
-// En paneles como Pterodactyl o Altare el proceso lo controla el panel.
-// Si el bot abre otra copia y se cierra, el panel corta el reinicio y queda apagado.
-function enPanel() {
-  return Boolean(
-    process.env.P_SERVER_UUID ||
-      process.env.P_SERVER_CONTAINER ||
-      process.env.PTERODACTYL ||
-      process.env.SERVER_MEMORY ||
-      /\/home\/container/.test(process.cwd()),
-  );
-}
-
 async function recargarPlugins() {
   const { hotReloadPlugin } = await import("../../src/lib/core/plugins.js");
   const base = path.join(process.cwd(), "plugins");
@@ -80,22 +68,23 @@ async function handler(m, { text }) {
     let messager = stdout.toString();
 
     if (messager.includes("Already up to date")) {
-      return m.reply("⚠️ 𝙔𝘼 𝙀𝙎𝙏𝘼 𝘼𝘾𝙏𝙐𝘼𝙇𝙄𝙕𝘼𝘿𝙊 𝘼 𝙇𝘼 𝙑𝙀𝙍𝙎𝙄𝙊́𝙉 𝙍𝙀𝘾𝙄𝙀𝙉𝙏𝙀.");
+      await m.reply(
+        "⚠️ 𝙔𝘼 𝙀𝙎𝙏𝘼 𝘼𝘾𝙏𝙐𝘼𝙇𝙄𝙕𝘼𝘿𝙊 𝘼 𝙇𝘼 𝙑𝙀𝙍𝙎𝙄𝙊́𝙉 𝙍𝙀𝘾𝙄𝙀𝙉𝙏𝙀.\n\n> Reiniciando igual para aplicar los cambios...",
+      );
+      scheduleRestart();
+      return;
     }
 
     if (messager.includes("Updating") || messager.trim()) {
-      if (enPanel()) {
-        // El panel no reinicia solo: se recargan los plugins sin apagar el bot.
-        let recarga = null;
-        try {
-          recarga = await recargarPlugins();
-        } catch {}
-        const extra = recarga
-          ? `\n> Plugins recargados: *${recarga.ok}/${recarga.total}*. No hace falta reiniciar.`
-          : `\n> Toca *Reiniciar* en el panel para aplicar los cambios.`;
-        return m.reply(`*[ UPDATE ]*\n\n${messager}${extra}`);
-      }
-      await m.reply(`*[ UPDATE ]*\n\n${messager}\n\n> Reiniciando...`);
+      // Recarga los plugins primero: si el reinicio tarda, los comandos ya quedan al día.
+      let recarga = null;
+      try {
+        recarga = await recargarPlugins();
+      } catch {}
+      const extra = recarga ? `\n> Plugins recargados: *${recarga.ok}/${recarga.total}*.` : "";
+
+      await m.reply(`*[ UPDATE ]*\n\n${messager}${extra}\n\n> Reiniciando el bot para aplicar los cambios...`);
+      console.log("[Update] Reinicio programado después de git pull");
       scheduleRestart();
       return;
     }
