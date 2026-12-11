@@ -1,5 +1,5 @@
 /**
- * Avisos de ajustes del grupo (cierre, apertura, información, nombre).
+ * Avisos de ajustes del grupo (cierre, apertura, información, nombre, descripción, aprobación).
  * Muestra quién hizo el cambio cuando WhatsApp lo informa.
  */
 import { getDatabase } from "../data/database.js";
@@ -19,7 +19,9 @@ export async function avisosDeAjustes(update, sock) {
     const tieneAjustes =
       update.announce !== undefined ||
       update.restrict !== undefined ||
-      update.subject !== undefined;
+      update.subject !== undefined ||
+      update.desc !== undefined ||
+      update.memberAddMode !== undefined;
     if (!tieneAjustes) return;
 
     const guardado = cache.get(groupId) || {};
@@ -33,6 +35,8 @@ export async function avisosDeAjustes(update, sock) {
     const db = getDatabase();
     const grupo = db.getGroup(groupId) || {};
     const autorJid = update.author || "";
+    // Por defecto avisa; se apaga con .notifeventos off
+    const avisar = grupo.notifEventos !== false;
 
     const enviar = async (aviso) => {
       await sock.sendMessage(groupId, {
@@ -76,17 +80,39 @@ export async function avisosDeAjustes(update, sock) {
       if (guardado.restrict === undefined) {
         guardado.restrict = update.restrict;
       } else if (guardado.restrict !== update.restrict) {
-        await enviar(
-          avisoAccion({
-            grupo: groupName,
-            accion: update.restrict
-              ? "🔐 Restringieron la información del grupo. Solo los administradores pueden editarla."
-              : "🔓 Abrieron la información del grupo. Todos pueden editarla.",
-            icono: "🔐",
-            autorJid,
-          }),
-        );
+        if (avisar) {
+          await enviar(
+            avisoAccion({
+              grupo: groupName,
+              accion: update.restrict
+                ? "🔐 Restringieron la información del grupo. Solo los administradores pueden editarla."
+                : "🔓 Abrieron la información del grupo. Todos pueden editarla.",
+              icono: "🔐",
+              autorJid,
+            }),
+          );
+        }
         guardado.restrict = update.restrict;
+      }
+    }
+
+    if (update.memberAddMode !== undefined) {
+      if (guardado.memberAddMode === undefined) {
+        guardado.memberAddMode = update.memberAddMode;
+      } else if (guardado.memberAddMode !== update.memberAddMode) {
+        if (avisar) {
+          await enviar(
+            avisoAccion({
+              grupo: groupName,
+              accion: update.memberAddMode
+                ? "🛡️ Activaron la aprobación de nuevos miembros. Solo entran si un administrador los acepta."
+                : "🚪 Desactivaron la aprobación de nuevos miembros. Ahora cualquiera puede entrar.",
+              icono: "🛡️",
+              autorJid,
+            }),
+          );
+        }
+        guardado.memberAddMode = update.memberAddMode;
       }
     }
 
@@ -94,7 +120,7 @@ export async function avisosDeAjustes(update, sock) {
       if (guardado.subject === undefined) {
         guardado.subject = update.subject;
       } else if (guardado.subject !== update.subject) {
-        if (grupo.notifEventos === true) {
+        if (avisar) {
           await enviar(
             avisoAccion({
               grupo: groupName,
@@ -105,6 +131,26 @@ export async function avisosDeAjustes(update, sock) {
           );
         }
         guardado.subject = update.subject;
+      }
+    }
+
+    if (update.desc !== undefined) {
+      if (guardado.desc === undefined) {
+        guardado.desc = update.desc;
+      } else if (guardado.desc !== update.desc) {
+        if (avisar) {
+          await enviar(
+            avisoAccion({
+              grupo: groupName,
+              accion: update.desc
+                ? "📄 Cambiaron la descripción del grupo."
+                : "🗑️ Borraron la descripción del grupo.",
+              icono: "📄",
+              autorJid,
+            }),
+          );
+        }
+        guardado.desc = update.desc;
       }
     }
 
