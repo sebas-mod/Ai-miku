@@ -9,6 +9,7 @@
 import config from "../../config.js";
 import { getDatabase } from "../../src/lib/data/database.js";
 import { sendMikuNativeMenu } from "../../src/lib/core/native-menu.js";
+import { avisoEstado } from "../../src/lib/core/aviso-grupo.js";
 
 const pluginConfig = {
   name: "ajustesgroup",
@@ -57,6 +58,7 @@ const FEATURES = [
   { key: "notifpromote", label: "Aviso ascenso", desc: "Aviso al ascender miembro", field: "notifPromote" },
   { key: "notifdemote", label: "Aviso degradación", desc: "Aviso al degradar miembro", field: "notifDemote" },
   { key: "notifgantitag", label: "Aviso etiqueta", desc: "Aviso al cambiar etiqueta", field: "notifLabelChange" },
+  { key: "notifeventos", label: "Aviso eventos", desc: "Aviso al cambiar nombre u otros ajustes", field: "notifEventos" },
   { key: "spamclose", label: "Cerrar por spam", desc: "Cerrar grupo ante spam", field: "spamclose" },
 ];
 
@@ -103,7 +105,7 @@ async function handler(m, { sock, command }) {
     }
     const value = isEnable;
     const next = { ...chat };
-    const stringOnOff = new Set(["antilinkgc","antilinkall","antiremove","antijudol","antiphising","anticustom","antiswgc","antitagsw"]);
+    const stringOnOff = new Set(["antilinkgc","antilinkall","antiremove","antijudol","antiphising","anticustom","antiswg c","antitagsw"]);
     if (feature.key === "antispam") {
       next.antispam = value;
     } else if (stringOnOff.has(feature.field)) {
@@ -127,7 +129,13 @@ async function handler(m, { sock, command }) {
       }
       return m.reply(`☕ La opción *menu18* se desactivó para este chat.`);
     }
-    return m.reply(`✅ *${feature.label}* ${value ? "activado" : "desactivado"} correctamente para este grupo.`);
+    const aviso = avisoEstado(m, {
+      comando: `${cmd} ${feature.key}`,
+      activo: value,
+      grupo: m.groupMetadata?.subject || "Grupo",
+      detalle: `Función: *${feature.label}*.`,
+    });
+    return m.reply(aviso.texto, { mentions: aviso.mentions });
   }
 
   if ((isEnable || isDisable) && arg && !feature) {
