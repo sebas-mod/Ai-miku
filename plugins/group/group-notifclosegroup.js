@@ -6,6 +6,8 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  */
+import { avisoEstado } from "../../src/lib/core/aviso-grupo.js";
+
 const pluginConfig = {
     name: 'notifclosegroup',
     alias: ['notificarcierre', 'notificarcierregrupo'],
@@ -35,16 +37,30 @@ function handler(m, { sock, db }) {
         return m.reply(`🔒 *NOTIF. CIERRE DE GRUPO*\n\n> Estado: ${status}\n\n*Uso:*\n\`${m.prefix}notifclosegroup on\` - Activar\n\`${m.prefix}notifclosegroup off\` - Desactivar`)
     }
 
-    if ((args === 'activar' || args === 'on' || args === 'activar')) {
+    const nombreGrupo = m.groupMetadata?.subject || m.chat
+
+    if (args === 'activar' || args === 'on') {
         group.notifCloseGroup = true
         db.setGroup(m.chat, group)
-        return m.reply(`✅ *NOTIF CIERRE DE GRUPO ACTIVADO*`)
+        const aviso = avisoEstado(m, {
+            comando: 'notifclosegroup',
+            activo: true,
+            grupo: nombreGrupo,
+            detalle: 'Avisaré en el grupo cada vez que lo cierren.',
+        })
+        return m.reply(aviso.texto, { mentions: aviso.mentions })
     }
 
-    if ((args === 'desactivar' || args === 'off' || args === 'desactivar')) {
+    if (args === 'desactivar' || args === 'off') {
         group.notifCloseGroup = false
         db.setGroup(m.chat, group)
-        return m.reply(`❌ *NOTIF CIERRE DE GRUPO DESACTIVADO*`)
+        const aviso = avisoEstado(m, {
+            comando: 'notifclosegroup',
+            activo: false,
+            grupo: nombreGrupo,
+            detalle: 'Ya no avisaré cuando cierren el grupo.',
+        })
+        return m.reply(aviso.texto, { mentions: aviso.mentions })
     }
 }
 
