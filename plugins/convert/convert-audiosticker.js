@@ -47,7 +47,6 @@ const sesiones = globalThis.__audioStickerSessions
 function modificarProto(p) {
 	const M = p?.Message
 	if (!M || M.__audioStickerPatchedV3) return
-	console.log('[AUDIOSTICKER] modificando proto, M.StickerMessage:', !!M.StickerMessage)
 
 	if (M.StickerMessage) {
 		const codificarStickerAnterior = M.StickerMessage.encode
@@ -160,7 +159,6 @@ function modificarProto(p) {
 }
 
 async function asegurarModificado() {
-	console.log('[AUDIOSTICKER] asegurarModificado')
 	modificarProto(proto)
 
 	try {
@@ -547,40 +545,38 @@ async function enviarStickerConAudio(cliente, chat, bufferSticker, animado, mens
 		audioStickerMessage: { message: preparado },
 		messageContextInfo: { messageSecret: randomBytes(32) }
 	}
-	try {
-		await cliente.relayMessage(chat, carga, {})
-		console.log('[AUDIOSTICKER] relayMessage OK')
-	} catch (e) {
-		console.error('[AUDIOSTICKER] relayMessage FAIL', e)
-		throw e
-	}
+	await cliente.relayMessage(chat, carga, {})
 }
 
-function crearUtilidades(client, m) {
-	const send = texto => client.sendMessage(m.chat, { text: texto }, { quoted: m })
-	const react = async emoji => {
-		if (client?.sendMessage) {
-			await client.sendMessage(m.chat, { react: { text: emoji, key: m.key } }).catch(() => {})
+function crearUtilidades(client, m, silencioso = false) {
+	const send = silencioso
+		? async () => {}
+		: texto => client.sendMessage(m.chat, { text: texto }, { quoted: m })
+	const react = silencioso
+		? async () => {}
+		: async emoji => {
+			if (client?.sendMessage) {
+				await client.sendMessage(m.chat, { react: { text: emoji, key: m.key } }).catch(() => {})
+			}
 		}
-	}
 	return { send, react }
 }
 
-function iniciarSesionSticker({ m, client, send, stickerBuffer, isAnimated, packname, author, usedPrefix, command }) {
+function iniciarSesionSticker({ m, client, send, stickerBuffer, isAnimated, packname, author, usedPrefix, command, silencioso = false }) {
 	const clave = obtenerClaveSesion(m)
 	eliminarSesion(clave)
 	const timer = setTimeout(() => {
-		if (sesiones.has(clave)) {
+		const actual = sesiones.get(clave)
+		if (actual) {
 			sesiones.delete(clave)
-			if (client?.sendMessage) {
+			if (!actual.silencioso && client?.sendMessage) {
 				client.sendMessage(m.chat, { text: `⏰ *SESIÓN DE AUDIO STICKER FINALIZADA*\n> _El tiempo de espera de ${SEGUNDOS_SESION} segundos ha terminado._` }, { quoted: m }).catch(() => {})
 			}
 		}
 	}, SEGUNDOS_SESION * 1000)
-	sesiones.set(clave, { stickerBuffer, isAnimated, packname, author, expiresAt: Date.now() + SEGUNDOS_SESION * 1000, processing: false, timer })
+	sesiones.set(clave, { stickerBuffer, isAnimated, packname, author, expiresAt: Date.now() + SEGUNDOS_SESION * 1000, processing: false, timer, silencioso })
 	return send(
 		`✦ *SESIÓN DE AUDIO STICKER ACTIVADA* ✦\n` +
-		`> _VERSIÓN 2 - código actualizado_\n` +
 		`> _La imagen del sticker se ha guardado temporalmente en la sesión._\n\n` +
 		`╭─「 *DETALLES DE LA SESIÓN* 」\n` +
 		`│ ◦ *Paquete* : *${packname}*\n` +
@@ -639,8 +635,8 @@ async function procesarMensajeEntrante(m, client) {
 	return true
 }
 
-async function ejecutarComando({ m, client, text, usedPrefix, command }) {
-	const { send, react } = crearUtilidades(client, m)
+async function ejecutarComando({ m, client, text, usedPrefix, command, silencioso = false }) {
+	const { send, react } = crearUtilidades(client, m, silencioso)
 	const clave = obtenerClaveSesion(m)
 	const sesionActiva = sesiones.get(clave)
 	const textoIngresado = String(text || '').trim()
@@ -730,11 +726,11 @@ async function ejecutarComando({ m, client, text, usedPrefix, command }) {
 				return
 			} catch {
 				await react('⏳')
-				return await iniciarSesionSticker({ m, client, send, stickerBuffer, isAnimated: true, packname, author, usedPrefix, command })
+				return await iniciarSesionSticker({ m, client, send, stickerBuffer, isAnimated: true, packname, author, usedPrefix, command, silencioso })
 			}
 		}
 
-		return await iniciarSesionSticker({ m, client, send, stickerBuffer, isAnimated: esAnimado, packname, author, usedPrefix, command })
+		return await iniciarSesionSticker({ m, client, send, stickerBuffer, isAnimated: esAnimado, packname, author, usedPrefix, command, silencioso })
 	} catch (error) {
 		console.error('[ERROR AUDIO STICKER]', error)
 		await react('❌')
@@ -754,24 +750,19 @@ const pluginConfig = {
 	isGroup: false,
 	isPrivate: false,
 	cooldown: 5,
-	energi: 1,
+	enegi: 1,
 	isEnabled: true
 }
 
-async function handler(m, { conn, sock }) {
-	console.log('[AUDIOSTICKER] handler ejecutado, m.text:', m?.text)
+async function handler(m, { conn, sock, text: textoContexto, silencioso = false } = {}) {
 	const client = conn || sock || global.mainSock
-	const prefijo = m.prefix || '.'
-	const textoCompleto = String(m.text || '').trim()
-	const primerToken = textoCompleto.split(/\s+/)[0] || ''
-	const prefijoDetectado = /^[^\p{L}\p{N}\s]/u.test(primerToken) ? primerToken[0] : ''
-	const usedPrefix = prefijo || prefijoDetectado || '.'
-	const command = primerToken.slice(prefijoDetectado.length).toLowerCase() || 'audiosticker'
-	const text = textoCompleto.slice(primerToken.length).trim()
-	await ejecutarComando({ m, client, text, usedPrefix, command })
+	const usedPrefix = m.prefix || '.'
+	const command = m.command || 'audiosticker'
+	const text = String(textoContexto ?? m.text ?? '').trim()
+	await ejecutarComando({ m, client, text, usedPrefix, command, silencioso })
 }
 
-handler.before = async (m, { conn, sock }) => {
+handler.before = async (m, { conn, sock } = {}) => {
 	const client = conn || sock || global.mainSock
 	await procesarMensajeEntrante(m, client)
 	return false
@@ -779,9 +770,7 @@ handler.before = async (m, { conn, sock }) => {
 
 async function handleAudioStickerBefore(m, sock) {
 	const client = sock || m?.conn || global.mainSock || global.sock
-	const r = await procesarMensajeEntrante(m, client)
-	console.log('[AUDIOSTICKER] handleAudioStickerBefore result:', r)
-	return r
+	return await procesarMensajeEntrante(m, client)
 }
 
 export { pluginConfig as config, handler, handleAudioStickerBefore }
