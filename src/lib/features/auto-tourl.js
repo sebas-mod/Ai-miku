@@ -9,6 +9,7 @@
 import config from "../../../config.js";
 import { getDatabase } from "../data/database.js";
 import { logger } from "../core/logger.js";
+import { sendInteractive } from "../core/buttons.js";
 import {
   downloadFromMsg,
   subirATodos,
@@ -104,8 +105,41 @@ async function enviarLista(sock, chat, cola) {
 
   const texto = armarTexto({ grupos, fallidas });
   const partes = partirTexto(texto);
+  const todosLosUrls = grupos
+    .flatMap((enlaces) => enlaces.map((e) => e.url))
+    .join("\n");
+  const botonCopiar = {
+    type: "copy",
+    text: "📋 Copiar toda la lista",
+    code: todosLosUrls,
+  };
+
+  if (partes.length === 1) {
+    try {
+      return await sendInteractive(sock, chat, {
+        title: "🔗 Imágenes subidas a URL",
+        text: texto,
+        footer: "Toca el botón para copiar todos los enlaces",
+        buttons: [botonCopiar],
+      });
+    } catch {
+      return await sock.sendMessage(chat, { text: texto });
+    }
+  }
+
+  // Lista muy larga: se manda en varias partes y al final el botón para copiar todo.
   for (const parte of partes) {
     await sock.sendMessage(chat, { text: parte });
+  }
+  try {
+    return await sendInteractive(sock, chat, {
+      title: "📋 Copiar toda la lista",
+      text: `🔗 *TOTAL DE ENLACES:* ${grupos.reduce((n, g) => n + g.length, 0)}\n\n_Toca el botón para copiar todos los enlaces juntos._`,
+      footer: "Lista completa de enlaces",
+      buttons: [botonCopiar],
+    });
+  } catch {
+    return await sock.sendMessage(chat, { text: todosLosUrls });
   }
 }
 
