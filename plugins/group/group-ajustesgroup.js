@@ -46,7 +46,7 @@ const FEATURES = [
   { key: "antitagsw", label: "Anti tag estado", desc: "Eliminar etiquetas de estado", field: "antitagsw" },
   { key: "autosticker", label: "Autosticker", desc: "Convertir media en sticker", field: "autosticker" },
   { key: "autodl", label: "Autodownload", desc: "Descarga automática de enlaces", field: "autodl" },
-  { key: "autotourl", label: "AutoTourl", desc: "Subir imágenes a URL automáticamente", field: "autotourl" },
+  { key: "autotourl", label: "AutoTourl", desc: "Subir imágenes y videos a URL automáticamente", field: "autotourl" },
   { key: "autoreply", label: "Autoreply", desc: "Respuestas automáticas", field: "autoreply" },
   { key: "autorespond", label: "Autoresponder", desc: "Responder mensajes automáticamente", field: "autorespond" },
   { key: "automedia", label: "Automedia", desc: "Auto envío de media", field: "automedia" },
