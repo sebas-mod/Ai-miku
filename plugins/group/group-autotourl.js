@@ -11,7 +11,7 @@ const pluginConfig = {
     name: 'autotourl',
     alias: ['autourl', 'tourlauto', 'autosubir'],
     category: 'group',
-    description: 'Activa o desactiva el tourl automático: sube las imágenes a URL y las manda todas juntas',
+    description: 'Activa o desactiva el tourl automático: sube las imágenes y videos a URL y las manda todas juntas',
     usage: '.autotourl activar/desactivar',
     example: '.autotourl on',
     isOwner: false,
@@ -37,7 +37,7 @@ function handler(m, { sock }) {
         return m.reply(
             `🔗 *AUTO TOURL*\n\n` +
             `> Estado: ${current ? '✅ Activo' : '❌ Inactivo'}\n\n` +
-            `> Con esto activado, cada imagen que se mande al grupo se sube a URL\n` +
+            `> Con esto activado, cada imagen o video que se mande al grupo se sube a URL\n` +
             `> y el bot manda la lista con todos los enlaces juntos al terminar.\n\n` +
             `*Uso:*\n` +
             `> \`${m.prefix}autotourl on\` - Activar\n` +
@@ -51,7 +51,7 @@ function handler(m, { sock }) {
         try { m.react('✅') } catch { }
         return m.reply(
             `✅ *AUTO TOURL ACTIVADO*\n\n` +
-            `> Las imágenes que se manden se subirán a URL automáticamente.\n` +
+            `> Las imágenes y videos que se manden se subirán a URL automáticamente.\n` +
             `> El bot juntará todos los enlaces y los mandará juntos cuando terminen.`
         )
     }
