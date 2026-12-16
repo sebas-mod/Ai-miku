@@ -50,7 +50,7 @@ const FEATURES = [
   { key: "autoreply", label: "Autoreply", desc: "Respuestas automáticas", field: "autoreply" },
   { key: "autorespond", label: "Autoresponder", desc: "Responder mensajes automáticamente", field: "autorespond" },
   { key: "automedia", label: "Automedia", desc: "Auto envío de media", field: "automedia" },
-  { key: "autoforward", label: "AutoForward", desc: "Reenvío automático", field: "autoforward" },
+  { key: "autoforward", label: "Autoforward", desc: "Reenvío automático", field: "autoforward" },
   { key: "game", label: "Juegos", desc: "Habilitar juegos del grupo", field: "game" },
   { key: "slowmode", label: "Modo lento", desc: "Limitar frecuencia de mensajes", field: "slowmode" },
   { key: "mutegc", label: "Silenciar bot", desc: "Solo admins/owner usan comandos", field: "mutegc" },
