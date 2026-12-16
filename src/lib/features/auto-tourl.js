@@ -34,13 +34,15 @@ function colaDe(chat) {
 async function procesar(m, sock, chat, cola) {
   try {
     const media = await downloadFromMsg(m, sock);
-    if (!media || !media.buffer?.length) throw new Error("No se pudo leer la imagen.");
+    if (!media || !media.buffer?.length) throw new Error("No se pudo leer el archivo.");
+    const esVideo = String(media.mime || "").startsWith("video");
     const ext = extensionDe(media.mime);
     const enlace = await subirUno(
       media.buffer,
       `miku_${Date.now()}.${ext}`,
-      media.mime || "image/jpeg",
+      media.mime || (esVideo ? "video/mp4" : "image/jpeg"),
     );
+    enlace.tipo = esVideo ? "video" : "imagen";
     cola.grupos.push([enlace]);
     try { await m.react("✅"); } catch { }
   } catch (e) {
@@ -68,17 +70,20 @@ function programarEnvio(sock, chat, cola) {
 function armarTexto(cola) {
   const grupos = cola.grupos;
   const total = grupos.reduce((n, g) => n + g.length, 0);
-  let txt = `🔗 *IMÁGENES SUBIDAS A URL*\n\n`;
-  txt += `• *Imágenes:* ${grupos.length}\n`;
+  let txt = `🔗 *MEDIA SUBIDA A URL*\n\n`;
+  txt += `• *Archivos:* ${grupos.length}\n`;
   txt += `• *Enlaces:* ${total}\n`;
   if (cola.fallidas > 0) txt += `• *Fallidas:* ${cola.fallidas}\n`;
   txt += `\n`;
   grupos.forEach((enlaces, i) => {
-    txt += `🖼️ *Imagen ${i + 1}*\n`;
+    const esVideo = enlaces[0]?.tipo === "video";
+    const emoji = esVideo ? "🎬" : "🖼️";
+    const tipo = esVideo ? "Video" : "Imagen";
+    txt += `${emoji} *${tipo} ${i + 1}*\n`;
     txt += enlaces.map((e) => `• *${e.servidor}*: ${e.url}`).join("\n");
     txt += `\n\n`;
   });
-  txt += `> 🌸 _${config.bot?.name || "Ai Miku"} subió las imágenes automáticamente._`;
+  txt += `> 🌸 _${config.bot?.name || "Ai Miku"} subió el media automáticamente._`;
   return txt;
 }
 
@@ -117,7 +122,7 @@ async function enviarLista(sock, chat, cola) {
   if (partes.length === 1) {
     try {
       return await sendInteractive(sock, chat, {
-        title: "🔗 Imágenes subidas a URL",
+        title: "🔗 Media subida a URL",
         text: texto,
         footer: "Toca el botón para copiar todos los enlaces",
         buttons: [botonCopiar],
@@ -152,7 +157,7 @@ async function handleAutoTourl(m, sock) {
     const db = getDatabase();
     const grupo = db.getGroup(m.chat) || {};
     if (grupo.autotourl !== true) return false;
-    if (!m.isImage) return false;
+    if (!m.isImage && !m.isVideo) return false;
 
     const cola = colaDe(m.chat);
     cola.pendientes += 1;
