@@ -39,6 +39,7 @@ const pluginConfig = {
 
 const CATEGORY_EMOJIS = {
   owner: "👑",
+  host: "🖥️",
   rich: "🕹️",
   stalker: "🔎",
   roleplay: "🎭",
@@ -84,7 +85,7 @@ const CATEGORY_ORDER = [
     "rich", "fun", "group", "alquiler", "economy", "canvas",
   "random", "convert", "info", "menfess", "user", "premium", "store",
   "ephoto", "jpm", "vps", "linode", "tts",
-  "anime", "berita", "audios", "owner",
+  "anime", "berita", "audios", "owner", "host",
 ];
 
 function getModeFilter(m, botMode) {
@@ -97,7 +98,7 @@ function getModeFilter(m, botMode) {
   const current = modeConfig[botMode] || modeConfig.md;
   return (category) => {
     const cat = category.toLowerCase();
-    if (cat === "owner" && !m.isOwner) return false;
+    if ((cat === "owner" || cat === "host") && !m.isOwner) return false;
     if (current.allowed && !current.allowed.includes(cat)) return false;
     if (current.excluded?.includes(cat)) return false;
     return true;

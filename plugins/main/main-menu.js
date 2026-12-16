@@ -36,6 +36,7 @@ const pluginConfig = {
 
 const CATEGORY_EMOJIS = {
   owner: "👑",
+  host: "🖥️",
   rich: "🕹️",
   stalker: "🔎",
   roleplay: "🎭",
@@ -83,6 +84,7 @@ function getSortedCategories(m, botMode) {
   const commandsByCategory = getCommandsByCategory();
   const categoryOrder = [
     "owner",
+    "host",
     "main",
     "utility",
     "tools",
@@ -127,7 +129,7 @@ function getSortedCategories(m, botMode) {
   const result = [];
   let totalCmds = 0;
   for (const cat of sortedCats) {
-    if (cat === "owner" && !m.isOwner) continue;
+    if ((cat === "owner" || cat === "host") && !m.isOwner) continue;
     if (allowedCats && !allowedCats.includes(cat.toLowerCase())) continue;
     if (excludeCats && excludeCats.includes(cat.toLowerCase())) continue;
     const cmds = commandsByCategory[cat] || [];
