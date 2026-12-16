@@ -12,7 +12,7 @@ import { logger } from "../core/logger.js";
 import { sendInteractive } from "../core/buttons.js";
 import {
   downloadFromMsg,
-  subirATodos,
+  subirUno,
   extensionDe,
 } from "../../../plugins/convert/convert-tourl.js";
 
@@ -36,12 +36,12 @@ async function procesar(m, sock, chat, cola) {
     const media = await downloadFromMsg(m, sock);
     if (!media || !media.buffer?.length) throw new Error("No se pudo leer la imagen.");
     const ext = extensionDe(media.mime);
-    const enlaces = await subirATodos(
+    const enlace = await subirUno(
       media.buffer,
       `miku_${Date.now()}.${ext}`,
       media.mime || "image/jpeg",
     );
-    cola.grupos.push(enlaces);
+    cola.grupos.push([enlace]);
     try { await m.react("✅"); } catch { }
   } catch (e) {
     cola.fallidas += 1;
