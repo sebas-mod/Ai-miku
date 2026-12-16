@@ -750,7 +750,7 @@ const pluginConfig = {
 	isGroup: false,
 	isPrivate: false,
 	cooldown: 5,
-	enegi: 1,
+	energi: 1,
 	isEnabled: true
 }
 
