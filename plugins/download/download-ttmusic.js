@@ -25,24 +25,55 @@ const pluginConfig = {
     isEnabled: true
 }
 
+  const formatDuration = (sec) => {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, '0')}`;
+  };
+
   async function searchTikTok(query) {
-    const { data } = await axios.get(
-      'https://tikwm.com/api/feed/search',
-      {
-        params: {
-          keywords: query,
-          count: 1
-        },
-        timeout: 20000
+    const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36';
+    const providers = [
+      async () => {
+        const { data } = await axios.get('https://api.nexray.eu.cc/search/tiktok', {
+          params: { q: query },
+          headers: { 'User-Agent': UA, Accept: 'application/json' },
+          timeout: 20000
+        });
+        const v = (Array.isArray(data?.result) ? data.result : []).find((x) => x?.id);
+        if (!v) throw new Error('vacío');
+        const user = v.author?.unique_id || v.author?.nickname || v.author?.fullname || 'tiktok';
+        return `https://www.tiktok.com/@${user}/video/${v.id}`;
+      },
+      async () => {
+        const { data } = await axios.get('https://api-yosoyyo-api-ofc.onrender.com/api/tiktoksearch', {
+          params: { q: query, apiKey: 'sebasapi2024' },
+          headers: { 'User-Agent': UA, Accept: 'application/json' },
+          timeout: 30000
+        });
+        const raw = data?.result?.videos || data?.data?.videos || data?.result || data?.data || [];
+        const v = Array.isArray(raw) ? raw[0] : null;
+        const id = v?.video_id || v?.id || v?.aweme_id;
+        if (!id) throw new Error('vacío');
+        const user = (typeof v.author === 'object' ? v.author?.unique_id || v.author?.nickname : v.author) || v.username || 'tiktok';
+        return `https://www.tiktok.com/@${user}/video/${id}`;
+      },
+      async () => {
+        const { data } = await axios.get('https://tikwm.com/api/feed/search', {
+          params: { keywords: query, count: 1 },
+          headers: { 'User-Agent': UA, Accept: 'application/json' },
+          timeout: 20000
+        });
+        const v = data?.code === 0 ? data.data?.videos?.[0] : null;
+        if (!v) throw new Error('vacío');
+        return `https://www.tiktok.com/@${v.author.unique_id}/video/${v.video_id}`;
       }
-    )
-
-    if (!data || data.code !== 0 || !data.data?.videos?.length) {
-      throw 'Resultado no encontrado'
+    ];
+    for (const fn of providers) {
+      try { return await fn(); } catch {}
     }
-
-    const v = data.data.videos[0]
-    return `https://www.tiktok.com/@${v.author.unique_id}/video/${v.video_id}`
+    throw 'Resultado no encontrado';
   }
 
   async function getTikTok(url) {
