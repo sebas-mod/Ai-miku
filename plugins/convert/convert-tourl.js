@@ -104,15 +104,12 @@ async function subirATodos(buffer, filename, mime) {
   return enlaces
 }
 
-// Sube a un solo servidor: prueba en orden y devuelve el primer enlace que funcione.
+// Sube solo a Zass CDN y devuelve su enlace.
 async function subirUno(buffer, filename, mime) {
-  for (const s of SERVIDORES) {
-    try {
-      const url = String((await s.subir(buffer, filename, mime)) || '').trim()
-      if (/^https?:\/\//i.test(url)) return { servidor: s.nombre, url }
-    } catch { }
-  }
-  throw new Error('Ningún servidor pudo subir el archivo. Prueba de nuevo en unos segundos.')
+  const s = SERVIDORES[0]
+  const url = String((await s.subir(buffer, filename, mime)) || '').trim()
+  if (!/^https?:\/\//i.test(url)) throw new Error('Zass CDN no pudo subir el archivo. Prueba de nuevo en unos segundos.')
+  return { servidor: s.nombre, url }
 }
 
 const fmtBytes = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(2)} MB` : `${(b / 1024).toFixed(1)} KB`
