@@ -51,7 +51,7 @@ const pluginConfig = {
     if (!mt) throw new Error('Enlace de TikTok no válido.')
     url = mt[0]
 
-    if (/(vt|vm)\.tiktok\.com/.test(url)) {
+    if (/(vt|vm)\.tiktok\.com|tiktok\.com\/t\//.test(url)) {
       try {
         const res = await axios.get(url, {
           headers: HEADERS, maxRedirects: 5, timeout: 10000,
@@ -140,7 +140,9 @@ const pluginConfig = {
         const list = best?.PlayAddr?.UrlList || []
         videoUrl = list.find((u) => u.includes('aweme/v1/play')) || list[0] || videoUrl
       }
-      return { ...base, type: 'video', images: [], videoUrl, duration: v.duration || 0 }
+      const rawDur = v.duration || 0
+      const duration = rawDur > 1000 ? Math.round(rawDur / 1000) : rawDur
+      return { ...base, type: 'video', images: [], videoUrl, duration }
     }
     return null
   }
@@ -185,7 +187,7 @@ const pluginConfig = {
       views: Number(d.play_count || 0),
       duration: d.duration || 0,
       videoUrl: isPhoto ? null : abs(d.hdplay || d.play),
-      images: isPhoto ? d.images : [],
+      images: isPhoto ? d.images.map(abs).filter(Boolean) : [],
       audioUrl: abs(d.music_info?.play || d.music)
     }
   }
@@ -208,10 +210,42 @@ const pluginConfig = {
   }
 
   async function searchTikTok(query) {
-    const res = await tikwmGet('/api/feed/search', { keywords: query, count: 1 })
-    const v = res.data?.data?.videos?.[0]
-    if (!v) throw new Error('Resultado no encontrado')
-    return `https://www.tiktok.com/@${v.author.unique_id}/video/${v.video_id}`
+    const providers = [
+      async () => {
+        const { data } = await axios.get('https://api.nexray.eu.cc/search/tiktok', {
+          params: { q: query },
+          headers: { 'User-Agent': DESKTOP_UA, Accept: 'application/json' },
+          timeout: 20000
+        })
+        const v = (Array.isArray(data?.result) ? data.result : []).find((x) => x?.id)
+        if (!v) throw new Error('vacío')
+        const user = v.author?.unique_id || v.author?.nickname || v.author?.fullname || 'tiktok'
+        return `https://www.tiktok.com/@${user}/video/${v.id}`
+      },
+      async () => {
+        const { data } = await axios.get('https://api-yosoyyo-api-ofc.onrender.com/api/tiktoksearch', {
+          params: { q: query, apiKey: 'sebasapi2024' },
+          headers: { 'User-Agent': DESKTOP_UA, Accept: 'application/json' },
+          timeout: 30000
+        })
+        const raw = data?.result?.videos || data?.data?.videos || data?.result || data?.data || []
+        const v = Array.isArray(raw) ? raw[0] : null
+        const id = v?.video_id || v?.id || v?.aweme_id
+        if (!id) throw new Error('vacío')
+        const user = (typeof v.author === 'object' ? v.author?.unique_id || v.author?.nickname : v.author) || v.username || 'tiktok'
+        return `https://www.tiktok.com/@${user}/video/${id}`
+      },
+      async () => {
+        const res = await tikwmGet('/api/feed/search', { keywords: query, count: 1 })
+        const v = res.data?.data?.videos?.[0]
+        if (!v) throw new Error('Resultado no encontrado')
+        return `https://www.tiktok.com/@${v.author.unique_id}/video/${v.video_id}`
+      }
+    ]
+    for (const fn of providers) {
+      try { return await fn() } catch {}
+    }
+    throw new Error(`No encontré videos de TikTok para "${query}".`)
   }
 
   async function getBuffer(url, cookie) {
@@ -269,7 +303,7 @@ const pluginConfig = {
         }
         if (!bufs.length) throw new Error('Error al descargar las fotos del carrusel.')
 
-        const cap = (i) => i === 0 ? `${caption}\n\n🖼️ Diapositiva ${r.images.length} de fotos` : `Diapositiva ${i + 1}/${r.images.length}`
+        const cap = (i) => i === 0 ? `${caption}\n\n🖼️ Carrusel de ${bufs.length} fotos` : `Diapositiva ${i + 1}/${bufs.length}`
 
         await sendAlbum(conn, m.chat, bufs.map((buffer, i) => ({ type: 'image', buffer, caption: cap(i) })), { quoted: m })
       } else {
