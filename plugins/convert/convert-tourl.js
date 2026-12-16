@@ -12,11 +12,11 @@ const pluginConfig = {
     name: "tourl",
     alias: ["subir", "aenlace", "subirurl"],
     category: "convert",
-    description: "tourl (reply media): sube el archivo y deja elegir cuál enlace copiar",
+    description: "tourl (reply media): sube el archivo y deja elegir qué enlace copiar",
     usage: ".tourl (reply media)",
     example: ".tourl (reply media)",
     isOwner: false,
-    isPremiu: false,
+    isPremium: false,
     isGroup: false,
     isPrivate: false,
     cooldown: 5,
@@ -135,7 +135,7 @@ const soloUrl = (u) => /^https?:\/\/[^\s]+$/i.test(u) && u.length < 900
 
 /** Manda el botón para copiar un enlace concreto. */
 async function enviarBotonCopiar(m, client, url) {
-  const host = ((() => { try { return new URL(url).host } catch { return 'servidor' } })())
+  const host = (() => { try { return new URL(url).host } catch { return 'servidor' } })()
   const texto = `🔗 *ENLACE LISTO*\n\n• *Servidor*: ${host}\n• *URL*: ${url}\n\n_Toca el botón para copiar._`
   try {
     return await sendInteractive(client, m.chat, {
@@ -166,7 +166,7 @@ async function handler(m, { conn, sock, usedPrefix = '.', command = 'tourl' }) {
 
   const media = await downloadFromMsg(m, client)
   if (!media) {
-    return m.reply(`🔍 Envía o responde imágenes/videos/audios/documentos con el comando *${usedPrefix + command}* para convertirlo al enlace URL.`)
+    return m.reply(`🔗 Envía o responde imágenes/videos/audios/documentos con el comando *${usedPrefix + command}* para convertirlo al enlace URL.`)
   }
 
   await m.react('⏳')
