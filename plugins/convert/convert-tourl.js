@@ -12,11 +12,11 @@ const pluginConfig = {
     name: "tourl",
     alias: ["subir", "aenlace", "subirurl"],
     category: "convert",
-    description: "tourl (reply media): sube el archivo y deja elegir qué enlace copiar",
+    description: "tourl (reply media): sube el archivo y deja elegir cuál enlace copiar",
     usage: ".tourl (reply media)",
     example: ".tourl (reply media)",
     isOwner: false,
-    isPremium: false,
+    isPremiu: false,
     isGroup: false,
     isPrivate: false,
     cooldown: 5,
@@ -104,6 +104,17 @@ async function subirATodos(buffer, filename, mime) {
   return enlaces
 }
 
+// Sube a un solo servidor: prueba en orden y devuelve el primer enlace que funcione.
+async function subirUno(buffer, filename, mime) {
+  for (const s of SERVIDORES) {
+    try {
+      const url = String((await s.subir(buffer, filename, mime)) || '').trim()
+      if (/^https?:\/\//i.test(url)) return { servidor: s.nombre, url }
+    } catch { }
+  }
+  throw new Error('Ningún servidor pudo subir el archivo. Prueba de nuevo en unos segundos.')
+}
+
 const fmtBytes = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(2)} MB` : `${(b / 1024).toFixed(1)} KB`
 
 // Algunos servidores rechazan extensiones raras: se usa la extensión normal de cada tipo.
@@ -124,7 +135,7 @@ const soloUrl = (u) => /^https?:\/\/[^\s]+$/i.test(u) && u.length < 900
 
 /** Manda el botón para copiar un enlace concreto. */
 async function enviarBotonCopiar(m, client, url) {
-  const host = (() => { try { return new URL(url).host } catch { return 'servidor' } })()
+  const host = ((() => { try { return new URL(url).host } catch { return 'servidor' } })())
   const texto = `🔗 *ENLACE LISTO*\n\n• *Servidor*: ${host}\n• *URL*: ${url}\n\n_Toca el botón para copiar._`
   try {
     return await sendInteractive(client, m.chat, {
@@ -155,7 +166,7 @@ async function handler(m, { conn, sock, usedPrefix = '.', command = 'tourl' }) {
 
   const media = await downloadFromMsg(m, client)
   if (!media) {
-    return m.reply(`🔗 Envía o responde imágenes/videos/audios/documentos con el comando *${usedPrefix + command}* para convertirlo al enlace URL.`)
+    return m.reply(`🔍 Envía o responde imágenes/videos/audios/documentos con el comando *${usedPrefix + command}* para convertirlo al enlace URL.`)
   }
 
   await m.react('⏳')
@@ -203,4 +214,4 @@ async function handler(m, { conn, sock, usedPrefix = '.', command = 'tourl' }) {
   }
 }
 
-export { pluginConfig as config, handler, downloadFromMsg, subirATodos, extensionDe, fmtBytes, soloUrl, enviarBotonCopiar }
+export { pluginConfig as config, handler, downloadFromMsg, subirATodos, subirUno, extensionDe, fmtBytes, soloUrl, enviarBotonCopiar }
