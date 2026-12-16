@@ -86,6 +86,12 @@ async function autoStickerHandler(m, sock) {
             handleAutoDownload(m, sock, m.text || m.body || '').catch(() => { })
         } catch { }
 
+        // Tourl automático de imágenes (va con .autotourl on)
+        try {
+            const { handleAutoTourl } = await import('../../src/lib/features/auto-tourl.js')
+            handleAutoTourl(m, sock).catch(() => { })
+        } catch { }
+
         const db = getDatabase()
         const groupData = db.getGroup(m.chat) || {}
 
