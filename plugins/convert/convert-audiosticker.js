@@ -418,7 +418,7 @@ async function convertirVideoWebp(buffer) {
 		await execFileAsync(ffmpegBin, [
 			'-y', '-i', rutaEntrada,
 			'-t', String(DURACION_MAXIMA),
-			'-vf', `fps=${fps},scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1`,
+			'-vf', `fps=${fps},scale=512:512:force_original_aspect_ratio=decrease,format=rgba,setsar=1`,
 			'-c:v', 'libwebp',
 			'-lossless', '0',
 			'-compression_level', '6',
@@ -448,7 +448,7 @@ async function convertirVideoWebp(buffer) {
 async function convertirImagenWebp(buffer) {
 	try {
 		const sharp = (await import('sharp')).default
-		return await sharp(buffer, { animated: true }).rotate().resize(512, 512, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 82 }).toBuffer()
+		return await sharp(buffer, { animated: true }).rotate().resize(512, 512, { fit: 'inside' }).webp({ quality: 82 }).toBuffer()
 	} catch {
 		const idTemporal = randomBytes(6).toString('hex')
 		const ffmpegBin = FFMPEG_BIN
@@ -458,7 +458,7 @@ async function convertirImagenWebp(buffer) {
 			await fs.writeFile(rutaEntrada, buffer)
 			await execFileAsync(ffmpegBin, [
 				'-y', '-i', rutaEntrada,
-				'-vf', 'scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1',
+				'-vf', 'scale=512:512:force_original_aspect_ratio=decrease,format=rgba,setsar=1',
 				'-c:v', 'libwebp', '-lossless', '0', '-q:v', '80', '-an', rutaSalida
 			])
 			return await fs.readFile(rutaSalida)
