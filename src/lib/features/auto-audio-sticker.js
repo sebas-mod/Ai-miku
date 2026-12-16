@@ -114,6 +114,7 @@ async function autoAudioStickerHandler(m, sock) {
         reply: async () => {},
         usedPrefix: ".",
         command: "audiosticker",
+        silencioso: true,
       });
 
       const clave = `${m.chat}:${m.sender}`;
