@@ -203,4 +203,4 @@ async function handler(m, { conn, sock, usedPrefix = '.', command = 'tourl' }) {
   }
 }
 
-export { pluginConfig as config, handler }
+export { pluginConfig as config, handler, downloadFromMsg, subirATodos, extensionDe, fmtBytes, soloUrl, enviarBotonCopiar }
