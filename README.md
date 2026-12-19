@@ -175,6 +175,16 @@ El proyecto cuenta con más de **800 plugins** organizados por categorías, men�
 | `.menu tools` | Menú de herramientas |
 | `.help <cmd>` | Ayuda detallada de un comando |
 
+### Asistente IA Miku
+
+| Forma de uso | Descripción |
+|:-------------|:------------|
+| `.miku <pregunta>` | Conversa con Miku usando Groq |
+| `Miku, <pregunta>` | También activa la respuesta sin prefijo |
+| `.miku reset` | Borra el contexto temporal de esa conversación |
+
+Configura `GROQ_API_KEY` como variable de entorno del bot. El modelo predeterminado es `openai/gpt-oss-20b` y se puede cambiar con `GROQ_MODEL`. No guardes claves reales en el repositorio.
+
 ### Herramientas
 
 <div align="center">
@@ -217,7 +227,7 @@ npm install
 
 # 3. Configurar variables de entorno
 cp .env.example .env
-# Edita .env con tus valores
+# Configura GROQ_API_KEY en el entorno del servidor o en .env
 
 # 4. Iniciar el bot
 npm start

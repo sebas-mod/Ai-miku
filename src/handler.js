@@ -1504,6 +1504,19 @@ async function messageHandler(msg, sock, options = {}) {
         }
       }
 
+      if (!m.fromMe && !m.isBot) {
+        const mikuMatch = String(m.body || m.text || "")
+          .trim()
+          .match(/^(?:hola[\s,]+)?miku\b[\s,.:;!?¡¿-]*(.*)$/iu);
+        if (mikuMatch) {
+          const mikuMod = await import("../plugins/ai/ai-miku.js").catch(() => null);
+          if (mikuMod?.handleNaturalTrigger) {
+            const handled = await mikuMod.handleNaturalTrigger(m, { prompt: mikuMatch[1] });
+            if (handled) return;
+          }
+        }
+      }
+
       const smartHandled = await handleSmartTriggers(m, sock, db);
       if (smartHandled) return;
 
@@ -1696,6 +1709,35 @@ async function messageHandler(msg, sock, options = {}) {
         return;
       }
 
+      const prefix = m.prefix || config.command?.prefix || ".";
+      const typedCommand = String(m.command || "").toLowerCase();
+      let closestCommand = null;
+      let closestDistance = Infinity;
+      for (const candidate of getAllCommandNames()) {
+        const name = String(candidate || "").toLowerCase();
+        if (!name || name === typedCommand || name.length < 3) continue;
+        const distance = levenshtein(typedCommand, name);
+        const threshold = name.length <= 5 ? 1 : Math.min(2, Math.max(1, Math.floor(name.length * 0.25)));
+        if (distance <= threshold && distance < closestDistance) {
+          closestCommand = name;
+          closestDistance = distance;
+        }
+      }
+
+      if (closestCommand) {
+        const suggestedPlugin = getPlugin(closestCommand);
+        const rawUsage = suggestedPlugin?.config?.usage || `${prefix}${closestCommand}`;
+        const usage = rawUsage.replace(/^\./, prefix);
+        await m.reply(
+          `No encontré el comando *${prefix}${typedCommand}*. ¿Quizás querías usar *${prefix}${closestCommand}*?\n` +
+            `Escríbelo así: ${usage}\n` +
+            `Para ver los comandos disponibles, usa *${prefix}menu*.`,
+        );
+      } else {
+        await m.reply(
+          `No encontré el comando *${prefix}${typedCommand}*. Revisa cómo se escribe o usa *${prefix}menu* para ver los comandos disponibles.`,
+        );
+      }
       return;
     }
 

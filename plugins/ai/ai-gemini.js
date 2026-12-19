@@ -14,7 +14,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "gemini",
-  alias: ["g", "miku"],
+  alias: ["g"],
   category: "ai",
   description: "Chatea con Gemini (sesión guardada, puedes seguir respondiendo)",
   usage: ".gemini <pregunta>",
