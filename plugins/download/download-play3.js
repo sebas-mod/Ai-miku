@@ -6,7 +6,7 @@
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
  * Plugin .play3 inspirado en https://github.com/RennZSync/plugins (play.js)
- * Adaptado a Ai Miku: busca en YouTube y manda la canción como nota de voz.
+ * Adaptado a Ai Miku: busca en YouTube y manda la canción como nota de voz con portada.
  */
 import fs from "fs";
 import path from "path";
@@ -24,7 +24,7 @@ const pluginConfig = {
   name: "play3",
   alias: ["playv2", "playren", "playnota"],
   category: "download",
-  description: "Busca una canción en YouTube y la envía como nota de voz",
+  description: "Busca una canción en YouTube y la envía como nota de voz con portada",
   usage: ".play3 <título o link>",
   example: ".play3 soegi bornean",
   isOwner: false,
@@ -37,7 +37,7 @@ const pluginConfig = {
 };
 
 const ejemplo = (usedPrefix, command) => [
-  "— PLAY3 · NOTA DE VOZ —",
+  "— PLAY3 · CANCIÓN —",
   "",
   `❀ Escribí el nombre de la canción o el link de YouTube`,
   `❀ Ejemplo : ${usedPrefix + command} soegi bornean`,
@@ -61,12 +61,26 @@ async function handler(m, { conn, sock, text, usedPrefix, command }) {
   try {
     const { video, download } = await ytmp3Ren(input);
 
-    const res = await axios.get(download.downloadUrl, {
-      responseType: "arraybuffer",
-      timeout: 120000,
-      maxContentLength: 80 * 1024 * 1024,
-      maxBodyLength: 80 * 1024 * 1024,
-    });
+    const thumbUrl =
+      download.thumbnail ||
+      video.thumbnail ||
+      (video.id ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg` : "");
+
+    const [res, art] = await Promise.all([
+      axios.get(download.downloadUrl, {
+        responseType: "arraybuffer",
+        timeout: 120000,
+        maxContentLength: 80 * 1024 * 1024,
+        maxBodyLength: 80 * 1024 * 1024,
+      }),
+      thumbUrl
+        ? axios
+            .get(thumbUrl, { responseType: "arraybuffer", timeout: 30000 })
+            .then((r) => Buffer.from(r.data))
+            .catch(() => null)
+        : Promise.resolve(null),
+    ]);
+    const artwork = art && art.length ? art : undefined;
     const mp3 = Buffer.from(res.data);
     if (!mp3.length) throw new Error("El audio descargado está vacío");
 
@@ -86,28 +100,33 @@ async function handler(m, { conn, sock, text, usedPrefix, command }) {
 
     const title = (download.title || video.title || "YouTube").replace(/\s+/g, " ").trim();
     const author = (video.author || "-").trim();
-    const duration = (download.duration || video.duration || "-").trim();
 
-    const caption = [
-      "— PLAY3 · NOTA DE VOZ —",
-      "",
-      `❀ Título : ${title.length > 70 ? title.slice(0, 70) + "..." : title}`,
-      `❀ Autor : ${author}`,
-      `❀ Duración : ${duration}`,
-    ].join("\n");
+    const audioBuffer = fs.readFileSync(outputPath);
+    const payload = {
+      audio: audioBuffer,
+      artwork,
+      title,
+      author,
+      mimetype: "audio/ogg; codecs=opus",
+      ptt: true,
+    };
 
-    await sockConn.sendMessage(
-      m.chat,
-      {
-        audio: fs.readFileSync(outputPath),
-        mimetype: "audio/ogg; codecs=opus",
-        ptt: true,
-        fileName: `${title}.ogg`,
-      },
-      { quoted: m }
-    );
+    try {
+      await sockConn.sendMessage(m.chat, { song: payload }, { quoted: m });
+    } catch (e) {
+      console.warn("[PLAY3] song falló, envío simple:", e?.message || e);
+      await sockConn.sendMessage(
+        m.chat,
+        {
+          audio: audioBuffer,
+          mimetype: "audio/ogg; codecs=opus",
+          ptt: true,
+          fileName: `${title}.ogg`,
+        },
+        { quoted: m }
+      );
+    }
 
-    await m.reply(caption).catch(() => {});
     await m.react("✅").catch(() => {});
   } catch (e) {
     console.error("[PLAY3]", e?.message || e);
