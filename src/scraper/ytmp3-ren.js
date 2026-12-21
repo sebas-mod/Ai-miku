@@ -133,12 +133,37 @@ class Ytmp3IngDownloader {
   }
 }
 
-export async function ytmp3Ren(query, { quality = "128" } = {}) {
-  const searcher = new YouTubeSearch();
-  const results = await searcher.search(query);
-  if (!results.length) throw new Error("No se encontraron resultados en YouTube");
+export function extractYouTubeId(input) {
+  const s = String(input || "").trim();
+  const m =
+    s.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/))([A-Za-z0-9_-]{11})/) ||
+    s.match(/^([A-Za-z0-9_-]{11})$/);
+  return m ? m[1] : null;
+}
 
-  const video = results[0];
+export async function ytmp3Ren(input, { quality = "128" } = {}) {
+  const query = String(input || "").trim();
+  if (!query) throw new Error("Escribí el nombre de la canción o el link de YouTube");
+
+  const directId = extractYouTubeId(query);
+  let video;
+  if (directId) {
+    video = {
+      id: directId,
+      url: `https://www.youtube.com/watch?v=${directId}`,
+      title: "",
+      author: "",
+      views: "",
+      duration: "",
+      thumbnail: `https://i.ytimg.com/vi/${directId}/hqdefault.jpg`,
+      published: "",
+    };
+  } else {
+    const searcher = new YouTubeSearch();
+    const results = await searcher.search(query);
+    if (!results.length) throw new Error("No se encontraron resultados en YouTube");
+    video = results[0];
+  }
   const videoUrl = video.url;
 
   const backends = [
