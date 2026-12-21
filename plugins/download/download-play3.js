@@ -1,6 +1,12 @@
 /**
- * Plugin play3: busca una canción en YouTube y la envía como nota de voz (.ogg).
- * Basado en el plugin de RennZSync (https://github.com/RennZSync/plugins), adaptado a Ai Miku.
+———–·「 Information 」·–———
+✧ bot name: Ai Miku
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ * Plugin .play3 inspirado en https://github.com/RennZSync/plugins (play.js)
+ * Adaptado a Ai Miku: busca en YouTube y manda la canción como nota de voz.
  */
 import fs from "fs";
 import path from "path";
@@ -30,28 +36,22 @@ const pluginConfig = {
   isEnabled: true,
 };
 
-const AYUDA = (prefix, command) =>
-  [
-    "╭─── ❖ 『 🎧 *PLAY3* 』 ❖",
-    "│",
-    "│ 📝 Escribí el nombre de la canción o el link de YouTube",
-    "│",
-    `│ ⌨️ *${prefix}${command}* nombre de la canción`,
-    `│ 🎵 Ej: *${prefix}${command}* soegi bornean`,
-    "│",
-    "│ ✨ Te la mando como nota de voz ♡",
-    "╰──────────────────❖",
-  ].join("\n");
+const ejemplo = (usedPrefix, command) => [
+  "— PLAY3 · NOTA DE VOZ —",
+  "",
+  `❀ Escribí el nombre de la canción o el link de YouTube`,
+  `❀ Ejemplo : ${usedPrefix + command} soegi bornean`,
+  `❀ Ejemplo : ${usedPrefix + command} https://youtu.be/xxxx`,
+].join("\n");
 
-async function handler(m, { sock, text, prefix: p, command: cmd }) {
-  const prefix = p || m.prefix || ".";
-  const command = cmd || "play3";
-  const query = (text || "").trim() || (m.quoted?.text || "").trim();
+async function handler(m, { conn, sock, text, usedPrefix, command }) {
+  const sockConn = sock || conn;
+  const input = (text || "").trim() || (m.quoted?.text || "").trim();
 
-  if (!query) return m.reply(AYUDA(prefix, command));
+  if (!input) return m.reply(ejemplo(usedPrefix, command));
 
   await m.react("🕒").catch(() => {});
-  const carga = await startLoading(sock, m.chat, "nota de voz de YouTube");
+  const carga = await startLoading(sockConn, m.chat, "nota de voz de YouTube");
 
   const stamp = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   const tmpDir = path.resolve(process.cwd(), "temp");
@@ -59,7 +59,7 @@ async function handler(m, { sock, text, prefix: p, command: cmd }) {
   const outputPath = path.join(tmpDir, `play3-${stamp}.ogg`);
 
   try {
-    const { video, download } = await ytmp3Ren(query);
+    const { video, download } = await ytmp3Ren(input);
 
     const res = await axios.get(download.downloadUrl, {
       responseType: "arraybuffer",
@@ -84,10 +84,19 @@ async function handler(m, { sock, text, prefix: p, command: cmd }) {
 
     await carga.finish();
 
-    const title = download.title || video.title || "YouTube";
-    const author = video.author || "";
+    const title = (download.title || video.title || "YouTube").replace(/\s+/g, " ").trim();
+    const author = (video.author || "-").trim();
+    const duration = (download.duration || video.duration || "-").trim();
 
-    await sock.sendMessage(
+    const caption = [
+      "— PLAY3 · NOTA DE VOZ —",
+      "",
+      `❀ Título : ${title.length > 70 ? title.slice(0, 70) + "..." : title}`,
+      `❀ Autor : ${author}`,
+      `❀ Duración : ${duration}`,
+    ].join("\n");
+
+    await sockConn.sendMessage(
       m.chat,
       {
         audio: fs.readFileSync(outputPath),
@@ -98,24 +107,13 @@ async function handler(m, { sock, text, prefix: p, command: cmd }) {
       { quoted: m }
     );
 
-    await m
-      .reply(
-        [
-          `✅ *${title}*`,
-          author ? `> 👤 ${author}` : null,
-          `> 🎧 Enviada como nota de voz ♡`,
-        ]
-          .filter(Boolean)
-          .join("\n")
-      )
-      .catch(() => {});
-
+    await m.reply(caption).catch(() => {});
     await m.react("✅").catch(() => {});
   } catch (e) {
     console.error("[PLAY3]", e?.message || e);
     await carga.finish().catch(() => {});
     await m.react("❌").catch(() => {});
-    await m.reply(`❌ No se pudo descargar la canción: ${e?.message || "error desconocido"}`);
+    await m.reply(`❌ No se pudo descargar la canción: ${e?.message || e}\n\n${ejemplo(usedPrefix, command)}`);
   } finally {
     for (const file of [inputPath, outputPath]) {
       try {
