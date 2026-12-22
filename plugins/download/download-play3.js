@@ -44,8 +44,9 @@ const ejemplo = (usedPrefix, command) => [
   `❀ Ejemplo : ${usedPrefix + command} https://youtu.be/xxxx`,
 ].join("\n");
 
-async function handler(m, { conn, sock, text, usedPrefix, command }) {
+async function handler(m, { conn, sock, text, usedPrefix, prefix, command }) {
   const sockConn = sock || conn;
+  usedPrefix = prefix || usedPrefix || m.prefix || ".";
   const input = (text || "").trim() || (m.quoted?.text || "").trim();
 
   if (!input) return m.reply(ejemplo(usedPrefix, command));
