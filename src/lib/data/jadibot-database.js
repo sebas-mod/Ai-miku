@@ -99,12 +99,27 @@ function getJadibotOwners(jadibotId) {
     return db.owners
 }
 
+function isPremiumExpiryActive(expiry) {
+    // Los registros antiguos sin fecha y los premium creados sin duración siguen siendo permanentes.
+    if (expiry === null || expiry === undefined || expiry === '') return true
+    const raw = typeof expiry === 'number' ? expiry : String(expiry).trim()
+    let timestamp
+    if (typeof raw === 'number' || /^\d{10,13}$/.test(raw)) {
+        const numeric = Number(raw)
+        timestamp = numeric < 1_000_000_000_000 ? numeric * 1000 : numeric
+    } else {
+        timestamp = Date.parse(raw)
+    }
+    return Number.isFinite(timestamp) && timestamp > Date.now()
+}
+
 function isJadibotPremium(jadibotId, jid) {
     const db = loadJadibotDb(jadibotId)
     const senderNum = jid?.replace(/[^0-9]/g, '') || ''
     return db.premiums.some(p => {
         const premNum = typeof p === 'string' ? p.replace(/[^0-9]/g, '') : p.jid?.replace(/[^0-9]/g, '') || ''
-        return premNum === senderNum
+        const expiry = typeof p === 'string' ? null : (p.expiry ?? p.expiresAt ?? null)
+        return premNum === senderNum && isPremiumExpiryActive(expiry)
     })
 }
 

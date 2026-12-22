@@ -2,11 +2,11 @@ import axios from "axios";
 
 const pluginConfig = {
   name: "tiktoks",
-  alias: ["buscartiktok", "tiktokbuscar"],
+  alias: ["buscartiktok", "tiktokbuscar", "tiktoksearch"],
   category: "search",
   description: "Busca y envía videos de TikTok por palabra clave.",
-  usage: ".tiktoksearch <búsqueda>",
-  example: ".tiktoksearch funny cat",
+  usage: ".tiktoks <búsqueda>",
+  example: ".tiktoks funny cat",
   isOwner: false,
   isPremium: false,
   isGroup: false,
@@ -18,9 +18,6 @@ const pluginConfig = {
 
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-const YO_API = "https://api-yosoyyo-api-ofc.onrender.com/api/tiktoksearch";
-const YO_KEY = "sebasapi2024";
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const pickArray = (d) => {
@@ -69,23 +66,12 @@ const normalizeVideo = (v) => {
     digg_count: Number(v.digg_count ?? v.likes ?? v.like_count ?? v.stats?.diggCount ?? 0),
     comment_count: Number(v.comment_count ?? v.comments ?? v.stats?.commentCount ?? 0),
     share_count: Number(v.share_count ?? v.shares ?? v.stats?.shareCount ?? 0),
-    play_count: Number(v.play_count ?? v.views ?? v.play ?? v.stats?.playCount ?? 0),
+    play_count: Number(v.play_count ?? v.views ?? v.stats?.playCount ?? 0),
     video_id: videoId,
     play: play.startsWith("http") ? play : `https://www.tikwm.com${play}`,
     cover,
   };
 };
-
-async function searchYosoyyo(query) {
-  const { data } = await axios.get(YO_API, {
-    params: { q: query, apiKey: YO_KEY },
-    timeout: 35000,
-    headers: { "User-Agent": UA, Accept: "application/json" },
-  });
-  const list = pickArray(data).map(normalizeVideo).filter(Boolean);
-  if (!list.length) throw new Error(data?.message || "Resultado vacío");
-  return list;
-}
 
 // Provider: TikWM via got-scraping (bypass Cloudflare 403 TLS fingerprint)
 async function searchTikwmGotScraping(query) {
@@ -133,7 +119,6 @@ const FALLBACK_ENDPOINTS = [
 async function searchVideos(query) {
   const errs = [];
   for (const [name, fn] of [
-    ["Yosoyyo", () => searchYosoyyo(query)],
     ["TikWM-TLS", () => searchTikwmGotScraping(query)],
     ["TikWM", () => searchTikwmAxios(query)],
   ]) {
@@ -172,7 +157,7 @@ async function fetchVideoBuffer(videoUrl) {
 async function handler(m, ctx = {}) {
   const client = ctx.sock || ctx.conn;
   const p = ctx.usedPrefix || m.prefix || ".";
-  const cmd = ctx.command || m.command || "tiktoksearch";
+  const cmd = ctx.command || m.command || "tiktoks";
   const query = String(ctx.text ?? m.text ?? "").trim();
 
   if (!query) {

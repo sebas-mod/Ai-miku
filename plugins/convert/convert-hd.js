@@ -1,96 +1,63 @@
 /**
-———–·「 Information 」·–———
-✧ bot name: Ai Miku
-✧ getsc & website: arthazyspace.my.id
-✧ creator/dev: arthazy
-✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
-————–· 「 YT: ARTHAZYY 」·–————
+ * Mejora una imagen con los proveedores HD ya integrados en Miku y fallback local.
+ * El modo IA procesa el archivo en un proveedor externo; si no está disponible se usa Sharp localmente.
  */
 import sharp from 'sharp'
+import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
-    name: "hd",
-    alias: ["hd2", "hdr", "hdhd"],
-    category: "convert",
-    description: "hd",
-    usage: ".hd",
-    example: ".hd",
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 5,
-    energi: 0,
-    isEnabled: true
+  name: 'hd',
+  alias: ['hd2', 'hdr', 'hdhd'],
+  category: 'convert',
+  description: 'Mejora la resolución de una imagen; usa IA externa cuando está disponible y fallback local.',
+  usage: '.hd (respondiendo a una imagen)',
+  example: '.hd',
+  isOwner: false,
+  isPremium: false,
+  isGroup: false,
+  isPrivate: false,
+  cooldown: 5,
+  energi: 0,
+  isEnabled: true,
 }
 
-async function downloadFromMsg(m, sock) {
+const MAX_INPUT_BYTES = 15 * 1024 * 1024
+const MAX_OUTPUT_BYTES = 40 * 1024 * 1024
+const MAX_SIDE = 4096
+const MAX_PIXELS = 40_000_000
+
+async function downloadFromMsg(m, client) {
   const q = m.quoted || m
   const mime = q.mimetype || q.msg?.mimetype || q.message?.[q.type]?.mimetype || ''
-  if (typeof q.download === 'function') {
-    const buf = await q.download().catch(() => null)
-    if (buf && buf.length) return { buffer: buf, mime, quoted: q }
+  let buffer = null
+  if (typeof q.download === 'function') buffer = await q.download().catch(() => null)
+  if ((!buffer || !buffer.length) && q === m && typeof m.download === 'function') {
+    buffer = await m.download().catch(() => null)
   }
-  if (typeof m.download === 'function' && q === m) {
-    const buf = await m.download().catch(() => null)
-    if (buf && buf.length) return { buffer: buf, mime, quoted: m }
+  if ((!buffer || !buffer.length) && client?.downloadMediaMessage) {
+    buffer = await client.downloadMediaMessage(q).catch(() => null)
   }
-  if (sock?.downloadMediaMessage) {
-    const buf = await sock.downloadMediaMessage(q).catch(() => null)
-    if (buf && buf.length) return { buffer: buf, mime, quoted: q }
-  }
-  return null
+  return buffer?.length ? { buffer, mime } : null
 }
 
-async function uploadTempBuffer(buffer, filename = 'image.jpg', mime = 'image/jpeg') {
-  try {
-    const fd = new FormData()
-    fd.append('file', new Blob([buffer], { type: mime }), filename)
-    const r = await fetch('https://cdn.zass.in/upload', { method: 'POST', body: fd })
-    const j = await r.json().catch(() => null)
-    if (j?.url) return j.url
-  } catch {}
-  try {
-    const fd = new FormData()
-    fd.append('reqtype', 'fileupload')
-    fd.append('fileToUpload', new Blob([buffer], { type: mime }), filename)
-    const r = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: fd })
-    const t = (await r.text()).trim()
-    if (/^https?:\/\//i.test(t)) return t
-  } catch {}
-  throw new Error('No se pudo cargar el medio en el servidor temporal.')
-}
-
-async function upscaleExternal(imageUrl) {
-  const endpoints = [
-    `https://apiii-xrina.vercel.app/ai-image/hd2?url=${encodeURIComponent(imageUrl)}`,
-    `https://api.nexray.eu.cc/tools/remini?url=${encodeURIComponent(imageUrl)}`
-  ]
-  for (const ep of endpoints) {
-    try {
-      const res = await fetch(ep)
-      if (!res.ok) continue
-      const ct = res.headers.get('content-type') || ''
-      if (ct.includes('image/')) {
-        return Buffer.from(await res.arrayBuffer())
-      }
-      const j = await res.json().catch(() => null)
-      const targetUrl = j?.result?.url || j?.result || j?.data?.url || j?.url
-      if (typeof targetUrl === 'string' && /^https?:\/\//i.test(targetUrl)) {
-        const imgRes = await fetch(targetUrl)
-        if (imgRes.ok) return Buffer.from(await imgRes.arrayBuffer())
-      }
-    } catch {}
+async function validateImage(buffer, maxBytes = MAX_OUTPUT_BYTES) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 512 || buffer.length > maxBytes) {
+    throw new Error('El archivo está vacío o supera el límite permitido.')
   }
-  return null
+  const meta = await sharp(buffer, { limitInputPixels: MAX_PIXELS, failOn: 'error' }).metadata()
+  if (!['jpeg', 'png', 'webp'].includes(meta.format) || !meta.width || !meta.height || meta.width * meta.height > MAX_PIXELS) {
+    throw new Error('El archivo no es una imagen compatible o sus dimensiones son excesivas.')
+  }
+  return meta
 }
 
-async function upscaleLocalSharp(buffer, scale = 2) {
-  const meta = await sharp(buffer, { failOn: 'none' }).metadata()
-  const w = Math.min(4096, Math.round((meta.width || 800) * scale))
-  return sharp(buffer, { failOn: 'none' })
+async function upscaleLocal(buffer, scale) {
+  const meta = await validateImage(buffer, MAX_INPUT_BYTES)
+  const targetW = Math.min(MAX_SIDE, Math.round(meta.width * scale))
+  const targetH = Math.min(MAX_SIDE, Math.round(meta.height * scale))
+  return sharp(buffer, { limitInputPixels: MAX_PIXELS, failOn: 'error' })
     .rotate()
-    .resize({ width: w, kernel: 'lanczos3' })
+    .resize({ width: targetW, height: targetH, fit: 'inside', withoutEnlargement: false, kernel: 'lanczos3' })
     .modulate({ brightness: 1.02, saturation: 1.05 })
     .sharpen({ sigma: 1.2, m1: 1.0, m2: 2.0 })
     .jpeg({ quality: 95, mozjpeg: true })
@@ -100,33 +67,43 @@ async function upscaleLocalSharp(buffer, scale = 2) {
 async function handler(m, { conn, sock, usedPrefix = '.', command = 'hd' }) {
   const client = conn || sock
   const media = await downloadFromMsg(m, client)
-  if (!media || !/image\/(jpe?g|png|webp)/i.test(media.mime || '')) {
-    return m.reply(`✨ Envía o responde la foto que quieras aclarar con el comando *${usedPrefix + command}*`)
+  if (!media || !/^image\/(jpe?g|png|webp)$/i.test(media.mime)) {
+    return m.reply(`✨ Envía una imagen o responde a ella con *${usedPrefix + command}*.`)
+  }
+  if (media.buffer.length > MAX_INPUT_BYTES) {
+    return m.reply(`❌ La imagen supera el máximo de ${(MAX_INPUT_BYTES / 1024 / 1024).toFixed(0)} MB.`)
   }
 
-  await m.react('⏳')
   try {
-    let outBuffer = null
+    const sourceMeta = await validateImage(media.buffer, MAX_INPUT_BYTES)
+    await m.react?.('⏳')
+    let result = null
+    let modeLabel = 'IA (proveedor externo)'
     try {
-      const tempUrl = await uploadTempBuffer(media.buffer, 'input.jpg', media.mime || 'image/jpeg')
-      outBuffer = await upscaleExternal(tempUrl)
-    } catch {}
-
-    let modeLabel = 'AI HD Enhancer'
-    if (!outBuffer) {
-      outBuffer = await upscaleLocalSharp(media.buffer, command === 'hdr' ? 3 : 2)
-      modeLabel = 'Lanczos3 Super-Resolution'
+      if (typeof MikuRuntime.upscaleImage !== 'function') throw new Error('El helper HD compartido no está disponible')
+      result = await MikuRuntime.upscaleImage(media.buffer, command === 'hdr' ? 4 : 2)
+      await validateImage(result)
+    } catch (error) {
+      console.warn('[HD] Falló el proveedor IA; se usará Sharp local:', error.message)
+      result = await upscaleLocal(media.buffer, command === 'hdr' ? 3 : 2)
+      modeLabel = 'Procesamiento local (Lanczos + enfoque)'
     }
 
-    await client.sendMessage(
-      m.chat,
-      { image: outBuffer, caption: `✨ *MEJORA DE CALIDAD DE IMAGEN*\n• MODO: ${modeLabel}\n_AI MIKU_` },
-      { quoted: m }
-    )
-    await m.react('✅')
-  } catch (e) {
-    await m.react('❌')
-    return m.reply(`❌ *No se pudo procesar HD:* ${e.message}`)
+    let outputMeta = await validateImage(result)
+    if (outputMeta.width > MAX_SIDE || outputMeta.height > MAX_SIDE) {
+      result = await sharp(result, { limitInputPixels: MAX_PIXELS }).resize(MAX_SIDE, MAX_SIDE, { fit: 'inside', kernel: 'lanczos3' }).jpeg({ quality: 94 }).toBuffer()
+      outputMeta = await validateImage(result)
+    }
+    if (result.length > MAX_OUTPUT_BYTES) throw new Error('La imagen resultante supera el límite de tamaño.')
+
+    await client.sendMessage(m.chat, {
+      image: result,
+      caption: `✨ *MEJORA DE CALIDAD DE IMAGEN*\n• Modo: ${modeLabel}\n• Resolución: ${sourceMeta.width}×${sourceMeta.height} → ${outputMeta.width}×${outputMeta.height}\n_AI MIKU_`,
+    }, { quoted: m })
+    await m.react?.('✅')
+  } catch (error) {
+    await m.react?.('❌')
+    return m.reply(`❌ *No se pudo procesar HD:* ${error.message}`)
   }
 }
 

@@ -188,7 +188,7 @@ import fetch from 'node-fetch';
 
   const run = async (m, { conn, usedPrefix, command, args }) => {
     try {
-      if (command === 'anilist') {
+      if (['anilist', 'infoanime', 'anilista'].includes(String(command || '').toLowerCase())) {
         if (!args[0]) {
           return m.reply(`Ejemplo de uso: ${usedPrefix}anilist search <consulta>`);
         }
@@ -255,6 +255,7 @@ ${detailResults.studios.translated.join(', ')}
             );
             break;
 
+          case 'popular':
           case 'populer':
             const populerResults = await populer();
             if (!populerResults) {
@@ -273,10 +274,12 @@ ${populerResults.upcoming.map((anime, index) => `${index + 1}. ${anime.title}`).
 🏆 *Top Anime:*
 ${populerResults.top.map((anime, index) => `${index + 1}. ${anime.title} (Puesto: ${anime.rank})`).join('\n')}
 `;
+            const featured = [...populerResults.trending, ...populerResults.populer, ...populerResults.upcoming, ...populerResults.top]
+              .find((anime) => anime?.image)?.image;
             await conn.sendMessage(
               m.chat,
               {
-                image: { url: populerResults.trending[0].image },
+                ...(featured ? { image: { url: featured } } : {}),
                 caption: populerMessage,
               },
               { quoted: m }
@@ -284,7 +287,7 @@ ${populerResults.top.map((anime, index) => `${index + 1}. ${anime.title} (Puesto
             break;
 
           default:
-            return m.reply(`Subcomando no válido. Usar ${usedPrefix}anilist search, detail o popular.`);
+            return m.reply(`Subcomando no válido. Usar ${usedPrefix}${command} search, detail o popular.`);
         }
       }
     } catch (error) {

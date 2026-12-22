@@ -1,91 +1,38 @@
-/**
-———–·「 Information 」·–———
-✧ bot name: Ai Miku
-✧ getsc & website: arthazyspace.my.id
-✧ creator/dev: arthazy
-✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
-————–· 「 YT: ARTHAZYY 」·–————
- */
+import { askGroq, getAIQuestion, reactAI } from '../../src/lib/ai/groq-chat.js'
+
 const pluginConfig = {
-  name: "claude",
+  name: 'claude',
   alias: [],
-  category: "ai",
-  description: "Preguntas y respuestas con Claude AI",
-  usage: ".claude <pregunta>",
-  example: ".claude explica cómo funciona blockchain",
+  category: 'ai',
+  description: 'Comando compatible que responde mediante la IA Groq configurada.',
+  usage: '.claude <pregunta>',
+  example: '.claude explica cómo funciona blockchain',
   isOwner: false,
   isPremium: false,
   isGroup: false,
   isPrivate: false,
   isAdmin: false,
   cooldown: 10,
-  energi: 1,
+  energi: 0,
   isEnabled: true,
-};
+}
 
-const API_URL = "https://v2.api-varhad.my.id/ai/claude";
-const TIMEOUT_MS = 20_000;
-const ANSWER_KEYS = ["result", "answer", "response", "data", "message", "text", "content"];
+async function handler(m, context = {}) {
+  const prefix = m.prefix || context.usedPrefix || context.prefix || '.'
+  const command = context.command || m.command || 'claude'
+  const prompt = getAIQuestion(m, context)
+  if (!prompt) return m.reply(`Ejemplo:\n${prefix}${command} explica cómo funciona blockchain`)
 
-async function askClaude(prompt) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  await reactAI(m, '⏳')
   try {
-    const res = await fetch(`${API_URL}?prompt=${encodeURIComponent(prompt)}`, {
-      headers: {
-        Accept: "application/json",
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
-      },
-      signal: controller.signal,
-    });
-    const raw = await res.text();
-    let json = null;
-    try {
-      json = JSON.parse(raw);
-    } catch {}
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}: ${json?.message || json?.error || raw.slice(0, 200)}`);
-    }
-    return json ?? raw;
-  } finally {
-    clearTimeout(timer);
+    const answer = await askGroq(prompt)
+    await m.reply(`🤖 *IA de Miku · Groq*\n\n${answer}`)
+    await reactAI(m, '✅')
+  } catch (error) {
+    console.error('[CLAUDE-COMPAT]', error?.message || error)
+    await reactAI(m, '❌')
+    await m.reply(`❌ No pude responder. ${error?.name === 'TimeoutError' || error?.name === 'AbortError' ? 'Groq tardó demasiado; inténtalo de nuevo.' : error?.message || 'Revisa la configuración de Groq.'}`)
   }
 }
 
-// Cari teks jawaban di dalam respons API yang bentuknya bisa berbeda-beda
-function extractAnswer(data) {
-  if (typeof data === "string") return data;
-  if (!data || typeof data !== "object") return "";
-  for (const key of ANSWER_KEYS) {
-    const value = data[key];
-    if (typeof value === "string" && value.trim()) return value;
-    if (value && typeof value === "object") {
-      const nested = extractAnswer(value);
-      if (nested) return nested;
-    }
-  }
-  return "";
-}
-
-async function handler(m, { text, prefix, command }) {
-  const question = String(text || m.quoted?.text || "").trim();
-  if (!question) {
-    return m.reply(`*Ejemplo:*\n${prefix || "."}${command || "claude"} explica cómo funciona blockchain`);
-  }
-
-  try {
-    await m.react?.("⏳");
-    const answer = extractAnswer(await askClaude(question)).trim();
-    if (!answer) throw new Error("La API no devolvió respuesta.");
-    await m.react?.("✅");
-    return m.reply(answer);
-  } catch (e) {
-    console.error("[claude]", e);
-    await m.react?.("❌");
-    const reason = e?.name === "AbortError" ? "Tiempo de espera agotado, inténtalo de nuevo." : e?.message || e;
-    return m.reply(`❌ Falló: ${reason}`);
-  }
-}
-
-export { pluginConfig as config, handler };
+export { pluginConfig as config, handler }

@@ -206,6 +206,23 @@ const pluginConfig = {
       const cookie = (res.headers?.['set-cookie'] || []).map((c) => c.split(';')[0]).join('; ')
       if (p && (p.videoUrl || p.images?.length)) return { ...p, url, cookie }
     } catch {}
+    if (typeof MikuRuntime.ttdown === 'function') {
+      try {
+        const result = await MikuRuntime.ttdown(url)
+        const downloads = Array.isArray(result?.downloads) ? result.downloads : []
+        const video = downloads.find((item) => /hd|nowatermark/i.test(item?.type || '') && item?.url)
+          || downloads.find((item) => item?.url && !/mp3|audio|music/i.test(item?.type || ''))
+        const audio = downloads.find((item) => /mp3|audio/i.test(item?.type || '') && item?.url)
+        if (video?.url) {
+          return {
+            type: 'video', url, description: result.title || '',
+            author: { uniqueId: result.author?.username || '', nickname: result.author?.username || '' },
+            music: { title: 'Original Sound', author: result.author?.username || '' },
+            views: 0, duration: 0, images: [], videoUrl: video.url, audioUrl: audio?.url || null
+          }
+        }
+      } catch {}
+    }
     throw new Error(`Error al extraer el contenido: ${tikwmErr?.message || 'contenido no encontrado o privado.'}`)
   }
 
@@ -221,19 +238,6 @@ const pluginConfig = {
         if (!v) throw new Error('vacío')
         const user = v.author?.unique_id || v.author?.nickname || v.author?.fullname || 'tiktok'
         return `https://www.tiktok.com/@${user}/video/${v.id}`
-      },
-      async () => {
-        const { data } = await axios.get('https://api-yosoyyo-api-ofc.onrender.com/api/tiktoksearch', {
-          params: { q: query, apiKey: 'sebasapi2024' },
-          headers: { 'User-Agent': DESKTOP_UA, Accept: 'application/json' },
-          timeout: 30000
-        })
-        const raw = data?.result?.videos || data?.data?.videos || data?.result || data?.data || []
-        const v = Array.isArray(raw) ? raw[0] : null
-        const id = v?.video_id || v?.id || v?.aweme_id
-        if (!id) throw new Error('vacío')
-        const user = (typeof v.author === 'object' ? v.author?.unique_id || v.author?.nickname : v.author) || v.username || 'tiktok'
-        return `https://www.tiktok.com/@${user}/video/${id}`
       },
       async () => {
         const res = await tikwmGet('/api/feed/search', { keywords: query, count: 1 })
@@ -263,7 +267,8 @@ const pluginConfig = {
     return Buffer.from(res.data)
   }
 
-  async function handler(m, { conn, text, usedPrefix, command }) {
+  async function handler(m, { conn, sock, text, usedPrefix, command }) {
+    const client = conn || sock
     await m.react('✨')
 
     const input = (m.quoted ? m.quoted.text : text)?.trim()
@@ -275,7 +280,7 @@ const pluginConfig = {
       )
     }
 
-    const carga = await startLoading(conn, m.chat, 'tu tiktok')
+    const carga = await startLoading(client, m.chat, 'tu tiktok')
 
     try {
       const url = /https?:\/\//i.test(input) ? input : await searchTikTok(input)
@@ -305,19 +310,19 @@ const pluginConfig = {
 
         const cap = (i) => i === 0 ? `${caption}\n\n🖼️ Carrusel de ${bufs.length} fotos` : `Diapositiva ${i + 1}/${bufs.length}`
 
-        await sendAlbum(conn, m.chat, bufs.map((buffer, i) => ({ type: 'image', buffer, caption: cap(i) })), { quoted: m })
+        await sendAlbum(client, m.chat, bufs.map((buffer, i) => ({ type: 'image', buffer, caption: cap(i) })), { quoted: m })
       } else {
         if (!r.videoUrl) throw new Error('URL del video no encontrada.')
         const video = await getBuffer(r.videoUrl, r.cookie)
-        await conn.sendMessage(m.chat, { video, mimetype: 'video/mp4', caption }, { quoted: m })
+        await client.sendMessage(m.chat, { video, mimetype: 'video/mp4', caption }, { quoted: m })
       }
 
       if (r.audioUrl) {
         try {
           const audio = await getBuffer(r.audioUrl, r.cookie)
-          await conn.sendMessage(m.chat, { audio, mimetype: 'audio/mpeg' }, { quoted: m })
+          await client.sendMessage(m.chat, { audio, mimetype: 'audio/mpeg' }, { quoted: m })
         } catch {
-          await conn.sendMessage(m.chat, { audio: { url: r.audioUrl }, mimetype: 'audio/mpeg' }, { quoted: m })
+          await client.sendMessage(m.chat, { audio: { url: r.audioUrl }, mimetype: 'audio/mpeg' }, { quoted: m })
         }
       }
 

@@ -614,17 +614,36 @@ async function handleAntilink(m, sock, db) {
   if (!m.isGroup) return false;
 
   const group = db.getGroup(m.chat) || {};
-  if (group.antilink !== "on") return false;
-
   const text = m.body || "";
+  const customRules = Array.isArray(group.antilinkList) ? group.antilinkList : [];
+  const linkMatches = text.match(LINK_REGEX) || [];
   LINK_REGEX.lastIndex = 0;
   WA_LINK_REGEX.lastIndex = 0;
   const hasLink =
-    LINK_REGEX.test(text) ||
+    linkMatches.length > 0 ||
     ((WA_LINK_REGEX.lastIndex = 0), WA_LINK_REGEX.test(text));
   LINK_REGEX.lastIndex = 0;
   WA_LINK_REGEX.lastIndex = 0;
   if (!hasLink) return false;
+
+  const normalizeHost = (value) => {
+    let host = String(value || "").trim().toLowerCase().replace(/[.,!?;:)\]}]+$/g, "");
+    if (!host) return null;
+    try {
+      if (!/^[a-z][a-z\d+.-]*:\/\//i.test(host)) host = `https://${host.replace(/^\/\//, "")}`;
+      host = new URL(host).hostname.toLowerCase();
+    } catch {
+      return null;
+    }
+    host = host.replace(/^www\./, "");
+    return host && host.includes(".") ? host : null;
+  };
+  const blockedHosts = customRules.map(normalizeHost).filter(Boolean);
+  const matchedCustomRule = blockedHosts.length > 0 && linkMatches.some((link) => {
+    const host = normalizeHost(link);
+    return host && blockedHosts.some((rule) => host === rule || host.endsWith(`.${rule}`));
+  });
+  if (group.antilink !== "on" && !matchedCustomRule) return false;
 
   const botNumber = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
   if (m.sender === botNumber) return false;

@@ -1,85 +1,117 @@
-/**
-———–·「 Information 」·–———
-✧ bot name: Ai Miku
-✧ getsc & website: arthazyspace.my.id
-✧ creator/dev: arthazy
-✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
-————–· 「 YT: ARTHAZYY 」·–————
- */
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
-const mikuWrapPlugin = MikuRuntime.mikuWrapPlugin;
-import axios from "axios";
+import axios from 'axios'
 
-  const pluginConfig = {
-    name: "searchanime",
-    alias: ["buscanime", "buscoanime", "buscaranime"],
-    category: "anime",
-    description: "Busca anime por nombre en nontonanime",
-    usage: ".searchanime <nombre>",
-    example: ".searchanime naruto",
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 5,
-    energi: 1,
-    isEnabled: true,
-  };
+const mikuWrapPlugin = MikuRuntime.mikuWrapPlugin
+const JIKAN_API = 'https://api.jikan.moe/v4/anime'
+const LEGACY_API = 'https://api-gura-test.onrender.com/nontonanime/search'
 
-  async function run(m, { sock, args }) {
-    await m.react("🕕");
+const pluginConfig = {
+  name: 'searchanime',
+  alias: ['buscanime', 'buscoanime', 'buscaranime'],
+  category: 'anime',
+  description: 'Busca animes por título usando Jikan/MyAnimeList y un proveedor de respaldo.',
+  usage: '.searchanime <nombre>',
+  example: '.searchanime naruto',
+  isOwner: false,
+  isPremium: false,
+  isGroup: false,
+  isPrivate: false,
+  cooldown: 5,
+  energi: 1,
+  isEnabled: true,
+}
 
-    const query = (args && args.length ? args.join(" ") : (m.text || "")).trim();
-    if (!query) {
-      await m.react("❌");
-      return m.reply("Uso: .searchanime <nombre del anime>\nEjemplo: .searchanime naruto");
-    }
+const clean = (value, limit = 180) => String(value || '')
+  .replace(/[\u0000-\u001f]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim()
+  .slice(0, limit)
 
+async function searchJikan(query) {
+  const { data } = await axios.get(JIKAN_API, {
+    params: { q: query, limit: 10, sfw: true },
+    headers: { Accept: 'application/json', 'User-Agent': 'Ai-Miku/2.0 (anime search)' },
+    timeout: 18_000,
+  })
+  const rows = Array.isArray(data?.data) ? data.data : []
+  return {
+    source: 'Jikan / MyAnimeList',
+    total: data?.pagination?.items?.total || rows.length,
+    list: rows.map((anime) => ({
+      title: anime.title_english || anime.title || 'Título desconocido',
+      status: anime.status || '',
+      badges: [anime.type, anime.episodes ? `${anime.episodes} episodios` : ''].filter(Boolean),
+      score: anime.score || '',
+      link: anime.url || '',
+      image: anime.images?.jpg?.image_url || anime.images?.webp?.image_url || '',
+    })),
+  }
+}
+
+async function searchLegacy(query) {
+  const { data } = await axios.get(LEGACY_API, { params: { q: query }, timeout: 12_000 })
+  if (!Array.isArray(data?.result)) throw new Error(data?.message || 'El proveedor de respaldo devolvió un formato no válido.')
+  return {
+    source: 'respaldo',
+    total: data.total || data.result.length,
+    list: data.result.map((anime) => ({
+      title: anime.title || 'Título desconocido',
+      status: anime.status || '',
+      badges: Array.isArray(anime.badges) ? anime.badges : [],
+      score: anime.score || '',
+      link: anime.link || '',
+      image: anime.image || '',
+    })),
+  }
+}
+
+async function run(m, { sock, args = [], text = '' }) {
+  const query = (args.length ? args.join(' ') : text).trim()
+  if (!query) return m.reply(`Uso: ${m.prefix || '.'}searchanime <nombre del anime>\nEjemplo: ${m.prefix || '.'}searchanime naruto`)
+
+  await m.react?.('🔎')
+  let results
+  let primaryError
+  try {
+    results = await searchJikan(query)
+  } catch (error) {
+    primaryError = error
+  }
+  if (!results?.list?.length) {
     try {
-      const response = await axios.get("https://api-gura-test.onrender.com/nontonanime/search", {
-        params: { q: query },
-        timeout: 20000,
-      });
-      const data = response.data;
-
-      if (!data || !data.status || !Array.isArray(data.result) || data.result.length === 0) {
-        await m.react("❌");
-        return m.reply(`No se encontraron resultados para: ${query}`);
-      }
-
-      const list = data.result;
-      let txt = `🔍 *RESULTADOS DE BÚSQUEDA* 🔍\n\n`;
-      txt += `Consulta: ${query}\n`;
-      txt += `Total: ${data.total || list.length}\n\n`;
-
-      const maxItems = Math.min(list.length, 10);
-      for (let i = 0; i < maxItems; i++) {
-        const a = list[i];
-        txt += `*${i + 1}. ${a.title}*\n`;
-        if (a.status) txt += `- Estado: ${a.status}\n`;
-        if (Array.isArray(a.badges) && a.badges.length) txt += `- Info: ${a.badges.join(" | ")}\n`;
-        if (a.score) txt += `- Score: ${a.score}\n`;
-        if (a.link) txt += `- Link: ${a.link}\n`;
-        txt += `\n`;
-      }
-
-      txt += `_Mostrando ${maxItems} de ${list.length} resultados._`;
-
-      await m.react("✅");
-
-      const firstImage = list[0]?.image;
-      if (firstImage) {
-        await sock.sendMessage(m.chat, { image: { url: firstImage }, caption: txt }, { quoted: m });
-      } else {
-        await m.reply(txt);
-      }
+      results = await searchLegacy(query)
     } catch (error) {
-      console.error("[SEARCHANIME Plugin Error]", error?.message || error);
-      await m.react("❌");
-      m.reply("Lo sentimos, se produjo un error al contactar con el servidor. Por favor inténtalo de nuevo.");
+      console.error('[SEARCHANIME]', primaryError?.message || '-', error?.message || error)
+      await m.react?.('❌')
+      return m.reply(`No pude consultar la búsqueda de anime ahora. ${primaryError?.response?.status === 429 ? 'Jikan está limitando consultas; espera unos segundos.' : 'Inténtalo de nuevo más tarde.'}`)
     }
   }
 
-  const handler = mikuWrapPlugin(pluginConfig, (m, ctx) => run(m, { ...ctx, conn: ctx.sock, usedPrefix: ctx.prefix, args: m.args || [] }))
+  if (!results.list.length) {
+    await m.react?.('❌')
+    return m.reply(`No se encontraron resultados para: ${query}`)
+  }
+
+  const shown = results.list.slice(0, 10)
+  const lines = shown.map((anime, index) => {
+    const details = [anime.status, ...(anime.badges || []), anime.score ? `Puntuación ${anime.score}` : ''].filter(Boolean)
+    return `*${index + 1}. ${clean(anime.title)}*${details.length ? `\n- ${details.map(clean).join(' · ')}` : ''}${anime.link ? `\n- ${anime.link}` : ''}`
+  })
+  const caption = `🔍 *BÚSQUEDA DE ANIME*\nConsulta: ${clean(query)}\nResultados: ${results.total}\nFuente: ${results.source}\n\n${lines.join('\n\n')}\n\n_Mostrando ${shown.length} de ${results.list.length}._`
+  const image = results.list[0]?.image
+  if (image && sock?.sendMessage) {
+    await sock.sendMessage(m.chat, { image: { url: image }, caption }, { quoted: m })
+  } else {
+    await m.reply(caption)
+  }
+  await m.react?.('✅')
+}
+
+const handler = mikuWrapPlugin(pluginConfig, (m, ctx) => run(m, {
+  ...ctx,
+  sock: ctx.sock || ctx.conn,
+  args: ctx.args || m.args || [],
+  text: ctx.text || '',
+}))
 
 export { pluginConfig as config, handler }

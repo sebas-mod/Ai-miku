@@ -1402,28 +1402,38 @@ const _tools = (() => {
     }
 
     async function iloveToken() {
-        const html = await axios.get('https://www.iloveimg.com/upscale-image')
-        const $ = cheerio.load(html.data)
+        const response = await axios.get('https://www.iloveimg.com/upscale-image', {
+            headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'text/html,application/xhtml+xml' },
+            timeout: 20000
+        })
+        const html = String(response.data || '')
+        const $ = cheerio.load(html)
         const script = $('script')
-            .filter((i, el) => ($(el).html() || '').includes('ilovepdfConfig ='))
-            .html()
-        const json = JSON.parse(script.split('ilovepdfConfig = ')[1].split(';')[0])
-        const csrf = $('meta[name="csrf-token"]').attr('content')
-        return { token: json.token, csrf }
+            .map((i, el) => $(el).html() || '')
+            .get()
+            .find((text) => text.includes('ilovepdfConfig ='))
+        const configMatch = script?.match(/ilovepdfConfig\s*=\s*(\{[\s\S]*?\});/)
+        if (!configMatch) throw new Error('iLoveIMG no devolvió su configuración de tarea')
+        const config = JSON.parse(configMatch[1])
+        const dynamicTask = html.match(/"taskId"\s*:\s*"([^"]+)"|taskId\s*=\s*['"]([^'"]+)['"]|name=["']task["']\s+value=["']([^"']+)["']/i)
+        const taskId = dynamicTask?.[1] || dynamicTask?.[2] || dynamicTask?.[3] || config.taskId
+        const csrf = $('meta[name="csrf-token"]').attr('content') || ''
+        if (!config.token || !taskId) throw new Error('iLoveIMG no devolvió token o taskId dinámico')
+        return { token: config.token, csrf, taskId }
     }
 
     async function iloveUpscale(buffer, scale = 4) {
-        const { token, csrf } = await iloveToken()
+        const { token, csrf, taskId } = await iloveToken()
         const servers = [
             'api1g', 'api2g', 'api3g', 'api8g', 'api9g', 'api10g', 'api11g',
             'api12g', 'api13g', 'api14g', 'api15g', 'api16g', 'api17g', 'api18g',
             'api19g', 'api20g', 'api21g', 'api22g', 'api24g', 'api25g'
         ]
         const server = servers[Math.floor(Math.random() * servers.length)]
-        const task = 'r68zl88mq72xq94j2d5p66bn2z9lrbx20njsbw2qsAvgmzr11lvfhAx9kl87pp6yqgx7c8vg7sfbqnrr42qb16v0gj8jl5s0kq1kgp26mdyjjspd8c5A2wk8b4Adbm6vf5tpwbqlqdr8A9tfn7vbqvy28ylphlxdl379psxpd8r70nzs3sk1'
         const headers = {
             Authorization: 'Bearer ' + token,
             Origin: 'https://www.iloveimg.com/',
+            Referer: 'https://www.iloveimg.com/upscale-image',
             Cookie: '_csrf=' + csrf,
             'User-Agent': 'Mozilla/5.0'
         }
@@ -1432,20 +1442,26 @@ const _tools = (() => {
         upForm.append('name', 'image.jpg')
         upForm.append('chunk', '0')
         upForm.append('chunks', '1')
-        upForm.append('task', task)
+        upForm.append('task', taskId)
         upForm.append('preview', '1')
         upForm.append('file', buffer, 'image.jpg')
         const upload = await axios.post(`https://${server}.iloveimg.com/v1/upload`, upForm, {
-            headers: { ...headers, ...upForm.getHeaders() }
+            headers: { ...headers, ...upForm.getHeaders() },
+            timeout: 45000,
+            maxBodyLength: Infinity
         })
+        if (!upload.data?.server_filename) throw new Error('iLoveIMG no aceptó el archivo')
 
         const form = new FormData()
-        form.append('task', task)
+        form.append('task', taskId)
         form.append('server_filename', upload.data.server_filename)
-        form.append('scale', scale)
+        form.append('scale', String(scale >= 4 ? 4 : 2))
         const res = await axios.post(`https://${server}.iloveimg.com/v1/upscale`, form, {
             headers: { ...headers, ...form.getHeaders() },
-            responseType: 'arraybuffer'
+            responseType: 'arraybuffer',
+            timeout: 60000,
+            maxBodyLength: Infinity,
+            maxContentLength: 40 * 1024 * 1024
         })
         return Buffer.from(res.data)
     }
@@ -1558,12 +1574,27 @@ const _tools = (() => {
         return Buffer.from(final.data)
     }
 
+    async function validateUpscaleOutput(value) {
+        if (!Buffer.isBuffer(value) || value.length < 512 || value.length > 40 * 1024 * 1024) {
+            throw new Error('El proveedor devolvió un archivo vacío o demasiado grande')
+        }
+        const { default: sharp } = await import('sharp')
+        const meta = await sharp(value, { limitInputPixels: 80_000_000, failOn: 'error' }).metadata()
+        if (!['jpeg', 'png', 'webp', 'avif', 'tiff'].includes(meta.format) || !meta.width || !meta.height || meta.width > 16384 || meta.height > 16384 || meta.width * meta.height > 80_000_000) {
+            throw new Error('El proveedor devolvió una imagen con formato o dimensiones inválidas')
+        }
+        return value
+    }
+
     async function upscaleImage(buffer, scale = 4) {
+        if (!Buffer.isBuffer(buffer) || !buffer.length || buffer.length > 20 * 1024 * 1024) {
+            throw new Error('La imagen de entrada está vacía o supera 20 MB')
+        }
         try {
-            return await iloveUpscale(buffer, scale)
+            return await validateUpscaleOutput(await iloveUpscale(buffer, scale))
         } catch (e) {
             console.log('[iLoveIMG Error] Usando Remini como alternativa...', e.message)
-            return reminiEnhance(buffer)
+            return validateUpscaleOutput(await reminiEnhance(buffer))
         }
     }
 

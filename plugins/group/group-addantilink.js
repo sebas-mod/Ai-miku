@@ -11,7 +11,7 @@ const pluginConfig = {
     name: 'addantilink',
     alias: ['agregarenlaceanti', 'agregarenlacebloqueado'],
     category: 'group',
-    description: 'Añade un enlace a la lista de antilinks',
+    description: 'Añade un dominio a la lista personalizada que bloquea enlaces automáticamente',
     usage: '.addantilink <domain/pattern>',
     example: '.addantilink tiktok.com',
     isOwner: false,
@@ -50,9 +50,10 @@ function handler(m) {
     db.setGroup(m.chat, { antilinkList })
 
     m.reply(
-        `✅ *ANTILINK AÑADIDO*\n\n` +
-        `> Link: \`${link}\`\n` +
-        `> Total: *${antilinkList.length}* link\n\n` +
+            `✅ *ANTILINK AÑADIDO*\n\n` +
+            `> Link: \`${link}\`\n` +
+            `> Este dominio se bloqueará aunque el antilink global esté apagado.\n` +
+            `> Total: *${antilinkList.length}* link\n\n` +
         `> Usa \`${m.prefix}listantilink\` para ver la lista`
     )
 }

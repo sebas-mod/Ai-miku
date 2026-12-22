@@ -1,206 +1,161 @@
-/**
-———–·「 Information 」·–———
-✧ bot name: Ai Miku
-✧ getsc & website: arthazyspace.my.id
-✧ creator/dev: arthazy
-✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
-————–· 「 YT: ARTHAZYY 」·–————
- */
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
 import axios from 'axios'
 
-const sendAlbum = MikuRuntime.sendAlbum;
+const sendAlbum = MikuRuntime.sendAlbum
+const API_URL = 'https://www.tikwm.com/api/'
+const UA = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36'
 
-  async function tiktokDl(url) {
-    function formatNumber(integer) {
-      let numb = parseInt(integer);
-      return Number(numb).toLocaleString().replace(/,/g, ".");
+function absoluteMediaUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return null
+  try {
+    const url = new URL(value, 'https://www.tikwm.com')
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+function formatNumber(value) {
+  return Number(value || 0).toLocaleString('es-ES')
+}
+
+function formatDate(value) {
+  const timestamp = Number(value || 0)
+  if (!timestamp) return '-'
+  const date = new Date(timestamp < 1_000_000_000_000 ? timestamp * 1000 : timestamp)
+  return Number.isNaN(date.getTime()) ? '-' : date.toLocaleDateString('es-ES')
+}
+
+async function tiktokDl(url) {
+  const response = await axios.get(API_URL, {
+    params: { url, count: 12, cursor: 0, web: 1, hd: 1 },
+    headers: {
+      Accept: 'application/json, text/plain, */*',
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+      Origin: 'https://www.tikwm.com',
+      Referer: 'https://www.tikwm.com/',
+      'User-Agent': UA,
+    },
+    timeout: 30_000,
+  })
+  const result = response.data?.data
+  if (!result) throw new Error(response.data?.msg || 'TikWM no devolvió contenido.')
+
+  const data = []
+  const images = Array.isArray(result.images) ? result.images.map(absoluteMediaUrl).filter(Boolean) : []
+  if (images.length) {
+    for (const image of images) data.push({ type: 'photo', url: image })
+  } else {
+    for (const [type, value] of [
+      ['watermark', result.wmplay],
+      ['nowatermark', result.play],
+      ['nowatermark_hd', result.hdplay],
+    ]) {
+      const mediaUrl = absoluteMediaUrl(value)
+      if (mediaUrl) data.push({ type, url: mediaUrl })
     }
+  }
+  if (!data.length) throw new Error('TikWM no devolvió enlaces de vídeo o imágenes.')
 
-    function formatDate(n, locale = "en") {
-      let d = new Date(n);
-      return d.toLocaleDateString(locale, {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        hour: "numeric",
-        minute: "numeric",
-        second: "numeric",
-      });
-    }
+  const music = result.music_info || {}
+  const author = result.author || {}
+  return {
+    status: true,
+    title: result.title || '',
+    taken_at: formatDate(result.create_time),
+    region: result.region || '-',
+    id: result.id || '',
+    durations: Number(result.duration || 0),
+    duration: `${Number(result.duration || 0)} Seconds`,
+    cover: absoluteMediaUrl(result.cover),
+    data,
+    music_info: {
+      id: music.id || '',
+      title: music.title || 'Original Sound',
+      author: music.author || author.nickname || '',
+      album: music.album || null,
+      url: absoluteMediaUrl(music.play || result.music),
+    },
+    stats: {
+      views: formatNumber(result.play_count),
+      likes: formatNumber(result.digg_count),
+      comment: formatNumber(result.comment_count),
+      share: formatNumber(result.share_count),
+      download: formatNumber(result.download_count),
+    },
+    author: {
+      id: author.id || '',
+      fullname: author.unique_id || '',
+      nickname: author.nickname || author.unique_id || 'TikTok',
+      avatar: absoluteMediaUrl(author.avatar),
+    },
+  }
+}
 
-    let data = [];
-    const domain = "https://www.tikwm.com/api/";
-    const res = (
-      await axios.post(
-        domain,
-        {},
-        {
-          headers: {
-            Accept: "application/json, text/javascript, */*; q=0.01",
-            "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
-            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-            Origin: "https://www.tikwm.com",
-            Referer: "https://www.tikwm.com/",
-            "Sec-Ch-Ua": '"Not)A;Brand" ;v="24" , "Chromium" ;v="116"',
-            "Sec-Ch-Ua-Mobile": "?1",
-            "Sec-Ch-Ua-Platform": "Android",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "same-origin",
-            "User-Agent":
-              "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Mobile Safari/537.36",
-            "X-Requested-With": "XMLHttpRequest",
-          },
-          params: { url, count: 12, cursor: 0, web: 1, hd: 1 },
-        },
-      )
-    ).data.data;
+const pluginConfig = {
+  name: 'tiktokdl',
+  alias: [],
+  category: 'download',
+  description: 'Descarga videos y carruseles de TikTok sin marca de agua.',
+  usage: '.tiktokdl <url>',
+  example: '.tiktokdl https://vt.tiktok.com/xxx',
+  isOwner: false,
+  isPremium: false,
+  isGroup: false,
+  isPrivate: false,
+  cooldown: 10,
+  energi: 1,
+  isEnabled: true,
+}
 
-    if (res?.duration == 0) {
-      res.images.forEach((v) => data.push({ type: "photo", url: v }));
+async function handler(m, { sock }) {
+  const text = String(m.text || '').trim()
+  const prefix = m.prefix || '.'
+  const command = m.command || 'tiktokdl'
+  if (!text) {
+    await m.react?.('❌')
+    return m.reply(`📌 Ejemplo: *${prefix}${command} https://vt.tiktok.com/...*`)
+  }
+  if (!/https?:\/\/(?:www\.)?(?:vt|vm)\.tiktok\.com|https?:\/\/(?:www\.)?tiktok\.com\//i.test(text)) {
+    await m.react?.('❌')
+    return m.reply('❌ Envíame un enlace válido de TikTok.')
+  }
+
+  await m.react?.('🕕')
+  try {
+    const result = await tiktokDl(text)
+    const caption =
+      `🎵 *DESCARGADOR DE TIKTOK*\n\n` +
+      `- Autor: *${result.author.nickname}* (@${result.author.fullname || '-'})\n` +
+      `- Texto: ${result.title || '-'}\n` +
+      `- Audio: ${result.music_info.title} - ${result.music_info.author || '-'}\n` +
+      `- Duración: ${result.duration}\n` +
+      `- Publicado: ${result.taken_at}\n` +
+      `- Vistas: ${result.stats.views} · Me gusta: ${result.stats.likes}`
+
+    if (result.durations > 0) {
+      const video = result.data.find((item) => item.type === 'nowatermark_hd') || result.data.find((item) => item.type === 'nowatermark')
+      if (!video) throw new Error('No hay vídeo descargable en la respuesta.')
+      await sock.sendMessage(m.chat, {
+        video: { url: video.url },
+        mimetype: 'video/mp4',
+        caption,
+      }, { quoted: m })
     } else {
-      data.push(
-        {
-          type: "watermark",
-          url: "https://www.tikwm.com" + res?.wmplay || "/undefined",
-        },
-        {
-          type: "nowatermark",
-          url: "https://www.tikwm.com" + res?.play || "/undefined",
-        },
-        {
-          type: "nowatermark_hd",
-          url: "https://www.tikwm.com" + res?.hdplay || "/undefined",
-        },
-      );
+      const slides = result.data.filter((item) => item.type === 'photo' && item.url)
+      if (!slides.length) throw new Error('No se encontraron imágenes del carrusel.')
+      await sendAlbum(sock, m.chat, slides.map((slide, index) => ({
+        type: 'image',
+        url: slide.url,
+        caption: index === 0 ? caption : '',
+      })), { quoted: m })
     }
-
-    return {
-      status: true,
-      title: res.title,
-      taken_at: formatDate(res.create_time).replace("1970", ""),
-      region: res.region,
-      id: res.id,
-      durations: res.duration,
-      duration: res.duration + " Seconds",
-      cover: "https://www.tikwm.com" + res.cover,
-      size_wm: res.wm_size,
-      size_nowm: res.size,
-      size_nowm_hd: res.hd_size,
-      data,
-      music_info: {
-        id: res.music_info.id,
-        title: res.music_info.title,
-        author: res.music_info.author,
-        album: res.music_info.album || null,
-        url: "https://www.tikwm.com" + res.music || res.music_info.play,
-      },
-      stats: {
-        views: formatNumber(res.play_count),
-        likes: formatNumber(res.digg_count),
-        comment: formatNumber(res.comment_count),
-        share: formatNumber(res.share_count),
-        download: formatNumber(res.download_count),
-      },
-      author: {
-        id: res.author.id,
-        fullname: res.author.unique_id,
-        nickname: res.author.nickname,
-        avatar: "https://www.tikwm.com" + res.author.avatar,
-      },
-    };
+    await m.react?.('✅')
+  } catch (error) {
+    console.error('[TikTokDL]', error?.message || error)
+    await m.react?.('❌')
+    await m.reply(`No pude descargar el TikTok: ${error?.message || 'inténtalo de nuevo más tarde.'}`)
   }
-
-  const pluginConfig = {
-    name: "tiktokdl",
-    alias: [],
-    category: "download",
-    description: "Descarga videos/slides de TikTok sin marca de agua",
-    usage: ".tiktok <url>",
-    example: ".tiktok https://vt.tiktok.com/xxx",
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 10,
-    energi: 1,
-    isEnabled: true,
-  };
-
-  async function handler(m, { sock }) {
-    const text = m.text?.trim();
-    const prefix = m.prefix;
-    const command = m?.command;
-    if (!text) {
-      m.react("❌");
-      return m.reply(
-        `📌 Ejemplo: *${prefix + command} https://vt.tiktok.com/...*`,
-      );
-    }
-    m.react("🕕");
-    try {
-      const result = await tiktokDl(text);
-
-      if (result.durations > 0 && result.duration !== "0 Seconds") {
-        const videoItem = result.data.find(
-          (e) => e.type === "nowatermark_hd" || e.type === "nowatermark",
-        ) || result.data[0];
-
-        const caption =
-          `🎵 *DESCARGADOR DE TIKTOK*\n\n` +
-          `- Author: *${result.author.nickname}* (${result.author.fullname})\n` +
-          `- Caption: ${result.title || "-"}\n` +
-          `- Music: ${result.music_info.title} - ${result.music_info.author}\n` +
-          `- Duration: ${result.duration}\n` +
-          `- Uploaded: ${result.taken_at}\n` +
-          `- Region: ${result.region}\n\n` +
-          `*Estadísticas del video:*\n` +
-          `- Views: *${result.stats.views}*\n` +
-          `- Likes: *${result.stats.likes}*\n` +
-          `- Comments: *${result.stats.comment}*\n` +
-          `- Shares: *${result.stats.share}*\n` +
-          `- Downloads: *${result.stats.download}*`;
-
-        await sock.sendMessage(
-          m.chat,
-          {
-            video: { url: videoItem.url },
-            caption: `${caption}\n\n🎵 Obtén la música: *${prefix}ttmp3 ${text}*`,
-          },
-          { quoted: m },
-        );
-      } else {
-        const caption =
-          `📸 *DESCARGADOR DE TIKTOK*\n\n` +
-          `- Author: *${result.author.nickname}* (${result.author.fullname})\n` +
-          `- Caption: ${result.title || "-"}\n` +
-          `- Music: ${result.music_info.title} - ${result.music_info.author}\n` +
-          `- Uploaded: ${result.taken_at}\n` +
-          `- Region: ${result.region}\n\n` +
-          `*Statistik Konten:*\n` +
-          `- Views: *${result.stats.views}*\n` +
-          `- Likes: *${result.stats.likes}*\n` +
-          `- Comments: *${result.stats.comment}*\n` +
-          `- Shares: *${result.stats.share}*\n` +
-          `- Downloads: *${result.stats.download}*`;
-
-        const slides = result.data?.filter(zan => zan?.url) || [];
-        await sendAlbum(sock, m.chat, slides.map((sl, idx) => ({ type: 'image', url: sl.url, caption: idx === 0 ? caption : '' })), { quoted: m });
-
-        await sock.sendMessage(
-          m.chat,
-          { text: `📸 ¡Carrusel enviado!\nEscribe *${prefix}ttmp3 ${text}* para obtener la música.` },
-          { quoted: m },
-        );
-      }
-      m.react("✅");
-    } catch (e) {
-      console.error(e);
-      m.react("❌");
-      m.reply("Inténtalo más tarde, o prueba con " + m.prefix + "tiktok2");
-    }
-  }
+}
 
 export { pluginConfig as config, handler }

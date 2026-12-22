@@ -229,13 +229,37 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
 
   if (isJadibot && jadibotId) {
     if (isAdd) {
-      if (addJadibotPremium(jadibotId, targetNumber)) {
-        await m.react("💎");
+      const parsed = parseDurationArgs(durationArgs);
+      if (!parsed) {
         return m.reply(
-          `✅ Se añadió *${targetNumber}* como premium de jadibot`,
+          `❌ ¡Formato de tiempo no válido! Usa días, horas o minutos. Ejemplos: ${p}${cmd} ${targetNumber} 7day · ${p}${cmd} ${targetNumber} 5h`,
         );
       }
-      return m.reply(`❌ \`${targetNumber}\` ya es premium en este Jadibot`);
+
+      const premiums = getJadibotPremiums(jadibotId);
+      const existing = premiums.find((item) => {
+        const number = typeof item === "string" ? item : item.jid || "";
+        return String(number).replace(/[^0-9]/g, "") === targetNumber;
+      });
+      const now = Date.now();
+      const rawExpiry = typeof existing === "string" ? null : existing?.expiry;
+      let currentExpiry = Number.NaN;
+      if (typeof rawExpiry === "number" || /^\d{10,13}$/.test(String(rawExpiry || ""))) {
+        const numeric = Number(rawExpiry);
+        currentExpiry = numeric < 1_000_000_000_000 ? numeric * 1000 : numeric;
+      } else if (rawExpiry) {
+        currentExpiry = Date.parse(rawExpiry);
+      }
+      const newExpiry = (Number.isFinite(currentExpiry) && currentExpiry > now ? currentExpiry : now) + parsed.ms;
+
+      if (existing) removeJadibotPremium(jadibotId, targetNumber);
+      if (addJadibotPremium(jadibotId, targetNumber, newExpiry)) {
+        await m.react("💎");
+        return m.reply(
+          `✅ ${existing ? "Premium jadibot renovado" : "Premium jadibot añadido"} *${targetNumber}* durante *${parsed.label}*\nVence: *${formatDateTime(newExpiry)}*`,
+        );
+      }
+      return m.reply(`❌ No se pudo guardar el premium de jadibot para *${targetNumber}*`);
     } else if (isDel) {
       if (removeJadibotPremium(jadibotId, targetNumber)) {
         await m.react("✅");

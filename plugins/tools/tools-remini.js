@@ -9,8 +9,8 @@
 import { MikuRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
-    name: "remini",
-    alias: ["videohd", "mejorar"],
+    name: "hdvideo",
+    alias: ["remini", "videohd", "mejorar"],
     category: "tools",
     description: "hdvideo",
     usage: ".hdvideo",
@@ -86,7 +86,7 @@ import { promisify } from 'node:util'
 
   const targetSize = (w, h) => {
     const long = Math.max(w, h)
-    const scale = Math.min(2, MAX_LONG_SIDE / long)
+    const scale = long <= MAX_LONG_SIDE ? Math.min(2, MAX_LONG_SIDE / long) : 1
     if (scale <= 1) return { w, h, scaled: false }
     const even = n => Math.max(2, Math.round(n / 2) * 2)
     return { w: even(w * scale), h: even(h * scale), scaled: true }
@@ -150,6 +150,9 @@ import { promisify } from 'node:util'
 
       if (meta.duration > MAX_SECONDS) {
         return reply(`❌ El vídeo dura demasiado (${formatDuration(meta.duration)}). Máximo ${MAX_SECONDS} segundos.`)
+      }
+      if (!Number.isFinite(meta.duration) || meta.duration <= 0) {
+        return reply('❌ No pude verificar la duración del vídeo; prueba con otro archivo.')
       }
 
       await reply(global.mess?.wait || '⏳ Procesando el vídeo, un momento...')
