@@ -161,7 +161,7 @@ async function handler(m, { sock, conn }) {
         const duration = durationOf(video)
         return `${index + 1}. *${title}*\n   ${author}${duration ? ` · ${duration}` : ''}\n   ${prefix}play4 ${index + 1}`
       })
-      await m.reply(`🎧 *Resultados de Play4*\n\n${lines.join('\n\n')}\n\nElige un número y luego pulsa Audio o Video; también puedes usar [1m${prefix}play4 1 audio[0m.`)
+      await m.reply(`🎧 *Resultados de Play4*\n\n${lines.join('\n\n')}\n\nElige un número y luego pulsa Audio o Video; también puedes usar *${prefix}play4 1 audio*.`)
       await m.react?.('✅')
       return
     }
