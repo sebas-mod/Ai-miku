@@ -41,6 +41,7 @@ import { config } from "../../../config.js";
 import mime from "mime-types";
 import { sendInteractive, sendButtons } from "./buttons.js";
 import sharp from "sharp";
+import { formatTextResponse, loadResponseStyle } from "./response-format.js";
 import {
   getProfilePicture,
   getProfileBuffer,
@@ -248,8 +249,19 @@ function patchRelayForButtons(sock) {
 
 async function extendSocket(sock) {
   patchRelayForButtons(sock);
+  const responseStyle = loadResponseStyle({
+    preview: {
+      title: config.bot?.name || "Ai Miku",
+      body: `Respuesta de ${config.bot?.name || "Ai Miku"}`,
+      sourceUrl: config.saluran?.link || "",
+      thumbnailUrls: [config.thumbUrl?.reply].filter(Boolean),
+    },
+  });
   const _originalSendMessage = sock.sendMessage.bind(sock);
   sock.sendMessage = async (jid, content, options) => {
+    const formattedText = formatTextResponse(jid, content, responseStyle);
+    if (formattedText) content = formattedText;
+
     // Tombol interaktif: sebagian versi baileys mengabaikan `interactiveButtons` sehingga hanya teks/gambar
     // yang tampil. Kita susun & kirim sendiri lewat native flow supaya tombolnya pasti muncul.
     if (content?.interactiveButtons?.length) {

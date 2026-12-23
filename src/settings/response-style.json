@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "document": {
+    "fileName": "Ai-Miku.txt",
+    "mimetype": "text/plain",
+    "captionMaxLength": 1000
+  },
+  "preview": {
+    "title": "Ai Miku",
+    "body": "Respuesta de Ai Miku",
+    "sourceUrl": "https://whatsapp.com/channel/0029VarbyoN2ZjCkcPW7q33F",
+    "thumbnailUrls": [
+      "https://cdn.zass.in/RTyaBEBhMk.jpeg"
+    ],
+    "mediaType": 1,
+    "renderLargerThumbnail": true
+  }
+}
