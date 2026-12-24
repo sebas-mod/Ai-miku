@@ -1,13 +1,13 @@
 {
   "enabled": true,
   "document": {
-    "fileName": "Ai-Miku.txt",
+    "fileName": "AI MIKU.txt",
     "mimetype": "text/plain",
     "captionMaxLength": 1000
   },
   "preview": {
-    "title": "Ai Miku",
-    "body": "Respuesta de Ai Miku",
+    "title": "AI MIKU",
+    "body": "Respuesta de AI MIKU",
     "sourceUrl": "https://whatsapp.com/channel/0029VarbyoN2ZjCkcPW7q33F",
     "thumbnailUrls": [
       "https://cdn.zass.in/RTyaBEBhMk.jpeg"
