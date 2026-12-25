@@ -1,5 +1,8 @@
 {
   "enabled": true,
+  "newsletter": {
+    "enabled": false
+  },
   "document": {
     "fileName": "AI MIKU.txt",
     "mimetype": "text/plain",
