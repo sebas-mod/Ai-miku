@@ -892,10 +892,16 @@ async function serialize(sock, msg, store = {}) {
       plainReplyOptions &&
       (typeof text === "string" || typeof text === "number")
     ) {
+      const replyTarget = !m.isGroup &&
+        !m.fromMe &&
+        config.responseStyle?.privateRepliesToSender !== false &&
+        m.sender
+        ? m.sender
+        : m.chat;
       const replyContent = { text: String(text), contextInfo };
       if (Array.isArray(options.mentions)) replyContent.mentions = options.mentions;
       return sock.sendMessage(
-        await ensureResolved(m.chat),
+        await ensureResolved(replyTarget),
         replyContent,
         { quoted: quotedMsg },
       );
