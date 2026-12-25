@@ -180,7 +180,7 @@ config.responseStyle = {
     renderLargerThumbnail: true,
   },
   newsletter: {
-    enabled: true,
+    enabled: false, // false: no falsificar reenvío de canal (WhatsApp lo oculta al destinatario)
     id: config.saluran?.id || "",
     name: config.saluran?.name || config.bot?.name || "Ai Miku",
   },
