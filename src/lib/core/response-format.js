@@ -74,9 +74,9 @@ export function loadResponseStyle(fallback = {}) {
     ? editable.newsletter
     : {};
 
-  const document = { ...editableDocument, ...fallbackDocument };
-  const preview = { ...editablePreview, ...fallbackPreview };
-  const newsletter = { ...editableNewsletter, ...fallbackNewsletter };
+  const document = { ...fallbackDocument, ...editableDocument };
+  const preview = { ...fallbackPreview, ...editablePreview };
+  const newsletter = { ...fallbackNewsletter, ...editableNewsletter };
   const captionMaxLength = Number(document.captionMaxLength);
   const thumbnails = Array.isArray(preview.thumbnailUrls)
     ? preview.thumbnailUrls.filter(isHttpUrl)
@@ -86,9 +86,9 @@ export function loadResponseStyle(fallback = {}) {
     : "";
 
   return {
-    enabled: fallback.enabled !== undefined
-      ? fallback.enabled !== false
-      : editable.enabled !== false,
+    enabled: editable.enabled !== undefined
+      ? editable.enabled !== false
+      : fallback.enabled !== false,
     forceDocumentReplies: fallback.forceDocumentReplies === true,
     document: {
       fileName: cleanFileName(document.fileName || DEFAULT_DOCUMENT.fileName),
