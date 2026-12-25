@@ -140,21 +140,9 @@ export function formatTextResponse(jid, content, style) {
     : undefined;
   const contextInfo = { ...(content.contextInfo || {}) };
 
-  const channelId = style.newsletter?.id;
-  if (
-    style.newsletter?.enabled !== false &&
-    typeof channelId === "string" &&
-    /^120\d+@newsletter$/.test(channelId) &&
-    !contextInfo.forwardedNewsletterMessageInfo
-  ) {
-    contextInfo.forwardingScore ??= 999;
-    contextInfo.isForwarded ??= true;
-    contextInfo.forwardedNewsletterMessageInfo = {
-      newsletterJid: channelId,
-      newsletterName: style.newsletter.name || "Ai Miku",
-      serverMessageId: 127,
-    };
-  }
+  // No se falsifica el reenvío de canal: WhatsApp descarta o esconde los mensajes
+  // con forwardedNewsletterMessageInfo falso (el bot cree que los envió, pero el
+  // usuario no los ve). Solo se deja la vista previa del enlace.
 
   const existingPreview = contextInfo.externalAdReply || {};
   if (preview.enabled !== false || Object.keys(existingPreview).length) {
