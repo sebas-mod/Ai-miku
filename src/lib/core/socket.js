@@ -256,6 +256,10 @@ async function extendSocket(sock) {
       sourceUrl: config.saluran?.link || "",
       thumbnailUrls: [config.thumbUrl?.reply].filter(Boolean),
     },
+    newsletter: {
+      id: config.saluran?.id || "",
+      name: config.saluran?.name || config.bot?.name || "Ai Miku",
+    },
   });
   const _originalSendMessage = sock.sendMessage.bind(sock);
   sock.sendMessage = async (jid, content, options) => {

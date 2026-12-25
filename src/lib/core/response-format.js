@@ -26,6 +26,7 @@ function cleanFileName(value) {
 
 export function loadResponseStyle(fallback = {}) {
   const fallbackPreview = fallback.preview || {};
+  const fallbackNewsletter = fallback.newsletter || {};
   const defaults = {
     enabled: true,
     document: { ...DEFAULT_DOCUMENT },
@@ -38,6 +39,12 @@ export function loadResponseStyle(fallback = {}) {
         : [],
       mediaType: 1,
       renderLargerThumbnail: true,
+    },
+    newsletter: {
+      id: /^120\d+@newsletter$/.test(fallbackNewsletter.id || "")
+        ? fallbackNewsletter.id
+        : "",
+      name: String(fallbackNewsletter.name || fallbackPreview.title || "Ai Miku"),
     },
   };
 
@@ -82,6 +89,7 @@ export function loadResponseStyle(fallback = {}) {
       mediaType: Number(preview.mediaType) || 1,
       renderLargerThumbnail: preview.renderLargerThumbnail !== false,
     },
+    newsletter: defaults.newsletter,
   };
 }
 
@@ -112,6 +120,20 @@ export function formatTextResponse(jid, content, style) {
     ? thumbnails[Math.floor(Math.random() * thumbnails.length)]
     : undefined;
   const contextInfo = { ...(content.contextInfo || {}) };
+  const channelId = style.newsletter?.id;
+  if (
+    typeof channelId === "string" &&
+    /^120\d+@newsletter$/.test(channelId) &&
+    !contextInfo.forwardedNewsletterMessageInfo
+  ) {
+    contextInfo.forwardingScore ??= 999;
+    contextInfo.isForwarded ??= true;
+    contextInfo.forwardedNewsletterMessageInfo = {
+      newsletterJid: channelId,
+      newsletterName: style.newsletter.name || "Ai Miku",
+      serverMessageId: 127,
+    };
+  }
   const existingPreview = contextInfo.externalAdReply || {};
   const externalAdReply = {
     ...existingPreview,
