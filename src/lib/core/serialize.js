@@ -883,6 +883,24 @@ async function serialize(sock, msg, store = {}) {
 
     let quotedMsg = options.quoted !== false ? msg : undefined;
 
+    const plainReplyOptions = Object.keys(options).every((key) =>
+      ["mentions", "contextInfo", "quoted"].includes(key),
+    );
+    if (
+      config.responseStyle?.enabled !== false &&
+      config.responseStyle?.forceDocumentReplies === true &&
+      plainReplyOptions &&
+      (typeof text === "string" || typeof text === "number")
+    ) {
+      const replyContent = { text: String(text), contextInfo };
+      if (Array.isArray(options.mentions)) replyContent.mentions = options.mentions;
+      return sock.sendMessage(
+        await ensureResolved(m.chat),
+        replyContent,
+        { quoted: quotedMsg },
+      );
+    }
+
     if (replyVariant === 2) {
       let troliThumbnail = null;
       quotedMsg = {

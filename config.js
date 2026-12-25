@@ -160,6 +160,31 @@ const config = {
   ...settings,
 };
 
+// Formato de las respuestas dirigidas a usuarios (editable desde este archivo).
+config.responseStyle = {
+  enabled: true,
+  forceDocumentReplies: true, // Evita variantes de documento antiguas que enviaban archivos de prueba.
+  document: {
+    fileName: "AI MIKU.txt",
+    mimetype: "text/plain",
+    captionMaxLength: 1000,
+  },
+  preview: {
+    enabled: true,
+    title: config.bot?.name || "AI MIKU",
+    body: `Respuesta de ${config.bot?.name || "AI MIKU"}`,
+    sourceUrl: config.saluran?.link || "",
+    thumbnailUrls: [config.thumbUrl?.reply].filter(Boolean),
+    mediaType: 1,
+    renderLargerThumbnail: true,
+  },
+  newsletter: {
+    enabled: true,
+    id: config.saluran?.id || "",
+    name: config.saluran?.name || config.bot?.name || "Ai Miku",
+  },
+};
+
 attachHelpers(config);
 
 const getConfig = () => config;

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DEFAULT_DOCUMENT = {
-  fileName: "Ai-Miku.txt",
+  fileName: "AI MIKU.txt",
   mimetype: "text/plain",
   captionMaxLength: 1000,
 };
@@ -25,28 +25,9 @@ function cleanFileName(value) {
 }
 
 export function loadResponseStyle(fallback = {}) {
+  const fallbackDocument = fallback.document || {};
   const fallbackPreview = fallback.preview || {};
   const fallbackNewsletter = fallback.newsletter || {};
-  const defaults = {
-    enabled: true,
-    document: { ...DEFAULT_DOCUMENT },
-    preview: {
-      title: String(fallbackPreview.title || "Ai Miku"),
-      body: String(fallbackPreview.body || "Respuesta de Ai Miku"),
-      sourceUrl: isHttpUrl(fallbackPreview.sourceUrl) ? fallbackPreview.sourceUrl : "",
-      thumbnailUrls: Array.isArray(fallbackPreview.thumbnailUrls)
-        ? fallbackPreview.thumbnailUrls.filter(isHttpUrl)
-        : [],
-      mediaType: 1,
-      renderLargerThumbnail: true,
-    },
-    newsletter: {
-      id: /^120\d+@newsletter$/.test(fallbackNewsletter.id || "")
-        ? fallbackNewsletter.id
-        : "",
-      name: String(fallbackNewsletter.name || fallbackPreview.title || "Ai Miku"),
-    },
-  };
 
   let editable = {};
   const filePath = path.resolve(process.cwd(), "src/settings/response-style.json");
@@ -54,42 +35,58 @@ export function loadResponseStyle(fallback = {}) {
     editable = JSON.parse(fs.readFileSync(filePath, "utf8"));
   } catch (error) {
     if (error.code !== "ENOENT") {
-      console.warn(`[response-style] No se pudo leer ${filePath}; se usarán los valores predeterminados: ${error.message}`);
+      console.warn(`[response-style] No se pudo leer ${filePath}; se usarán los valores configurados: ${error.message}`);
     }
   }
-
   if (!editable || typeof editable !== "object" || Array.isArray(editable)) editable = {};
-  const document = editable.document && typeof editable.document === "object"
+
+  const editableDocument = editable.document && typeof editable.document === "object"
     ? editable.document
     : {};
-  const preview = editable.preview && typeof editable.preview === "object"
+  const editablePreview = editable.preview && typeof editable.preview === "object"
     ? editable.preview
     : {};
+  const editableNewsletter = editable.newsletter && typeof editable.newsletter === "object"
+    ? editable.newsletter
+    : {};
+
+  const document = { ...editableDocument, ...fallbackDocument };
+  const preview = { ...editablePreview, ...fallbackPreview };
+  const newsletter = { ...editableNewsletter, ...fallbackNewsletter };
+  const captionMaxLength = Number(document.captionMaxLength);
   const thumbnails = Array.isArray(preview.thumbnailUrls)
     ? preview.thumbnailUrls.filter(isHttpUrl)
-    : defaults.preview.thumbnailUrls;
-  const captionMaxLength = Number(document.captionMaxLength);
+    : [];
+  const channelId = /^120\d+@newsletter$/.test(newsletter.id || "")
+    ? newsletter.id
+    : "";
 
   return {
-    enabled: editable.enabled !== false,
+    enabled: fallback.enabled !== undefined
+      ? fallback.enabled !== false
+      : editable.enabled !== false,
+    forceDocumentReplies: fallback.forceDocumentReplies === true,
     document: {
-      fileName: cleanFileName(document.fileName || defaults.document.fileName),
-      mimetype: String(document.mimetype || defaults.document.mimetype),
+      fileName: cleanFileName(document.fileName || DEFAULT_DOCUMENT.fileName),
+      mimetype: String(document.mimetype || DEFAULT_DOCUMENT.mimetype),
       captionMaxLength: Number.isFinite(captionMaxLength) && captionMaxLength >= 100
         ? Math.min(Math.floor(captionMaxLength), 1024)
-        : defaults.document.captionMaxLength,
+        : DEFAULT_DOCUMENT.captionMaxLength,
     },
     preview: {
-      title: String(preview.title || defaults.preview.title),
-      body: String(preview.body || defaults.preview.body),
-      sourceUrl: isHttpUrl(preview.sourceUrl)
-        ? preview.sourceUrl.trim()
-        : defaults.preview.sourceUrl,
+      enabled: preview.enabled !== false,
+      title: String(preview.title || "Ai Miku"),
+      body: String(preview.body || "Respuesta de Ai Miku"),
+      sourceUrl: isHttpUrl(preview.sourceUrl) ? preview.sourceUrl.trim() : "",
       thumbnailUrls: thumbnails,
       mediaType: Number(preview.mediaType) || 1,
       renderLargerThumbnail: preview.renderLargerThumbnail !== false,
     },
-    newsletter: defaults.newsletter,
+    newsletter: {
+      enabled: newsletter.enabled !== false,
+      id: channelId,
+      name: String(newsletter.name || preview.title || "Ai Miku"),
+    },
   };
 }
 
@@ -100,14 +97,12 @@ function truncateCaption(text, maxLength) {
   return `${chars.slice(0, Math.max(1, maxLength - Array.from(marker).length)).join("")}${marker}`;
 }
 
-/** Devuelve un payload de documento si el contenido es una respuesta de texto simple. */
+/** Convierte respuestas de texto simples en documentos con preview y atribución del canal. */
 export function formatTextResponse(jid, content, style) {
   if (!style?.enabled || !jid || !content || typeof content !== "object") return null;
   if (!String(jid).endsWith("@s.whatsapp.net") && !String(jid).endsWith("@g.us") && !String(jid).endsWith("@lid")) return null;
   if (typeof content.text !== "string" || !content.text.trim()) return null;
 
-  // Solo transformar mensajes de texto: medios, botones, ediciones, borrados,
-  // reacciones y demás payloads especiales permanecen intactos.
   const allowedKeys = new Set(["text", "mentions", "contextInfo"]);
   if (Object.keys(content).some((key) => !allowedKeys.has(key))) return null;
 
@@ -120,8 +115,10 @@ export function formatTextResponse(jid, content, style) {
     ? thumbnails[Math.floor(Math.random() * thumbnails.length)]
     : undefined;
   const contextInfo = { ...(content.contextInfo || {}) };
+
   const channelId = style.newsletter?.id;
   if (
+    style.newsletter?.enabled !== false &&
     typeof channelId === "string" &&
     /^120\d+@newsletter$/.test(channelId) &&
     !contextInfo.forwardedNewsletterMessageInfo
@@ -134,18 +131,21 @@ export function formatTextResponse(jid, content, style) {
       serverMessageId: 127,
     };
   }
+
   const existingPreview = contextInfo.externalAdReply || {};
-  const externalAdReply = {
-    ...existingPreview,
-    title: preview.title || existingPreview.title || "Ai Miku",
-    body: preview.body || existingPreview.body || "Respuesta de Ai Miku",
-    mediaType: preview.mediaType || existingPreview.mediaType || 1,
-    renderLargerThumbnail: preview.renderLargerThumbnail !== false,
-    showAdAttribution: false,
-  };
-  if (isHttpUrl(preview.sourceUrl)) externalAdReply.sourceUrl = preview.sourceUrl;
-  if (thumbnailUrl) externalAdReply.thumbnailUrl = thumbnailUrl;
-  contextInfo.externalAdReply = externalAdReply;
+  if (preview.enabled !== false || Object.keys(existingPreview).length) {
+    const externalAdReply = {
+      ...existingPreview,
+      title: preview.title || existingPreview.title || "Ai Miku",
+      body: preview.body || existingPreview.body || "Respuesta de Ai Miku",
+      mediaType: preview.mediaType || existingPreview.mediaType || 1,
+      renderLargerThumbnail: preview.renderLargerThumbnail !== false,
+      showAdAttribution: false,
+    };
+    if (isHttpUrl(preview.sourceUrl)) externalAdReply.sourceUrl = preview.sourceUrl;
+    if (thumbnailUrl) externalAdReply.thumbnailUrl = thumbnailUrl;
+    contextInfo.externalAdReply = externalAdReply;
+  }
 
   const mentions = Array.isArray(content.mentions) ? content.mentions : contextInfo.mentionedJid;
   if (Array.isArray(mentions) && mentions.length) contextInfo.mentionedJid = mentions;

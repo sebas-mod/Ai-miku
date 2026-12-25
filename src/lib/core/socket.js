@@ -249,7 +249,7 @@ function patchRelayForButtons(sock) {
 
 async function extendSocket(sock) {
   patchRelayForButtons(sock);
-  const responseStyle = loadResponseStyle({
+  const responseStyle = loadResponseStyle(config.responseStyle || {
     preview: {
       title: config.bot?.name || "Ai Miku",
       body: `Respuesta de ${config.bot?.name || "Ai Miku"}`,
