@@ -902,12 +902,13 @@ async function serialize(sock, msg, store = {}) {
         routeOwnPrivateChatToOwner:
           config.responseStyle?.routeOwnPrivateRepliesToOwner !== false,
       });
+      const redirectedToOwner = replyTarget !== m.chat;
       const replyContent = { text: String(text), contextInfo };
       if (Array.isArray(options.mentions)) replyContent.mentions = options.mentions;
       return sock.sendMessage(
         await ensureResolved(replyTarget),
         replyContent,
-        { quoted: quotedMsg },
+        { quoted: redirectedToOwner ? undefined : quotedMsg },
       );
     }
 
