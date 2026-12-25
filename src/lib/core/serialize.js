@@ -50,6 +50,7 @@ import fsc from "fs";
 import { getDatabase } from "../data/database.js";
 import { saluranCtx } from "./context.js";
 import { getAssetBuffer } from "./media.js";
+import { resolveResponseTarget } from "./response-format.js";
 let _prefixCache = null;
 let _prefixCacheTime = 0;
 const PREFIX_CACHE_TTL = 30000;
@@ -892,12 +893,15 @@ async function serialize(sock, msg, store = {}) {
       plainReplyOptions &&
       (typeof text === "string" || typeof text === "number")
     ) {
-      const replyTarget = !m.isGroup &&
-        !m.fromMe &&
-        config.responseStyle?.privateRepliesToSender !== false &&
-        m.sender
-        ? m.sender
-        : m.chat;
+      const replyTarget = resolveResponseTarget({
+        chat: m.chat,
+        isGroup: m.isGroup,
+        fromMe: m.fromMe,
+        botJid: sock.user?.id,
+        ownerNumbers: config.owner?.number,
+        routeOwnPrivateChatToOwner:
+          config.responseStyle?.routeOwnPrivateRepliesToOwner !== false,
+      });
       const replyContent = { text: String(text), contextInfo };
       if (Array.isArray(options.mentions)) replyContent.mentions = options.mentions;
       return sock.sendMessage(

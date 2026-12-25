@@ -164,7 +164,7 @@ const config = {
 config.responseStyle = {
   enabled: true,
   forceDocumentReplies: true, // Evita variantes de documento antiguas que enviaban archivos de prueba.
-  privateRepliesToSender: true, // En privado, usar el JID del usuario que escribió; en grupos, responder al grupo.
+  routeOwnPrivateRepliesToOwner: true, // Si un comando llega por el chat propio del bot, responder al owner configurado.
   document: {
     fileName: "AI MIKU.txt",
     mimetype: "text/plain",

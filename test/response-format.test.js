@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTextResponse } from "../src/lib/core/response-format.js";
+import { formatTextResponse, resolveResponseTarget } from "../src/lib/core/response-format.js";
 
 const style = {
   enabled: true,
@@ -47,4 +47,38 @@ test("no transforma medios, payloads especiales, canales ni respuestas desactiva
   assert.equal(formatTextResponse("120@g.us", { text: "hola", edit: { id: "1" } }, style), null);
   assert.equal(formatTextResponse("120363@example@newsletter", { text: "hola" }, style), null);
   assert.equal(formatTextResponse("120@g.us", { text: "hola" }, { ...style, enabled: false }), null);
+});
+
+test("responde en el JID del chat privado y conserva el JID del grupo", () => {
+  assert.equal(resolveResponseTarget({
+    chat: "5491112345678@s.whatsapp.net",
+    isGroup: false,
+    fromMe: false,
+    botJid: "5491199999999:4@s.whatsapp.net",
+    ownerNumbers: ["5491112345678"],
+  }), "5491112345678@s.whatsapp.net");
+  assert.equal(resolveResponseTarget({
+    chat: "120363000000000000@g.us",
+    isGroup: true,
+    fromMe: true,
+    botJid: "5491199999999@s.whatsapp.net",
+    ownerNumbers: ["5491112345678"],
+  }), "120363000000000000@g.us");
+});
+
+test("redirige un comando recibido en el chat propio del bot al owner configurado", () => {
+  assert.equal(resolveResponseTarget({
+    chat: "5491199999999@s.whatsapp.net",
+    isGroup: false,
+    fromMe: true,
+    botJid: "5491199999999:12@s.whatsapp.net",
+    ownerNumbers: ["5491112345678"],
+  }), "5491112345678@s.whatsapp.net");
+  assert.equal(resolveResponseTarget({
+    chat: "5491199999999@s.whatsapp.net",
+    isGroup: false,
+    fromMe: true,
+    botJid: "5491199999999@s.whatsapp.net",
+    ownerNumbers: [],
+  }), "5491199999999@s.whatsapp.net");
 });
