@@ -5,7 +5,7 @@
 ✧ creator/dev: arthazy
 ✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
 ————–· 「 YT: ARTHAZYY 」·–————
- * Plugin .play3 inspirado en https://github.com/RennZSync/plugins (play.js)
+ * Plugin .play2 inspirado en https://github.com/RennZSync/plugins (play.js)
  * Adaptado a Ai Miku: busca en YouTube y manda la canción como nota de voz con portada.
  */
 import fs from "fs";
@@ -21,12 +21,12 @@ const run = promisify(execFile);
 const FFMPEG = ffmpegInstaller?.path || "ffmpeg";
 
 const pluginConfig = {
-  name: "play3",
+  name: "play2",
   alias: ["playv2", "playren", "playnota"],
   category: "download",
   description: "Busca una canción en YouTube y la envía como nota de voz con portada",
-  usage: ".play3 <título o link>",
-  example: ".play3 soegi bornean",
+  usage: ".play2 <título o link>",
+  example: ".play2 soegi bornean",
   isOwner: false,
   isPremium: false,
   isGroup: false,
@@ -37,7 +37,7 @@ const pluginConfig = {
 };
 
 const ejemplo = (usedPrefix, command) => [
-  "— PLAY3 · CANCIÓN —",
+  "— PLAY2 · CANCIÓN —",
   "",
   `❀ Escribí el nombre de la canción o el link de YouTube`,
   `❀ Ejemplo : ${usedPrefix + command} soegi bornean`,
@@ -115,7 +115,7 @@ async function handler(m, { conn, sock, text, usedPrefix, prefix, command }) {
     try {
       await sockConn.sendMessage(m.chat, { song: payload }, { quoted: m });
     } catch (e) {
-      console.warn("[PLAY3] song falló, envío simple:", e?.message || e);
+      console.warn("[PLAY2] song falló, envío simple:", e?.message || e);
       await sockConn.sendMessage(
         m.chat,
         {
@@ -130,7 +130,7 @@ async function handler(m, { conn, sock, text, usedPrefix, prefix, command }) {
 
     await m.react("✅").catch(() => {});
   } catch (e) {
-    console.error("[PLAY3]", e?.message || e);
+    console.error("[PLAY2]", e?.message || e);
     await carga.finish().catch(() => {});
     await m.react("❌").catch(() => {});
     await m.reply(`❌ No se pudo descargar la canción: ${e?.message || e}\n\n${ejemplo(usedPrefix, command)}`);

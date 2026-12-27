@@ -21,6 +21,7 @@ import {
   extractVideoId,
   fetchAudioBuffer,
 } from "./yt-download.js";
+import { downloadTikTokAuto, normalizeTikTokLink } from "./tiktok-autodl.js";
 
 const SUPPORTED_PATTERNS = [
   "youtube.com",
@@ -95,48 +96,9 @@ async function downloadFromYouTube(url) {
   };
 }
 
-/** TikTok: video sin marca de agua con tikwm (el mismo servicio que .tiktokdl) */
+/** TikTok: un solo flujo con proveedores alternativos en orden secuencial. */
 async function downloadFromTikTok(url) {
-  const { data } = await axios.post(
-    `${TIKWM_HOST}/api/`,
-    {},
-    {
-      params: { url, hd: 1 },
-      timeout: 60000,
-      headers: {
-        Accept: "application/json, text/javascript, */*; q=0.01",
-        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-        Origin: TIKWM_HOST,
-        Referer: `${TIKWM_HOST}/`,
-        "User-Agent": UA,
-        "X-Requested-With": "XMLHttpRequest",
-      },
-    },
-  );
-
-  const r = data?.data;
-  if (!r) throw new Error(data?.msg || "TikTok no devolvió datos.");
-
-  const title = r.title || "Video de TikTok";
-
-  if (!r.duration && Array.isArray(r.images) && r.images.length) {
-    const photos = r.images.map(absoluteTikwm).filter(Boolean).slice(0, 10);
-    return { kind: "photos", photos, title, info: `🖼️ *${title}*` };
-  }
-
-  const link = absoluteTikwm(r.hdplay || r.play || r.wmplay);
-  if (!link) throw new Error("TikTok no devolvió enlace de video.");
-
-  const buffer = await fetchBuffer(link);
-  if (!buffer) throw new Error("No pude bajar el video de TikTok.");
-
-  return {
-    kind: "video",
-    buffer,
-    url: link,
-    title,
-    info: `🎬 *${title}*\n\n> Descargado automáticamente desde TikTok`,
-  };
+  return downloadTikTokAuto(url);
 }
 
 /** MediaFire: manda el archivo como documento */
@@ -291,7 +253,8 @@ async function sendResult(result, sock, m) {
 
   if (result.kind === "photos" && result.photos?.length) {
     for (const photo of result.photos) {
-      await sock.sendMessage(m.chat, { image: { url: photo } }, { quoted: m });
+      const image = Buffer.isBuffer(photo) ? photo : photo?.buffer || { url: photo?.url || photo };
+      await sock.sendMessage(m.chat, { image }, { quoted: m });
     }
     return;
   }
@@ -306,7 +269,10 @@ function pickDownloader(url) {
   if (lower.includes("youtube.com") || lower.includes("youtu.be")) {
     return downloadFromYouTube;
   }
-  if (lower.includes("tiktok.com")) return downloadFromTikTok;
+  if (lower.includes("tiktok")) {
+    normalizeTikTokLink(url);
+    return downloadFromTikTok;
+  }
   if (lower.includes("mediafire.com")) return downloadFromMediaFire;
   return null;
 }

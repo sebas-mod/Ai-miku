@@ -16,12 +16,12 @@ import {
 import { startLoading } from "../../src/lib/core/menu-loading.js";
 
 const pluginConfig = {
-  name: "play",
-  alias: ["p", "musica", "cancion", "reproduciryoutube", "reproducir"],
+  name: "play1",
+  alias: ["play", "p", "musica", "cancion", "reproduciryoutube", "reproducir"],
   category: "download",
   description: "Busca y descarga audio o video de YouTube",
-  usage: ".play <nombre o link> | .play video <nombre o link>",
-  example: ".play rick astley",
+  usage: ".play1 <nombre o link> | .play1 video <nombre o link>",
+  example: ".play1 rick astley",
   isOwner: false,
   isPremium: false,
   isGroup: false,
@@ -101,13 +101,13 @@ async function handler(m, { sock }) {
         "│",
         "│ 📝 Escribí el nombre de la canción o el link ↓",
         "│",
-        `│ ⌨️ *${prefix}play* nombre o link`,
-        `│ 🎬 *${prefix}play video* nombre o link`,
+        `│ ⌨️ *${prefix}play1* nombre o link`,
+        `│ 🎬 *${prefix}play1 video* nombre o link`,
         "│",
         "│ ✨ Te muestro los botones para elegir audio o video",
         "╰──────────────────❖",
       ].join("\n"),
-      "💡 Ejemplo: .play rick astley"
+      "💡 Ejemplo: .play1 rick astley"
     );
   }
 
@@ -129,15 +129,15 @@ async function handler(m, { sock }) {
         sock,
         m,
         card(ficha),
-        `💡 ${prefix}play audio ${videoId}  ·  ${prefix}play video ${videoId}`,
+        `💡 ${prefix}play1 audio ${videoId}  ·  ${prefix}play1 video ${videoId}`,
         [
           {
-            buttonId: `${prefix}play audio ${videoId}`,
+            buttonId: `${prefix}play1 audio ${videoId}`,
             buttonText: { displayText: "🎧 Audio" },
             type: 1,
           },
           {
-            buttonId: `${prefix}play video ${videoId}`,
+            buttonId: `${prefix}play1 video ${videoId}`,
             buttonText: { displayText: "🎬 Video" },
             type: 1,
           },
@@ -175,7 +175,7 @@ async function handler(m, { sock }) {
           { quoted: m }
         );
       }
-      await m.reply(`✅ *${title}*\n> 💡 Escribí *${prefix}play* + nombre para buscar otra ♡`).catch(() => {});
+      await m.reply(`✅ *${title}*\n> 💡 Escribí *${prefix}play1* + nombre para buscar otra ♡`).catch(() => {});
     } else {
       await sock.sendMessage(
         m.chat,
@@ -183,7 +183,7 @@ async function handler(m, { sock }) {
           video: { url: result.url },
           mimetype: "video/mp4",
           fileName: `${title}.mp4`,
-          caption: `🎬 *${title}*\n\n> 💡 *${prefix}play* + nombre para buscar otro ♡`,
+          caption: `🎬 *${title}*\n\n> 💡 *${prefix}play1* + nombre para buscar otro ♡`,
         },
         { quoted: m }
       );

@@ -1,401 +1,193 @@
-/**
-———–·「 Information 」·–———
-✧ bot name: Ai Miku
-✧ getsc & website: arthazyspace.my.id
-✧ creator/dev: arthazy
-✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
-————–· 「 YT: ARTHAZYY 」·–————
- */
-import { MikuRuntime } from '../../src/lib/system/bridge.js'
 import axios from 'axios'
-import * as cheerio from 'cheerio'
+import fs from 'node:fs'
+import path from 'node:path'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import ffmpegInstaller from '@ffmpeg-installer/ffmpeg'
+import { MikuRuntime } from '../../src/lib/system/bridge.js'
 import { startLoading } from '../../src/lib/core/menu-loading.js'
-
-const sendAlbum = MikuRuntime.sendAlbum;
-
-const formatNumber = (n) => Number(n || 0).toLocaleString('id-ID');
-const formatDuration = (sec) => {
-  const s = Math.max(0, Math.floor(Number(sec) || 0));
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return `${m}:${String(r).padStart(2, '0')}`;
-};
+import { downloadTikTokAuto, normalizeTikTokLink } from '../../src/lib/features/tiktok-autodl.js'
 
 const pluginConfig = {
-    name: "tiktok",
-    alias: ["tt"],
-    category: "download",
-    description: "tiktok",
-    usage: ".tiktok",
-    example: ".tiktok",
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 5,
-    energi: 1,
-    isEnabled: true
+  name: 'tiktok1',
+  alias: ['tiktok', 'tt', 'tiktokdl', 'ttmp3', 'tiktokmp3', 'ttmusic', 'ttmusica', 'ttimg', 'imagentiktok'],
+  category: 'download',
+  description: 'Descarga videos, carruseles o audio de TikTok usando un único plugin.',
+  usage: '.tiktok1 <url o búsqueda> [audio|musica|fotos]',
+  example: '.tiktok1 https://vt.tiktok.com/xxx',
+  isOwner: false,
+  isPremium: false,
+  isGroup: false,
+  isPrivate: false,
+  cooldown: 10,
+  energi: 1,
+  isEnabled: true,
 }
 
-  const DESKTOP_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36'
-  const HEADERS = {
-    'User-Agent': DESKTOP_UA,
-    Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-    'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7'
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36'
+const run = promisify(execFile)
+const FFMPEG = ffmpegInstaller?.path || 'ffmpeg'
+
+async function searchTikTok(query) {
+  const providers = [
+    async () => {
+      const { data } = await axios.get('https://api.nexray.eu.cc/search/tiktok', {
+        params: { q: query },
+        headers: { 'User-Agent': UA, Accept: 'application/json' },
+        timeout: 20000,
+      })
+      const video = (Array.isArray(data?.result) ? data.result : []).find((item) => item?.id)
+      if (!video) throw new Error('No hubo resultados de búsqueda.')
+      const author = video.author?.unique_id || video.author?.nickname || video.author?.fullname || 'tiktok'
+      return `https://www.tiktok.com/@${author}/video/${video.id}`
+    },
+    async () => {
+      const { data } = await axios.get('https://www.tikwm.com/api/feed/search', {
+        params: { keywords: query, count: 1 },
+        headers: { 'User-Agent': UA, Accept: 'application/json' },
+        timeout: 20000,
+      })
+      const video = data?.data?.videos?.[0]
+      if (!video?.video_id || !video.author?.unique_id) throw new Error('No hubo resultados de búsqueda.')
+      return `https://www.tiktok.com/@${video.author.unique_id}/video/${video.video_id}`
+    },
+  ]
+  for (const provider of providers) {
+    try { return await provider() } catch {}
   }
-  const MAX_SLIDES = 10
+  throw new Error(`No encontré videos de TikTok para "${query}".`)
+}
 
-  const GURA_TIKTOK_API = 'https://api-gura-test.onrender.com/download/tiktok'
+async function resolveUrl(input) {
+  return /https?:\/\//i.test(input) ? normalizeTikTokLink(input) : searchTikTok(input)
+}
 
-  function normalizeTikTokLink(raw) {
-    const found = String(raw || '').match(/https?:\/\/[^\s<>"']+/i)?.[0]
-    if (!found) throw new Error('Enlace de TikTok no válido.')
-    const clean = found.replace(/[),.!?;]+$/, '')
-    let parsed
-    try { parsed = new URL(clean) } catch { throw new Error('Enlace de TikTok no válido.') }
-    const host = parsed.hostname.toLowerCase()
-    if (!['http:', 'https:'].includes(parsed.protocol) || (host !== 'tiktok.com' && !host.endsWith('.tiktok.com'))) {
-      throw new Error('Envíame un enlace válido de TikTok.')
-    }
-    return parsed.href
-  }
+async function downloadMusic(url) {
+  const { data } = await axios.get('https://www.tikwm.com/api/', {
+    params: { url, hd: 1 },
+    headers: { 'User-Agent': UA, Accept: 'application/json' },
+    timeout: 30000,
+  })
+  const musicUrl = data?.code === 0 ? data.data?.music : null
+  if (!musicUrl) throw new Error('TikTok no devolvió la pista de música.')
+  const response = await axios.get(musicUrl, {
+    responseType: 'arraybuffer',
+    timeout: 60000,
+    maxContentLength: 64 * 1024 * 1024,
+    headers: { 'User-Agent': UA, Referer: 'https://www.tiktok.com/' },
+  })
+  const buffer = Buffer.from(response.data)
+  if (buffer.length <= 1000) throw new Error('La pista de música está vacía o incompleta.')
+  return { buffer, title: String(data.data?.title || 'TikTok'), author: data.data?.author?.nickname || data.data?.author?.unique_id || 'TikTok' }
+}
 
-  function validMediaUrl(value) {
-    if (typeof value !== 'string' || !value.trim()) return null
-    try {
-      const url = new URL(value.trim())
-      return ['http:', 'https:'].includes(url.protocol) ? url.href : null
-    } catch {
-      return null
-    }
-  }
-
-  async function guraTikTok(rawUrl) {
-    const response = await axios.get(GURA_TIKTOK_API, {
-      params: { url: rawUrl },
-      headers: { Accept: 'application/json', 'User-Agent': DESKTOP_UA },
-      timeout: 45000,
-      validateStatus: () => true
+async function extractAudio(videoBuffer) {
+  const tmpDir = path.join(process.cwd(), 'database', 'tmp')
+  fs.mkdirSync(tmpDir, { recursive: true })
+  const stamp = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+  const inputPath = path.join(tmpDir, `tiktok-audio-${stamp}.mp4`)
+  const outputPath = path.join(tmpDir, `tiktok-audio-${stamp}.mp3`)
+  try {
+    fs.writeFileSync(inputPath, videoBuffer)
+    await run(FFMPEG, ['-y', '-i', inputPath, '-vn', '-c:a', 'libmp3lame', '-b:a', '128k', '-f', 'mp3', outputPath], {
+      timeout: 120000,
+      maxBuffer: 16 * 1024 * 1024,
     })
-    const result = response.data?.result
-    if (response.status >= 400 || response.data?.status === false || !result) {
-      throw new Error(response.data?.message || response.data?.error || 'Gura no pudo obtener ese TikTok.')
+    if (!fs.existsSync(outputPath) || fs.statSync(outputPath).size <= 1000) {
+      throw new Error('No se pudo extraer el audio del video TikTok.')
     }
+    return fs.readFileSync(outputPath)
+  } finally {
+    for (const file of [inputPath, outputPath]) {
+      try { if (fs.existsSync(file)) fs.unlinkSync(file) } catch {}
+    }
+  }
+}
 
-    const images = (Array.isArray(result.slides) ? result.slides : [])
-      .map((slide) => validMediaUrl(typeof slide === 'string' ? slide : slide?.url || slide?.image || slide?.src))
-      .filter(Boolean)
-    const videoUrl = validMediaUrl(result.video_nowm || result.hd || result.video_wm)
-    if (!images.length && !videoUrl) throw new Error('Gura no devolvió un video o carrusel descargable.')
+async function sendPhotos(client, chat, result, m) {
+  if (result.kind !== 'photos' || !result.photos?.length) {
+    throw new Error('Esta publicación no contiene un carrusel de fotos.')
+  }
+  const caption = `🖼️ *FOTOS DE TIKTOK*\n\n📝 ${result.title || 'Carrusel'}\nTotal: ${result.photos.length}`
+  const album = result.photos.map((buffer, index) => ({
+    type: 'image', buffer, caption: index === 0 ? caption : '',
+  }))
+  if (typeof MikuRuntime.sendAlbum === 'function') {
+    await MikuRuntime.sendAlbum(client, chat, album, { quoted: m })
+  } else {
+    for (const item of album) {
+      await client.sendMessage(chat, { image: item.buffer, caption: item.caption }, { quoted: m })
+    }
+  }
+}
 
-    const author = result.author || {}
-    return {
-      type: images.length ? 'photo' : 'video',
-      description: String(result.description || result.title || ''),
-      author: {
-        uniqueId: author.username || author.unique_id || '',
-        nickname: author.nickname || author.username || author.unique_id || ''
-      },
-      music: { title: 'Original Sound', author: author.nickname || author.username || '' },
-      views: Number(result.views || result.play_count || 0),
-      duration: Number(result.duration || 0),
-      images,
-      videoUrl,
-      audioUrl: validMediaUrl(result.audio_url)
+async function handler(m, { conn, sock, text, usedPrefix, command }) {
+  const client = conn || sock
+  const prefix = usedPrefix || m.prefix || '.'
+  const invoked = String(command || m.command || 'tiktok1').toLowerCase().replace(/^\./, '')
+  let input = String(m.quoted?.text || text || (m.args || []).join(' ') || '').trim()
+  let mode = 'video'
+  if (['ttmp3', 'tiktokmp3'].includes(invoked)) mode = 'audio'
+  if (['ttmusic', 'ttmusica'].includes(invoked)) mode = 'music'
+  if (['ttimg', 'imagentiktok'].includes(invoked)) mode = 'photos'
+
+  if (invoked === 'tiktok1' && input) {
+    const match = input.match(/^(audio|mp3|musica|music|fotos|imagenes|image)\s+/i)
+    if (match) {
+      const word = match[1].toLowerCase()
+      mode = ['audio', 'mp3'].includes(word) ? 'audio' : ['fotos', 'imagenes', 'image'].includes(word) ? 'photos' : 'music'
+      input = input.slice(match[0].length).trim()
     }
   }
 
-  async function resolveUrl(raw) {
-    let url = normalizeTikTokLink(raw)
-
-    if (/(vt|vm)\.tiktok\.com|tiktok\.com\/t\//.test(url)) {
-      try {
-        const res = await axios.get(url, {
-          headers: HEADERS, maxRedirects: 5, timeout: 10000,
-          validateStatus: (s) => s >= 200 && s < 400
-        })
-        url = res.request?.res?.responseUrl || res.headers?.location || url
-      } catch (e) {
-        if (e.response?.headers?.location) url = e.response.headers.location
-      }
-    }
-    return normalizeTikTokLink(url).split('?')[0].replace(/\/$/, '')
+  if (!input) {
+    return m.reply(`Ejemplos:\n${prefix}tiktok1 https://vt.tiktok.com/xxx\n${prefix}tiktok1 audio https://vt.tiktok.com/xxx\n${prefix}tiktok1 fotos https://vt.tiktok.com/xxx\n${prefix}tiktok1 musica kurumi edit`)
   }
 
-  function deepFind(root, predicate, max = 10) {
-    const out = []
-    const seen = new Set()
-    const walk = (node) => {
-      if (!node || typeof node !== 'object' || seen.has(node) || out.length >= max) return
-      seen.add(node)
-      try { if (predicate(node)) out.push(node) } catch {}
-      for (const k of Object.keys(node)) walk(node[k])
-    }
-    walk(root)
-    return out
-  }
+  await Promise.resolve(m.react?.('⏳')).catch(() => {})
+  let loading
+  try {
+    loading = await startLoading(client, m.chat, mode === 'music' ? 'música de TikTok' : mode === 'audio' ? 'audio de TikTok' : mode === 'photos' ? 'fotos de TikTok' : 'descarga de TikTok')
 
-  function jsonBlocks(html) {
-    if (!html) return []
-    const $ = cheerio.load(html)
-    const blocks = []
-    $('script').each((_, el) => {
-      const raw = $(el).html()?.trim()
-      if (!raw) return
-      if (raw.startsWith('{') && raw.endsWith('}')) {
-        try { blocks.push(JSON.parse(raw)); return } catch {}
-      }
-      for (const mt of raw.match(/(=|const|let|var)\s*({[\s\S]*?});/g) || []) {
-        try { blocks.push(JSON.parse(mt.replace(/^[^{]*/, '').replace(/;$/, ''))) } catch {}
-      }
-    })
-    return blocks
-  }
-
-  function parseSsr(html) {
-    for (const block of jsonBlocks(html)) {
-      const nodes = deepFind(block, (n) =>
-        (n.video && n.author) || (n.imagePost && n.author) || (n.aweme_id && n.video) || n.itemStruct?.video)
-      if (!nodes.length) continue
-
-      let item = nodes[0]
-      if (item.itemStruct) item = item.itemStruct
-
-      const a = item.author || {}
-      const author = {
-        uniqueId: a.uniqueId || a.unique_id || a.shortId || '',
-        nickname: a.nickname || a.uniqueId || ''
-      }
-      const mu = item.music || {}
-      const music = {
-        title: mu.title || 'Original Sound',
-        author: mu.authorName || mu.author || author.nickname,
-        playUrl: mu.playUrl || mu.play_url?.url_list?.[0] || null
-      }
-      const s = item.stats || item.statsV2 || item.statistics || {}
-      const base = {
-        id: item.id || item.aweme_id || '',
-        description: item.desc || item.title || '',
-        author, music,
-        views: Number(s.playCount || s.play_count || 0),
-        audioUrl: music.playUrl
-      }
-
-      const rawImages = item.imagePost?.images || item.image_post_info?.images || item.images
-      if (Array.isArray(rawImages) && rawImages.length) {
-        const images = rawImages
-          .map((img) => typeof img === 'string' ? img :
-            (img.imageURL?.urlList || img.displayImage?.urlList || img.urlList || [])[0] || '')
-          .filter(Boolean)
-        return { ...base, type: 'photo', images, videoUrl: null }
-      }
-
-      const v = item.video || {}
-      let videoUrl = v.playAddr || v.play_addr?.url_list?.[0] || v.downloadAddr || null
-      if (Array.isArray(v.bitrateInfo)) {
-        const best = [...v.bitrateInfo].sort((x, y) => (y.Bitrate || 0) - (x.Bitrate || 0))[0]
-        const list = best?.PlayAddr?.UrlList || []
-        videoUrl = list.find((u) => u.includes('aweme/v1/play')) || list[0] || videoUrl
-      }
-      const rawDur = v.duration || 0
-      const duration = rawDur > 1000 ? Math.round(rawDur / 1000) : rawDur
-      return { ...base, type: 'video', images: [], videoUrl, duration }
-    }
-    return null
-  }
-
-  async function tikwmGet(path, params) {
-    let lastErr
-    for (const host of ['https://tikwm.com', 'https://www.tikwm.com']) {
-      try {
-        const res = await axios.get(`${host}${path}`, {
-          params,
-          headers: {
-            'User-Agent': DESKTOP_UA,
-            Accept: 'application/json, text/plain, */*',
-            Origin: host,
-            Referer: `${host}/`
-          },
-          timeout: 20000
-        })
-        if (res.data && res.data.code === 0) return res
-        lastErr = new Error(res.data?.msg || 'Respuesta de TikWM no válida.')
-      } catch (e) {
-        lastErr = e
-      }
-    }
-    throw lastErr
-  }
-
-  async function tikwm(url) {
-    const res = await tikwmGet('/api/', { url, hd: 1 })
-    const d = res.data?.data
-    if (!d) throw new Error(res.data?.msg || 'Datos vacíos de TikWM.')
-    const abs = (u) => !u ? null : /^https?:/.test(u) ? u : `https://www.tikwm.com${u}`
-    const isPhoto = Array.isArray(d.images) && d.images.length > 0
-    return {
-      type: isPhoto ? 'photo' : 'video',
-      description: d.title || '',
-      author: { uniqueId: d.author?.unique_id || '', nickname: d.author?.nickname || '' },
-      music: {
-        title: d.music_info?.title || 'Original Sound',
-        author: d.music_info?.author || d.author?.nickname || ''
-      },
-      views: Number(d.play_count || 0),
-      duration: d.duration || 0,
-      videoUrl: isPhoto ? null : abs(d.hdplay || d.play),
-      images: isPhoto ? d.images.map(abs).filter(Boolean) : [],
-      audioUrl: abs(d.music_info?.play || d.music)
-    }
-  }
-
-  async function extractTikTok(input) {
-    const originalUrl = normalizeTikTokLink(input)
-    let guraErr = null
-    try {
-      return { ...(await guraTikTok(originalUrl)), url: originalUrl }
-    } catch (e) {
-      guraErr = e
-    }
-    const url = await resolveUrl(originalUrl)
-    let tikwmErr = null
-    try {
-      return { ...(await tikwm(url)), url }
-    } catch (e) {
-      tikwmErr = e
-    }
-    try {
-      const res = await axios.get(url, { headers: HEADERS, timeout: 15000 })
-      const p = parseSsr(res.data)
-      const cookie = (res.headers?.['set-cookie'] || []).map((c) => c.split(';')[0]).join('; ')
-      if (p && (p.videoUrl || p.images?.length)) return { ...p, url, cookie }
-    } catch {}
-    if (typeof MikuRuntime.ttdown === 'function') {
-      try {
-        const result = await MikuRuntime.ttdown(url)
-        const downloads = Array.isArray(result?.downloads) ? result.downloads : []
-        const video = downloads.find((item) => /hd|nowatermark/i.test(item?.type || '') && item?.url)
-          || downloads.find((item) => item?.url && !/mp3|audio|music/i.test(item?.type || ''))
-        const audio = downloads.find((item) => /mp3|audio/i.test(item?.type || '') && item?.url)
-        if (video?.url) {
-          return {
-            type: 'video', url, description: result.title || '',
-            author: { uniqueId: result.author?.username || '', nickname: result.author?.username || '' },
-            music: { title: 'Original Sound', author: result.author?.username || '' },
-            views: 0, duration: 0, images: [], videoUrl: video.url, audioUrl: audio?.url || null
-          }
-        }
-      } catch {}
-    }
-    throw new Error(`Error al extraer el contenido: ${tikwmErr?.message || guraErr?.message || 'contenido no encontrado o privado.'}`)
-  }
-
-  async function searchTikTok(query) {
-    const providers = [
-      async () => {
-        const { data } = await axios.get('https://api.nexray.eu.cc/search/tiktok', {
-          params: { q: query },
-          headers: { 'User-Agent': DESKTOP_UA, Accept: 'application/json' },
-          timeout: 20000
-        })
-        const v = (Array.isArray(data?.result) ? data.result : []).find((x) => x?.id)
-        if (!v) throw new Error('vacío')
-        const user = v.author?.unique_id || v.author?.nickname || v.author?.fullname || 'tiktok'
-        return `https://www.tiktok.com/@${user}/video/${v.id}`
-      },
-      async () => {
-        const res = await tikwmGet('/api/feed/search', { keywords: query, count: 1 })
-        const v = res.data?.data?.videos?.[0]
-        if (!v) throw new Error('Resultado no encontrado')
-        return `https://www.tiktok.com/@${v.author.unique_id}/video/${v.video_id}`
-      }
-    ]
-    for (const fn of providers) {
-      try { return await fn() } catch {}
-    }
-    throw new Error(`No encontré videos de TikTok para "${query}".`)
-  }
-
-  async function getBuffer(url, cookie) {
-    const isTikwm = /tikwm\.com/.test(url)
-    const res = await axios.get(url, {
-      responseType: 'arraybuffer',
-      headers: {
-        'User-Agent': DESKTOP_UA,
-        Referer: isTikwm ? 'https://www.tikwm.com/' : 'https://www.tiktok.com/',
-        ...(cookie ? { Cookie: cookie } : {})
-      },
-      timeout: 60000,
-      maxContentLength: 100 * 1024 * 1024
-    })
-    return Buffer.from(res.data)
-  }
-
-  async function handler(m, { conn, sock, text, usedPrefix, command }) {
-    const client = conn || sock
-    await m.react('✨')
-
-    const input = (m.quoted ? m.quoted.text : text)?.trim()
-    if (!input) {
-      return m.reply(
-        `Ejemplo:\n` +
-        `${usedPrefix + command} https://vt.tiktok.com/xxxx\n` +
-        `${usedPrefix + command} Ai Miku edit`
-      )
-    }
-
-    const carga = await startLoading(client, m.chat, 'tu tiktok')
-
-    try {
-      const url = /https?:\/\//i.test(input) ? input : await searchTikTok(input)
-      const r = await extractTikTok(url)
-
-      const title = (r.description || '-').replace(/\s+/g, ' ').trim()
-      const uploader = r.author?.nickname || r.author?.uniqueId || '-'
-      const caption = `
-— DOWNLOADER TIKTOK —
-
-❀ Título : ${title.length > 80 ? title.slice(0, 80) + '...' : title}
-❀ Uploader : ${uploader}
-❀ Duración : ${formatDuration(r.duration)}
-❀ Views : ${formatNumber(r.views)}
-`.trim()
-
-      await carga.finish()
-
-      if (r.type === 'photo' && r.images?.length) {
-        const imgs = r.images.slice(0, MAX_SLIDES)
-        const bufs = []
-        for (const img of imgs) {
-          const image = await getBuffer(img, r.cookie).catch(() => null)
-          if (image) bufs.push(image)
-        }
-        if (!bufs.length) throw new Error('Error al descargar las fotos del carrusel.')
-
-        const cap = (i) => i === 0 ? `${caption}\n\n🖼️ Carrusel de ${bufs.length} fotos` : `Diapositiva ${i + 1}/${bufs.length}`
-
-        await sendAlbum(client, m.chat, bufs.map((buffer, i) => ({ type: 'image', buffer, caption: cap(i) })), { quoted: m })
+    if (mode === 'music') {
+      const url = await resolveUrl(input)
+      const result = await downloadMusic(url)
+      await client.sendMessage(m.chat, {
+        audio: result.buffer,
+        mimetype: 'audio/mpeg',
+        fileName: `${result.title.replace(/[\\/:*?"<>|]/g, '_')}.mp3`,
+        caption: `🎵 *TIKTOK MUSIC*\n\nTítulo: ${result.title}\nSubido por: ${result.author}`,
+      }, { quoted: m })
+    } else {
+      const url = await resolveUrl(input)
+      const result = await downloadTikTokAuto(url)
+      if (mode === 'photos') {
+        await sendPhotos(client, m.chat, result, m)
+      } else if (mode === 'audio') {
+        if (result.kind !== 'video' || !result.buffer) throw new Error('No se puede extraer audio de un carrusel de fotos.')
+        const audio = await extractAudio(result.buffer)
+        await client.sendMessage(m.chat, { audio, mimetype: 'audio/mpeg', fileName: 'TikTok_Audio.mp3' }, { quoted: m })
+      } else if (result.kind === 'photos') {
+        await sendPhotos(client, m.chat, result, m)
+      } else if (result.kind === 'video' && result.buffer) {
+        await client.sendMessage(m.chat, {
+          video: result.buffer,
+          mimetype: 'video/mp4',
+          caption: `🎵 *TIKTOK*\n\n📝 ${result.title || 'Video de TikTok'}`,
+        }, { quoted: m })
       } else {
-        if (!r.videoUrl) throw new Error('URL del video no encontrada.')
-        const video = await getBuffer(r.videoUrl, r.cookie)
-        await client.sendMessage(m.chat, { video, mimetype: 'video/mp4', caption }, { quoted: m })
+        throw new Error('El proveedor no devolvió un medio válido.')
       }
-
-      if (r.audioUrl) {
-        try {
-          const audio = await getBuffer(r.audioUrl, r.cookie)
-          await client.sendMessage(m.chat, { audio, mimetype: 'audio/mpeg' }, { quoted: m })
-        } catch {
-          await client.sendMessage(m.chat, { audio: { url: r.audioUrl }, mimetype: 'audio/mpeg' }, { quoted: m })
-        }
-      }
-
-      await m.react('✅')
-    } catch (e) {
-      await carga.finish()
-      await m.react('❌')
-      throw String(e?.message || e)
     }
+
+    await loading.finish()
+    await Promise.resolve(m.react?.('✅')).catch(() => {})
+  } catch (error) {
+    await loading?.finish?.().catch(() => {})
+    console.error('[TikTok1]', error?.message || error)
+    await Promise.resolve(m.react?.('❌')).catch(() => {})
+    await m.reply(`❌ No pude completar la descarga de TikTok: ${error?.message || 'inténtalo más tarde.'}`)
   }
+}
 
 export { pluginConfig as config, handler }

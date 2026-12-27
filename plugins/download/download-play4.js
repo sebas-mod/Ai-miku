@@ -8,12 +8,12 @@ import {
 import { startLoading } from '../../src/lib/core/menu-loading.js'
 
 const config = {
-  name: 'play4',
-  alias: [],
+  name: 'play3',
+  alias: ['play4'],
   category: 'download',
   description: 'Busca varios resultados de YouTube y permite elegir cuál descargar.',
-  usage: '.play4 <búsqueda> | .play4 <número> [audio|video] | .play4 audio|video <ID o enlace>',
-  example: '.play4 Soda Stereo',
+  usage: '.play3 <búsqueda> | .play3 <número> [audio|video] | .play3 audio|video <ID o enlace>',
+  example: '.play3 Soda Stereo',
   isOwner: false,
   isPremium: false,
   isGroup: false,
@@ -51,7 +51,7 @@ async function sendButtons(sock, m, text, buttons) {
     await sock.relayMessage(m.chat, {
       buttonsMessage: {
         contentText: text,
-        footerText: 'Miku · Play4',
+        footerText: 'Miku · Play3',
         headerType: 1,
         buttons,
       },
@@ -63,8 +63,8 @@ async function sendButtons(sock, m, text, buttons) {
 
 function makeFormatButtons(prefix, id) {
   return [
-    { buttonId: `${prefix}play4 audio ${id}`, buttonText: { displayText: 'Audio' }, type: 1 },
-    { buttonId: `${prefix}play4 video ${id}`, buttonText: { displayText: 'Video' }, type: 1 },
+    { buttonId: `${prefix}play3 audio ${id}`, buttonText: { displayText: 'Audio' }, type: 1 },
+    { buttonId: `${prefix}play3 video ${id}`, buttonText: { displayText: 'Video' }, type: 1 },
   ]
 }
 
@@ -128,7 +128,7 @@ async function handler(m, { sock, conn }) {
   const prefix = m.prefix || '.'
   const args = [...(m.args || [])].map((arg) => String(arg))
   if (!args.length) {
-    return m.reply(`🔎 *Play4: búsqueda con selección*\n\n• ${prefix}play4 <búsqueda> — muestra hasta 5 resultados\n• ${prefix}play4 2 — elige el segundo resultado\n• ${prefix}play4 2 audio — descarga directamente el segundo en audio\n• ${prefix}play4 video <enlace o ID> — descarga un resultado concreto`)
+    return m.reply(`🔎 *Play3: búsqueda con selección*\n\n• ${prefix}play3 <búsqueda> — muestra hasta 5 resultados\n• ${prefix}play3 2 — elige el segundo resultado\n• ${prefix}play3 2 audio — descarga directamente el segundo en audio\n• ${prefix}play3 video <enlace o ID> — descarga un resultado concreto`)
   }
 
   const first = args[0].toLowerCase()
@@ -148,7 +148,7 @@ async function handler(m, { sock, conn }) {
     query = selectedVideo.videoId
   }
 
-  if (format && !query) return m.reply(`Indica una búsqueda, URL o ID. Ejemplo: ${prefix}play4 ${first} Soda Stereo`)
+  if (format && !query) return m.reply(`Indica una búsqueda, URL o ID. Ejemplo: ${prefix}play3 ${first} Soda Stereo`)
 
   try {
     if (!selectedVideo && !format) {
@@ -159,9 +159,9 @@ async function handler(m, { sock, conn }) {
         const title = cleanText(video.title)
         const author = cleanText(video.author?.name || video.author?.channelName || 'YouTube', 55)
         const duration = durationOf(video)
-        return `${index + 1}. *${title}*\n   ${author}${duration ? ` · ${duration}` : ''}\n   ${prefix}play4 ${index + 1}`
+        return `${index + 1}. *${title}*\n   ${author}${duration ? ` · ${duration}` : ''}\n   ${prefix}play3 ${index + 1}`
       })
-      await m.reply(`🎧 *Resultados de Play4*\n\n${lines.join('\n\n')}\n\nElige un número y luego pulsa Audio o Video; también puedes usar *${prefix}play4 1 audio*.`)
+      await m.reply(`🎧 *Resultados de Play3*\n\n${lines.join('\n\n')}\n\nElige un número y luego pulsa Audio o Video; también puedes usar *${prefix}play3 1 audio*.`)
       await m.react?.('✅')
       return
     }
@@ -178,7 +178,7 @@ async function handler(m, { sock, conn }) {
     await deliver(m, client, selectedVideo, format || 'mp3')
     await m.react?.('✅')
   } catch (error) {
-    console.error('[PLAY4]', error)
+    console.error('[PLAY3]', error)
     await m.react?.('❌')
     const message = error instanceof DownloadError ? error.message : error?.message || 'No pude procesar la descarga.'
     await m.reply(`❌ ${message}`)
