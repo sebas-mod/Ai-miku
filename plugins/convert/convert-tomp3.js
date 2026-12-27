@@ -14,11 +14,11 @@ import ffmpegInstaller from '@ffmpeg-installer/ffmpeg'
 
 const pluginConfig = {
     name: "tomp3",
-    alias: ['amp3'],
+    alias: ['amp3', 'toaudio'],
     category: "convert",
-    description: "Convierte audio a MP3",
-    usage: ".tomp3",
-    example: ".tomp3",
+    description: "Extrae el audio de un video y lo envía como MP3",
+    usage: ".toaudio (respondiendo a un video)",
+    example: ".toaudio",
     isOwner: false,
     isPremium: false,
     isGroup: false,
