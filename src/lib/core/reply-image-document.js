@@ -1,6 +1,7 @@
 const imageCache = new Map();
 const DEFAULT_MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+let imageUrlCursor = 0;
 
 function isHttpUrl(value) {
   if (typeof value !== "string" || !value.trim()) return false;
@@ -13,9 +14,17 @@ function isHttpUrl(value) {
 }
 
 function cleanFileName(value) {
-  return String(value || "GAWR GURA OFC 🦈")
+  return String(value || "MIKU AI")
     .replace(/[\\/\u0000-\u001f]/g, "-")
-    .trim() || "GAWR GURA OFC 🦈";
+    .trim() || "MIKU AI";
+}
+
+function getImageUrlCandidates(style) {
+  const configured = Array.isArray(style.imageUrls) ? style.imageUrls : [style.imageUrl];
+  const urls = configured.filter(isHttpUrl);
+  if (!urls.length) throw new Error("No hay URLs de imagen HTTP(S) válidas configuradas");
+  const start = imageUrlCursor++ % urls.length;
+  return [...urls.slice(start), ...urls.slice(0, start)];
 }
 
 function jidUserNumber(value) {
@@ -67,7 +76,7 @@ export function buildImageDocumentPayload({
     contextInfo.isForwarded = true;
     contextInfo.forwardedNewsletterMessageInfo = {
       newsletterJid,
-      newsletterName: String(style.newsletterName || "GAWR GURA OFC 🦈"),
+      newsletterName: String(style.newsletterName || "MIKU AI"),
       serverMessageId: Number.isInteger(style.serverMessageId)
         ? style.serverMessageId
         : -1,
@@ -131,8 +140,18 @@ export async function formatImageDocumentResponse(jid, content, style) {
     const maxBytes = Number.isFinite(Number(style.maxImageBytes)) && Number(style.maxImageBytes) > 0
       ? Math.floor(Number(style.maxImageBytes))
       : DEFAULT_MAX_IMAGE_BYTES;
-    const { buffer, mimetype } = await fetchImage(style.imageUrl, maxBytes);
-    return buildImageDocumentPayload({ imageBuffer: buffer, mimetype, content, style });
+    let image;
+    let lastError;
+    for (const imageUrl of getImageUrlCandidates(style)) {
+      try {
+        image = await fetchImage(imageUrl, maxBytes);
+        break;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    if (!image) throw lastError || new Error("No se pudo obtener ninguna imagen configurada");
+    return buildImageDocumentPayload({ imageBuffer: image.buffer, mimetype: image.mimetype, content, style });
   } catch (error) {
     console.warn(`[reply-image-document] No se pudo cargar la miniatura: ${error.message}`);
     return null;

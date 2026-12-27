@@ -165,13 +165,17 @@ const config = {
 config.replyImageDocument = {
   enabled: true,
   routeOwnPrivateRepliesToOwner: true,
-  fileName: "GAWR GURA OFC 🦈",
+  fileName: "MIKU AI",
   captionFallback: "Searching for WhatsApp account in given range...",
-  imageUrl: "https://mmg.whatsapp.net/m1/v/t24/AQOHkKvj49znQ2BwbJqjw-3Lj5dvNGmt80PQILdQbWnppoKBE7qZ8bHFNVRYlQ9m3C3w7_LABaaPnAWBaauUyQ9NWJ4RDufdLuYgPWeo-IY-bFBoo5h1p-E-wOzZVqHvTB0rQTDwRFkFJGK_1TlVHkPfhkZiV7k?stp=dst-jpg_s192x192_tt6&ccb=10-5&oh=01_Q5Aa6QE6SS76cWLTXQKD-u_61qbfJzv8ZObN2X-hQEfBW-zUJw&oe=6B341FF1&_nc_sid=5e03e0&_nc_cat=106",
+  imageUrls: [
+    "https://cdn.zass.in/zFLFsfwwpp.jpg",
+    "https://cdn.zass.in/u8bTvKoEIU.jpg",
+    "https://cdn.zass.in/qbtVu6xcFn.jpg",
+  ],
   mimetype: "image/jpeg",
   maxImageBytes: 5 * 1024 * 1024,
   newsletterJid: "120363399729727124@newsletter",
-  newsletterName: "GAWR GURA OFC 🦈",
+  newsletterName: "MIKU AI",
   forwardingScore: 999,
   serverMessageId: -1,
 };
