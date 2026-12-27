@@ -45,11 +45,68 @@ const pluginConfig = {
   }
   const MAX_SLIDES = 10
 
+  const GURA_TIKTOK_API = 'https://api-gura-test.onrender.com/download/tiktok'
+
+  function normalizeTikTokLink(raw) {
+    const found = String(raw || '').match(/https?:\/\/[^\s<>"']+/i)?.[0]
+    if (!found) throw new Error('Enlace de TikTok no válido.')
+    const clean = found.replace(/[),.!?;]+$/, '')
+    let parsed
+    try { parsed = new URL(clean) } catch { throw new Error('Enlace de TikTok no válido.') }
+    const host = parsed.hostname.toLowerCase()
+    if (!['http:', 'https:'].includes(parsed.protocol) || (host !== 'tiktok.com' && !host.endsWith('.tiktok.com'))) {
+      throw new Error('Envíame un enlace válido de TikTok.')
+    }
+    return parsed.href
+  }
+
+  function validMediaUrl(value) {
+    if (typeof value !== 'string' || !value.trim()) return null
+    try {
+      const url = new URL(value.trim())
+      return ['http:', 'https:'].includes(url.protocol) ? url.href : null
+    } catch {
+      return null
+    }
+  }
+
+  async function guraTikTok(rawUrl) {
+    const response = await axios.get(GURA_TIKTOK_API, {
+      params: { url: rawUrl },
+      headers: { Accept: 'application/json', 'User-Agent': DESKTOP_UA },
+      timeout: 45000,
+      validateStatus: () => true
+    })
+    const result = response.data?.result
+    if (response.status >= 400 || response.data?.status === false || !result) {
+      throw new Error(response.data?.message || response.data?.error || 'Gura no pudo obtener ese TikTok.')
+    }
+
+    const images = (Array.isArray(result.slides) ? result.slides : [])
+      .map((slide) => validMediaUrl(typeof slide === 'string' ? slide : slide?.url || slide?.image || slide?.src))
+      .filter(Boolean)
+    const videoUrl = validMediaUrl(result.video_nowm || result.hd || result.video_wm)
+    if (!images.length && !videoUrl) throw new Error('Gura no devolvió un video o carrusel descargable.')
+
+    const author = result.author || {}
+    return {
+      type: images.length ? 'photo' : 'video',
+      description: String(result.description || result.title || ''),
+      author: {
+        uniqueId: author.username || author.unique_id || '',
+        nickname: author.nickname || author.username || author.unique_id || ''
+      },
+      music: { title: 'Original Sound', author: author.nickname || author.username || '' },
+      views: Number(result.views || result.play_count || 0),
+      duration: Number(result.duration || 0),
+      images,
+      videoUrl,
+      audioUrl: validMediaUrl(result.audio_url)
+    }
+  }
+
   async function resolveUrl(raw) {
-    let url = String(raw || '').trim()
-    const mt = url.match(/https?:\/\/[^\s]+/)
-    if (!mt) throw new Error('Enlace de TikTok no válido.')
-    url = mt[0]
+    let url = normalizeTikTokLink(raw)
 
     if (/(vt|vm)\.tiktok\.com|tiktok\.com\/t\//.test(url)) {
       try {
@@ -62,7 +119,7 @@ const pluginConfig = {
         if (e.response?.headers?.location) url = e.response.headers.location
       }
     }
-    return url.split('?')[0].replace(/\/$/, '')
+    return normalizeTikTokLink(url).split('?')[0].replace(/\/$/, '')
   }
 
   function deepFind(root, predicate, max = 10) {
@@ -193,7 +250,14 @@ const pluginConfig = {
   }
 
   async function extractTikTok(input) {
-    const url = await resolveUrl(input)
+    const originalUrl = normalizeTikTokLink(input)
+    let guraErr = null
+    try {
+      return { ...(await guraTikTok(originalUrl)), url: originalUrl }
+    } catch (e) {
+      guraErr = e
+    }
+    const url = await resolveUrl(originalUrl)
     let tikwmErr = null
     try {
       return { ...(await tikwm(url)), url }
@@ -223,7 +287,7 @@ const pluginConfig = {
         }
       } catch {}
     }
-    throw new Error(`Error al extraer el contenido: ${tikwmErr?.message || 'contenido no encontrado o privado.'}`)
+    throw new Error(`Error al extraer el contenido: ${tikwmErr?.message || guraErr?.message || 'contenido no encontrado o privado.'}`)
   }
 
   async function searchTikTok(query) {
