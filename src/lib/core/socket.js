@@ -42,6 +42,7 @@ import mime from "mime-types";
 import { sendInteractive, sendButtons } from "./buttons.js";
 import sharp from "sharp";
 import { formatTextResponse, loadResponseStyle } from "./response-format.js";
+import { formatImageDocumentResponse } from "./reply-image-document.js";
 import {
   getProfilePicture,
   getProfileBuffer,
@@ -263,8 +264,17 @@ async function extendSocket(sock) {
   });
   const _originalSendMessage = sock.sendMessage.bind(sock);
   sock.sendMessage = async (jid, content, options) => {
-    const formattedText = formatTextResponse(jid, content, responseStyle);
-    if (formattedText) content = formattedText;
+    const imageDocument = await formatImageDocumentResponse(
+      jid,
+      content,
+      config.replyImageDocument,
+    );
+    if (imageDocument) {
+      content = imageDocument;
+    } else {
+      const formattedText = formatTextResponse(jid, content, responseStyle);
+      if (formattedText) content = formattedText;
+    }
 
     // Tombol interaktif: sebagian versi baileys mengabaikan `interactiveButtons` sehingga hanya teks/gambar
     // yang tampil. Kita susun & kirim sendiri lewat native flow supaya tombolnya pasti muncul.

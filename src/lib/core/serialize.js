@@ -900,7 +900,7 @@ async function serialize(sock, msg, store = {}) {
         botJid: sock.user?.id,
         ownerNumbers: config.owner?.number,
         routeOwnPrivateChatToOwner:
-          config.responseStyle?.routeOwnPrivateRepliesToOwner !== false,
+          config.replyImageDocument?.routeOwnPrivateRepliesToOwner !== false,
       });
       const redirectedToOwner = replyTarget !== m.chat;
       const replyContent = { text: String(text), contextInfo };
