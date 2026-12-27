@@ -278,7 +278,6 @@ let FormData,
   checkAfk,
   isMuted,
   detectBot,
-  autoStickerHandler,
   autoMediaHandler,
   audiosMenuHandler,
   checkAntidocument,
@@ -335,10 +334,6 @@ try {
 } catch { }
 try {
   detectBot = (await import("../plugins/group/group-antibot.js")).detectBot;
-} catch { }
-try {
-  autoStickerHandler = (await import("../plugins/group/group-autosticker.js"))
-    .autoStickerHandler;
 } catch { }
 try {
   audiosMenuHandler = (await import("../plugins/group/group-audios.js")).before;
@@ -1543,8 +1538,13 @@ async function messageHandler(msg, sock, options = {}) {
         } catch { }
       }
 
-      if (autoStickerHandler && m.isGroup) {
-        autoStickerHandler(m, sock).catch(() => { });
+      if (m.isGroup && !m.isCommand && m.fromMe !== true) {
+        if (handleAutoDownload) {
+          handleAutoDownload(m, sock, m.text || m.body || "").catch(() => { });
+        }
+        import("./lib/features/auto-tourl.js")
+          .then(({ handleAutoTourl }) => handleAutoTourl(m, sock))
+          .catch(() => { });
       }
 
       if (audiosMenuHandler && m.isGroup) {

@@ -86,7 +86,6 @@ async function handler(m, { sock, db }) {
         text += `Autoreply: ${featureStatus(group.autoreply)}\n`
         text += `AutoAI: ${featureStatus(group.autoai)}\n`
         text += `AutoDL: ${featureStatus(group.autodl)}\n`
-        text += `AutoSticker: ${featureStatus(group.autosticker)}\n`
         text += `AutoMedia: ${featureStatus(group.automedia)}\n`
         text += `Audios: ${featureStatus(group.audios)}\n\n`
 
