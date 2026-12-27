@@ -174,8 +174,8 @@ config.replyImageDocument = {
   ],
   mimetype: "image/jpeg",
   maxImageBytes: 5 * 1024 * 1024,
-  newsletterJid: "120363399729727124@newsletter",
-  newsletterName: "MIKU AI",
+  newsletterJid: config.saluran?.id || "",
+  newsletterName: config.saluran?.name || config.bot?.name || "MIKU AI",
   forwardingScore: 999,
   serverMessageId: -1,
 };

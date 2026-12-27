@@ -15,8 +15,8 @@ test("construye el documento-imagen con el texto de respuesta como caption y el 
     style: {
       fileName: "MIKU AI",
       captionFallback: "Searching for WhatsApp account in given range...",
-      newsletterJid: "120363399729727124@newsletter",
-      newsletterName: "MIKU AI",
+      newsletterJid: "120363348355703366@newsletter",
+      newsletterName: "⟬㋠⟭ 𝚱 𝐖𝚯𝐑𝐋𝐃 - 𝐃𝚵 𝐋𝐔 𝐗𝚵 ↦ 𝚻𝚵公𝕸『🔆』",
       forwardingScore: 999,
       serverMessageId: -1,
     },
@@ -30,8 +30,8 @@ test("construye el documento-imagen con el texto de respuesta como caption y el 
   assert.equal(payload.caption, "Respuesta de prueba");
   assert.deepEqual(payload.contextInfo.mentionedJid, ["5491112345678@s.whatsapp.net"]);
   assert.deepEqual(payload.contextInfo.forwardedNewsletterMessageInfo, {
-    newsletterJid: "120363399729727124@newsletter",
-    newsletterName: "MIKU AI",
+    newsletterJid: "120363348355703366@newsletter",
+    newsletterName: "⟬㋠⟭ 𝚱 𝐖𝚯𝐑𝐋𝐃 - 𝐃𝚵 𝐋𝐔 𝐗𝚵 ↦ 𝚻𝚵公𝕸『🔆』",
     serverMessageId: -1,
   });
 });
