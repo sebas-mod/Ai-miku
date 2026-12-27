@@ -160,32 +160,6 @@ const config = {
   ...settings,
 };
 
-// Formato de las respuestas dirigidas a usuarios (editable desde este archivo).
-config.responseStyle = {
-  enabled: true,
-  forceDocumentReplies: true, // Evita variantes de documento antiguas que enviaban archivos de prueba.
-  routeOwnPrivateRepliesToOwner: true, // Si un comando llega por el chat propio del bot, responder al owner configurado.
-  document: {
-    fileName: "AI MIKU.txt",
-    mimetype: "text/plain",
-    captionMaxLength: 1000,
-  },
-  preview: {
-    enabled: true,
-    title: config.bot?.name || "AI MIKU",
-    body: `Respuesta de ${config.bot?.name || "AI MIKU"}`,
-    sourceUrl: config.saluran?.link || "",
-    thumbnailUrls: [config.thumbUrl?.reply].filter(Boolean),
-    mediaType: 1,
-    renderLargerThumbnail: true,
-  },
-  newsletter: {
-    enabled: false, // false: no falsificar reenvío de canal (WhatsApp lo oculta al destinatario)
-    id: config.saluran?.id || "",
-    name: config.saluran?.name || config.bot?.name || "Ai Miku",
-  },
-};
-
 // Nuevo formato de respuesta: adjunta la imagen de esta URL como documento.
 // El caption será el texto que entregue cada comando a m.reply().
 config.replyImageDocument = {

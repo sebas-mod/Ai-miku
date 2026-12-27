@@ -50,7 +50,7 @@ import fsc from "fs";
 import { getDatabase } from "../data/database.js";
 import { saluranCtx } from "./context.js";
 import { getAssetBuffer } from "./media.js";
-import { resolveResponseTarget } from "./response-format.js";
+import { resolveResponseTarget } from "./reply-image-document.js";
 let _prefixCache = null;
 let _prefixCacheTime = 0;
 const PREFIX_CACHE_TTL = 30000;
@@ -888,8 +888,7 @@ async function serialize(sock, msg, store = {}) {
       ["mentions", "contextInfo", "quoted"].includes(key),
     );
     if (
-      config.responseStyle?.enabled !== false &&
-      config.responseStyle?.forceDocumentReplies === true &&
+      config.replyImageDocument?.enabled === true &&
       plainReplyOptions &&
       (typeof text === "string" || typeof text === "number")
     ) {

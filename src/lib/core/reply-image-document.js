@@ -18,6 +18,30 @@ function cleanFileName(value) {
     .trim() || "GAWR GURA OFC 🦈";
 }
 
+function jidUserNumber(value) {
+  if (typeof value !== "string") return "";
+  return value.trim().split("@")[0].split(":")[0].replace(/\D/g, "");
+}
+
+/** Mantiene el chat de destino; redirige solo el chat propio del bot al owner configurado. */
+export function resolveResponseTarget({
+  chat,
+  isGroup = false,
+  fromMe = false,
+  botJid = "",
+  ownerNumbers = [],
+  routeOwnPrivateChatToOwner = true,
+} = {}) {
+  if (!chat || isGroup || !fromMe || !routeOwnPrivateChatToOwner) return chat;
+  const chatNumber = jidUserNumber(chat);
+  const botNumber = jidUserNumber(botJid);
+  if (!chatNumber || !botNumber || chatNumber !== botNumber) return chat;
+
+  const owners = Array.isArray(ownerNumbers) ? ownerNumbers : [ownerNumbers];
+  const ownerNumber = owners.map(jidUserNumber).find(Boolean);
+  return ownerNumber ? `${ownerNumber}@s.whatsapp.net` : chat;
+}
+
 export function buildImageDocumentPayload({
   imageBuffer,
   mimetype = "image/jpeg",

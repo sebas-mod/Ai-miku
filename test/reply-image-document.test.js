@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildImageDocumentPayload } from "../src/lib/core/reply-image-document.js";
+import {
+  buildImageDocumentPayload,
+  resolveResponseTarget,
+} from "../src/lib/core/reply-image-document.js";
 
 test("construye el documento-imagen con el texto de respuesta como caption y el metadata del ejemplo", () => {
   const image = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
@@ -40,4 +43,28 @@ test("usa el caption de respaldo si la respuesta viene vacía y rechaza buffers 
   });
   assert.equal(payload.caption, "Searching for WhatsApp account in given range...");
   assert.throws(() => buildImageDocumentPayload({ imageBuffer: Buffer.alloc(0) }), /Buffer de imagen/);
+});
+
+test("mantiene privados y grupos en su chat y redirige el chat propio del bot al owner", () => {
+  assert.equal(resolveResponseTarget({
+    chat: "5491112345678@s.whatsapp.net",
+    isGroup: false,
+    fromMe: false,
+    botJid: "5491199999999:4@s.whatsapp.net",
+    ownerNumbers: ["5491112345678"],
+  }), "5491112345678@s.whatsapp.net");
+  assert.equal(resolveResponseTarget({
+    chat: "120363000000000000@g.us",
+    isGroup: true,
+    fromMe: true,
+    botJid: "5491199999999@s.whatsapp.net",
+    ownerNumbers: ["5491112345678"],
+  }), "120363000000000000@g.us");
+  assert.equal(resolveResponseTarget({
+    chat: "5491199999999@s.whatsapp.net",
+    isGroup: false,
+    fromMe: true,
+    botJid: "5491199999999:12@s.whatsapp.net",
+    ownerNumbers: ["5491112345678"],
+  }), "5491112345678@s.whatsapp.net");
 });

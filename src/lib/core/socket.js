@@ -41,7 +41,6 @@ import { config } from "../../../config.js";
 import mime from "mime-types";
 import { sendInteractive, sendButtons } from "./buttons.js";
 import sharp from "sharp";
-import { formatTextResponse, loadResponseStyle } from "./response-format.js";
 import { formatImageDocumentResponse } from "./reply-image-document.js";
 import {
   getProfilePicture,
@@ -250,18 +249,6 @@ function patchRelayForButtons(sock) {
 
 async function extendSocket(sock) {
   patchRelayForButtons(sock);
-  const responseStyle = loadResponseStyle(config.responseStyle || {
-    preview: {
-      title: config.bot?.name || "Ai Miku",
-      body: `Respuesta de ${config.bot?.name || "Ai Miku"}`,
-      sourceUrl: config.saluran?.link || "",
-      thumbnailUrls: [config.thumbUrl?.reply].filter(Boolean),
-    },
-    newsletter: {
-      id: config.saluran?.id || "",
-      name: config.saluran?.name || config.bot?.name || "Ai Miku",
-    },
-  });
   const _originalSendMessage = sock.sendMessage.bind(sock);
   sock.sendMessage = async (jid, content, options) => {
     const imageDocument = await formatImageDocumentResponse(
@@ -271,9 +258,6 @@ async function extendSocket(sock) {
     );
     if (imageDocument) {
       content = imageDocument;
-    } else {
-      const formattedText = formatTextResponse(jid, content, responseStyle);
-      if (formattedText) content = formattedText;
     }
 
     // Tombol interaktif: sebagian versi baileys mengabaikan `interactiveButtons` sehingga hanya teks/gambar
