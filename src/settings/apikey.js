@@ -22,5 +22,6 @@ export default {
     obscura: "",
     firefly: "",
     cuki: "",
+    apiCloud: "",
   },
 };
